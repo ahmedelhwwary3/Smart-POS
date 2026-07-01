@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace RepositoryLayer.AuditLogs
 {
-    internal interface IAuditLogRepository:IRepository<AuditLog>
+    public interface IAuditLogRepository:IRepository<AuditLog>
     {
 
     }

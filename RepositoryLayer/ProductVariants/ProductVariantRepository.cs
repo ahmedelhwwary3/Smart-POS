@@ -9,10 +9,10 @@ using System.Threading.Tasks;
 
 namespace RepositoryLayer.ProductVariants
 {
-    public class ProductVariantsRepository : Repository<ProductVariant>, IProductVariantsRepository
+    public class ProductVariantRepository : Repository<ProductVariant>, IProductVariantRepository
     {
 
-        public ProductVariantsRepository(SmartPOSDbContext context) : base(context)
+        public ProductVariantRepository(SmartPOSDbContext context) : base(context)
         {
 
         }

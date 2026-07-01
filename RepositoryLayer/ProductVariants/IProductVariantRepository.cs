@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace RepositoryLayer.ProductVariants
 {
-    public interface IProductVariantsRepository:IRepository<ProductVariant>
+    public interface IProductVariantRepository:IRepository<ProductVariant>
     {
     }
 }

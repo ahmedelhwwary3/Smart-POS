@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace RepositoryLayer.AuditLogs
 {
-    internal class AuditLogRepository:Repository<AuditLog>,IAuditLogRepository
+    public class AuditLogRepository:Repository<AuditLog>,IAuditLogRepository
     { 
 
         public AuditLogRepository(SmartPOSDbContext context):base(context)

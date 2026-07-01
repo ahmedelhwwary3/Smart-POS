@@ -19,7 +19,7 @@ public partial class SmartPOSDbContext : DbContext
 
     public virtual DbSet<AuditLog> AuditLogs { get; set; }
 
-    public virtual DbSet<BusinessSettings> BusinessSettings { get; set; }
+    public virtual DbSet<Entities.BusinessSettings> BusinessSettings { get; set; }
 
     public virtual DbSet<CashSession> CashSessions { get; set; }
 
