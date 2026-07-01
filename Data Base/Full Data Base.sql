@@ -7,7 +7,7 @@
 CREATE DATABASE SmartSecurePOS;
 GO
 
-USE SmartPOS;
+USE SmartPOSDb;
 GO
 
 /*==============================================================================

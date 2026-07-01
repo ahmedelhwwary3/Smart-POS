@@ -1,3 +1,5 @@
 <Solution>
-  <Project Path="SmartPOS/SmartPOS.csproj" />
+  <Project Path="RepositoryLayer/RepositoryLayer.csproj" Id="07ad59a5-708c-41c0-b057-2eb87d1c4f9f" />
+  <Project Path="ServiceLayer/ServiceLayer.csproj" Id="24846d27-53bb-43c7-9369-05b7104459e6" />
+  <Project Path="SmartPOS/SmartPOS_UILayer.csproj" />
 </Solution>
