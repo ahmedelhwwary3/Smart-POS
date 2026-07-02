@@ -2,14 +2,16 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using RepositoryLayer;
+using SmartPOS_UILayer.Preferences;
+using SmartPOS_UILayer.Preferences.Language;
+using SmartPOS_UILayer.Preferences.Theme;
 using System.Configuration;
 
-namespace SmartPOS
+namespace SmartPOS_UILayer
 {
     internal static class Program
     {
-        public static IConfiguration Configuration { get; private set; } = null!;
-        public static IServiceProvider Services { get; private set; } = null!;
+        public static IConfiguration Configuration { get; private set; } = null!; 
         /// <summary>
         ///  The main entry point for the application.
         /// </summary>
@@ -30,7 +32,7 @@ namespace SmartPOS
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(Services.GetRequiredService<Form1>());//DI
+            Application.Run(AppServices.ServiceProvider.GetRequiredService<Form1>());//DI
         }
         private static void ConfigureAppSettings()
         {
@@ -48,10 +50,14 @@ namespace SmartPOS
                 options.UseSqlServer(
                     Configuration.GetConnectionString("SmartPOSDb")));
 
-            //services.AddScoped<>();
+            //Settings are setup for 1 time over the application lifetime, so we can use singleton for them
+            services.AddSingleton<IPreferenceApplier, ThemeApplier>(); 
+            services.AddSingleton<IPreferenceApplier, LanguageApplier>();
+            services.AddSingleton<PreferenceManager>();
+             
             services.AddTransient<Form1>();
 
-            Services = services.BuildServiceProvider();
+            AppServices.ServiceProvider = services.BuildServiceProvider();
         }
     }
 }
