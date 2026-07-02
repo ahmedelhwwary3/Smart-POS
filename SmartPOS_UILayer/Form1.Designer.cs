@@ -40,12 +40,12 @@
             guna2HtmlLabel1 = new Guna.UI2.WinForms.Guna2HtmlLabel();
             guna2HtmlLabel2 = new Guna.UI2.WinForms.Guna2HtmlLabel();
             txtPassword = new Guna.UI2.WinForms.Guna2TextBox();
-            lblMainTitle = new Guna.UI2.WinForms.Guna2HtmlLabel();
             chkShowPassword = new Guna.UI2.WinForms.Guna2CheckBox();
             btnExit = new Guna.UI2.WinForms.Guna2TileButton();
             btnLogin = new Guna.UI2.WinForms.Guna2TileButton();
             lblVersion = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            lblSubTitle = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            label1 = new Label();
+            label2 = new Label();
             SuspendLayout();
             // 
             // txtUserName
@@ -105,16 +105,6 @@
             txtPassword.ShadowDecoration.CustomizableEdges = customizableEdges4;
             txtPassword.Size = new Size(280, 40);
             txtPassword.TabIndex = 4;
-            // 
-            // lblMainTitle
-            // 
-            lblMainTitle.BackColor = Color.Transparent;
-            lblMainTitle.Font = new Font("Poppins SemiBold", 26.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblMainTitle.Location = new Point(90, 27);
-            lblMainTitle.Name = "lblMainTitle";
-            lblMainTitle.Size = new Size(190, 64);
-            lblMainTitle.TabIndex = 5;
-            lblMainTitle.Text = "Smart POS";
             // 
             // chkShowPassword
             // 
@@ -178,15 +168,25 @@
             lblVersion.TabIndex = 9;
             lblVersion.Text = "V1.0.0";
             // 
-            // lblSubTitle
+            // label1
             // 
-            lblSubTitle.BackColor = Color.Transparent;
-            lblSubTitle.Font = new Font("Poppins Medium", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblSubTitle.Location = new Point(46, 82);
-            lblSubTitle.Name = "lblSubTitle";
-            lblSubTitle.Size = new Size(287, 36);
-            lblSubTitle.TabIndex = 11;
-            lblSubTitle.Text = "Secure Retail Management";
+            label1.AutoSize = true;
+            label1.Font = new Font("Poppins SemiBold", 26.25F, FontStyle.Bold);
+            label1.Location = new Point(81, 23);
+            label1.Name = "label1";
+            label1.Size = new Size(214, 62);
+            label1.TabIndex = 12;
+            label1.Text = "Smart POS";
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new Font("Poppins Medium", 14.25F, FontStyle.Bold);
+            label2.Location = new Point(36, 83);
+            label2.Name = "label2";
+            label2.Size = new Size(299, 34);
+            label2.TabIndex = 13;
+            label2.Text = "Secure Retail Management";
             // 
             // Form1
             // 
@@ -194,12 +194,12 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
             ClientSize = new Size(364, 526);
-            Controls.Add(lblSubTitle);
+            Controls.Add(label2);
+            Controls.Add(label1);
             Controls.Add(lblVersion);
             Controls.Add(btnLogin);
             Controls.Add(btnExit);
             Controls.Add(chkShowPassword);
-            Controls.Add(lblMainTitle);
             Controls.Add(txtPassword);
             Controls.Add(guna2HtmlLabel2);
             Controls.Add(guna2HtmlLabel1);
@@ -219,11 +219,11 @@
         private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel1;
         private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel2;
         private Guna.UI2.WinForms.Guna2TextBox txtPassword;
-        private Guna.UI2.WinForms.Guna2HtmlLabel lblMainTitle;
         private Guna.UI2.WinForms.Guna2CheckBox chkShowPassword;
         private Guna.UI2.WinForms.Guna2TileButton btnExit;
         private Guna.UI2.WinForms.Guna2TileButton btnLogin;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblVersion;
-        private Guna.UI2.WinForms.Guna2HtmlLabel lblSubTitle;
+        private Label label1;
+        private Label label2;
     }
 }

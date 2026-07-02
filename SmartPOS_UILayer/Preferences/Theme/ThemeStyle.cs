@@ -94,23 +94,7 @@ namespace SmartPOS_UILayer.Preferences.Theme
 
         public required Color GridLines { get; init; }
 
-        #endregion
-
-        #region Fonts
-
-        public required string FontFamily { get; init; }
-
-        public required float DefaultFontSize { get; init; }
-
-        public required float HeaderFontSize { get; init; }
-
-        public required float SmallFontSize { get; init; }
-
-        public required FontStyle DefaultFontStyle { get; init; }
-
-        public required FontStyle HeaderFontStyle { get; init; }
-
-        #endregion
+        #endregion 
 
         #region Style
 

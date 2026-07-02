@@ -14,82 +14,67 @@ namespace SmartPOS_UILayer.Preferences.Theme.Themes
 
             #region Background
 
-            WindowBackground = Color.White,
-            SurfaceBackground = Color.WhiteSmoke,
+            WindowBackground = Color.FromArgb(245, 246, 248),
+            SurfaceBackground = Color.White,
             SurfaceForeground = Color.Black,
 
             #endregion
 
             #region Text
 
-            PrimaryText = Color.Black,
-            SecondaryText = Color.DimGray,
-            DisabledText = Color.Gray,
+            PrimaryText = Color.FromArgb(33, 37, 41),
+            SecondaryText = Color.FromArgb(108, 117, 125),
+            DisabledText = Color.FromArgb(170, 170, 170),
 
             #endregion
 
             #region Palette
 
-            PrimaryColor = Color.FromArgb(33, 150, 243),     // Blue
-            SecondaryColor = Color.FromArgb(96, 125, 139),   // Blue Grey
-            AccentColor = Color.FromArgb(0, 188, 212),       // Cyan
+            PrimaryColor = Color.FromArgb(13, 110, 253),
+            SecondaryColor = Color.FromArgb(108, 117, 125),
+            AccentColor = Color.FromArgb(32, 201, 151),
 
-            SuccessColor = Color.FromArgb(76, 175, 80),
-            WarningColor = Color.FromArgb(255, 152, 0),
-            DangerColor = Color.FromArgb(244, 67, 54),
-            InfoColor = Color.FromArgb(3, 169, 244),
+            SuccessColor = Color.FromArgb(25, 135, 84),
+            WarningColor = Color.FromArgb(255, 193, 7),
+            DangerColor = Color.FromArgb(220, 53, 69),
+            InfoColor = Color.FromArgb(13, 202, 240),
 
             #endregion
 
             #region Borders
 
-            BorderColor = Color.Gainsboro,
-            SeparatorColor = Color.LightGray,
-            DisabledColor = Color.Silver,
+            BorderColor = Color.FromArgb(220, 223, 228),
+            SeparatorColor = Color.FromArgb(230, 233, 236),
+            DisabledColor = Color.FromArgb(205, 205, 205),
 
             #endregion
 
             #region Inputs
 
             InputBackground = Color.White,
-            InputBorder = Color.Silver,
-            InputFocusedBorder = Color.FromArgb(33, 150, 243),
-            InputText = Color.Black,
-            PlaceholderText = Color.Gray,
+            InputBorder = Color.FromArgb(205, 210, 215),
+            InputFocusedBorder = Color.FromArgb(13, 110, 253),
+            InputText = Color.FromArgb(33, 37, 41),
+            PlaceholderText = Color.FromArgb(145, 145, 145),
 
             #endregion
 
             #region DataGridView
 
-            GridBackground = Color.White,
-            GridHeaderBackground = Color.FromArgb(245, 245, 245),
-            GridHeaderText = Color.Black,
+            GridBackground = Color.FromArgb(245, 246, 248),
+
+            GridHeaderBackground = Color.FromArgb(236, 238, 241),
+            GridHeaderText = Color.FromArgb(33, 37, 41),
 
             GridRowBackground = Color.White,
-            GridAlternateRowBackground = Color.FromArgb(250, 250, 250),
+            GridAlternateRowBackground = Color.FromArgb(248, 249, 250),
 
-            GridSelectedRow = Color.FromArgb(225, 240, 255),
-            GridSelectedText = Color.Black,
+            GridSelectedRow = Color.FromArgb(210, 230, 255),
+            GridSelectedText = Color.FromArgb(33, 37, 41),
 
-            GridLines = Color.Gainsboro,
+            GridLines = Color.FromArgb(220, 223, 228),
 
-            #endregion
-
-            #region Fonts
-
-            FontFamily = "Segoe UI",
-
-            DefaultFontSize = 10,
-
-            HeaderFontSize = 14,
-
-            SmallFontSize = 9,
-
-            DefaultFontStyle = FontStyle.Regular,
-
-            HeaderFontStyle = FontStyle.Bold,
-
-            #endregion
+            #endregion 
 
             #region Style
 

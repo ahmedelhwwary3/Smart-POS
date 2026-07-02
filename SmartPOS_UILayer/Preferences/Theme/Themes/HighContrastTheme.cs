@@ -15,7 +15,7 @@ namespace SmartPOS_UILayer.Preferences.Theme.Themes
             #region Background
 
             WindowBackground = Color.Black,
-            SurfaceBackground = Color.Black,
+            SurfaceBackground = Color.FromArgb(18, 18, 18),
             SurfaceForeground = Color.White,
 
             #endregion
@@ -23,21 +23,21 @@ namespace SmartPOS_UILayer.Preferences.Theme.Themes
             #region Text
 
             PrimaryText = Color.White,
-            SecondaryText = Color.Yellow,
-            DisabledText = Color.Gray,
+            SecondaryText = Color.FromArgb(225, 225, 225),
+            DisabledText = Color.FromArgb(150, 150, 150),
 
             #endregion
 
             #region Palette
 
-            PrimaryColor = Color.Yellow,
+            PrimaryColor = Color.FromArgb(255, 215, 0),      // Gold
             SecondaryColor = Color.White,
             AccentColor = Color.Cyan,
 
             SuccessColor = Color.Lime,
-            WarningColor = Color.Orange,
+            WarningColor = Color.Yellow,
             DangerColor = Color.Red,
-            InfoColor = Color.DeepSkyBlue,
+            InfoColor = Color.Cyan,
 
             #endregion
 
@@ -45,15 +45,15 @@ namespace SmartPOS_UILayer.Preferences.Theme.Themes
 
             BorderColor = Color.White,
             SeparatorColor = Color.White,
-            DisabledColor = Color.Gray,
+            DisabledColor = Color.FromArgb(90, 90, 90),
 
             #endregion
 
             #region Inputs
 
             InputBackground = Color.Black,
-            InputBorder = Color.White,
-            InputFocusedBorder = Color.Yellow,
+            InputBorder = Color.Yellow,
+            InputFocusedBorder = Color.Cyan,
             InputText = Color.White,
             PlaceholderText = Color.Silver,
 
@@ -63,7 +63,7 @@ namespace SmartPOS_UILayer.Preferences.Theme.Themes
 
             GridBackground = Color.Black,
 
-            GridHeaderBackground = Color.Black,
+            GridHeaderBackground = Color.FromArgb(30, 30, 30),
             GridHeaderText = Color.Yellow,
 
             GridRowBackground = Color.Black,
@@ -75,26 +75,10 @@ namespace SmartPOS_UILayer.Preferences.Theme.Themes
             GridLines = Color.White,
 
             #endregion
-
-            #region Fonts
-
-            FontFamily = "Segoe UI",
-
-            DefaultFontSize = 10,
-
-            HeaderFontSize = 14,
-
-            SmallFontSize = 9,
-
-            DefaultFontStyle = FontStyle.Regular,
-
-            HeaderFontStyle = FontStyle.Bold,
-
-            #endregion
-
+              
             #region Style
 
-            BorderRadius = 0,
+            BorderRadius = 2,
 
             BorderThickness = 2
 
