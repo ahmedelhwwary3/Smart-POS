@@ -1,6 +1,6 @@
 ﻿namespace SmartPOS_UILayer
 {
-    partial class Form1
+    partial class frmLogin
     {
         /// <summary>
         ///  Required designer variable.
@@ -37,19 +37,19 @@
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges7 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges8 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             txtUserName = new Guna.UI2.WinForms.Guna2TextBox();
-            guna2HtmlLabel1 = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            guna2HtmlLabel2 = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            txtPassword = new Guna.UI2.WinForms.Guna2TextBox();
-            chkShowPassword = new Guna.UI2.WinForms.Guna2CheckBox();
-            btnExit = new Guna.UI2.WinForms.Guna2TileButton();
-            btnLogin = new Guna.UI2.WinForms.Guna2TileButton();
-            lblVersion = new Guna.UI2.WinForms.Guna2HtmlLabel();
             label1 = new Label();
             label2 = new Label();
+            chkShowPassword = new Guna.UI2.WinForms.Guna2CheckBox();
+            btnExit = new Guna.UI2.WinForms.Guna2Button();
+            btnLogin = new Guna.UI2.WinForms.Guna2Button();
+            lblUserName = new Label();
+            lblPassword = new Label();
+            guna2TextBox1 = new Guna.UI2.WinForms.Guna2TextBox();
             SuspendLayout();
             // 
             // txtUserName
             // 
+            txtUserName.BorderRadius = 12;
             txtUserName.CustomizableEdges = customizableEdges1;
             txtUserName.DefaultText = "";
             txtUserName.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
@@ -60,113 +60,13 @@
             txtUserName.Font = new Font("Segoe UI", 9F);
             txtUserName.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
             txtUserName.Location = new Point(36, 200);
+            txtUserName.MaxLength = 50;
             txtUserName.Name = "txtUserName";
             txtUserName.PlaceholderText = "";
             txtUserName.SelectedText = "";
             txtUserName.ShadowDecoration.CustomizableEdges = customizableEdges2;
             txtUserName.Size = new Size(280, 40);
             txtUserName.TabIndex = 0;
-            // 
-            // guna2HtmlLabel1
-            // 
-            guna2HtmlLabel1.BackColor = Color.Transparent;
-            guna2HtmlLabel1.Location = new Point(36, 178);
-            guna2HtmlLabel1.Name = "guna2HtmlLabel1";
-            guna2HtmlLabel1.Size = new Size(62, 17);
-            guna2HtmlLabel1.TabIndex = 1;
-            guna2HtmlLabel1.Tag = "UserName";
-            guna2HtmlLabel1.Text = "Username :";
-            // 
-            // guna2HtmlLabel2
-            // 
-            guna2HtmlLabel2.BackColor = Color.Transparent;
-            guna2HtmlLabel2.Location = new Point(36, 251);
-            guna2HtmlLabel2.Name = "guna2HtmlLabel2";
-            guna2HtmlLabel2.Size = new Size(59, 17);
-            guna2HtmlLabel2.TabIndex = 3;
-            guna2HtmlLabel2.Tag = "Password";
-            guna2HtmlLabel2.Text = "Password :";
-            // 
-            // txtPassword
-            // 
-            txtPassword.CustomizableEdges = customizableEdges3;
-            txtPassword.DefaultText = "";
-            txtPassword.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
-            txtPassword.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
-            txtPassword.DisabledState.ForeColor = Color.FromArgb(138, 138, 138);
-            txtPassword.DisabledState.PlaceholderForeColor = Color.FromArgb(138, 138, 138);
-            txtPassword.FocusedState.BorderColor = Color.FromArgb(94, 148, 255);
-            txtPassword.Font = new Font("Segoe UI", 9F);
-            txtPassword.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
-            txtPassword.Location = new Point(36, 273);
-            txtPassword.Name = "txtPassword";
-            txtPassword.PlaceholderText = "";
-            txtPassword.SelectedText = "";
-            txtPassword.ShadowDecoration.CustomizableEdges = customizableEdges4;
-            txtPassword.Size = new Size(280, 40);
-            txtPassword.TabIndex = 4;
-            // 
-            // chkShowPassword
-            // 
-            chkShowPassword.AutoSize = true;
-            chkShowPassword.CheckedState.BorderColor = Color.FromArgb(94, 148, 255);
-            chkShowPassword.CheckedState.BorderRadius = 0;
-            chkShowPassword.CheckedState.BorderThickness = 0;
-            chkShowPassword.CheckedState.FillColor = Color.FromArgb(94, 148, 255);
-            chkShowPassword.Location = new Point(36, 330);
-            chkShowPassword.Name = "chkShowPassword";
-            chkShowPassword.Size = new Size(108, 19);
-            chkShowPassword.TabIndex = 6;
-            chkShowPassword.Tag = "ShowPassword";
-            chkShowPassword.Text = "Show password";
-            chkShowPassword.UncheckedState.BorderColor = Color.FromArgb(125, 137, 149);
-            chkShowPassword.UncheckedState.BorderRadius = 0;
-            chkShowPassword.UncheckedState.BorderThickness = 0;
-            chkShowPassword.UncheckedState.FillColor = Color.FromArgb(125, 137, 149);
-            // 
-            // btnExit
-            // 
-            btnExit.CustomizableEdges = customizableEdges5;
-            btnExit.DisabledState.BorderColor = Color.DarkGray;
-            btnExit.DisabledState.CustomBorderColor = Color.DarkGray;
-            btnExit.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
-            btnExit.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
-            btnExit.Font = new Font("Segoe UI", 9F);
-            btnExit.ForeColor = Color.White;
-            btnExit.Location = new Point(193, 377);
-            btnExit.Name = "btnExit";
-            btnExit.ShadowDecoration.CustomizableEdges = customizableEdges6;
-            btnExit.Size = new Size(130, 50);
-            btnExit.TabIndex = 7;
-            btnExit.Tag = "Exit";
-            btnExit.Text = "Exit";
-            // 
-            // btnLogin
-            // 
-            btnLogin.CustomizableEdges = customizableEdges7;
-            btnLogin.DisabledState.BorderColor = Color.DarkGray;
-            btnLogin.DisabledState.CustomBorderColor = Color.DarkGray;
-            btnLogin.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
-            btnLogin.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
-            btnLogin.Font = new Font("Segoe UI", 9F);
-            btnLogin.ForeColor = Color.White;
-            btnLogin.Location = new Point(36, 377);
-            btnLogin.Name = "btnLogin";
-            btnLogin.ShadowDecoration.CustomizableEdges = customizableEdges8;
-            btnLogin.Size = new Size(130, 50);
-            btnLogin.TabIndex = 8;
-            btnLogin.Tag = "Login";
-            btnLogin.Text = "Login";
-            // 
-            // lblVersion
-            // 
-            lblVersion.BackColor = Color.Transparent;
-            lblVersion.ForeColor = SystemColors.ControlDarkDark;
-            lblVersion.Location = new Point(36, 481);
-            lblVersion.Name = "lblVersion";
-            lblVersion.Size = new Size(34, 17);
-            lblVersion.TabIndex = 9;
-            lblVersion.Text = "V1.0.0";
             // 
             // label1
             // 
@@ -188,24 +88,116 @@
             label2.TabIndex = 13;
             label2.Text = "Secure Retail Management";
             // 
-            // Form1
+            // chkShowPassword
+            // 
+            chkShowPassword.AutoSize = true;
+            chkShowPassword.CheckedState.BorderColor = Color.FromArgb(94, 148, 255);
+            chkShowPassword.CheckedState.BorderRadius = 0;
+            chkShowPassword.CheckedState.BorderThickness = 0;
+            chkShowPassword.CheckedState.FillColor = Color.FromArgb(94, 148, 255);
+            chkShowPassword.Location = new Point(36, 323);
+            chkShowPassword.Name = "chkShowPassword";
+            chkShowPassword.Size = new Size(108, 19);
+            chkShowPassword.TabIndex = 14;
+            chkShowPassword.Tag = "ShowPassword";
+            chkShowPassword.Text = "Show Password";
+            chkShowPassword.UncheckedState.BorderColor = Color.FromArgb(125, 137, 149);
+            chkShowPassword.UncheckedState.BorderRadius = 0;
+            chkShowPassword.UncheckedState.BorderThickness = 0;
+            chkShowPassword.UncheckedState.FillColor = Color.FromArgb(125, 137, 149);
+            // 
+            // btnExit
+            // 
+            btnExit.CustomizableEdges = customizableEdges3;
+            btnExit.DisabledState.BorderColor = Color.DarkGray;
+            btnExit.DisabledState.CustomBorderColor = Color.DarkGray;
+            btnExit.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
+            btnExit.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
+            btnExit.Font = new Font("Segoe UI", 9F);
+            btnExit.ForeColor = Color.White;
+            btnExit.Location = new Point(186, 377);
+            btnExit.Name = "btnExit";
+            btnExit.ShadowDecoration.CustomizableEdges = customizableEdges4;
+            btnExit.Size = new Size(130, 52);
+            btnExit.TabIndex = 15;
+            btnExit.Tag = "Exit";
+            btnExit.Text = "Exit";
+            // 
+            // btnLogin
+            // 
+            btnLogin.CustomizableEdges = customizableEdges5;
+            btnLogin.DisabledState.BorderColor = Color.DarkGray;
+            btnLogin.DisabledState.CustomBorderColor = Color.DarkGray;
+            btnLogin.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
+            btnLogin.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
+            btnLogin.Font = new Font("Segoe UI", 9F);
+            btnLogin.ForeColor = Color.White;
+            btnLogin.Location = new Point(36, 377);
+            btnLogin.Name = "btnLogin";
+            btnLogin.ShadowDecoration.CustomizableEdges = customizableEdges6;
+            btnLogin.Size = new Size(130, 52);
+            btnLogin.TabIndex = 16;
+            btnLogin.Tag = "Login";
+            btnLogin.Text = "Login";
+            // 
+            // lblUserName
+            // 
+            lblUserName.AutoSize = true;
+            lblUserName.Location = new Point(36, 181);
+            lblUserName.Name = "lblUserName";
+            lblUserName.Size = new Size(63, 15);
+            lblUserName.TabIndex = 17;
+            lblUserName.Tag = "UserName";
+            lblUserName.Text = "User name";
+            // 
+            // lblPassword
+            // 
+            lblPassword.AutoSize = true;
+            lblPassword.Location = new Point(36, 250);
+            lblPassword.Name = "lblPassword";
+            lblPassword.Size = new Size(57, 15);
+            lblPassword.TabIndex = 18;
+            lblPassword.Tag = "Password";
+            lblPassword.Text = "Password";
+            // 
+            // guna2TextBox1
+            // 
+            guna2TextBox1.BorderRadius = 12;
+            guna2TextBox1.CustomizableEdges = customizableEdges7;
+            guna2TextBox1.DefaultText = "";
+            guna2TextBox1.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
+            guna2TextBox1.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
+            guna2TextBox1.DisabledState.ForeColor = Color.FromArgb(138, 138, 138);
+            guna2TextBox1.DisabledState.PlaceholderForeColor = Color.FromArgb(138, 138, 138);
+            guna2TextBox1.FocusedState.BorderColor = Color.FromArgb(94, 148, 255);
+            guna2TextBox1.Font = new Font("Segoe UI", 9F);
+            guna2TextBox1.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
+            guna2TextBox1.Location = new Point(36, 269);
+            guna2TextBox1.MaxLength = 50;
+            guna2TextBox1.Name = "guna2TextBox1";
+            guna2TextBox1.PlaceholderText = "";
+            guna2TextBox1.SelectedText = "";
+            guna2TextBox1.ShadowDecoration.CustomizableEdges = customizableEdges8;
+            guna2TextBox1.Size = new Size(280, 40);
+            guna2TextBox1.TabIndex = 19;
+            // 
+            // frmLogin
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
             ClientSize = new Size(364, 526);
-            Controls.Add(label2);
-            Controls.Add(label1);
-            Controls.Add(lblVersion);
+            Controls.Add(guna2TextBox1);
+            Controls.Add(lblPassword);
+            Controls.Add(lblUserName);
             Controls.Add(btnLogin);
             Controls.Add(btnExit);
             Controls.Add(chkShowPassword);
-            Controls.Add(txtPassword);
-            Controls.Add(guna2HtmlLabel2);
-            Controls.Add(guna2HtmlLabel1);
+            Controls.Add(label2);
+            Controls.Add(label1);
             Controls.Add(txtUserName);
             FormBorderStyle = FormBorderStyle.FixedToolWindow;
-            Name = "Form1";
+            Name = "frmLogin";
             StartPosition = FormStartPosition.CenterScreen;
             Tag = "";
             Text = "";
@@ -216,14 +208,14 @@
         #endregion
 
         private Guna.UI2.WinForms.Guna2TextBox txtUserName;
-        private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel1;
-        private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel2;
-        private Guna.UI2.WinForms.Guna2TextBox txtPassword;
-        private Guna.UI2.WinForms.Guna2CheckBox chkShowPassword;
-        private Guna.UI2.WinForms.Guna2TileButton btnExit;
-        private Guna.UI2.WinForms.Guna2TileButton btnLogin;
-        private Guna.UI2.WinForms.Guna2HtmlLabel lblVersion;
+        private Guna.UI2.WinForms.Guna2TextBox txtPassword; 
         private Label label1;
         private Label label2;
+        private Guna.UI2.WinForms.Guna2CheckBox chkShowPassword;
+        private Guna.UI2.WinForms.Guna2Button btnExit;
+        private Guna.UI2.WinForms.Guna2Button btnLogin;
+        private Label lblUserName;
+        private Label lblPassword;
+        private Guna.UI2.WinForms.Guna2TextBox guna2TextBox1;
     }
 }

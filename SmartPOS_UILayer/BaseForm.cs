@@ -10,7 +10,7 @@ namespace SmartPOS_UILayer
     public partial class BaseForm : Form
     {
         protected PreferenceManager? Preferences =>
-            AppServices.ServiceProvider?.GetService<PreferenceManager>();
+            ServiceManager.ServiceProvider?.GetService<PreferenceManager>();
 
         public BaseForm()
         { 
@@ -21,6 +21,6 @@ namespace SmartPOS_UILayer
             base.OnLoad(e); 
             Preferences?.Apply(this);
         }
-         
+        
     }
 }

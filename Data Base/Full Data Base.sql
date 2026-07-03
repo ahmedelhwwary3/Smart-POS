@@ -105,9 +105,7 @@ CREATE TABLE UserPreferences
 
     Language TINYINT NOT NULL,
 
-    Theme TINYINT NOT NULL,
-
-    FontSize TINYINT NOT NULL,
+    Theme TINYINT NOT NULL, 
 
     CONSTRAINT PK_UserPreferences
         PRIMARY KEY(PersonId),
@@ -121,9 +119,6 @@ CREATE TABLE UserPreferences
 
     CONSTRAINT CK_UserPreferences_Theme
         CHECK(Theme IN (1,2,3)),
-
-    CONSTRAINT CK_UserPreferences_FontSize
-        CHECK(FontSize IN (1,2,3))
 );
 GO
 

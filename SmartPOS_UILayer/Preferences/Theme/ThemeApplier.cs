@@ -1,4 +1,5 @@
 ﻿using SmartPOS_UILayer.Preferences.Theme.ThemeHandlers;
+using SmartPOS_UILayer.Preferences.Theme.ThemeHandlers.Guna;
 using SmartPOS_UILayer.Preferences.Theme.ThemeHandlers.Interfaces;
 using System;
 using System.Collections.Generic;
@@ -9,20 +10,43 @@ using System.Threading.Tasks;
 namespace SmartPOS_UILayer.Preferences.Theme
 {
     public class ThemeApplier:IPreferenceApplier
-    {
-        private static ThemeStyle Theme => ThemeManager.Current;
+    { 
 
         private readonly List<IGenericControlThemeHandler> _handlers = new()
         {
             new FormThemeHandler(),
-            new LabelThemeHandler(),
-            new ButtonThemeHandler(),
-            new TextBoxThemeHandler(),
-            new CheckBoxThemeHandler(),
-            new RadioButtonThemeHandler(),
-            new GroupBoxThemeHandler(),
-            new PanelThemeHandler(),
-            new DataGridViewThemeHandler()
+            new LabelThemeHandler(), 
+
+            new Guna2BaseButtonThemeHandler(),
+            new Guna2ButtonThemeHandler(),
+            new Guna2CheckBoxThemeHandler(),
+            new Guna2CircleButtonThemeHandler(),
+            new Guna2ComboBoxThemeHandler(),
+            new Guna2CustomGradientPanelThemeHandler(),
+            new Guna2DataGridViewThemeHandler(),
+            new Guna2DateTimePickerThemeHandler(),
+            new Guna2GradientButtonThemeHandler(),
+            new Guna2GradientCircleButtonThemeHandler(),
+            new Guna2GradientPanelThemeHandler(),
+            new Guna2GroupBoxThemeHandler(),
+            new Guna2HScrollBarThemeHandler(),
+            new Guna2HtmlLabelThemeHandler(),
+            new Guna2ImageButtonThemeHandler(),
+            new Guna2ImageCheckBoxThemeHandler(),
+            new Guna2ImageRadioButtonThemeHandler(),
+            new Guna2NumericUpDownThemeHandler(),
+            new Guna2PanelThemeHandler(),
+            new Guna2PictureBoxThemeHandler(),
+            new Guna2ProgressBarThemeHandler(),
+            new Guna2RadioButtonThemeHandler(),
+            new Guna2SeparatorThemeHandler(),
+            new Guna2TabControlThemeHandler(),
+            new Guna2TabPageThemeHandler(),
+            new Guna2TextBoxThemeHandler(),
+            new Guna2TileButtonThemeHandler(),
+            new Guna2ToggleSwitchThemeHandler(),
+            new Guna2TrackBarThemeHandler(),
+            new Guna2VScrollBarThemeHandler(),
         };
 
         public void Apply(Control control)

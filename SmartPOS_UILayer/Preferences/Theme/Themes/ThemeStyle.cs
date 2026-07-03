@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace SmartPOS_UILayer.Preferences.Theme
+namespace SmartPOS_UILayer.Preferences.Theme.Themes
 {
     public class ThemeStyle
     {
@@ -22,6 +22,8 @@ namespace SmartPOS_UILayer.Preferences.Theme
 
         public required Color SurfaceForeground { get; init; }
 
+        public required Color SurfaceHover { get; init; }
+
         #endregion
 
         #region Text
@@ -37,24 +39,38 @@ namespace SmartPOS_UILayer.Preferences.Theme
         #region Palette
 
         public required Color PrimaryColor { get; init; }
+        public required Color PrimaryHoverColor { get; init; }
+        public required Color PrimaryPressedColor { get; init; }
 
         public required Color SecondaryColor { get; init; }
+        public required Color SecondaryHoverColor { get; init; }
+        public required Color SecondaryPressedColor { get; init; }
 
         public required Color AccentColor { get; init; }
 
         public required Color SuccessColor { get; init; }
+        public required Color SuccessHoverColor { get; init; }
+        public required Color SuccessPressedColor { get; init; }
 
         public required Color WarningColor { get; init; }
+        public required Color WarningHoverColor { get; init; }
+        public required Color WarningPressedColor { get; init; }
 
         public required Color DangerColor { get; init; }
+        public required Color DangerHoverColor { get; init; }
+        public required Color DangerPressedColor { get; init; }
 
         public required Color InfoColor { get; init; }
+        public required Color InfoHoverColor { get; init; }
+        public required Color InfoPressedColor { get; init; }
 
         #endregion
 
         #region Borders
 
         public required Color BorderColor { get; init; }
+
+        public required Color BorderHoverColor { get; init; }
 
         public required Color SeparatorColor { get; init; }
 
@@ -67,6 +83,8 @@ namespace SmartPOS_UILayer.Preferences.Theme
         public required Color InputBackground { get; init; }
 
         public required Color InputBorder { get; init; }
+
+        public required Color InputHoverBorder { get; init; }
 
         public required Color InputFocusedBorder { get; init; }
 
@@ -88,19 +106,33 @@ namespace SmartPOS_UILayer.Preferences.Theme
 
         public required Color GridAlternateRowBackground { get; init; }
 
+        public required Color GridHoverRow { get; init; }
+
         public required Color GridSelectedRow { get; init; }
 
         public required Color GridSelectedText { get; init; }
 
         public required Color GridLines { get; init; }
 
-        #endregion 
+        #endregion
 
         #region Style
 
         public required int BorderRadius { get; init; }
 
         public required int BorderThickness { get; init; }
+
+        public required Font Font { get; init; }
+
+        public required Padding ControlPadding { get; init; }
+
+        public required Padding ControlMargin { get; init; }
+
+        public required Point TextOffset { get; init; }
+
+        public required Point IconOffset { get; init; }
+
+        public required bool Animated { get; init; }
 
         #endregion
     }

@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace SmartPOS_UILayer
 {
-    public static class AppServices
+    public static class ServiceManager
     {
         public static IServiceProvider? ServiceProvider { get; set; }
          

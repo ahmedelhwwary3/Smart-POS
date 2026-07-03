@@ -32,7 +32,7 @@ namespace SmartPOS_UILayer
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(AppServices.ServiceProvider.GetRequiredService<Form1>());//DI
+            Application.Run(ServiceManager.ServiceProvider.GetRequiredService<frmLogin>());//DI
         }
         private static void ConfigureAppSettings()
         {
@@ -55,9 +55,9 @@ namespace SmartPOS_UILayer
             services.AddSingleton<IPreferenceApplier, LanguageApplier>();
             services.AddSingleton<PreferenceManager>();
              
-            services.AddTransient<Form1>();
+            services.AddTransient<frmLogin>();
 
-            AppServices.ServiceProvider = services.BuildServiceProvider();
+            ServiceManager.ServiceProvider = services.BuildServiceProvider();
         }
     }
 }
