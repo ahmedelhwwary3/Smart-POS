@@ -1,4 +1,4 @@
-﻿using SmartPOS_UILayer.Localizaation;
+﻿using SmartPOS_UILayer._Localizaation;
 using SmartPOS_UILayer.Preferences.Theme;
 using System;
 using System.Collections.Generic;

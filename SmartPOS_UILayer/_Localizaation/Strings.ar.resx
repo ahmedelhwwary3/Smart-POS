@@ -117,8 +117,23 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="AuditLogs" xml:space="preserve">
+    <value>سجلات التدقيق</value>
+  </data>
+  <data name="Categories" xml:space="preserve">
+    <value>الأصناف</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>لوحة التحكم</value>
+  </data>
   <data name="Exit" xml:space="preserve">
     <value>خروج</value>
+  </data>
+  <data name="Inventory" xml:space="preserve">
+    <value>المخزون</value>
+  </data>
+  <data name="Invoices" xml:space="preserve">
+    <value>الفواتير</value>
   </data>
   <data name="Login" xml:space="preserve">
     <value>تسجيل دخول</value>
@@ -126,10 +141,28 @@
   <data name="Password" xml:space="preserve">
     <value>كلمة السر</value>
   </data>
+  <data name="Products" xml:space="preserve">
+    <value>المنتجات</value>
+  </data>
+  <data name="Reports" xml:space="preserve">
+    <value>التقارير</value>
+  </data>
+  <data name="Sales" xml:space="preserve">
+    <value>المبيعات</value>
+  </data>
+  <data name="SecuriryAlerts" xml:space="preserve">
+    <value>التنبيهات الأمنية</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>الإعدادات</value>
+  </data>
   <data name="ShowPassword" xml:space="preserve">
     <value>إظهار كلمة السر</value>
   </data>
   <data name="UserName" xml:space="preserve">
     <value>اسم المستخدم</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>المستخدمون</value>
   </data>
 </root>

@@ -135,5 +135,16 @@ namespace SmartPOS_UILayer.Preferences.Theme.Themes
         public required bool Animated { get; init; }
 
         #endregion
+
+        #region Sidebar
+
+        #endregion
+        public required Color SidebarBackground { get; init; }
+
+        public required Color SidebarText { get; init; }
+
+        public required Color SidebarHover { get; init; }
+
+        public required Color SidebarSelected { get; init; }
     }
 }

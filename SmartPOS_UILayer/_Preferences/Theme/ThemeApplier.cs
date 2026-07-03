@@ -15,9 +15,10 @@ namespace SmartPOS_UILayer.Preferences.Theme
         private readonly List<IGenericControlThemeHandler> _handlers = new()
         {
             new FormThemeHandler(),
-            new LabelThemeHandler(), 
-
-            new Guna2BaseButtonThemeHandler(),
+            new LabelThemeHandler(),
+            new TableLayoutPanelHandler(),
+            new FlowLayoutPanelThemeHandler(),
+             
             new Guna2ButtonThemeHandler(),
             new Guna2CheckBoxThemeHandler(),
             new Guna2CircleButtonThemeHandler(),

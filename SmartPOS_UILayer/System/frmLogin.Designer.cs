@@ -37,7 +37,7 @@
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges7 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges8 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             txtUserName = new Guna.UI2.WinForms.Guna2TextBox();
-            label1 = new Label();
+            lblAppName = new Label();
             label2 = new Label();
             chkShowPassword = new Guna.UI2.WinForms.Guna2CheckBox();
             btnExit = new Guna.UI2.WinForms.Guna2Button();
@@ -45,6 +45,7 @@
             lblUserName = new Label();
             lblPassword = new Label();
             guna2TextBox1 = new Guna.UI2.WinForms.Guna2TextBox();
+            lblVersion = new Label();
             SuspendLayout();
             // 
             // txtUserName
@@ -68,23 +69,23 @@
             txtUserName.Size = new Size(280, 40);
             txtUserName.TabIndex = 0;
             // 
-            // label1
+            // lblAppName
             // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Poppins SemiBold", 26.25F, FontStyle.Bold);
-            label1.Location = new Point(81, 23);
-            label1.Name = "label1";
-            label1.Size = new Size(214, 62);
-            label1.TabIndex = 12;
-            label1.Text = "Smart POS";
+            lblAppName.AutoSize = true;
+            lblAppName.Font = new Font("Poppins SemiBold", 26.25F, FontStyle.Bold);
+            lblAppName.Location = new Point(9, 23);
+            lblAppName.Name = "lblAppName";
+            lblAppName.Size = new Size(345, 62);
+            lblAppName.TabIndex = 12;
+            lblAppName.Text = "Smart Secure POS";
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Font = new Font("Poppins Medium", 14.25F, FontStyle.Bold);
-            label2.Location = new Point(36, 83);
+            label2.Font = new Font("Poppins Medium", 12F, FontStyle.Bold);
+            label2.Location = new Point(54, 89);
             label2.Name = "label2";
-            label2.Size = new Size(299, 34);
+            label2.Size = new Size(255, 28);
             label2.TabIndex = 13;
             label2.Text = "Secure Retail Management";
             // 
@@ -181,12 +182,25 @@
             guna2TextBox1.Size = new Size(280, 40);
             guna2TextBox1.TabIndex = 19;
             // 
+            // lblVersion
+            // 
+            lblVersion.AutoSize = true;
+            lblVersion.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblVersion.Location = new Point(148, 486);
+            lblVersion.Name = "lblVersion";
+            lblVersion.Size = new Size(54, 20);
+            lblVersion.TabIndex = 20;
+            lblVersion.Text = "V1.0.0";
+            // 
             // frmLogin
             // 
+            AcceptButton = btnLogin;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
-            ClientSize = new Size(364, 526);
+            CancelButton = btnExit;
+            ClientSize = new Size(363, 515);
+            Controls.Add(lblVersion);
             Controls.Add(guna2TextBox1);
             Controls.Add(lblPassword);
             Controls.Add(lblUserName);
@@ -194,13 +208,16 @@
             Controls.Add(btnExit);
             Controls.Add(chkShowPassword);
             Controls.Add(label2);
-            Controls.Add(label1);
+            Controls.Add(lblAppName);
             Controls.Add(txtUserName);
             FormBorderStyle = FormBorderStyle.FixedToolWindow;
+            MinimumSize = new Size(379, 554);
             Name = "frmLogin";
             StartPosition = FormStartPosition.CenterScreen;
             Tag = "";
             Text = "";
+            Load += frmLogin_Load;
+            Shown += frmLogin_Shown;
             ResumeLayout(false);
             PerformLayout();
         }
@@ -209,7 +226,7 @@
 
         private Guna.UI2.WinForms.Guna2TextBox txtUserName;
         private Guna.UI2.WinForms.Guna2TextBox txtPassword; 
-        private Label label1;
+        private Label lblAppName;
         private Label label2;
         private Guna.UI2.WinForms.Guna2CheckBox chkShowPassword;
         private Guna.UI2.WinForms.Guna2Button btnExit;
@@ -217,5 +234,6 @@
         private Label lblUserName;
         private Label lblPassword;
         private Guna.UI2.WinForms.Guna2TextBox guna2TextBox1;
+        private Label lblVersion;
     }
 }

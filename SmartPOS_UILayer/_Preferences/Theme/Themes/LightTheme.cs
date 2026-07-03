@@ -120,7 +120,19 @@ namespace SmartPOS_UILayer.Preferences.Theme.Themes
 
             IconOffset = new Point(5, 0),
 
-            Animated = true
+            Animated = true,
+
+            #endregion
+
+            #region Sidebar
+
+            SidebarBackground = Color.FromArgb(31, 41, 55),
+
+            SidebarText = Color.WhiteSmoke,
+
+            SidebarHover = Color.FromArgb(45, 55, 72), 
+            
+            SidebarSelected = Color.FromArgb(13, 110, 253)
 
             #endregion
         };

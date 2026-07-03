@@ -2,14 +2,21 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using RepositoryLayer;
+using SmartPOS_UILayer.AuditLogs;
+using SmartPOS_UILayer.Inventory;
+using SmartPOS_UILayer.License;
+using SmartPOS_UILayer.NewFolder;
+using SmartPOS_UILayer.NewFolder___Copy;
 using SmartPOS_UILayer.Preferences;
 using SmartPOS_UILayer.Preferences.Language;
 using SmartPOS_UILayer.Preferences.Theme;
+using SmartPOS_UILayer.Shift;
+using SmartPOS_UILayer.Users;
 using System.Configuration;
 
 namespace SmartPOS_UILayer
 {
-    internal static class Program
+    public static class Program
     {
         public static IConfiguration Configuration { get; private set; } = null!; 
         /// <summary>
@@ -32,7 +39,7 @@ namespace SmartPOS_UILayer
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(ServiceManager.ServiceProvider.GetRequiredService<frmLogin>());//DI
+            Application.Run(ServiceManager.ServiceProvider.GetRequiredService<frmDashboard>());//DI
         }
         private static void ConfigureAppSettings()
         {
@@ -56,6 +63,21 @@ namespace SmartPOS_UILayer
             services.AddSingleton<PreferenceManager>();
              
             services.AddTransient<frmLogin>();
+            services.AddTransient<frmDashboard>();
+            services.AddTransient<frmCategories>();
+            services.AddTransient<frmBusinessSettings>();
+            services.AddTransient<frmOpenShift>();
+            services.AddTransient<frmPOS>();
+            services.AddTransient<frmInventoryCount>();
+            services.AddTransient<frmInventorySummary>();
+            services.AddTransient<frmLicense>();
+            services.AddTransient<frmProducts>();
+            services.AddTransient<frmReports>();
+            services.AddTransient<frmSystemMonitor>();
+            services.AddTransient<frmUserPermissions>();
+            services.AddTransient<frmShiftReview>();
+            services.AddTransient<frmUsers>();
+            services.AddTransient<frmUserProfile>(); 
 
             ServiceManager.ServiceProvider = services.BuildServiceProvider();
         }
