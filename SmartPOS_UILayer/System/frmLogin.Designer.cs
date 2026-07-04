@@ -214,7 +214,7 @@
             MinimumSize = new Size(379, 554);
             Name = "frmLogin";
             StartPosition = FormStartPosition.CenterScreen;
-            Tag = "";
+            Tag = "Login";
             Text = "";
             Load += frmLogin_Load;
             Shown += frmLogin_Shown;

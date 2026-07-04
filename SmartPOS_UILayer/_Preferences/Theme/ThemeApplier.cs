@@ -1,4 +1,5 @@
-﻿using SmartPOS_UILayer.Preferences.Theme.ThemeHandlers;
+﻿using SmartPOS_UILayer._Preferences.Theme.ThemeHandlers;
+using SmartPOS_UILayer.Preferences.Theme.ThemeHandlers;
 using SmartPOS_UILayer.Preferences.Theme.ThemeHandlers.Guna;
 using SmartPOS_UILayer.Preferences.Theme.ThemeHandlers.Interfaces;
 using System;
@@ -10,7 +11,7 @@ using System.Threading.Tasks;
 namespace SmartPOS_UILayer.Preferences.Theme
 {
     public class ThemeApplier:IPreferenceApplier
-    { 
+    {
 
         private readonly List<IGenericControlThemeHandler> _handlers = new()
         {
@@ -18,8 +19,9 @@ namespace SmartPOS_UILayer.Preferences.Theme
             new LabelThemeHandler(),
             new TableLayoutPanelHandler(),
             new FlowLayoutPanelThemeHandler(),
-             
-            new Guna2ButtonThemeHandler(),
+            new PanelThemeHandler(),
+
+            new Guna2ButtonThemeHandler(), 
             new Guna2CheckBoxThemeHandler(),
             new Guna2CircleButtonThemeHandler(),
             new Guna2ComboBoxThemeHandler(),
