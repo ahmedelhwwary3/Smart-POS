@@ -138,13 +138,20 @@ namespace SmartPOS_UILayer.Preferences.Theme.Themes
 
         #region Sidebar
 
-        #endregion
         public required Color SidebarBackground { get; init; }
 
         public required Color SidebarText { get; init; }
 
         public required Color SidebarHover { get; init; }
 
+        public required Color SidebarHoverText { get; init; }
+
         public required Color SidebarSelected { get; init; }
+
+        public required Color SidebarSelectedText { get; init; }
+
+        public required Color SidebarIndicator { get; init; }
+        #endregion
+
     }
 }

@@ -127,13 +127,19 @@ namespace SmartPOS_UILayer.Preferences.Theme.Themes
 
             #region Sidebar
 
-            SidebarBackground = Color.FromArgb(17, 24, 39),
-
-            SidebarText = Color.Gainsboro,
+            SidebarBackground = Color.FromArgb(17, 24, 39), 
 
             SidebarHover = Color.FromArgb(31, 41, 55),
 
-            SidebarSelected = Color.FromArgb(88, 101, 242)
+            SidebarSelected = Color.FromArgb(88, 101, 242),
+
+            SidebarText = Color.Gainsboro,
+
+            SidebarHoverText = Color.White,
+
+            SidebarSelectedText = Color.White,
+
+            SidebarIndicator = Color.FromArgb(96, 165, 250),
 
             #endregion
         };

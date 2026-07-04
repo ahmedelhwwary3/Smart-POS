@@ -1,4 +1,6 @@
-﻿using Guna.UI2.WinForms.Enums;
+﻿using Guna.UI2.AnimatorNS;
+using Guna.UI2.WinForms;
+using Guna.UI2.WinForms.Enums;
 using Microsoft.Extensions.Configuration;
 using SmartPOS_UILayer._Global;
 using SmartPOS_UILayer.Global;
@@ -17,8 +19,7 @@ namespace SmartPOS_UILayer.NewFolder
 {
     public partial class frmDashboard : BaseForm
     {
-        private readonly Font _normalFont = new("Segoe UI", 10, FontStyle.Regular);
-        private readonly Font _boldFont = new("Segoe UI", 10, FontStyle.Bold);
+         
 
         public frmDashboard()
         {
@@ -31,21 +32,16 @@ namespace SmartPOS_UILayer.NewFolder
             lblVersion.Text = GetApplicationVersion();
             lblAppName.Text = GetApplicationName();
         }
+         
 
-        private void frmDashboard_Shown(object sender, EventArgs e)
+        protected override void OnLoad(EventArgs e)
         {
+            base.OnLoad(e); 
             btnNotifications.FillColor = Color.Transparent;
             btnSearch.FillColor = Color.Transparent;
             lblUserRole.ForeColor = GlobalColors.UserRole;
             lblUserName.ForeColor = GlobalColors.UserName;
         }
-
-        private void btnDashboard_CheckedChanged(object sender, EventArgs e)
-        {
-            if (sender is not Guna.UI2.WinForms.Guna2Button btn)
-                return;
-
-            btn.Font = btn.Checked? _boldFont : _normalFont;
-        }
+         
     }
 }
