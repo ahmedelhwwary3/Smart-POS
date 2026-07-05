@@ -11,13 +11,14 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Drawing.Drawing2D;
+using System.Globalization;
 using System.Linq;
 using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace SmartPOS_UILayer.NewFolder
+namespace SmartPOS_UILayer.SystemMangement
 {
     public partial class frmDashboard : BaseForm
     {
@@ -34,6 +35,7 @@ namespace SmartPOS_UILayer.NewFolder
             lblVersion.Text = GetApplicationVersion();
             lblAppName.Text = GetApplicationName();
             pnlContent.FillColor = ThemeManager.Current.SurfaceBackground;
+             
         }
           
         protected override void OnLoad(EventArgs e)
@@ -43,6 +45,16 @@ namespace SmartPOS_UILayer.NewFolder
             btnSearch.FillColor = Color.Transparent;
             lblUserRole.ForeColor = GlobalColors.UserRole;
             lblUserName.ForeColor = GlobalColors.UserName;
+
+
+
+
+            //pnlContent.Controls.Clear();
+
+            //var view = new ProductsView();
+            //view.Dock = DockStyle.Fill;
+
+            //pnlContent.Controls.Add(view);
         }
          
     }

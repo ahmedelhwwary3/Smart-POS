@@ -1,4 +1,4 @@
-﻿namespace SmartPOS_UILayer.NewFolder___Copy
+﻿namespace SmartPOS_UILayer.Products
 {
     partial class frmProducts
     {

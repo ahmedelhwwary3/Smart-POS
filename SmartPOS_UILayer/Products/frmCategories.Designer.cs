@@ -1,4 +1,4 @@
-﻿namespace SmartPOS_UILayer.NewFolder
+﻿namespace SmartPOS_UILayer.CashSessions
 {
     partial class frmCategories
     {

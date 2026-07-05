@@ -1,4 +1,5 @@
-﻿namespace SmartPOS_UILayer.AuditLogs
+﻿using System;
+namespace SmartPOS_UILayer.AuditLogs
 {
     partial class frmReports
     {

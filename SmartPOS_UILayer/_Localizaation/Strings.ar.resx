@@ -135,6 +135,9 @@
   <data name="Invoices" xml:space="preserve">
     <value>الفواتير</value>
   </data>
+  <data name="LastUpdated" xml:space="preserve">
+    <value>أخر ظهور</value>
+  </data>
   <data name="Login" xml:space="preserve">
     <value>تسجيل دخول</value>
   </data>

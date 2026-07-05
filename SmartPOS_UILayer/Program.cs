@@ -5,14 +5,15 @@ using RepositoryLayer;
 using SmartPOS_UILayer.AuditLogs;
 using SmartPOS_UILayer.Inventory;
 using SmartPOS_UILayer.License;
-using SmartPOS_UILayer.NewFolder;
-using SmartPOS_UILayer.NewFolder___Copy;
+using SmartPOS_UILayer.CashSessions;
+using SmartPOS_UILayer.Products;
 using SmartPOS_UILayer.Preferences;
 using SmartPOS_UILayer.Preferences.Language;
 using SmartPOS_UILayer.Preferences.Theme;
 using SmartPOS_UILayer.Shift;
 using SmartPOS_UILayer.Users;
 using System.Configuration;
+using SmartPOS_UILayer.SystemMangement;
 
 namespace SmartPOS_UILayer
 {

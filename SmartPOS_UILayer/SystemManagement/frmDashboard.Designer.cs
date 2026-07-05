@@ -1,6 +1,6 @@
 ﻿using SmartPOS_UILayer._Controls;
 
-namespace SmartPOS_UILayer.NewFolder
+namespace SmartPOS_UILayer.SystemMangement
 {
     partial class frmDashboard
     {
@@ -108,7 +108,9 @@ namespace SmartPOS_UILayer.NewFolder
             guna2TextBox1 = new Guna.UI2.WinForms.Guna2TextBox();
             btnSearch = new Guna.UI2.WinForms.Guna2CircleButton();
             guna2Panel1 = new Guna.UI2.WinForms.Guna2Panel();
+            ctrlDashboard1 = new ctrlDashboard();
             tblMain.SuspendLayout();
+            pnlContent.SuspendLayout();
             pnlSideMenu.SuspendLayout();
             tblSideMenu.SuspendLayout();
             flwSideMenuContent.SuspendLayout();
@@ -154,6 +156,7 @@ namespace SmartPOS_UILayer.NewFolder
             // pnlContent
             // 
             pnlContent.BorderRadius = 10;
+            pnlContent.Controls.Add(ctrlDashboard1);
             pnlContent.CustomizableEdges = customizableEdges3;
             pnlContent.Dock = DockStyle.Fill;
             pnlContent.Location = new Point(245, 65);
@@ -701,6 +704,16 @@ namespace SmartPOS_UILayer.NewFolder
             guna2Panel1.Size = new Size(1338, 53);
             guna2Panel1.TabIndex = 0;
             // 
+            // ctrlDashboard1
+            // 
+            ctrlDashboard1.BackColor = Color.FromArgb(242, 245, 250);
+            ctrlDashboard1.Dock = DockStyle.Fill;
+            ctrlDashboard1.Location = new Point(20, 0);
+            ctrlDashboard1.Name = "ctrlDashboard1";
+            ctrlDashboard1.Size = new Size(1085, 636);
+            ctrlDashboard1.TabIndex = 0;
+            ctrlDashboard1.Title = "Dashboard";
+            // 
             // frmDashboard
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -712,9 +725,10 @@ namespace SmartPOS_UILayer.NewFolder
             Name = "frmDashboard";
             StartPosition = FormStartPosition.CenterScreen;
             Tag = "Dashboard";
-            Text = "frmDashboard";
+            Text = "Dashboard";
             Load += frmDashboard_Load;
             tblMain.ResumeLayout(false);
+            pnlContent.ResumeLayout(false);
             pnlSideMenu.ResumeLayout(false);
             tblSideMenu.ResumeLayout(false);
             flwSideMenuContent.ResumeLayout(false);
@@ -763,5 +777,6 @@ namespace SmartPOS_UILayer.NewFolder
         private Guna.UI2.WinForms.Guna2Panel pnlUser;
         private Guna.UI2.WinForms.Guna2Panel pnlLogo;
         private Guna.UI2.WinForms.Guna2Panel pnlSearch;
+        private ctrlDashboard ctrlDashboard1;
     }
 }

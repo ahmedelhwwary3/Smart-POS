@@ -9,7 +9,7 @@
 //------------------------------------------------------------------------------
 
 namespace SmartPOS_UILayer.Resources {
-    using System;
+    using SystemMangement;
     
     
     /// <summary>

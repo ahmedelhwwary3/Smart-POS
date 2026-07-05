@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace SmartPOS_UILayer.NewFolder___Copy
+namespace SmartPOS_UILayer.Products
 {
     public partial class frmProducts : BaseForm
     {

@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace SmartPOS_UILayer.NewFolder
+namespace SmartPOS_UILayer.CashSessions
 {
     public partial class frmOpenShift : BaseForm
     {
