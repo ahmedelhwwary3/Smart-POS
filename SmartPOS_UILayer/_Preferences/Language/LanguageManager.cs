@@ -12,7 +12,7 @@ namespace SmartPOS_UILayer.Preferences.Language
     public class LanguageManager
     { 
         public static CultureInfo CurrentCulture { get; private set; }
-            = CultureInfo.CurrentCulture; /*new CultureInfo("ar");*/
+            = /*CultureInfo.CurrentCulture;*/ new CultureInfo("ar");
 
         public static void SetLanguage(string language)
         {

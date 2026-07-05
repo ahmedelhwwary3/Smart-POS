@@ -10,7 +10,9 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Linq;
+using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -31,9 +33,9 @@ namespace SmartPOS_UILayer.NewFolder
             lblVersion.Font = GlobalFonts.Footer;
             lblVersion.Text = GetApplicationVersion();
             lblAppName.Text = GetApplicationName();
+            pnlContent.FillColor = ThemeManager.Current.SurfaceBackground;
         }
-         
-
+          
         protected override void OnLoad(EventArgs e)
         {
             base.OnLoad(e); 
