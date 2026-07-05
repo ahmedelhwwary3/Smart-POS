@@ -30,74 +30,105 @@
         {
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges1 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges2 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            guna2Panel1 = new Guna.UI2.WinForms.Guna2Panel();
-            lblLastUpdated = new Label();
-            label1 = new Label();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges3 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges4 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            pnlHeader = new Guna.UI2.WinForms.Guna2Panel();
+            lblSubtitle = new Label();
+            lblLastUpdatedValue = new Label();
+            lblLastUpdatedText = new Label();
             lblTitle = new Label();
-            guna2Panel1.SuspendLayout();
+            pnlSeperator = new Guna.UI2.WinForms.Guna2Panel();
+            pnlHeader.SuspendLayout();
             SuspendLayout();
             // 
-            // guna2Panel1
+            // pnlHeader
             // 
-            guna2Panel1.Controls.Add(lblLastUpdated);
-            guna2Panel1.Controls.Add(label1);
-            guna2Panel1.Controls.Add(lblTitle);
-            guna2Panel1.CustomizableEdges = customizableEdges1;
-            guna2Panel1.Dock = DockStyle.Top;
-            guna2Panel1.Location = new Point(0, 0);
-            guna2Panel1.Name = "guna2Panel1";
-            guna2Panel1.ShadowDecoration.CustomizableEdges = customizableEdges2;
-            guna2Panel1.Size = new Size(825, 66);
-            guna2Panel1.TabIndex = 0;
+            pnlHeader.Controls.Add(lblSubtitle);
+            pnlHeader.Controls.Add(lblLastUpdatedValue);
+            pnlHeader.Controls.Add(lblLastUpdatedText);
+            pnlHeader.Controls.Add(lblTitle);
+            pnlHeader.CustomizableEdges = customizableEdges1;
+            pnlHeader.Dock = DockStyle.Top;
+            pnlHeader.Location = new Point(0, 0);
+            pnlHeader.Name = "pnlHeader";
+            pnlHeader.Padding = new Padding(20, 18, 20, 12);
+            pnlHeader.ShadowDecoration.CustomizableEdges = customizableEdges2;
+            pnlHeader.Size = new Size(825, 92);
+            pnlHeader.TabIndex = 0;
             // 
-            // lblLastUpdated
+            // lblSubtitle
             // 
-            lblLastUpdated.AutoSize = true;
-            lblLastUpdated.Location = new Point(644, 32);
-            lblLastUpdated.Name = "lblLastUpdated";
-            lblLastUpdated.Size = new Size(30, 15);
-            lblLastUpdated.TabIndex = 4;
-            lblLastUpdated.Tag = "";
-            lblLastUpdated.Text = "date";
+            lblSubtitle.AutoSize = true;
+            lblSubtitle.Location = new Point(100, 62);
+            lblSubtitle.Name = "lblSubtitle";
+            lblSubtitle.Size = new Size(47, 15);
+            lblSubtitle.TabIndex = 5;
+            lblSubtitle.Tag = "";
+            lblSubtitle.Text = "Subtitle";
             // 
-            // label1
+            // lblLastUpdatedValue
             // 
-            label1.AutoSize = true;
-            label1.Location = new Point(543, 32);
-            label1.Name = "label1";
-            label1.Size = new Size(79, 15);
-            label1.TabIndex = 2;
-            label1.Tag = "LastUpdated";
-            label1.Text = "Last Updated:";
+            lblLastUpdatedValue.AutoSize = true;
+            lblLastUpdatedValue.Location = new Point(457, 62);
+            lblLastUpdatedValue.Name = "lblLastUpdatedValue";
+            lblLastUpdatedValue.Size = new Size(30, 15);
+            lblLastUpdatedValue.TabIndex = 4;
+            lblLastUpdatedValue.Tag = "";
+            lblLastUpdatedValue.Text = "date";
+            // 
+            // lblLastUpdatedText
+            // 
+            lblLastUpdatedText.AutoSize = true;
+            lblLastUpdatedText.Location = new Point(356, 62);
+            lblLastUpdatedText.Name = "lblLastUpdatedText";
+            lblLastUpdatedText.Size = new Size(79, 15);
+            lblLastUpdatedText.TabIndex = 2;
+            lblLastUpdatedText.Tag = "LastUpdated";
+            lblLastUpdatedText.Text = "Last Updated:";
             // 
             // lblTitle
             // 
             lblTitle.AutoSize = true;
-            lblTitle.Location = new Point(72, 32);
+            lblTitle.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTitle.Location = new Point(95, 26);
             lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(29, 15);
+            lblTitle.Size = new Size(56, 30);
             lblTitle.TabIndex = 1;
             lblTitle.Tag = "";
             lblTitle.Text = "Title";
+            // 
+            // pnlSeperator
+            // 
+            pnlSeperator.CustomizableEdges = customizableEdges3;
+            pnlSeperator.Dock = DockStyle.Top;
+            pnlSeperator.Location = new Point(0, 92);
+            pnlSeperator.Margin = new Padding(0, 12, 0, 18);
+            pnlSeperator.Name = "pnlSeperator";
+            pnlSeperator.ShadowDecoration.CustomizableEdges = customizableEdges4;
+            pnlSeperator.Size = new Size(825, 1);
+            pnlSeperator.TabIndex = 1;
             // 
             // BaseDashboardUserControl
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            Controls.Add(guna2Panel1);
+            Controls.Add(pnlSeperator);
+            Controls.Add(pnlHeader);
             Name = "BaseDashboardUserControl";
             Size = new Size(825, 656);
             Load += BaseDashboardUserControl_Load;
-            guna2Panel1.ResumeLayout(false);
-            guna2Panel1.PerformLayout();
+            pnlHeader.ResumeLayout(false);
+            pnlHeader.PerformLayout();
             ResumeLayout(false);
         }
 
         #endregion
 
-        private Guna.UI2.WinForms.Guna2Panel guna2Panel1;
+        private Guna.UI2.WinForms.Guna2Panel pnlHeader;
         private Label lblTitle;
-        private Label label1;
-        private Label lblLastUpdated;
+        private Label lblLastUpdatedText;
+        private Label lblLastUpdatedValue;
+        private Label lblSubtitle;
+        private Guna.UI2.WinForms.Guna2Panel pnlSeperator;
     }
 }

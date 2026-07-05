@@ -162,6 +162,9 @@
   <data name="ShowPassword" xml:space="preserve">
     <value>Show password</value>
   </data>
+  <data name="SystemOverview" xml:space="preserve">
+    <value>System Overview</value>
+  </data>
   <data name="UserName" xml:space="preserve">
     <value>User name</value>
   </data>

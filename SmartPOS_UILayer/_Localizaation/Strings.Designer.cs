@@ -115,7 +115,7 @@ namespace SmartPOS_UILayer._Localizaation {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to LastUpdated.
+        ///   Looks up a localized string similar to Last Updated.
         /// </summary>
         internal static string LastUpdated {
             get {
@@ -192,6 +192,15 @@ namespace SmartPOS_UILayer._Localizaation {
         internal static string ShowPassword {
             get {
                 return ResourceManager.GetString("ShowPassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to System Overview.
+        /// </summary>
+        internal static string SystemOverview {
+            get {
+                return ResourceManager.GetString("SystemOverview", resourceCulture);
             }
         }
         

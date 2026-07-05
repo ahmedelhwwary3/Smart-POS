@@ -20,7 +20,8 @@ namespace SmartPOS_UILayer.SystemMangement
 
         private void ctrlDashboard_Load(object sender, EventArgs e)
         { 
-            Title = "Dashboard"; 
+            Title = "Dashboard";
+            Subitle = "SystemOverview";
         } 
     }
 }

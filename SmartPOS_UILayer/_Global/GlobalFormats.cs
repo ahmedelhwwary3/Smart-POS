@@ -8,6 +8,6 @@ namespace SmartPOS_UILayer._Global
 {
     public class GlobalFormats
     {
-        public const string DashboardDateTime = "dd/MM/yyyy hh:mm tt";
+        public const string DashboardDateTime = "dd MMMM yyyy • HH:mm";
     }
 }

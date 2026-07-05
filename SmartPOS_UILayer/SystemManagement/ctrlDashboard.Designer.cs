@@ -28,18 +28,26 @@
         /// </summary>
         private void InitializeComponent()
         {
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges1 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges2 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+  
             SuspendLayout();
+            // 
+            // guna2CustomGradientPanel1
+            // 
+        
             // 
             // ctrlDashboard
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
+            AutoScaleMode = AutoScaleMode.Font; 
             Name = "ctrlDashboard";
             Size = new Size(784, 592);
-            Load += ctrlDashboard_Load;
+            Load += ctrlDashboard_Load; 
             ResumeLayout(false);
         }
 
         #endregion
+         
     }
 }

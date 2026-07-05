@@ -60,7 +60,7 @@ namespace SmartPOS_UILayer.Preferences.Theme.Themes
             BorderColor = Color.FromArgb(235, 238, 243),
             BorderHoverColor = Color.FromArgb(180, 185, 192),
 
-            SeparatorColor = Color.FromArgb(230, 233, 236),
+            SeparatorColor = Color.FromArgb(220, 224, 230),
 
             DisabledColor = Color.FromArgb(205, 205, 205),
 

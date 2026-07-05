@@ -136,7 +136,7 @@
     <value>الفواتير</value>
   </data>
   <data name="LastUpdated" xml:space="preserve">
-    <value>أخر ظهور</value>
+    <value>أخر تحديث</value>
   </data>
   <data name="Login" xml:space="preserve">
     <value>تسجيل دخول</value>
@@ -161,6 +161,9 @@
   </data>
   <data name="ShowPassword" xml:space="preserve">
     <value>إظهار كلمة السر</value>
+  </data>
+  <data name="SystemOverview" xml:space="preserve">
+    <value>نظرة عامة على حالة النظام</value>
   </data>
   <data name="UserName" xml:space="preserve">
     <value>اسم المستخدم</value>

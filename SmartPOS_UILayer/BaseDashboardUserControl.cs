@@ -24,8 +24,13 @@ namespace SmartPOS_UILayer
         private void BaseDashboardUserControl_Load(object sender, EventArgs e)
         {
             BackColor = ThemeManager.Current.WindowBackground;
-            lblLastUpdated.Text=DateTime.UtcNow.ToString(
+            lblLastUpdatedValue.Text=DateTime.UtcNow.ToString(
                 GlobalFormats.DashboardDateTime,LanguageManager.CurrentCulture);
+            lblLastUpdatedValue.ForeColor = ThemeManager.Current.SecondaryText;
+            lblSubtitle.ForeColor = ThemeManager.Current.SecondaryText;
+            lblLastUpdatedText.ForeColor = ThemeManager.Current.PrimaryText;
+            pnlSeperator.FillColor= ThemeManager.Current.SeparatorColor;
+            
         }
 
         public string Title
@@ -33,14 +38,24 @@ namespace SmartPOS_UILayer
             get => lblTitle.Text;
             set
             { 
-                lblTitle.Text = value;
+                lblTitle.Text = GlobalMethods.GetSeperatedString(value);
                 lblTitle.Tag= value;
             }
         }
-         
+
+        public string Subitle
+        {
+            get => lblSubtitle.Text;
+            set
+            {
+                lblSubtitle.Text = GlobalMethods.GetSeperatedString(value);
+                lblSubtitle.Tag = value;
+            }
+        }
+
         public DateTime LastUpdated
         {
-            get => Convert.ToDateTime(lblLastUpdated.Text);
+            get => Convert.ToDateTime(lblLastUpdatedValue.Text);
             set { lblTitle.Text = value.ToString(
                 GlobalFormats.DashboardDateTime, LanguageManager.CurrentCulture); }
         }
