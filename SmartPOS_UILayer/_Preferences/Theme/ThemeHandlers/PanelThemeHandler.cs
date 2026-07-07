@@ -1,4 +1,4 @@
-﻿using Guna.UI2.WinForms;
+using Guna.UI2.WinForms;
 using SmartPOS_UILayer.Preferences.Theme;
 using SmartPOS_UILayer.Preferences.Theme.ThemeHandlers;
 using SmartPOS_UILayer.Preferences.Theme.ThemeHandlers.Interfaces;
@@ -14,7 +14,7 @@ namespace SmartPOS_UILayer._Preferences.Theme.ThemeHandlers
     {
         public bool CanHandle(Control control)
         {
-            return control is Panel;
+            return control.GetType() == typeof(Panel);
         }
 
         public void Apply(Panel control)
@@ -30,4 +30,5 @@ namespace SmartPOS_UILayer._Preferences.Theme.ThemeHandlers
         }
     }
 }
+
 

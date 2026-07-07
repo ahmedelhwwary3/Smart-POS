@@ -1,4 +1,4 @@
-﻿using SmartPOS_UILayer._Controls;
+using SmartPOS_UILayer._Controls;
 using SmartPOS_UILayer.Preferences.Theme.ThemeHandlers.Interfaces;
 
 namespace SmartPOS_UILayer.Preferences.Theme.ThemeHandlers
@@ -7,7 +7,7 @@ namespace SmartPOS_UILayer.Preferences.Theme.ThemeHandlers
     {
         public bool CanHandle(Control control)
         {
-            return control is SmartSidebarButton;
+            return control.GetType() == typeof(SmartSidebarButton);
         }
 
         public void Apply(SmartSidebarButton control)

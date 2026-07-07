@@ -1,4 +1,4 @@
-﻿using SmartPOS_UILayer.Preferences.Theme.ThemeHandlers.Interfaces;
+using SmartPOS_UILayer.Preferences.Theme.ThemeHandlers.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,3 +12,4 @@ namespace SmartPOS_UILayer.Preferences.Theme.ThemeHandlers
         void Apply(T control);
     }
 }
+

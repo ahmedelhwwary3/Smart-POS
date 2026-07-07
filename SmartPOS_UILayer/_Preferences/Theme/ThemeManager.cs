@@ -10,7 +10,7 @@ namespace SmartPOS_UILayer.Preferences.Theme
 {
     public static class ThemeManager
     {
-        public static ThemeStyle Current { get; private set; } = HighContrastTheme.Instance;
+        public static ThemeStyle Current { get; private set; } = LightTheme.Instance;
 
         public static enThemeMode CurrentMode { get; private set; } = enThemeMode.Light;
 
@@ -20,7 +20,7 @@ namespace SmartPOS_UILayer.Preferences.Theme
             {
                 enThemeMode.Light => LightTheme.Instance,
                 enThemeMode.Dark => DarkTheme.Instance,
-                enThemeMode.HighContrast => HighContrastTheme.Instance,
+                enThemeMode.HighContrast => MidnightTheme.Instance,
                 _ => LightTheme.Instance
             };
 

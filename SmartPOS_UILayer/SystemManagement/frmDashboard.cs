@@ -28,20 +28,7 @@ namespace SmartPOS_UILayer.SystemMangement
         {
             InitializeComponent();
         }
-
-        private void frmDashboard_Load(object sender, EventArgs e)
-        {
-            lblVersion.Font = GlobalFonts.Footer;
-            lblVersion.Text = GetApplicationVersion();
-            lblAppName.Text = GetApplicationName();
-            pnlContent.FillColor = ThemeManager.Current.SurfaceBackground;
-
-            pnlSeperator1.FillColor = ThemeManager.Current.SeparatorColor;
-            pnlSeperator2.FillColor = ThemeManager.Current.SeparatorColor;
-            pnlSeperator3.FillColor = ThemeManager.Current.SeparatorColor;
-            pnlSeperator4.FillColor = ThemeManager.Current.SeparatorColor;
-            pnlSeperator5.FillColor = ThemeManager.Current.SeparatorColor;
-        }
+         
 
         protected override void OnLoad(EventArgs e)
         {
@@ -50,9 +37,16 @@ namespace SmartPOS_UILayer.SystemMangement
             btnSearch.FillColor = Color.Transparent;
             lblUserRole.ForeColor = GlobalColors.UserRole;
             lblUserName.ForeColor = GlobalColors.UserName;
+            lblVersion.Font = GlobalFonts.Footer;
+            lblVersion.Text = GetApplicationVersion();
+            lblAppName.Text = GetApplicationName();
+            pnlContent.FillColor = ThemeManager.Current.SurfaceBackground;
 
-
-
+            pnlSeperator1.FillColor = ThemeManager.Current.SeparatorColor;
+            pnlSeperator2.FillColor = ThemeManager.Current.SeparatorColor; 
+            pnlSeperator4.FillColor = ThemeManager.Current.SeparatorColor;
+            pnlSeperator5.FillColor = ThemeManager.Current.SeparatorColor;
+            pbBigLogo.BackColor = ThemeManager.Current.SidebarBackground;
 
             //pnlContent.Controls.Clear();
 

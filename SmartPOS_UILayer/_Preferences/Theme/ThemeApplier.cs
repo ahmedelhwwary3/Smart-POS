@@ -21,6 +21,7 @@ namespace SmartPOS_UILayer.Preferences.Theme
             new FlowLayoutPanelThemeHandler(),
             new PanelThemeHandler(),
              
+            new SmartSidebarFlowLayoutPanelThemeHandler(),
             new Guna2CheckBoxThemeHandler(),
             new Guna2SidebarButtonThemeHandler(),
             new Guna2PrimaryButtonThemeHandler(),

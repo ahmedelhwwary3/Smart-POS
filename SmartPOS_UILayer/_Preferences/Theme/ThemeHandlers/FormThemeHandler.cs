@@ -1,4 +1,4 @@
-﻿using SmartPOS_UILayer.Preferences.Theme.ThemeHandlers.Interfaces;
+using SmartPOS_UILayer.Preferences.Theme.ThemeHandlers.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,7 +11,7 @@ namespace SmartPOS_UILayer.Preferences.Theme.ThemeHandlers
     {
         public bool CanHandle(Control control)
         {
-            return control is Form;
+            return control.GetType() == typeof(Form);
         }
 
         public void Apply(Form form)
@@ -28,3 +28,4 @@ namespace SmartPOS_UILayer.Preferences.Theme.ThemeHandlers
         }
     }
 }
+
