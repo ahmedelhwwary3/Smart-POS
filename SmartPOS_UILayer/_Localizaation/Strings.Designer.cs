@@ -79,6 +79,15 @@ namespace SmartPOS_UILayer._Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Customers.
+        /// </summary>
+        internal static string Customers {
+            get {
+                return ResourceManager.GetString("Customers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Dashboard.
         /// </summary>
         internal static string Dashboard {
@@ -115,7 +124,7 @@ namespace SmartPOS_UILayer._Localizaation {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Last Updated.
+        ///   Looks up a localized string similar to Last updated.
         /// </summary>
         internal static string LastUpdated {
             get {
@@ -160,6 +169,15 @@ namespace SmartPOS_UILayer._Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Returns.
+        /// </summary>
+        internal static string Returns {
+            get {
+                return ResourceManager.GetString("Returns", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Sales.
         /// </summary>
         internal static string Sales {
@@ -169,11 +187,11 @@ namespace SmartPOS_UILayer._Localizaation {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to SecuriryAlerts.
+        ///   Looks up a localized string similar to Security alerts.
         /// </summary>
-        internal static string SecuriryAlerts {
+        internal static string SecurityAlerts {
             get {
-                return ResourceManager.GetString("SecuriryAlerts", resourceCulture);
+                return ResourceManager.GetString("SecurityAlerts", resourceCulture);
             }
         }
         
@@ -196,7 +214,16 @@ namespace SmartPOS_UILayer._Localizaation {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to System Overview.
+        ///   Looks up a localized string similar to Suppliers.
+        /// </summary>
+        internal static string Suppliers {
+            get {
+                return ResourceManager.GetString("Suppliers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to System overview.
         /// </summary>
         internal static string SystemOverview {
             get {

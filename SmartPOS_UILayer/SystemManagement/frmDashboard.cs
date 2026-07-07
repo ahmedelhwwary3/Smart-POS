@@ -22,7 +22,7 @@ namespace SmartPOS_UILayer.SystemMangement
 {
     public partial class frmDashboard : BaseForm
     {
-         
+
 
         public frmDashboard()
         {
@@ -35,12 +35,17 @@ namespace SmartPOS_UILayer.SystemMangement
             lblVersion.Text = GetApplicationVersion();
             lblAppName.Text = GetApplicationName();
             pnlContent.FillColor = ThemeManager.Current.SurfaceBackground;
-             
+
+            pnlSeperator1.FillColor = ThemeManager.Current.SeparatorColor;
+            pnlSeperator2.FillColor = ThemeManager.Current.SeparatorColor;
+            pnlSeperator3.FillColor = ThemeManager.Current.SeparatorColor;
+            pnlSeperator4.FillColor = ThemeManager.Current.SeparatorColor;
+            pnlSeperator5.FillColor = ThemeManager.Current.SeparatorColor;
         }
-          
+
         protected override void OnLoad(EventArgs e)
         {
-            base.OnLoad(e); 
+            base.OnLoad(e);
             btnNotifications.FillColor = Color.Transparent;
             btnSearch.FillColor = Color.Transparent;
             lblUserRole.ForeColor = GlobalColors.UserRole;
@@ -56,6 +61,7 @@ namespace SmartPOS_UILayer.SystemMangement
 
             //pnlContent.Controls.Add(view);
         }
+
          
     }
 }

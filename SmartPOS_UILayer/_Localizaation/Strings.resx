@@ -123,6 +123,9 @@
   <data name="Categories" xml:space="preserve">
     <value>Categories</value>
   </data>
+  <data name="Customers" xml:space="preserve">
+    <value>Customers</value>
+  </data>
   <data name="Dashboard" xml:space="preserve">
     <value>Dashboard</value>
   </data>
@@ -136,7 +139,7 @@
     <value>Invoices</value>
   </data>
   <data name="LastUpdated" xml:space="preserve">
-    <value>Last Updated</value>
+    <value>Last updated</value>
   </data>
   <data name="Login" xml:space="preserve">
     <value>Login</value>
@@ -150,11 +153,14 @@
   <data name="Reports" xml:space="preserve">
     <value>Reports</value>
   </data>
+  <data name="Returns" xml:space="preserve">
+    <value>Returns</value>
+  </data>
   <data name="Sales" xml:space="preserve">
     <value>Sales</value>
   </data>
-  <data name="SecuriryAlerts" xml:space="preserve">
-    <value>SecuriryAlerts</value>
+  <data name="SecurityAlerts" xml:space="preserve">
+    <value>Security alerts</value>
   </data>
   <data name="Settings" xml:space="preserve">
     <value>Settings</value>
@@ -162,8 +168,11 @@
   <data name="ShowPassword" xml:space="preserve">
     <value>Show password</value>
   </data>
+  <data name="Suppliers" xml:space="preserve">
+    <value>Suppliers</value>
+  </data>
   <data name="SystemOverview" xml:space="preserve">
-    <value>System Overview</value>
+    <value>System overview</value>
   </data>
   <data name="UserName" xml:space="preserve">
     <value>User name</value>

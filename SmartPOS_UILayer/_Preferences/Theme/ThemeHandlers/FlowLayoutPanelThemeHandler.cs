@@ -20,6 +20,8 @@ namespace SmartPOS_UILayer.Preferences.Theme.ThemeHandlers
             panel.Margin = Padding.Empty;
             panel.Padding = Padding.Empty;
 
+            //panel.HorizontalScroll
+
             panel.ResumeLayout();
         }
 

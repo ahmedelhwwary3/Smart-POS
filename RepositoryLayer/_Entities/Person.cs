@@ -22,7 +22,5 @@ public partial class Person
     public string? Address { get; set; }
 
     [StringLength(300)]
-    public string? Notes { get; set; } 
-    public virtual ICollection<Invoice> Invoices { get; set; } = new List<Invoice>(); 
-    public virtual User? User { get; set; }
+    public string? Notes { get; set; }  
 }

@@ -123,6 +123,9 @@
   <data name="Categories" xml:space="preserve">
     <value>الأصناف</value>
   </data>
+  <data name="Customers" xml:space="preserve">
+    <value>العملاء</value>
+  </data>
   <data name="Dashboard" xml:space="preserve">
     <value>لوحة التحكم</value>
   </data>
@@ -150,10 +153,13 @@
   <data name="Reports" xml:space="preserve">
     <value>التقارير</value>
   </data>
+  <data name="Returns" xml:space="preserve">
+    <value>المرتجعات</value>
+  </data>
   <data name="Sales" xml:space="preserve">
     <value>المبيعات</value>
   </data>
-  <data name="SecuriryAlerts" xml:space="preserve">
+  <data name="SecurityAlerts" xml:space="preserve">
     <value>التنبيهات الأمنية</value>
   </data>
   <data name="Settings" xml:space="preserve">
@@ -161,6 +167,9 @@
   </data>
   <data name="ShowPassword" xml:space="preserve">
     <value>إظهار كلمة السر</value>
+  </data>
+  <data name="Suppliers" xml:space="preserve">
+    <value>مندوبي الشحن</value>
   </data>
   <data name="SystemOverview" xml:space="preserve">
     <value>نظرة عامة على حالة النظام</value>
