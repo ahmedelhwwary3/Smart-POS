@@ -10,23 +10,23 @@ namespace SmartPOS_UILayer.Preferences.Theme.Themes
 
             #region Background
 
-            WindowBackground = Color.FromArgb(242, 244, 247),
+            WindowBackground = Color.FromArgb(236, 241, 247),
 
             SurfaceBackground = Color.White,
 
-            SurfaceForeground = Color.FromArgb(28, 30, 33),
+            SurfaceHover = Color.FromArgb(246, 248, 251),
 
-            SurfaceHover = Color.FromArgb(247, 249, 252),
+            SurfaceForeground = Color.FromArgb(31, 41, 55),
 
             #endregion
 
             #region Text
 
-            PrimaryText = Color.FromArgb(30, 41, 59),
+            PrimaryText = Color.FromArgb(31, 41, 55),
 
-            SecondaryText = Color.FromArgb(100, 116, 139),
+            SecondaryText = Color.FromArgb(107, 114, 128),
 
-            DisabledText = Color.FromArgb(170, 170, 170),
+            DisabledText = Color.FromArgb(156, 163, 175),
 
             #endregion
 
@@ -34,23 +34,23 @@ namespace SmartPOS_UILayer.Preferences.Theme.Themes
 
             PrimaryColor = Color.FromArgb(37, 99, 235),
 
-            PrimaryHoverColor = Color.FromArgb(37, 99, 235),
+            PrimaryHoverColor = Color.FromArgb(29, 78, 216),
 
-            PrimaryPressedColor = Color.FromArgb(29, 78, 216),
+            PrimaryPressedColor = Color.FromArgb(30, 64, 175),
 
-            SecondaryColor = Color.FromArgb(108, 117, 125),
+            SecondaryColor = Color.FromArgb(100, 116, 139),
 
-            SecondaryHoverColor = Color.FromArgb(90, 98, 104),
+            SecondaryHoverColor = Color.FromArgb(71, 85, 105),
 
-            SecondaryPressedColor = Color.FromArgb(73, 80, 87),
+            SecondaryPressedColor = Color.FromArgb(51, 65, 85),
 
             AccentColor = Color.FromArgb(14, 165, 233),
 
-            SuccessColor = Color.FromArgb(22, 163, 74),
+            SuccessColor = Color.FromArgb(34, 197, 94),
 
-            SuccessHoverColor = Color.FromArgb(21, 128, 61),
+            SuccessHoverColor = Color.FromArgb(22, 163, 74),
 
-            SuccessPressedColor = Color.FromArgb(22, 101, 52),
+            SuccessPressedColor = Color.FromArgb(21, 128, 61),
 
             WarningColor = Color.FromArgb(245, 158, 11),
 
@@ -58,11 +58,11 @@ namespace SmartPOS_UILayer.Preferences.Theme.Themes
 
             WarningPressedColor = Color.FromArgb(180, 83, 9),
 
-            DangerColor = Color.FromArgb(220, 38, 38),
+            DangerColor = Color.FromArgb(239, 68, 68),
 
-            DangerHoverColor = Color.FromArgb(185, 28, 28),
+            DangerHoverColor = Color.FromArgb(220, 38, 38),
 
-            DangerPressedColor = Color.FromArgb(153, 27, 27),
+            DangerPressedColor = Color.FromArgb(185, 28, 28),
 
             InfoColor = Color.FromArgb(6, 182, 212),
 
@@ -74,11 +74,11 @@ namespace SmartPOS_UILayer.Preferences.Theme.Themes
 
             #region Borders
 
-            BorderColor = Color.FromArgb(226, 232, 240),
+            BorderColor = Color.FromArgb(213, 220, 230),
 
             BorderHoverColor = Color.FromArgb(180, 190, 204),
 
-            SeparatorColor = Color.FromArgb(203, 213, 225),
+            SeparatorColor = Color.FromArgb(225, 230, 238),
 
             DisabledColor = Color.FromArgb(210, 210, 210),
 
@@ -88,13 +88,13 @@ namespace SmartPOS_UILayer.Preferences.Theme.Themes
 
             InputBackground = Color.White,
 
-            InputBorder = Color.FromArgb(156, 163, 175),
+            InputBorder = Color.FromArgb(180, 190, 204),
 
-            InputHoverBorder = Color.FromArgb(59, 130, 246),
+            InputHoverBorder = Color.FromArgb(37, 99, 235),
 
-            InputFocusedBorder = Color.FromArgb(59, 130, 246),
+            InputFocusedBorder = Color.FromArgb(37, 99, 235),
 
-            InputText = Color.FromArgb(33, 37, 41),
+            InputText = Color.FromArgb(31, 41, 55),
 
             PlaceholderText = Color.FromArgb(156, 163, 175),
 
@@ -102,23 +102,23 @@ namespace SmartPOS_UILayer.Preferences.Theme.Themes
 
             #region DataGridView
 
-            GridBackground = Color.FromArgb(245, 247, 250),
+            GridBackground = Color.FromArgb(241, 245, 249),
 
-            GridHeaderBackground = Color.FromArgb(235, 240, 246),
+            GridHeaderBackground = Color.FromArgb(231, 236, 243),
 
-            GridHeaderText = Color.FromArgb(33, 37, 41),
+            GridHeaderText = Color.FromArgb(31, 41, 55),
 
             GridRowBackground = Color.White,
 
-            GridAlternateRowBackground = Color.FromArgb(249, 250, 251),
+            GridAlternateRowBackground = Color.FromArgb(248, 250, 252),
 
             GridHoverRow = Color.FromArgb(235, 243, 255),
 
             GridSelectedRow = Color.FromArgb(219, 234, 254),
 
-            GridSelectedText = Color.FromArgb(33, 37, 41),
+            GridSelectedText = Color.FromArgb(31, 41, 55),
 
-            GridLines = Color.FromArgb(223, 228, 235),
+            GridLines = Color.FromArgb(220, 226, 235),
 
             #endregion
 
@@ -144,11 +144,11 @@ namespace SmartPOS_UILayer.Preferences.Theme.Themes
 
             #region Sidebar
 
-            SidebarBackground = Color.FromArgb(51, 65, 85),
+            SidebarBackground = Color.FromArgb(69, 85, 107),
 
-            SidebarText = Color.FromArgb(226, 232, 240),
+            SidebarText = Color.FromArgb(241, 245, 249),
 
-            SidebarHover = Color.FromArgb(71, 85, 105),
+            SidebarHover = Color.FromArgb(71, 90, 115),
 
             SidebarHoverText = Color.White,
 

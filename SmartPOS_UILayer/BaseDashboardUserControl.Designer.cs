@@ -115,8 +115,7 @@
             Controls.Add(pnlSeperator);
             Controls.Add(pnlHeader);
             Name = "BaseDashboardUserControl";
-            Size = new Size(825, 656);
-            Load += BaseDashboardUserControl_Load;
+            Size = new Size(825, 656); 
             pnlHeader.ResumeLayout(false);
             pnlHeader.PerformLayout();
             ResumeLayout(false);

@@ -20,17 +20,22 @@ namespace SmartPOS_UILayer
         {
             InitializeComponent();
         }
-
-        private void BaseDashboardUserControl_Load(object sender, EventArgs e)
+         
+        protected override void OnLoad(EventArgs e)
         {
+            base.OnLoad(e);
             BackColor = ThemeManager.Current.WindowBackground;
-            lblLastUpdatedValue.Text=DateTime.UtcNow.ToString(
-                GlobalFormats.DashboardDateTime,LanguageManager.CurrentCulture);
+            lblLastUpdatedValue.Text = DateTime.UtcNow.ToString(
+                GlobalFormats.DashboardDateTime, LanguageManager.CurrentCulture);
             lblLastUpdatedValue.ForeColor = ThemeManager.Current.SecondaryText;
             lblSubtitle.ForeColor = ThemeManager.Current.SecondaryText;
             lblLastUpdatedText.ForeColor = ThemeManager.Current.PrimaryText;
-            pnlSeperator.FillColor= ThemeManager.Current.SeparatorColor;
-            
+            pnlSeperator.FillColor = ThemeManager.Current.SeparatorColor;
+            pnlHeader.Margin = new Padding(0);
+            pnlHeader.BorderRadius = 0;
+            pnlHeader.BorderThickness = 0;
+            pnlHeader.Padding = new Padding(0); 
+            pnlHeader.BackColor= ThemeManager.Current.SurfaceBackground;
         }
 
         public string Title

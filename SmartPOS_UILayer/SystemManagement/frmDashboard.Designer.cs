@@ -32,12 +32,12 @@ namespace SmartPOS_UILayer.SystemMangement
         {
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges1 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges2 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges39 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges40 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges37 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges38 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges3 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges4 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges47 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges48 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges45 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges46 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges5 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges6 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges7 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
@@ -70,55 +70,44 @@ namespace SmartPOS_UILayer.SystemMangement
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges34 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges35 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges36 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges37 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges38 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges39 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges40 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges41 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges53 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges54 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges42 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges43 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges41 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges46 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges47 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges44 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges61 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges62 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges50 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges51 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges49 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges54 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges55 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges52 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmDashboard));
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges53 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges59 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges60 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges45 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges51 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges52 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges48 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges49 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges50 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges55 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges56 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges57 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges58 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges63 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges64 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             tblMain = new TableLayoutPanel();
-            pnlStatusBar = new Guna.UI2.WinForms.Guna2Panel();
-            pnlContent = new Guna.UI2.WinForms.Guna2Panel();
-            ctrlDashboard1 = new ctrlDashboard();
+            pnlFooter = new Guna.UI2.WinForms.Guna2Panel();
             pnlSideMenu = new Guna.UI2.WinForms.Guna2Panel();
             pnlSidebar = new Guna.UI2.WinForms.Guna2Panel();
             tblNavigation = new TableLayoutPanel();
             flwNavigation = new SmartSidebarFlowLayoutPanel();
             pbBigLogo = new Guna.UI2.WinForms.Guna2PictureBox();
             btnDashboard = new SmartSidebarButton();
-            pnlSeperator2 = new Guna.UI2.WinForms.Guna2Panel();
             btnSales = new SmartSidebarButton();
             btnReturns = new SmartSidebarButton();
             btnInvoices = new SmartSidebarButton();
-            pnlSeperator4 = new Guna.UI2.WinForms.Guna2Panel();
             btnProducts = new SmartSidebarButton();
             btnCategories = new SmartSidebarButton();
             btnInventory = new SmartSidebarButton();
             btnUsers = new SmartSidebarButton();
             btnCustomers = new SmartSidebarButton();
             btnSuppliers = new SmartSidebarButton();
-            pnlSeperator5 = new Guna.UI2.WinForms.Guna2Panel();
             btnReports = new SmartSidebarButton();
-            pnlSeperator1 = new Guna.UI2.WinForms.Guna2Panel();
+            pnlSeperator2 = new SmartSeperatorPanel();
             btnSettings = new SmartSidebarButton();
             btnSecurityAlerts = new SmartSidebarButton();
             btnAuditLogs = new SmartSidebarButton();
@@ -135,9 +124,10 @@ namespace SmartPOS_UILayer.SystemMangement
             pnlSearch = new Guna.UI2.WinForms.Guna2Panel();
             guna2TextBox1 = new Guna.UI2.WinForms.Guna2TextBox();
             btnSearch = new Guna.UI2.WinForms.Guna2CircleButton();
+            pnlContent = new Guna.UI2.WinForms.Guna2Panel();
+            ctrlSelected = new ctrlDashboard();
             guna2Panel1 = new Guna.UI2.WinForms.Guna2Panel();
             tblMain.SuspendLayout();
-            pnlContent.SuspendLayout();
             pnlSideMenu.SuspendLayout();
             pnlSidebar.SuspendLayout();
             tblNavigation.SuspendLayout();
@@ -149,6 +139,7 @@ namespace SmartPOS_UILayer.SystemMangement
             pnlLogo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pbTinyLogo).BeginInit();
             pnlSearch.SuspendLayout();
+            pnlContent.SuspendLayout();
             SuspendLayout();
             // 
             // tblMain
@@ -156,10 +147,10 @@ namespace SmartPOS_UILayer.SystemMangement
             tblMain.ColumnCount = 2;
             tblMain.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 245F));
             tblMain.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            tblMain.Controls.Add(pnlStatusBar, 0, 2);
-            tblMain.Controls.Add(pnlContent, 1, 1);
+            tblMain.Controls.Add(pnlFooter, 0, 2);
             tblMain.Controls.Add(pnlSideMenu, 0, 1);
             tblMain.Controls.Add(pnlHeader, 0, 0);
+            tblMain.Controls.Add(pnlContent, 1, 1);
             tblMain.Dock = DockStyle.Fill;
             tblMain.GrowStyle = TableLayoutPanelGrowStyle.FixedSize;
             tblMain.Location = new Point(0, 0);
@@ -171,61 +162,36 @@ namespace SmartPOS_UILayer.SystemMangement
             tblMain.Size = new Size(1350, 729);
             tblMain.TabIndex = 0;
             // 
-            // pnlStatusBar
+            // pnlFooter
             // 
-            tblMain.SetColumnSpan(pnlStatusBar, 2);
-            pnlStatusBar.CustomizableEdges = customizableEdges1;
-            pnlStatusBar.Dock = DockStyle.Fill;
-            pnlStatusBar.Location = new Point(3, 704);
-            pnlStatusBar.Name = "pnlStatusBar";
-            pnlStatusBar.ShadowDecoration.CustomizableEdges = customizableEdges2;
-            pnlStatusBar.Size = new Size(1344, 22);
-            pnlStatusBar.TabIndex = 1;
-            // 
-            // pnlContent
-            // 
-            pnlContent.BorderRadius = 10;
-            pnlContent.Controls.Add(ctrlDashboard1);
-            pnlContent.CustomizableEdges = customizableEdges3;
-            pnlContent.Dock = DockStyle.Fill;
-            pnlContent.Location = new Point(245, 65);
-            pnlContent.Margin = new Padding(0);
-            pnlContent.Name = "pnlContent";
-            pnlContent.Padding = new Padding(20, 0, 0, 0);
-            pnlContent.ShadowDecoration.CustomizableEdges = customizableEdges4;
-            pnlContent.Size = new Size(1105, 636);
-            pnlContent.TabIndex = 2;
-            // 
-            // ctrlDashboard1
-            // 
-            ctrlDashboard1.BackColor = Color.FromArgb(241, 245, 249);
-            ctrlDashboard1.Dock = DockStyle.Fill;
-            ctrlDashboard1.Location = new Point(20, 0);
-            ctrlDashboard1.Name = "ctrlDashboard1";
-            ctrlDashboard1.Size = new Size(1085, 636);
-            ctrlDashboard1.Subitle = " ";
-            ctrlDashboard1.TabIndex = 0;
-            ctrlDashboard1.Title = "";
+            tblMain.SetColumnSpan(pnlFooter, 2);
+            pnlFooter.CustomizableEdges = customizableEdges1;
+            pnlFooter.Dock = DockStyle.Fill;
+            pnlFooter.Location = new Point(3, 704);
+            pnlFooter.Name = "pnlFooter";
+            pnlFooter.ShadowDecoration.CustomizableEdges = customizableEdges2;
+            pnlFooter.Size = new Size(1344, 22);
+            pnlFooter.TabIndex = 1;
             // 
             // pnlSideMenu
             // 
             pnlSideMenu.Controls.Add(pnlSidebar);
-            pnlSideMenu.CustomizableEdges = customizableEdges47;
+            pnlSideMenu.CustomizableEdges = customizableEdges39;
             pnlSideMenu.Dock = DockStyle.Fill;
             pnlSideMenu.Location = new Point(3, 68);
             pnlSideMenu.Name = "pnlSideMenu";
-            pnlSideMenu.ShadowDecoration.CustomizableEdges = customizableEdges48;
+            pnlSideMenu.ShadowDecoration.CustomizableEdges = customizableEdges40;
             pnlSideMenu.Size = new Size(239, 630);
             pnlSideMenu.TabIndex = 3;
             // 
             // pnlSidebar
             // 
             pnlSidebar.Controls.Add(tblNavigation);
-            pnlSidebar.CustomizableEdges = customizableEdges45;
+            pnlSidebar.CustomizableEdges = customizableEdges37;
             pnlSidebar.Dock = DockStyle.Fill;
             pnlSidebar.Location = new Point(0, 0);
             pnlSidebar.Name = "pnlSidebar";
-            pnlSidebar.ShadowDecoration.CustomizableEdges = customizableEdges46;
+            pnlSidebar.ShadowDecoration.CustomizableEdges = customizableEdges38;
             pnlSidebar.Size = new Size(239, 630);
             pnlSidebar.TabIndex = 0;
             // 
@@ -249,20 +215,17 @@ namespace SmartPOS_UILayer.SystemMangement
             flwNavigation.AutoScroll = true;
             flwNavigation.Controls.Add(pbBigLogo);
             flwNavigation.Controls.Add(btnDashboard);
-            flwNavigation.Controls.Add(pnlSeperator2);
             flwNavigation.Controls.Add(btnSales);
             flwNavigation.Controls.Add(btnReturns);
             flwNavigation.Controls.Add(btnInvoices);
-            flwNavigation.Controls.Add(pnlSeperator4);
             flwNavigation.Controls.Add(btnProducts);
             flwNavigation.Controls.Add(btnCategories);
             flwNavigation.Controls.Add(btnInventory);
             flwNavigation.Controls.Add(btnUsers);
             flwNavigation.Controls.Add(btnCustomers);
             flwNavigation.Controls.Add(btnSuppliers);
-            flwNavigation.Controls.Add(pnlSeperator5);
             flwNavigation.Controls.Add(btnReports);
-            flwNavigation.Controls.Add(pnlSeperator1);
+            flwNavigation.Controls.Add(pnlSeperator2);
             flwNavigation.Controls.Add(btnSettings);
             flwNavigation.Controls.Add(btnSecurityAlerts);
             flwNavigation.Controls.Add(btnAuditLogs);
@@ -278,13 +241,13 @@ namespace SmartPOS_UILayer.SystemMangement
             // 
             pbBigLogo.BackColor = Color.Transparent;
             pbBigLogo.BackgroundImageLayout = ImageLayout.None;
-            pbBigLogo.CustomizableEdges = customizableEdges5;
+            pbBigLogo.CustomizableEdges = customizableEdges3;
             pbBigLogo.Dock = DockStyle.Top;
             pbBigLogo.Image = Resources.Images.pos;
             pbBigLogo.ImageRotate = 0F;
             pbBigLogo.Location = new Point(3, 3);
             pbBigLogo.Name = "pbBigLogo";
-            pbBigLogo.ShadowDecoration.CustomizableEdges = customizableEdges6;
+            pbBigLogo.ShadowDecoration.CustomizableEdges = customizableEdges4;
             pbBigLogo.Size = new Size(199, 138);
             pbBigLogo.SizeMode = PictureBoxSizeMode.CenterImage;
             pbBigLogo.TabIndex = 46;
@@ -295,7 +258,7 @@ namespace SmartPOS_UILayer.SystemMangement
             btnDashboard.Animated = true;
             btnDashboard.BackColor = Color.Transparent;
             btnDashboard.ButtonMode = Guna.UI2.WinForms.Enums.ButtonMode.RadioButton;
-            btnDashboard.CustomizableEdges = customizableEdges7;
+            btnDashboard.CustomizableEdges = customizableEdges5;
             btnDashboard.DisabledState.BorderColor = Color.DarkGray;
             btnDashboard.DisabledState.CustomBorderColor = Color.DarkGray;
             btnDashboard.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -309,7 +272,7 @@ namespace SmartPOS_UILayer.SystemMangement
             btnDashboard.Margin = new Padding(3, 8, 3, 3);
             btnDashboard.Name = "btnDashboard";
             btnDashboard.Padding = new Padding(12, 0, 0, 0);
-            btnDashboard.ShadowDecoration.CustomizableEdges = customizableEdges8;
+            btnDashboard.ShadowDecoration.CustomizableEdges = customizableEdges6;
             btnDashboard.Size = new Size(199, 44);
             btnDashboard.TabIndex = 32;
             btnDashboard.Tag = "Dashboard";
@@ -318,22 +281,12 @@ namespace SmartPOS_UILayer.SystemMangement
             btnDashboard.TextOffset = new Point(24, 0);
             btnDashboard.UseTransparentBackground = true;
             // 
-            // pnlSeperator2
-            // 
-            pnlSeperator2.CustomizableEdges = customizableEdges9;
-            pnlSeperator2.Location = new Point(0, 199);
-            pnlSeperator2.Margin = new Padding(0);
-            pnlSeperator2.Name = "pnlSeperator2";
-            pnlSeperator2.ShadowDecoration.CustomizableEdges = customizableEdges10;
-            pnlSeperator2.Size = new Size(180, 1);
-            pnlSeperator2.TabIndex = 28;
-            // 
             // btnSales
             // 
             btnSales.Animated = true;
             btnSales.BackColor = Color.Transparent;
             btnSales.ButtonMode = Guna.UI2.WinForms.Enums.ButtonMode.RadioButton;
-            btnSales.CustomizableEdges = customizableEdges11;
+            btnSales.CustomizableEdges = customizableEdges7;
             btnSales.DisabledState.BorderColor = Color.DarkGray;
             btnSales.DisabledState.CustomBorderColor = Color.DarkGray;
             btnSales.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -343,11 +296,11 @@ namespace SmartPOS_UILayer.SystemMangement
             btnSales.Image = Resources.Icons.sales;
             btnSales.ImageAlign = HorizontalAlignment.Left;
             btnSales.ImageOffset = new Point(8, 0);
-            btnSales.Location = new Point(3, 208);
+            btnSales.Location = new Point(3, 207);
             btnSales.Margin = new Padding(3, 8, 3, 3);
             btnSales.Name = "btnSales";
             btnSales.Padding = new Padding(12, 0, 0, 0);
-            btnSales.ShadowDecoration.CustomizableEdges = customizableEdges12;
+            btnSales.ShadowDecoration.CustomizableEdges = customizableEdges8;
             btnSales.Size = new Size(199, 44);
             btnSales.TabIndex = 33;
             btnSales.Tag = "Sales";
@@ -361,7 +314,7 @@ namespace SmartPOS_UILayer.SystemMangement
             btnReturns.Animated = true;
             btnReturns.BackColor = Color.Transparent;
             btnReturns.ButtonMode = Guna.UI2.WinForms.Enums.ButtonMode.RadioButton;
-            btnReturns.CustomizableEdges = customizableEdges13;
+            btnReturns.CustomizableEdges = customizableEdges9;
             btnReturns.DisabledState.BorderColor = Color.DarkGray;
             btnReturns.DisabledState.CustomBorderColor = Color.DarkGray;
             btnReturns.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -371,11 +324,11 @@ namespace SmartPOS_UILayer.SystemMangement
             btnReturns.Image = Resources.Icons.returns;
             btnReturns.ImageAlign = HorizontalAlignment.Left;
             btnReturns.ImageOffset = new Point(8, 0);
-            btnReturns.Location = new Point(3, 263);
+            btnReturns.Location = new Point(3, 262);
             btnReturns.Margin = new Padding(3, 8, 3, 3);
             btnReturns.Name = "btnReturns";
             btnReturns.Padding = new Padding(12, 0, 0, 0);
-            btnReturns.ShadowDecoration.CustomizableEdges = customizableEdges14;
+            btnReturns.ShadowDecoration.CustomizableEdges = customizableEdges10;
             btnReturns.Size = new Size(199, 44);
             btnReturns.TabIndex = 45;
             btnReturns.Tag = "Returns";
@@ -389,7 +342,7 @@ namespace SmartPOS_UILayer.SystemMangement
             btnInvoices.Animated = true;
             btnInvoices.BackColor = Color.Transparent;
             btnInvoices.ButtonMode = Guna.UI2.WinForms.Enums.ButtonMode.RadioButton;
-            btnInvoices.CustomizableEdges = customizableEdges15;
+            btnInvoices.CustomizableEdges = customizableEdges11;
             btnInvoices.DisabledState.BorderColor = Color.DarkGray;
             btnInvoices.DisabledState.CustomBorderColor = Color.DarkGray;
             btnInvoices.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -399,11 +352,11 @@ namespace SmartPOS_UILayer.SystemMangement
             btnInvoices.Image = Resources.Icons.invoice;
             btnInvoices.ImageAlign = HorizontalAlignment.Left;
             btnInvoices.ImageOffset = new Point(8, 0);
-            btnInvoices.Location = new Point(3, 318);
+            btnInvoices.Location = new Point(3, 317);
             btnInvoices.Margin = new Padding(3, 8, 3, 3);
             btnInvoices.Name = "btnInvoices";
             btnInvoices.Padding = new Padding(12, 0, 0, 0);
-            btnInvoices.ShadowDecoration.CustomizableEdges = customizableEdges16;
+            btnInvoices.ShadowDecoration.CustomizableEdges = customizableEdges12;
             btnInvoices.Size = new Size(199, 44);
             btnInvoices.TabIndex = 34;
             btnInvoices.Tag = "Invoices";
@@ -412,22 +365,12 @@ namespace SmartPOS_UILayer.SystemMangement
             btnInvoices.TextOffset = new Point(24, 0);
             btnInvoices.UseTransparentBackground = true;
             // 
-            // pnlSeperator4
-            // 
-            pnlSeperator4.CustomizableEdges = customizableEdges17;
-            pnlSeperator4.Location = new Point(0, 365);
-            pnlSeperator4.Margin = new Padding(0);
-            pnlSeperator4.Name = "pnlSeperator4";
-            pnlSeperator4.ShadowDecoration.CustomizableEdges = customizableEdges18;
-            pnlSeperator4.Size = new Size(180, 1);
-            pnlSeperator4.TabIndex = 31;
-            // 
             // btnProducts
             // 
             btnProducts.Animated = true;
             btnProducts.BackColor = Color.Transparent;
             btnProducts.ButtonMode = Guna.UI2.WinForms.Enums.ButtonMode.RadioButton;
-            btnProducts.CustomizableEdges = customizableEdges19;
+            btnProducts.CustomizableEdges = customizableEdges13;
             btnProducts.DisabledState.BorderColor = Color.DarkGray;
             btnProducts.DisabledState.CustomBorderColor = Color.DarkGray;
             btnProducts.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -437,11 +380,11 @@ namespace SmartPOS_UILayer.SystemMangement
             btnProducts.Image = Resources.Icons.product;
             btnProducts.ImageAlign = HorizontalAlignment.Left;
             btnProducts.ImageOffset = new Point(8, 0);
-            btnProducts.Location = new Point(3, 374);
+            btnProducts.Location = new Point(3, 372);
             btnProducts.Margin = new Padding(3, 8, 3, 3);
             btnProducts.Name = "btnProducts";
             btnProducts.Padding = new Padding(12, 0, 0, 0);
-            btnProducts.ShadowDecoration.CustomizableEdges = customizableEdges20;
+            btnProducts.ShadowDecoration.CustomizableEdges = customizableEdges14;
             btnProducts.Size = new Size(199, 44);
             btnProducts.TabIndex = 36;
             btnProducts.Tag = "Products";
@@ -455,7 +398,7 @@ namespace SmartPOS_UILayer.SystemMangement
             btnCategories.Animated = true;
             btnCategories.BackColor = Color.Transparent;
             btnCategories.ButtonMode = Guna.UI2.WinForms.Enums.ButtonMode.RadioButton;
-            btnCategories.CustomizableEdges = customizableEdges21;
+            btnCategories.CustomizableEdges = customizableEdges15;
             btnCategories.DisabledState.BorderColor = Color.DarkGray;
             btnCategories.DisabledState.CustomBorderColor = Color.DarkGray;
             btnCategories.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -465,11 +408,11 @@ namespace SmartPOS_UILayer.SystemMangement
             btnCategories.Image = Resources.Icons.category;
             btnCategories.ImageAlign = HorizontalAlignment.Left;
             btnCategories.ImageOffset = new Point(8, 0);
-            btnCategories.Location = new Point(3, 429);
+            btnCategories.Location = new Point(3, 427);
             btnCategories.Margin = new Padding(3, 8, 3, 3);
             btnCategories.Name = "btnCategories";
             btnCategories.Padding = new Padding(12, 0, 0, 0);
-            btnCategories.ShadowDecoration.CustomizableEdges = customizableEdges22;
+            btnCategories.ShadowDecoration.CustomizableEdges = customizableEdges16;
             btnCategories.Size = new Size(199, 44);
             btnCategories.TabIndex = 39;
             btnCategories.Tag = "Categories";
@@ -483,7 +426,7 @@ namespace SmartPOS_UILayer.SystemMangement
             btnInventory.Animated = true;
             btnInventory.BackColor = Color.Transparent;
             btnInventory.ButtonMode = Guna.UI2.WinForms.Enums.ButtonMode.RadioButton;
-            btnInventory.CustomizableEdges = customizableEdges23;
+            btnInventory.CustomizableEdges = customizableEdges17;
             btnInventory.DisabledState.BorderColor = Color.DarkGray;
             btnInventory.DisabledState.CustomBorderColor = Color.DarkGray;
             btnInventory.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -493,11 +436,11 @@ namespace SmartPOS_UILayer.SystemMangement
             btnInventory.Image = Resources.Icons.inventory;
             btnInventory.ImageAlign = HorizontalAlignment.Left;
             btnInventory.ImageOffset = new Point(8, 0);
-            btnInventory.Location = new Point(3, 484);
+            btnInventory.Location = new Point(3, 482);
             btnInventory.Margin = new Padding(3, 8, 3, 3);
             btnInventory.Name = "btnInventory";
             btnInventory.Padding = new Padding(12, 0, 0, 0);
-            btnInventory.ShadowDecoration.CustomizableEdges = customizableEdges24;
+            btnInventory.ShadowDecoration.CustomizableEdges = customizableEdges18;
             btnInventory.Size = new Size(199, 44);
             btnInventory.TabIndex = 40;
             btnInventory.Tag = "Inventory";
@@ -511,7 +454,7 @@ namespace SmartPOS_UILayer.SystemMangement
             btnUsers.Animated = true;
             btnUsers.BackColor = Color.Transparent;
             btnUsers.ButtonMode = Guna.UI2.WinForms.Enums.ButtonMode.RadioButton;
-            btnUsers.CustomizableEdges = customizableEdges25;
+            btnUsers.CustomizableEdges = customizableEdges19;
             btnUsers.DisabledState.BorderColor = Color.DarkGray;
             btnUsers.DisabledState.CustomBorderColor = Color.DarkGray;
             btnUsers.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -521,11 +464,11 @@ namespace SmartPOS_UILayer.SystemMangement
             btnUsers.Image = Resources.Icons.users;
             btnUsers.ImageAlign = HorizontalAlignment.Left;
             btnUsers.ImageOffset = new Point(8, 0);
-            btnUsers.Location = new Point(3, 539);
+            btnUsers.Location = new Point(3, 537);
             btnUsers.Margin = new Padding(3, 8, 3, 3);
             btnUsers.Name = "btnUsers";
             btnUsers.Padding = new Padding(12, 0, 0, 0);
-            btnUsers.ShadowDecoration.CustomizableEdges = customizableEdges26;
+            btnUsers.ShadowDecoration.CustomizableEdges = customizableEdges20;
             btnUsers.Size = new Size(199, 44);
             btnUsers.TabIndex = 35;
             btnUsers.Tag = "Users";
@@ -539,7 +482,7 @@ namespace SmartPOS_UILayer.SystemMangement
             btnCustomers.Animated = true;
             btnCustomers.BackColor = Color.Transparent;
             btnCustomers.ButtonMode = Guna.UI2.WinForms.Enums.ButtonMode.RadioButton;
-            btnCustomers.CustomizableEdges = customizableEdges27;
+            btnCustomers.CustomizableEdges = customizableEdges21;
             btnCustomers.DisabledState.BorderColor = Color.DarkGray;
             btnCustomers.DisabledState.CustomBorderColor = Color.DarkGray;
             btnCustomers.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -549,11 +492,11 @@ namespace SmartPOS_UILayer.SystemMangement
             btnCustomers.Image = Resources.Icons.customers;
             btnCustomers.ImageAlign = HorizontalAlignment.Left;
             btnCustomers.ImageOffset = new Point(8, 0);
-            btnCustomers.Location = new Point(3, 594);
+            btnCustomers.Location = new Point(3, 592);
             btnCustomers.Margin = new Padding(3, 8, 3, 3);
             btnCustomers.Name = "btnCustomers";
             btnCustomers.Padding = new Padding(12, 0, 0, 0);
-            btnCustomers.ShadowDecoration.CustomizableEdges = customizableEdges28;
+            btnCustomers.ShadowDecoration.CustomizableEdges = customizableEdges22;
             btnCustomers.Size = new Size(199, 44);
             btnCustomers.TabIndex = 38;
             btnCustomers.Tag = "Customers";
@@ -567,7 +510,7 @@ namespace SmartPOS_UILayer.SystemMangement
             btnSuppliers.Animated = true;
             btnSuppliers.BackColor = Color.Transparent;
             btnSuppliers.ButtonMode = Guna.UI2.WinForms.Enums.ButtonMode.RadioButton;
-            btnSuppliers.CustomizableEdges = customizableEdges29;
+            btnSuppliers.CustomizableEdges = customizableEdges23;
             btnSuppliers.DisabledState.BorderColor = Color.DarkGray;
             btnSuppliers.DisabledState.CustomBorderColor = Color.DarkGray;
             btnSuppliers.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -577,11 +520,11 @@ namespace SmartPOS_UILayer.SystemMangement
             btnSuppliers.Image = Resources.Icons.supplier;
             btnSuppliers.ImageAlign = HorizontalAlignment.Left;
             btnSuppliers.ImageOffset = new Point(8, 0);
-            btnSuppliers.Location = new Point(3, 649);
+            btnSuppliers.Location = new Point(3, 647);
             btnSuppliers.Margin = new Padding(3, 8, 3, 3);
             btnSuppliers.Name = "btnSuppliers";
             btnSuppliers.Padding = new Padding(12, 0, 0, 0);
-            btnSuppliers.ShadowDecoration.CustomizableEdges = customizableEdges30;
+            btnSuppliers.ShadowDecoration.CustomizableEdges = customizableEdges24;
             btnSuppliers.Size = new Size(199, 44);
             btnSuppliers.TabIndex = 41;
             btnSuppliers.Tag = "Suppliers";
@@ -590,22 +533,12 @@ namespace SmartPOS_UILayer.SystemMangement
             btnSuppliers.TextOffset = new Point(24, 0);
             btnSuppliers.UseTransparentBackground = true;
             // 
-            // pnlSeperator5
-            // 
-            pnlSeperator5.CustomizableEdges = customizableEdges31;
-            pnlSeperator5.Location = new Point(0, 696);
-            pnlSeperator5.Margin = new Padding(0);
-            pnlSeperator5.Name = "pnlSeperator5";
-            pnlSeperator5.ShadowDecoration.CustomizableEdges = customizableEdges32;
-            pnlSeperator5.Size = new Size(180, 1);
-            pnlSeperator5.TabIndex = 29;
-            // 
             // btnReports
             // 
             btnReports.Animated = true;
             btnReports.BackColor = Color.Transparent;
             btnReports.ButtonMode = Guna.UI2.WinForms.Enums.ButtonMode.RadioButton;
-            btnReports.CustomizableEdges = customizableEdges33;
+            btnReports.CustomizableEdges = customizableEdges25;
             btnReports.DisabledState.BorderColor = Color.DarkGray;
             btnReports.DisabledState.CustomBorderColor = Color.DarkGray;
             btnReports.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -615,11 +548,11 @@ namespace SmartPOS_UILayer.SystemMangement
             btnReports.Image = Resources.Icons.report;
             btnReports.ImageAlign = HorizontalAlignment.Left;
             btnReports.ImageOffset = new Point(8, 0);
-            btnReports.Location = new Point(3, 705);
+            btnReports.Location = new Point(3, 702);
             btnReports.Margin = new Padding(3, 8, 3, 3);
             btnReports.Name = "btnReports";
             btnReports.Padding = new Padding(12, 0, 0, 0);
-            btnReports.ShadowDecoration.CustomizableEdges = customizableEdges34;
+            btnReports.ShadowDecoration.CustomizableEdges = customizableEdges26;
             btnReports.Size = new Size(199, 44);
             btnReports.TabIndex = 37;
             btnReports.Tag = "Reports";
@@ -628,22 +561,24 @@ namespace SmartPOS_UILayer.SystemMangement
             btnReports.TextOffset = new Point(24, 0);
             btnReports.UseTransparentBackground = true;
             // 
-            // pnlSeperator1
+            // pnlSeperator2
             // 
-            pnlSeperator1.CustomizableEdges = customizableEdges35;
-            pnlSeperator1.Location = new Point(0, 752);
-            pnlSeperator1.Margin = new Padding(0);
-            pnlSeperator1.Name = "pnlSeperator1";
-            pnlSeperator1.ShadowDecoration.CustomizableEdges = customizableEdges36;
-            pnlSeperator1.Size = new Size(180, 1);
-            pnlSeperator1.TabIndex = 27;
+            pnlSeperator2.BackColor = Color.FromArgb(225, 230, 238);
+            pnlSeperator2.CustomizableEdges = customizableEdges27;
+            pnlSeperator2.ForeColor = Color.FromArgb(240, 243, 248);
+            pnlSeperator2.Location = new Point(20, 749);
+            pnlSeperator2.Margin = new Padding(20, 0, 20, 0);
+            pnlSeperator2.Name = "pnlSeperator2";
+            pnlSeperator2.ShadowDecoration.CustomizableEdges = customizableEdges28;
+            pnlSeperator2.Size = new Size(140, 2);
+            pnlSeperator2.TabIndex = 48;
             // 
             // btnSettings
             // 
             btnSettings.Animated = true;
             btnSettings.BackColor = Color.Transparent;
             btnSettings.ButtonMode = Guna.UI2.WinForms.Enums.ButtonMode.RadioButton;
-            btnSettings.CustomizableEdges = customizableEdges37;
+            btnSettings.CustomizableEdges = customizableEdges29;
             btnSettings.DisabledState.BorderColor = Color.DarkGray;
             btnSettings.DisabledState.CustomBorderColor = Color.DarkGray;
             btnSettings.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -653,11 +588,11 @@ namespace SmartPOS_UILayer.SystemMangement
             btnSettings.Image = Resources.Icons.settings;
             btnSettings.ImageAlign = HorizontalAlignment.Left;
             btnSettings.ImageOffset = new Point(8, 0);
-            btnSettings.Location = new Point(3, 761);
+            btnSettings.Location = new Point(3, 759);
             btnSettings.Margin = new Padding(3, 8, 3, 3);
             btnSettings.Name = "btnSettings";
             btnSettings.Padding = new Padding(12, 0, 0, 0);
-            btnSettings.ShadowDecoration.CustomizableEdges = customizableEdges38;
+            btnSettings.ShadowDecoration.CustomizableEdges = customizableEdges30;
             btnSettings.Size = new Size(199, 44);
             btnSettings.TabIndex = 42;
             btnSettings.Tag = "Settings";
@@ -671,7 +606,7 @@ namespace SmartPOS_UILayer.SystemMangement
             btnSecurityAlerts.Animated = true;
             btnSecurityAlerts.BackColor = Color.Transparent;
             btnSecurityAlerts.ButtonMode = Guna.UI2.WinForms.Enums.ButtonMode.RadioButton;
-            btnSecurityAlerts.CustomizableEdges = customizableEdges39;
+            btnSecurityAlerts.CustomizableEdges = customizableEdges31;
             btnSecurityAlerts.DisabledState.BorderColor = Color.DarkGray;
             btnSecurityAlerts.DisabledState.CustomBorderColor = Color.DarkGray;
             btnSecurityAlerts.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -681,11 +616,11 @@ namespace SmartPOS_UILayer.SystemMangement
             btnSecurityAlerts.Image = Resources.Icons.security;
             btnSecurityAlerts.ImageAlign = HorizontalAlignment.Left;
             btnSecurityAlerts.ImageOffset = new Point(8, 0);
-            btnSecurityAlerts.Location = new Point(3, 816);
+            btnSecurityAlerts.Location = new Point(3, 814);
             btnSecurityAlerts.Margin = new Padding(3, 8, 3, 3);
             btnSecurityAlerts.Name = "btnSecurityAlerts";
             btnSecurityAlerts.Padding = new Padding(12, 0, 0, 0);
-            btnSecurityAlerts.ShadowDecoration.CustomizableEdges = customizableEdges40;
+            btnSecurityAlerts.ShadowDecoration.CustomizableEdges = customizableEdges32;
             btnSecurityAlerts.Size = new Size(199, 44);
             btnSecurityAlerts.TabIndex = 43;
             btnSecurityAlerts.Tag = "SecurityAlerts";
@@ -699,7 +634,7 @@ namespace SmartPOS_UILayer.SystemMangement
             btnAuditLogs.Animated = true;
             btnAuditLogs.BackColor = Color.Transparent;
             btnAuditLogs.ButtonMode = Guna.UI2.WinForms.Enums.ButtonMode.RadioButton;
-            btnAuditLogs.CustomizableEdges = customizableEdges41;
+            btnAuditLogs.CustomizableEdges = customizableEdges33;
             btnAuditLogs.DisabledState.BorderColor = Color.DarkGray;
             btnAuditLogs.DisabledState.CustomBorderColor = Color.DarkGray;
             btnAuditLogs.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -709,11 +644,11 @@ namespace SmartPOS_UILayer.SystemMangement
             btnAuditLogs.Image = Resources.Icons.audit;
             btnAuditLogs.ImageAlign = HorizontalAlignment.Left;
             btnAuditLogs.ImageOffset = new Point(8, 0);
-            btnAuditLogs.Location = new Point(3, 871);
+            btnAuditLogs.Location = new Point(3, 869);
             btnAuditLogs.Margin = new Padding(3, 8, 3, 3);
             btnAuditLogs.Name = "btnAuditLogs";
             btnAuditLogs.Padding = new Padding(12, 0, 0, 0);
-            btnAuditLogs.ShadowDecoration.CustomizableEdges = customizableEdges42;
+            btnAuditLogs.ShadowDecoration.CustomizableEdges = customizableEdges34;
             btnAuditLogs.Size = new Size(199, 44);
             btnAuditLogs.TabIndex = 44;
             btnAuditLogs.Tag = "AuditLogs";
@@ -725,11 +660,11 @@ namespace SmartPOS_UILayer.SystemMangement
             // pnlVersion
             // 
             pnlVersion.Controls.Add(lblVersion);
-            pnlVersion.CustomizableEdges = customizableEdges43;
+            pnlVersion.CustomizableEdges = customizableEdges35;
             pnlVersion.Dock = DockStyle.Bottom;
             pnlVersion.Location = new Point(3, 598);
             pnlVersion.Name = "pnlVersion";
-            pnlVersion.ShadowDecoration.CustomizableEdges = customizableEdges44;
+            pnlVersion.ShadowDecoration.CustomizableEdges = customizableEdges36;
             pnlVersion.Size = new Size(233, 29);
             pnlVersion.TabIndex = 1;
             // 
@@ -749,11 +684,12 @@ namespace SmartPOS_UILayer.SystemMangement
             pnlHeader.Controls.Add(pnlUser);
             pnlHeader.Controls.Add(pnlLogo);
             pnlHeader.Controls.Add(pnlSearch);
-            pnlHeader.CustomizableEdges = customizableEdges61;
+            pnlHeader.CustomizableEdges = customizableEdges53;
             pnlHeader.Dock = DockStyle.Fill;
             pnlHeader.Location = new Point(3, 3);
             pnlHeader.Name = "pnlHeader";
-            pnlHeader.ShadowDecoration.CustomizableEdges = customizableEdges62;
+            pnlHeader.Padding = new Padding(0, 0, 0, 1);
+            pnlHeader.ShadowDecoration.CustomizableEdges = customizableEdges54;
             pnlHeader.Size = new Size(1344, 59);
             pnlHeader.TabIndex = 4;
             // 
@@ -762,12 +698,12 @@ namespace SmartPOS_UILayer.SystemMangement
             pnlUser.Controls.Add(lblUserRole);
             pnlUser.Controls.Add(lblUserName);
             pnlUser.Controls.Add(btnNotifications);
-            pnlUser.CustomizableEdges = customizableEdges50;
+            pnlUser.CustomizableEdges = customizableEdges42;
             pnlUser.Dock = DockStyle.Right;
             pnlUser.Location = new Point(857, 0);
             pnlUser.Name = "pnlUser";
-            pnlUser.ShadowDecoration.CustomizableEdges = customizableEdges51;
-            pnlUser.Size = new Size(487, 59);
+            pnlUser.ShadowDecoration.CustomizableEdges = customizableEdges43;
+            pnlUser.Size = new Size(487, 58);
             pnlUser.TabIndex = 23;
             // 
             // lblUserRole
@@ -806,7 +742,7 @@ namespace SmartPOS_UILayer.SystemMangement
             btnNotifications.Image = Resources.Icons.bell;
             btnNotifications.Location = new Point(19, 17);
             btnNotifications.Name = "btnNotifications";
-            btnNotifications.ShadowDecoration.CustomizableEdges = customizableEdges49;
+            btnNotifications.ShadowDecoration.CustomizableEdges = customizableEdges41;
             btnNotifications.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
             btnNotifications.Size = new Size(31, 31);
             btnNotifications.TabIndex = 18;
@@ -815,12 +751,12 @@ namespace SmartPOS_UILayer.SystemMangement
             // 
             pnlLogo.Controls.Add(lblAppName);
             pnlLogo.Controls.Add(pbTinyLogo);
-            pnlLogo.CustomizableEdges = customizableEdges54;
+            pnlLogo.CustomizableEdges = customizableEdges46;
             pnlLogo.Dock = DockStyle.Left;
             pnlLogo.Location = new Point(0, 0);
             pnlLogo.Name = "pnlLogo";
-            pnlLogo.ShadowDecoration.CustomizableEdges = customizableEdges55;
-            pnlLogo.Size = new Size(303, 59);
+            pnlLogo.ShadowDecoration.CustomizableEdges = customizableEdges47;
+            pnlLogo.Size = new Size(303, 58);
             pnlLogo.TabIndex = 21;
             // 
             // lblAppName
@@ -837,13 +773,13 @@ namespace SmartPOS_UILayer.SystemMangement
             // 
             pbTinyLogo.BackColor = Color.Transparent;
             pbTinyLogo.BackgroundImageLayout = ImageLayout.None;
-            pbTinyLogo.CustomizableEdges = customizableEdges52;
+            pbTinyLogo.CustomizableEdges = customizableEdges44;
             pbTinyLogo.Image = (Image)resources.GetObject("pbTinyLogo.Image");
             pbTinyLogo.ImageRotate = 0F;
             pbTinyLogo.InitialImage = (Image)resources.GetObject("pbTinyLogo.InitialImage");
             pbTinyLogo.Location = new Point(33, 11);
             pbTinyLogo.Name = "pbTinyLogo";
-            pbTinyLogo.ShadowDecoration.CustomizableEdges = customizableEdges53;
+            pbTinyLogo.ShadowDecoration.CustomizableEdges = customizableEdges45;
             pbTinyLogo.Size = new Size(32, 33);
             pbTinyLogo.TabIndex = 15;
             pbTinyLogo.TabStop = false;
@@ -852,18 +788,18 @@ namespace SmartPOS_UILayer.SystemMangement
             // 
             pnlSearch.Controls.Add(guna2TextBox1);
             pnlSearch.Controls.Add(btnSearch);
-            pnlSearch.CustomizableEdges = customizableEdges59;
+            pnlSearch.CustomizableEdges = customizableEdges51;
             pnlSearch.Dock = DockStyle.Fill;
             pnlSearch.Location = new Point(0, 0);
             pnlSearch.Name = "pnlSearch";
-            pnlSearch.ShadowDecoration.CustomizableEdges = customizableEdges60;
-            pnlSearch.Size = new Size(1344, 59);
+            pnlSearch.ShadowDecoration.CustomizableEdges = customizableEdges52;
+            pnlSearch.Size = new Size(1344, 58);
             pnlSearch.TabIndex = 22;
             // 
             // guna2TextBox1
             // 
             guna2TextBox1.BorderRadius = 20;
-            guna2TextBox1.CustomizableEdges = customizableEdges56;
+            guna2TextBox1.CustomizableEdges = customizableEdges48;
             guna2TextBox1.DefaultText = "";
             guna2TextBox1.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             guna2TextBox1.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
@@ -876,7 +812,7 @@ namespace SmartPOS_UILayer.SystemMangement
             guna2TextBox1.Name = "guna2TextBox1";
             guna2TextBox1.PlaceholderText = "Search..";
             guna2TextBox1.SelectedText = "";
-            guna2TextBox1.ShadowDecoration.CustomizableEdges = customizableEdges57;
+            guna2TextBox1.ShadowDecoration.CustomizableEdges = customizableEdges49;
             guna2TextBox1.Size = new Size(302, 33);
             guna2TextBox1.TabIndex = 16;
             guna2TextBox1.TextOffset = new Point(1, 1);
@@ -896,19 +832,41 @@ namespace SmartPOS_UILayer.SystemMangement
             btnSearch.ImageSize = new Size(28, 28);
             btnSearch.Location = new Point(408, 16);
             btnSearch.Name = "btnSearch";
-            btnSearch.ShadowDecoration.CustomizableEdges = customizableEdges58;
+            btnSearch.ShadowDecoration.CustomizableEdges = customizableEdges50;
             btnSearch.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
             btnSearch.Size = new Size(31, 31);
             btnSearch.TabIndex = 17;
             // 
+            // pnlContent
+            // 
+            pnlContent.Controls.Add(ctrlSelected);
+            pnlContent.CustomizableEdges = customizableEdges55;
+            pnlContent.Dock = DockStyle.Fill;
+            pnlContent.Location = new Point(248, 68);
+            pnlContent.Name = "pnlContent";
+            pnlContent.ShadowDecoration.CustomizableEdges = customizableEdges56;
+            pnlContent.Size = new Size(1099, 630);
+            pnlContent.TabIndex = 5;
+            // 
+            // ctrlSelected
+            // 
+            ctrlSelected.BackColor = Color.FromArgb(236, 241, 247);
+            ctrlSelected.Dock = DockStyle.Fill;
+            ctrlSelected.Location = new Point(0, 0);
+            ctrlSelected.Name = "ctrlSelected";
+            ctrlSelected.Size = new Size(1099, 630);
+            ctrlSelected.Subitle = " ";
+            ctrlSelected.TabIndex = 0;
+            ctrlSelected.Title = "";
+            // 
             // guna2Panel1
             // 
             guna2Panel1.BorderRadius = 8;
-            guna2Panel1.CustomizableEdges = customizableEdges63;
+            guna2Panel1.CustomizableEdges = customizableEdges57;
             guna2Panel1.Dock = DockStyle.Fill;
             guna2Panel1.Location = new Point(3, 3);
             guna2Panel1.Name = "guna2Panel1";
-            guna2Panel1.ShadowDecoration.CustomizableEdges = customizableEdges64;
+            guna2Panel1.ShadowDecoration.CustomizableEdges = customizableEdges58;
             guna2Panel1.Size = new Size(1338, 53);
             guna2Panel1.TabIndex = 0;
             // 
@@ -925,7 +883,6 @@ namespace SmartPOS_UILayer.SystemMangement
             Tag = "Dashboard";
             Text = "Dashboard";
             tblMain.ResumeLayout(false);
-            pnlContent.ResumeLayout(false);
             pnlSideMenu.ResumeLayout(false);
             pnlSidebar.ResumeLayout(false);
             tblNavigation.ResumeLayout(false);
@@ -940,13 +897,13 @@ namespace SmartPOS_UILayer.SystemMangement
             pnlLogo.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pbTinyLogo).EndInit();
             pnlSearch.ResumeLayout(false);
+            pnlContent.ResumeLayout(false);
             ResumeLayout(false);
         }
 
         #endregion
         private TableLayoutPanel tblMain; 
-        private Guna.UI2.WinForms.Guna2Panel pnlStatusBar;
-        private Guna.UI2.WinForms.Guna2Panel pnlContent; 
+        private Guna.UI2.WinForms.Guna2Panel pnlFooter;
         private Guna.UI2.WinForms.Guna2Panel pnlSideMenu;
         private Guna.UI2.WinForms.Guna2Panel guna2Panel1;
         private Label lblUserRole;
@@ -960,30 +917,28 @@ namespace SmartPOS_UILayer.SystemMangement
         private Guna.UI2.WinForms.Guna2Panel pnlUser;
         private Guna.UI2.WinForms.Guna2Panel pnlLogo;
         private Guna.UI2.WinForms.Guna2Panel pnlSearch;
-        private ctrlDashboard ctrlDashboard1;
+        private Guna.UI2.WinForms.Guna2Panel pnlSidebar;
+        private TableLayoutPanel tblNavigation;
+        private Guna.UI2.WinForms.Guna2Panel pnlVersion;
+        private Label lblVersion;
         private SmartSidebarFlowLayoutPanel flwNavigation;
         private Guna.UI2.WinForms.Guna2PictureBox pbBigLogo;
         private SmartSidebarButton btnDashboard;
-        private Guna.UI2.WinForms.Guna2Panel pnlSeperator2;
         private SmartSidebarButton btnSales;
         private SmartSidebarButton btnReturns;
         private SmartSidebarButton btnInvoices;
-        private Guna.UI2.WinForms.Guna2Panel pnlSeperator4;
         private SmartSidebarButton btnProducts;
         private SmartSidebarButton btnCategories;
         private SmartSidebarButton btnInventory;
         private SmartSidebarButton btnUsers;
         private SmartSidebarButton btnCustomers;
         private SmartSidebarButton btnSuppliers;
-        private Guna.UI2.WinForms.Guna2Panel pnlSeperator5;
         private SmartSidebarButton btnReports;
-        private Guna.UI2.WinForms.Guna2Panel pnlSeperator1;
+        private SmartSeperatorPanel pnlSeperator2;
         private SmartSidebarButton btnSettings;
         private SmartSidebarButton btnSecurityAlerts;
         private SmartSidebarButton btnAuditLogs;
-        private Guna.UI2.WinForms.Guna2Panel pnlSidebar;
-        private TableLayoutPanel tblNavigation;
-        private Guna.UI2.WinForms.Guna2Panel pnlVersion;
-        private Label lblVersion;
+        private Guna.UI2.WinForms.Guna2Panel pnlContent;
+        private ctrlDashboard ctrlSelected;
     }
 }

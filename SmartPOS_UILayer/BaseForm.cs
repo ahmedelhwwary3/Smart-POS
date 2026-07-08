@@ -1,4 +1,5 @@
 ﻿
+using Guna.UI2.WinForms;
 using Microsoft.Extensions.DependencyInjection;
 using SmartPOS_UILayer.Preferences;
 using SmartPOS_UILayer.Preferences.Theme;
@@ -25,8 +26,8 @@ namespace SmartPOS_UILayer
             StartPosition =FormStartPosition.CenterScreen;
 
             Preferences?.Apply(this);
-        }
-
+        } 
+         
         protected string GetApplicationVersion()
         {
            return Program.Configuration.GetSection("Application").GetSection("Version").Value
