@@ -34,7 +34,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Update="_Localizaation\Strings.Designer.cs">
+    <Compile Update="Localizaation\Strings.Designer.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>Strings.resx</DependentUpon>
@@ -52,7 +52,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <EmbeddedResource Update="_Localizaation\Strings.resx">
+    <EmbeddedResource Update="Localizaation\Strings.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Strings.Designer.cs</LastGenOutput>
     </EmbeddedResource>

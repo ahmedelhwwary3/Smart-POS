@@ -1,4 +1,4 @@
-﻿using SmartPOS_UILayer._Global;
+﻿using SmartPOS_UILayer.Global;
 using SmartPOS_UILayer.Global;
 using SmartPOS_UILayer.Preferences.Language;
 using SmartPOS_UILayer.Preferences.Theme;

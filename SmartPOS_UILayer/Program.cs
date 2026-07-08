@@ -1,19 +1,19 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using RepositoryLayer;
-using SmartPOS_UILayer.AuditLogs;
+using RepositoryLayer; 
+using SmartPOS_UILayer.CashSessions;
 using SmartPOS_UILayer.Inventory;
 using SmartPOS_UILayer.License;
-using SmartPOS_UILayer.CashSessions;
-using SmartPOS_UILayer.Products;
+using SmartPOS_UILayer.Login;
 using SmartPOS_UILayer.Preferences;
 using SmartPOS_UILayer.Preferences.Language;
 using SmartPOS_UILayer.Preferences.Theme;
+using SmartPOS_UILayer.Products;
 using SmartPOS_UILayer.Shift;
+using SmartPOS_UILayer.SystemMangement; 
 using SmartPOS_UILayer.Users;
 using System.Configuration;
-using SmartPOS_UILayer.SystemMangement;
 
 namespace SmartPOS_UILayer
 {
@@ -61,20 +61,14 @@ namespace SmartPOS_UILayer
             //Settings are setup for 1 time over the application lifetime, so we can use singleton for them
             services.AddSingleton<IPreferenceApplier, ThemeApplier>(); 
             services.AddSingleton<IPreferenceApplier, LanguageApplier>();
-            services.AddSingleton<PreferenceManager>();
+            services.AddSingleton<PreferenceManager>(); 
              
-            services.AddTransient<frmLogin>();
-            services.AddTransient<frmDashboard>();
-            services.AddTransient<frmCategories>();
-            services.AddTransient<frmBusinessSettings>();
-            services.AddTransient<frmOpenShift>();
-            services.AddTransient<frmPOS>();
+            services.AddTransient<frmCategories>(); 
+            services.AddTransient<frmOpenShift>(); 
             services.AddTransient<frmInventoryCount>();
             services.AddTransient<frmInventorySummary>();
             services.AddTransient<frmLicense>();
-            services.AddTransient<frmProducts>();
-            services.AddTransient<frmReports>();
-            services.AddTransient<frmSystemMonitor>();
+            services.AddTransient<frmProducts>(); 
             services.AddTransient<frmUserPermissions>();
             services.AddTransient<frmShiftReview>();
             services.AddTransient<frmUsers>();
