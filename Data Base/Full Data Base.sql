@@ -55,7 +55,7 @@ GO
 
 CREATE TABLE Users
 (
-    PersonId INT,
+    UserId INT,
 
     UserName VARCHAR(50) NOT NULL,
 
@@ -68,10 +68,10 @@ CREATE TABLE Users
     Status TINYINT NOT NULL,
 
     CONSTRAINT PK_Users
-        PRIMARY KEY (PersonId),
+        PRIMARY KEY (UserId),
 
     CONSTRAINT FK_Users_People
-        FOREIGN KEY (PersonId)
+        FOREIGN KEY (UserId)
         REFERENCES People(PersonId),
 
     CONSTRAINT CK_Users_Role
@@ -101,18 +101,18 @@ GO
 
 CREATE TABLE UserPreferences
 (
-    PersonId INT,
+    UserId INT,
 
     Language TINYINT NOT NULL,
 
     Theme TINYINT NOT NULL, 
 
     CONSTRAINT PK_UserPreferences
-        PRIMARY KEY(PersonId),
+        PRIMARY KEY(UserId),
 
     CONSTRAINT FK_UserPreferences_Users
-        FOREIGN KEY(PersonId)
-        REFERENCES Users(PersonId),
+        FOREIGN KEY(UserId)
+        REFERENCES Users(UserId),
 
     CONSTRAINT CK_UserPreferences_Language
         CHECK(Language IN (1,2)),
@@ -419,7 +419,7 @@ CREATE TABLE QuickAccessGroups
 (
     GroupId INT IDENTITY(1,1),
 
-    PersonId INT NOT NULL,
+    UserId INT NOT NULL,
 
     Name NVARCHAR(100) NOT NULL,
 
@@ -429,8 +429,8 @@ CREATE TABLE QuickAccessGroups
         PRIMARY KEY(GroupId),
 
     CONSTRAINT FK_QuickAccessGroups_Users
-        FOREIGN KEY(PersonId)
-        REFERENCES Users(PersonId)
+        FOREIGN KEY(UserId)
+        REFERENCES Users(UserId)
 );
 GO
 
@@ -439,7 +439,7 @@ GO
 ------------------------------------------------------------------------------*/
 
 CREATE UNIQUE INDEX UQ_QuickAccessGroups_User_Name
-ON QuickAccessGroups(PersonId, Name);
+ON QuickAccessGroups(UserId, Name);
 GO
 
 /*==============================================================================
@@ -494,7 +494,7 @@ CREATE TABLE CashSessions
 (
     SessionId INT IDENTITY(1,1),
 
-    PersonId INT NOT NULL,
+    UserId INT NOT NULL,
 
     BusinessDate DATE NOT NULL,
 
@@ -518,12 +518,12 @@ CREATE TABLE CashSessions
         PRIMARY KEY(SessionId),
 
     CONSTRAINT FK_CashSessions_User
-        FOREIGN KEY(PersonId)
-        REFERENCES Users(PersonId),
+        FOREIGN KEY(UserId)
+        REFERENCES Users(UserId),
 
     CONSTRAINT FK_CashSessions_ReviewedBy
         FOREIGN KEY(ReviewedBy)
-        REFERENCES Users(PersonId),
+        REFERENCES Users(UserId),
 
     CONSTRAINT CK_CashSessions_Status
         CHECK(Status IN (1,2,3))
@@ -535,7 +535,7 @@ GO
 ------------------------------------------------------------------------------*/
 
 CREATE INDEX IX_CashSessions_User_Status
-ON CashSessions(PersonId, Status);
+ON CashSessions(UserId, Status);
 GO
 
 
@@ -558,7 +558,7 @@ CREATE TABLE Invoices
 
     BusinessDate DATE NOT NULL,
 
-    PersonId INT NULL,
+    UserId INT NULL,
 
     CustomerNameSnapshot NVARCHAR(100) NULL,
 
@@ -585,9 +585,9 @@ CREATE TABLE Invoices
         FOREIGN KEY(SessionId)
         REFERENCES CashSessions(SessionId),
 
-    CONSTRAINT FK_Invoices_People
-        FOREIGN KEY(PersonId)
-        REFERENCES People(PersonId),
+    CONSTRAINT FK_Invoices_Users
+        FOREIGN KEY(UserId)
+        REFERENCES Users(UserId),
 
     CONSTRAINT CK_Invoices_Status
         CHECK(Status IN (1,2,3,4)),
@@ -713,7 +713,7 @@ CREATE TABLE InventorySessions
 
     CONSTRAINT FK_InventorySessions_ReviewedBy
         FOREIGN KEY(ReviewedBy)
-        REFERENCES Users(PersonId),
+        REFERENCES Users(UserId),
 
     CONSTRAINT CK_InventorySessions_Status
         CHECK(Status IN (1,2,3))
@@ -781,7 +781,7 @@ CREATE TABLE AuditLogs
 (
     AuditId BIGINT IDENTITY(1,1),
 
-    PersonId INT NULL,
+    UserId INT NULL,
 
     Action TINYINT NOT NULL,
 
@@ -799,8 +799,8 @@ CREATE TABLE AuditLogs
         PRIMARY KEY(AuditId),
 
     CONSTRAINT FK_AuditLogs_User
-        FOREIGN KEY(PersonId)
-        REFERENCES Users(PersonId),
+        FOREIGN KEY(UserId)
+        REFERENCES Users(UserId),
 
     CONSTRAINT CK_Audit_Severity
         CHECK(Severity IN (1,2,3))
@@ -812,7 +812,7 @@ ON AuditLogs(CreatedAt DESC);
 GO
 
 CREATE INDEX IX_AuditLogs_User
-ON AuditLogs(PersonId);
+ON AuditLogs(UserId);
 GO
 
 CREATE INDEX IX_AuditLogs_Entity

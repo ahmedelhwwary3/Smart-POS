@@ -13,9 +13,9 @@ namespace RepositoryLayer.Invoices.Configurations
     {
         public void Configure(EntityTypeBuilder<Invoice> builder)
         {
-            builder.HasOne(d => d.Person)
+            builder.HasOne(d => d.User)
                 .WithMany()
-                .HasConstraintName("FK_Invoices_People");
+                .HasConstraintName("FK_Invoices_Users");
 
             builder.HasOne(d => d.Session)
                 .WithMany(p => p.Invoices)
