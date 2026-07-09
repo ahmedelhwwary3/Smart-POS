@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace RepositoryLayer.People.Enums
+namespace RepositoryLayer.Users.Enums
 {
-    public enum enPersonStatus
+    public enum enUserStatus:byte
     {
         Active=1,
         Inactive=2,

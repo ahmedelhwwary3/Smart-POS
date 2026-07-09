@@ -39,8 +39,8 @@
     <Folder Include="InvoiceItems\Enums\" />
     <Folder Include="InvoiceItems\Results\" />
     <Folder Include="Invoices\Results\" />
-    <Folder Include="People\Configurations\" />
     <Folder Include="People\DTOs\" />
+    <Folder Include="People\Enums\" />
     <Folder Include="People\Results\" />
     <Folder Include="Products\DTOs\" />
     <Folder Include="Products\Enums\" />
@@ -57,7 +57,6 @@
     <Folder Include="SecurityAlerts\" />
     <Folder Include="UserPreferences\DTOs\" />
     <Folder Include="UserPreferences\Results\" />
-    <Folder Include="Users\Enums\" />
     <Folder Include="Users\Results\" />
   </ItemGroup>
 

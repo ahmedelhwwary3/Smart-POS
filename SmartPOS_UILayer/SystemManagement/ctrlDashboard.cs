@@ -23,7 +23,7 @@ namespace SmartPOS_UILayer.SystemMangement
     public partial class ctrlDashboard : BaseDashboardUserControl
     { 
         private readonly IInvoiceService _invoiceService = 
-            ServiceManager.ServiceProvider.GetService<IInvoiceService>();
+            ServiceManager.ServiceProvider.GetRequiredService<IInvoiceService>();
 
         public ctrlDashboard()
         {

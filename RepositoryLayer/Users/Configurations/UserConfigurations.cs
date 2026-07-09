@@ -13,12 +13,13 @@ namespace RepositoryLayer.Users.Configurations
     {
         public void Configure(EntityTypeBuilder<User> builder)
         {
+
+            builder.Property(e=>e.Id)
+                .ValueGeneratedNever();
+
             builder.HasIndex(e => e.UserName, "UQ_Users_UserName")
                 .IsUnique()
-                .HasFilter("([Status]<>(3))");
-
-            builder.Property(e => e.PersonId)
-                .ValueGeneratedNever(); 
+                .HasFilter("([Status]<>(3))"); 
         }
     }
 }

@@ -12,7 +12,7 @@ namespace RepositoryLayer.UserPreferences.Configurations
     {
         public void Configure(EntityTypeBuilder<Entities.UserPreferences> builder)
         {
-            builder.Property(e => e.PersonId)
+            builder.Property(e => e.UserId)
                 .ValueGeneratedNever();
 
             builder.HasOne(d => d.Person).WithOne(p => p.UserPreferences)

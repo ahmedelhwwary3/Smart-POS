@@ -11,7 +11,7 @@ namespace RepositoryLayer.Entities;
 public partial class UserPreferences
 {
     [Key]
-    public int PersonId { get; set; }
+    public int UserId { get; set; }
 
     public enLanguage Language { get; set; }
 

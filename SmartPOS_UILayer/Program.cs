@@ -1,8 +1,10 @@
+using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using RepositoryLayer;
 using RepositoryLayer.AuditLogs;
+using RepositoryLayer.Authentication.DTOs;
 using RepositoryLayer.BusinessSettings;
 using RepositoryLayer.CashSessions;
 using RepositoryLayer.Categories;
@@ -36,6 +38,7 @@ using SmartPOS_UILayer.CashSessions;
 using SmartPOS_UILayer.Inventory;
 using SmartPOS_UILayer.License;
 using SmartPOS_UILayer.Login;
+using SmartPOS_UILayer.Login.Validators;
 using SmartPOS_UILayer.Preferences;
 using SmartPOS_UILayer.Preferences.Language;
 using SmartPOS_UILayer.Preferences.Theme;
@@ -92,7 +95,9 @@ namespace SmartPOS_UILayer
             services.AddSingleton<IPreferenceApplier, ThemeApplier>(); 
             services.AddSingleton<IPreferenceApplier, LanguageApplier>();
             services.AddSingleton<PreferenceManager>();
-             
+
+            services.AddSingleton<IValidator<LoginRequest>,LoginValidator>();
+
             services.AddSingleton<IBusinessSettingService, BusinessSettingService>();
             services.AddSingleton<ICategoryService, CategoryService>();
             services.AddSingleton<IAuditLogService, AuditLogService>();

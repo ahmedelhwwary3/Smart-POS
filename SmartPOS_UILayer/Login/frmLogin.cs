@@ -1,22 +1,34 @@
+using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.IdentityModel.Tokens;
+using RepositoryLayer.Authentication.DTOs;
+using RepositoryLayer.Authentication.Enums;
 using RepositoryLayer.Authentication.Results;
 using ServiceLayer.Users;
 using SmartPOS_UILayer.Global;
-using RepositoryLayer.Authentication.DTOs;
-using RepositoryLayer.Authentication.Enums;
+using SmartPOS_UILayer.Global.Helpers;
+using SmartPOS_UILayer.Login.Validators;
 using SmartPOS_UILayer.Preferences;
-using SmartPOS_UILayer.Preferences.Theme;
 using SmartPOS_UILayer.Preferences.Language;
+using SmartPOS_UILayer.Preferences.Theme;
+using System.ComponentModel;
 
 namespace SmartPOS_UILayer.Login
 {
     public partial class frmLogin : BaseForm
     {
         private IUserService _userService;
+        private IValidator<LoginRequest> _validator;
         public frmLogin()
         {
             InitializeComponent();
-            _userService = ServiceManager.ServiceProvider.GetService<IUserService>();
+            _userService = ServiceManager.ServiceProvider.GetRequiredService<IUserService>();
+            _validator = ServiceManager.ServiceProvider.GetRequiredService<IValidator<LoginRequest>>();
+            ValidationControls = new Dictionary<string, Control>()
+            {
+                { nameof(LoginRequest.Password),txtPassword},
+                { nameof(LoginRequest.UserName),txtUserName}
+            };
         }
 
 
@@ -32,7 +44,7 @@ namespace SmartPOS_UILayer.Login
             MinimumSize = new Size(379, 554);
             Size = new Size(379, 554);
         }
-
+         
         private void chkShowPassword_CheckedChanged(object sender, EventArgs e)
         {
             // null character
@@ -40,22 +52,37 @@ namespace SmartPOS_UILayer.Login
         }
 
         private async void btnLogin_Click(object sender, EventArgs e)
-        { 
-            var request = new LoginRequest() 
-            { 
-                Password= txtPassword.Text.Trim(),
-                UserName= txtUserName.Text.Trim()
+        {
+            var request = new LoginRequest()
+            {
+                Password = txtPassword.Text.Trim(),
+                UserName = txtUserName.Text.Trim()
             };
-            LoginResult result = await _userService.LoginAsync(request);
 
-            switch (result.Status)
+            var validationResult = _validator.Validate(request);
+            if(!validationResult.IsValid)
+            {
+                ValidationHelper.ShowErrors(
+                    validationResult,errorProvider1,this.ValidationControls);
+                return;
+            } 
+
+            LoginResult loginResult = await _userService.LoginAsync(request);
+            GlobalSessions.User = loginResult.User;
+            HandleLoginResultCases(loginResult.Status);
+            
+        }
+
+        private void HandleLoginResultCases(enLoginStatus status)
+        {
+            switch (status)
             {
                 case enLoginStatus.InvalidCredentials:
                     {
                         MessageBox.Show("Invalid credentials"
-                            ,"Invalid Credentials"
-                            ,MessageBoxButtons.OK
-                            ,MessageBoxIcon.Error);
+                            , "Invalid Credentials"
+                            , MessageBoxButtons.OK
+                            , MessageBoxIcon.Error);
                         break;
                     }
 
@@ -70,16 +97,13 @@ namespace SmartPOS_UILayer.Login
 
                 default:
                     {
-                        // Set user preferences
-                        GlobalSessions.User = result.User;
+                        // Set user preferences 
                         ThemeManager.Set(GlobalSessions.User.Theme);
-                        LanguageManager.Set(GlobalSessions.User.Language);
-
-                        // hide login form
+                        LanguageManager.Set(GlobalSessions.User.Language); 
                         this.Hide();
 
                         // Choose WorkSpace (POS-Dashboard)
-                        frmLauncher frm=new frmLauncher();
+                        frmLauncher frm = new frmLauncher(this);
                         frm.ShowDialog();
                         break;
                     }
@@ -90,5 +114,6 @@ namespace SmartPOS_UILayer.Login
         {
             this.Close();
         }
+         
     }
 }

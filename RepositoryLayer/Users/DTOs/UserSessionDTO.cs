@@ -1,11 +1,11 @@
 ﻿using RepositoryLayer.Entities;
-using RepositoryLayer.People.Enums;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using RepositoryLayer.UserPreferences.Enums; 
+using RepositoryLayer.UserPreferences.Enums;
+using RepositoryLayer.Users.Enums;
 
 namespace RepositoryLayer.Users.DTOs
 {
@@ -19,7 +19,7 @@ namespace RepositoryLayer.Users.DTOs
 
         public required long Permissions { get; init; }
 
-        public required enPersonStatus Status { get; init; }
+        public required enUserStatus Status { get; init; }
 
         public required enLanguage Language { get; init; }
 

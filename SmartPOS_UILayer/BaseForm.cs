@@ -11,12 +11,12 @@ namespace SmartPOS_UILayer
 {
     public partial class BaseForm : Form
     {
-        protected PreferenceManager? Preferences =>
-            ServiceManager.ServiceProvider?.GetService<PreferenceManager>();
+        protected PreferenceManager? Preferences;
 
         public BaseForm()
         { 
             InitializeComponent();
+            Preferences = ServiceManager.ServiceProvider?.GetRequiredService<PreferenceManager>();
         }
         protected override void OnLoad(EventArgs e)
         {
@@ -39,6 +39,8 @@ namespace SmartPOS_UILayer
             return Program.Configuration.GetSection("Application").GetSection("Name").Value
                  ?? throw new Exception("Application Name is not configured");
         }
+
+        protected Dictionary<string, Control> ValidationControls;
 
     }
 }

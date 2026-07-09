@@ -2,8 +2,9 @@ using RepositoryLayer.Authentication.DTOs;
 using RepositoryLayer.Authentication.Results;
 using RepositoryLayer.Users;
 using RepositoryLayer.Authentication.Enums;
-using RepositoryLayer.People.Enums;
 using RepositoryLayer.Users.DTOs;
+using RepositoryLayer.Users.Enums;
+using RepositoryLayer.UserPreferences.Enums;
 
 namespace ServiceLayer.Users;
 
@@ -23,7 +24,7 @@ public class UserService : IUserService
         if (user == null)
             return new LoginResult(enLoginStatus.InvalidCredentials);
 
-        if (user.Status == enPersonStatus.Inactive)
+        if (user.Status == enUserStatus.Inactive)
             return new LoginResult(enLoginStatus.Inactive);
 
         bool isValidPassword = BCrypt.Net.BCrypt
@@ -35,13 +36,13 @@ public class UserService : IUserService
         //2.Prepare userSession object
         var userSessionDTO = new UserSessionDTO()
         {
-            Id=user.PersonId,
+            Id=user.Id,
             Permissions=user.Permissions,
             Role=user.Role,
             Status=user.Status,
             UserName=user.UserName,
-            Language=user.UserPreferences.Language,
-            Theme=user.UserPreferences.Theme
+            Language=user.UserPreferences?.Language??enLanguage.English_en,
+            Theme=user.UserPreferences?.Theme??enThemeMode.Light
         };
         return new LoginResult(enLoginStatus.Succeeded,userSessionDTO);
     }

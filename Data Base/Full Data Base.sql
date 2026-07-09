@@ -4,7 +4,7 @@
     Module  : Database Initialization
 ==============================================================================*/
 
-CREATE DATABASE SmartSecurePOS;
+CREATE DATABASE SmartPOSDb;
 GO
 
 USE SmartPOSDb;
@@ -25,9 +25,17 @@ GO
         - Customers use People directly (no Customer table).
 ==============================================================================*/
 
+/*==============================================================================
+    TABLE: People
+
+    Description:
+    Base table for all persons.
+
+==============================================================================*/
+
 CREATE TABLE People
 (
-    PersonId INT IDENTITY(1,1),
+    Id INT IDENTITY(1,1),
 
     FullName NVARCHAR(100) NOT NULL,
 
@@ -38,7 +46,7 @@ CREATE TABLE People
     Notes NVARCHAR(300) NULL,
 
     CONSTRAINT PK_People
-        PRIMARY KEY (PersonId)
+        PRIMARY KEY (Id)
 );
 GO
 
@@ -55,7 +63,7 @@ GO
 
 CREATE TABLE Users
 (
-    UserId INT,
+    Id INT,
 
     UserName VARCHAR(50) NOT NULL,
 
@@ -68,11 +76,14 @@ CREATE TABLE Users
     Status TINYINT NOT NULL,
 
     CONSTRAINT PK_Users
-        PRIMARY KEY (UserId),
+        PRIMARY KEY (Id),
 
     CONSTRAINT FK_Users_People
-        FOREIGN KEY (UserId)
-        REFERENCES People(PersonId),
+        FOREIGN KEY (Id)
+        REFERENCES People(Id),
+
+    CONSTRAINT UQ_Users_UserName
+        UNIQUE (UserName),
 
     CONSTRAINT CK_Users_Role
         CHECK (Role IN (1,2,3)),
@@ -112,13 +123,13 @@ CREATE TABLE UserPreferences
 
     CONSTRAINT FK_UserPreferences_Users
         FOREIGN KEY(UserId)
-        REFERENCES Users(UserId),
+        REFERENCES Users(Id),
 
     CONSTRAINT CK_UserPreferences_Language
         CHECK(Language IN (1,2)),
 
     CONSTRAINT CK_UserPreferences_Theme
-        CHECK(Theme IN (1,2,3)),
+        CHECK(Theme IN (1,2,3))
 );
 GO
 
@@ -430,7 +441,7 @@ CREATE TABLE QuickAccessGroups
 
     CONSTRAINT FK_QuickAccessGroups_Users
         FOREIGN KEY(UserId)
-        REFERENCES Users(UserId)
+        REFERENCES Users(Id)
 );
 GO
 
@@ -519,11 +530,11 @@ CREATE TABLE CashSessions
 
     CONSTRAINT FK_CashSessions_User
         FOREIGN KEY(UserId)
-        REFERENCES Users(UserId),
+        REFERENCES Users(Id),
 
     CONSTRAINT FK_CashSessions_ReviewedBy
         FOREIGN KEY(ReviewedBy)
-        REFERENCES Users(UserId),
+        REFERENCES Users(Id),
 
     CONSTRAINT CK_CashSessions_Status
         CHECK(Status IN (1,2,3))
@@ -587,7 +598,7 @@ CREATE TABLE Invoices
 
     CONSTRAINT FK_Invoices_Users
         FOREIGN KEY(UserId)
-        REFERENCES Users(UserId),
+        REFERENCES Users(Id),
 
     CONSTRAINT CK_Invoices_Status
         CHECK(Status IN (1,2,3,4)),
@@ -713,7 +724,7 @@ CREATE TABLE InventorySessions
 
     CONSTRAINT FK_InventorySessions_ReviewedBy
         FOREIGN KEY(ReviewedBy)
-        REFERENCES Users(UserId),
+        REFERENCES Users(Id),
 
     CONSTRAINT CK_InventorySessions_Status
         CHECK(Status IN (1,2,3))
@@ -800,7 +811,7 @@ CREATE TABLE AuditLogs
 
     CONSTRAINT FK_AuditLogs_User
         FOREIGN KEY(UserId)
-        REFERENCES Users(UserId),
+        REFERENCES Users(Id),
 
     CONSTRAINT CK_Audit_Severity
         CHECK(Severity IN (1,2,3))

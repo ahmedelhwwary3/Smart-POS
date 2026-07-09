@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace RepositoryLayer.UserPreferences.Enums
 {
-    public enum enThemeMode
+    public enum enThemeMode:byte
     {
         Light = 1,
         Dark = 2,

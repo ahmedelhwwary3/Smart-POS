@@ -14,7 +14,7 @@ namespace RepositoryLayer.Authentication.Results
         public UserSessionDTO? User { get; set; }
         public LoginResult(enLoginStatus status, UserSessionDTO? user = null)
         {
-            this.User = User;
+            this.User = user;
             this.Status = status;
         }
     }

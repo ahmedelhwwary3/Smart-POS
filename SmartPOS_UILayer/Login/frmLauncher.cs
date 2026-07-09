@@ -12,9 +12,11 @@ namespace SmartPOS_UILayer.Login
 {
     public partial class frmLauncher : Form
     {
-        public frmLauncher()
+        private readonly frmLogin _frmLogin;
+        public frmLauncher(frmLogin frm)
         {
             InitializeComponent();
+            _frmLogin=frm;
         }
     }
 }

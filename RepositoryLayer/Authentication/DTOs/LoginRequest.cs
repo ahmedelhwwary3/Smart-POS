@@ -9,12 +9,7 @@ namespace RepositoryLayer.Authentication.DTOs
 {
     public class LoginRequest
     {
-        [Required]
-        [Length(5,50)] 
         public string UserName { get; set; }
-
-        [Required]
-        [Length(8,20)]
         public string Password { get; set; }
     }
 }

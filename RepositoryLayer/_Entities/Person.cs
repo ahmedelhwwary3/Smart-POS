@@ -9,7 +9,7 @@ namespace RepositoryLayer.Entities;
 public partial class Person
 {
     [Key]
-    public int PersonId { get; set; }
+    public int Id { get; set; }
 
     [StringLength(100)]
     public string FullName { get; set; } = null!;
