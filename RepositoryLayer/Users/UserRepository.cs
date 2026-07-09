@@ -1,6 +1,8 @@
-﻿using RepositoryLayer._Entities;
+﻿using Microsoft.EntityFrameworkCore;
+using RepositoryLayer._Entities;
 using RepositoryLayer.AuditLogs;
 using RepositoryLayer.Entities;
+using RepositoryLayer.Users.DTOs;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,11 +14,15 @@ namespace RepositoryLayer.Users
     public class UserRepository : Repository<User>, IUserRepository
     {
 
-        public UserRepository(SmartPOSDbContext context) : base(context)
+        public UserRepository(SmartPOSDbContext context) : base(context) { }
+
+        public async Task<User?> GetUserSessionByUserNameAsync(string userName)
         {
-
+            return await Context.Users
+                .AsNoTracking()
+                .Include(u=>u.UserPreferences)
+                .Where(u => u.UserName == userName)
+                .SingleOrDefaultAsync();
         }
-
-
     }
 }

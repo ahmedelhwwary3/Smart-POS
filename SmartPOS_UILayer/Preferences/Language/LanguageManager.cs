@@ -6,23 +6,28 @@ using System.Resources;
 using SmartPOS_UILayer.Localizaation;
 using System.Text;
 using SmartPOS_UILayer.Preferences.Theme;
+using RepositoryLayer.UserPreferences.Enums;
 
 namespace SmartPOS_UILayer.Preferences.Language
 {
     public class LanguageManager
     { 
         public static CultureInfo CurrentCulture { get; private set; }
-            =  new CultureInfo("ar-EG"); //CultureInfo.CurrentCulture;
-         
+            = CultureInfo.CurrentCulture;//new CultureInfo("ar-EG");
+
         public static void SetLanguage(string language)
         {
             CurrentCulture = new CultureInfo(language);
         }
 
-        public static void SetLanguage(CultureInfo culture) //en-US , ar-EG
+        public static void Set(enLanguage language)  
         {
-            CurrentCulture = culture;
-        }
-          
+            CurrentCulture = language switch
+            {
+                enLanguage.Arabic_ar => new CultureInfo("ar-EG"),
+                _ => new CultureInfo("en-US") 
+            };
+        } 
+
     }
 }

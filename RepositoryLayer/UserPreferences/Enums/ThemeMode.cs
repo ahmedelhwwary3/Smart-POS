@@ -4,12 +4,12 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace SmartPOS_UILayer.Preferences.Theme.Themes.Enum
+namespace RepositoryLayer.UserPreferences.Enums
 {
     public enum enThemeMode
     {
-        Light=1,
-        Dark=2,
-        HighContrast=3
+        Light = 1,
+        Dark = 2,
+        HighContrast = 3
     }
 }

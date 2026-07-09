@@ -1,5 +1,5 @@
-﻿using SmartPOS_UILayer.Preferences.Theme.Themes;
-using SmartPOS_UILayer.Preferences.Theme.Themes.Enum;
+﻿using RepositoryLayer.UserPreferences.Enums;
+using SmartPOS_UILayer.Preferences.Theme.Themes; 
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,7 +14,7 @@ namespace SmartPOS_UILayer.Preferences.Theme
 
         public static enThemeMode CurrentMode { get; private set; } = enThemeMode.Light;
 
-        public static void SetTheme(enThemeMode mode)
+        public static void Set(enThemeMode mode)
         {
             Current = mode switch
             {

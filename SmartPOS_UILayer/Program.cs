@@ -16,7 +16,8 @@ using RepositoryLayer.ProductVariants;
 using RepositoryLayer.QuickAccessGroups;
 using RepositoryLayer.QuickAccessItems;
 using RepositoryLayer.UserPreferences;
-using ServiceLayer.AuditLogs;
+using RepositoryLayer.Users;
+using ServiceLayer.AuditLogs; 
 using ServiceLayer.BusinessSettings;
 using ServiceLayer.CashSessions;
 using ServiceLayer.Categories;
@@ -69,7 +70,7 @@ namespace SmartPOS_UILayer
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(ServiceManager.ServiceProvider.GetRequiredService<frmDashboard>());//DI
+            Application.Run(ServiceManager.ServiceProvider.GetRequiredService<frmLogin>());//DI
         }
         private static void ConfigureAppSettings()
         {
@@ -107,7 +108,7 @@ namespace SmartPOS_UILayer
             services.AddSingleton<IQuickAccessItemService, QuickAccessItemService>();
             services.AddSingleton<IUserPreferenceService, UserPreferenceService>();
             services.AddSingleton<IUserService, UserService>(); 
-             
+
             services.AddSingleton<IBusinessSettingsRepository, BusinessSettingsRepository>();
             services.AddSingleton<ICategoryRepository, CategoryRepository>();
             services.AddSingleton<IAuditLogRepository, AuditLogRepository>();
@@ -122,7 +123,7 @@ namespace SmartPOS_UILayer
             services.AddSingleton<IQuickAccessGroupRepository, QuickAccessGroupRepository>();
             services.AddSingleton<IQuickAccessItemRepository, QuickAccessItemRepository>();
             services.AddSingleton<IUserPreferencesRepository, UserPreferencesRepository>();
-            services.AddSingleton<IUserService, UserService>();
+            services.AddSingleton<IUserRepository, UserRepository>();
              
             services.AddTransient<frmCategories>(); 
             services.AddTransient<frmOpenShift>(); 
@@ -134,7 +135,8 @@ namespace SmartPOS_UILayer
             services.AddTransient<frmShiftReview>();
             services.AddTransient<frmUsers>();
             services.AddTransient<frmUserProfile>(); 
-            services.AddTransient<frmDashboard>();
+            services.AddTransient<frmDashboard>(); 
+            services.AddTransient<frmLogin>(); 
 
             ServiceManager.ServiceProvider = services.BuildServiceProvider();
         }

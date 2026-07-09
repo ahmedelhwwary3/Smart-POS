@@ -1,4 +1,9 @@
+using RepositoryLayer.Authentication.DTOs;
+using RepositoryLayer.Authentication.Results;
 using RepositoryLayer.Users;
+using RepositoryLayer.Authentication.Enums;
+using RepositoryLayer.People.Enums;
+using RepositoryLayer.Users.DTOs;
 
 namespace ServiceLayer.Users;
 
@@ -9,5 +14,35 @@ public class UserService : IUserService
     public UserService(IUserRepository repo)
     {
         _repo = repo;
+    }
+
+    public async Task<LoginResult> LoginAsync(LoginRequest request)
+    {
+        //1.Check valid request
+        var user = await _repo.GetUserSessionByUserNameAsync(request.UserName);
+        if (user == null)
+            return new LoginResult(enLoginStatus.InvalidCredentials);
+
+        if (user.Status == enPersonStatus.Inactive)
+            return new LoginResult(enLoginStatus.Inactive);
+
+        bool isValidPassword = BCrypt.Net.BCrypt
+            .Verify(request.Password,user.PasswordHash);
+
+        if(!isValidPassword)
+            return new LoginResult(enLoginStatus.InvalidCredentials);
+
+        //2.Prepare userSession object
+        var userSessionDTO = new UserSessionDTO()
+        {
+            Id=user.PersonId,
+            Permissions=user.Permissions,
+            Role=user.Role,
+            Status=user.Status,
+            UserName=user.UserName,
+            Language=user.UserPreferences.Language,
+            Theme=user.UserPreferences.Theme
+        };
+        return new LoginResult(enLoginStatus.Succeeded,userSessionDTO);
     }
 }

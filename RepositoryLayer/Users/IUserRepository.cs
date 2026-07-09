@@ -1,4 +1,5 @@
 ﻿using RepositoryLayer.Entities;
+using RepositoryLayer.Users.DTOs;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,5 +10,6 @@ namespace RepositoryLayer.Users
 {
     public interface IUserRepository:IRepository<User>
     {
+        Task<User?> GetUserSessionByUserNameAsync(string userName);
     }
 }

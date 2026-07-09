@@ -28,14 +28,14 @@
         /// </summary>
         private void InitializeComponent()
         {
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges1 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges2 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges3 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges4 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges5 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges6 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges7 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges8 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges9 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges10 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges11 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges12 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges13 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges14 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges15 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges16 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             txtUserName = new Guna.UI2.WinForms.Guna2TextBox();
             lblAppName = new Label();
             label2 = new Label();
@@ -44,14 +44,14 @@
             btnLogin = new Guna.UI2.WinForms.Guna2Button();
             lblUserName = new Label();
             lblPassword = new Label();
-            guna2TextBox1 = new Guna.UI2.WinForms.Guna2TextBox();
+            txtPassword = new Guna.UI2.WinForms.Guna2TextBox();
             lblVersion = new Label();
             SuspendLayout();
             // 
             // txtUserName
             // 
             txtUserName.BorderRadius = 12;
-            txtUserName.CustomizableEdges = customizableEdges1;
+            txtUserName.CustomizableEdges = customizableEdges9;
             txtUserName.DefaultText = "";
             txtUserName.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             txtUserName.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
@@ -65,7 +65,7 @@
             txtUserName.Name = "txtUserName";
             txtUserName.PlaceholderText = "";
             txtUserName.SelectedText = "";
-            txtUserName.ShadowDecoration.CustomizableEdges = customizableEdges2;
+            txtUserName.ShadowDecoration.CustomizableEdges = customizableEdges10;
             txtUserName.Size = new Size(280, 40);
             txtUserName.TabIndex = 0;
             // 
@@ -106,10 +106,11 @@
             chkShowPassword.UncheckedState.BorderRadius = 0;
             chkShowPassword.UncheckedState.BorderThickness = 0;
             chkShowPassword.UncheckedState.FillColor = Color.FromArgb(125, 137, 149);
+            chkShowPassword.CheckedChanged += chkShowPassword_CheckedChanged;
             // 
             // btnExit
             // 
-            btnExit.CustomizableEdges = customizableEdges3;
+            btnExit.CustomizableEdges = customizableEdges11;
             btnExit.DisabledState.BorderColor = Color.DarkGray;
             btnExit.DisabledState.CustomBorderColor = Color.DarkGray;
             btnExit.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -118,15 +119,16 @@
             btnExit.ForeColor = Color.White;
             btnExit.Location = new Point(186, 377);
             btnExit.Name = "btnExit";
-            btnExit.ShadowDecoration.CustomizableEdges = customizableEdges4;
+            btnExit.ShadowDecoration.CustomizableEdges = customizableEdges12;
             btnExit.Size = new Size(130, 52);
             btnExit.TabIndex = 15;
             btnExit.Tag = "Exit";
             btnExit.Text = "Exit";
+            btnExit.Click += btnExit_Click;
             // 
             // btnLogin
             // 
-            btnLogin.CustomizableEdges = customizableEdges5;
+            btnLogin.CustomizableEdges = customizableEdges13;
             btnLogin.DisabledState.BorderColor = Color.DarkGray;
             btnLogin.DisabledState.CustomBorderColor = Color.DarkGray;
             btnLogin.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -135,11 +137,12 @@
             btnLogin.ForeColor = Color.White;
             btnLogin.Location = new Point(36, 377);
             btnLogin.Name = "btnLogin";
-            btnLogin.ShadowDecoration.CustomizableEdges = customizableEdges6;
+            btnLogin.ShadowDecoration.CustomizableEdges = customizableEdges14;
             btnLogin.Size = new Size(130, 52);
             btnLogin.TabIndex = 16;
             btnLogin.Tag = "Login";
             btnLogin.Text = "Login";
+            btnLogin.Click += btnLogin_Click;
             // 
             // lblUserName
             // 
@@ -161,26 +164,27 @@
             lblPassword.Tag = "Password";
             lblPassword.Text = "Password";
             // 
-            // guna2TextBox1
+            // txtPassword
             // 
-            guna2TextBox1.BorderRadius = 12;
-            guna2TextBox1.CustomizableEdges = customizableEdges7;
-            guna2TextBox1.DefaultText = "";
-            guna2TextBox1.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
-            guna2TextBox1.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
-            guna2TextBox1.DisabledState.ForeColor = Color.FromArgb(138, 138, 138);
-            guna2TextBox1.DisabledState.PlaceholderForeColor = Color.FromArgb(138, 138, 138);
-            guna2TextBox1.FocusedState.BorderColor = Color.FromArgb(94, 148, 255);
-            guna2TextBox1.Font = new Font("Segoe UI", 9F);
-            guna2TextBox1.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
-            guna2TextBox1.Location = new Point(36, 269);
-            guna2TextBox1.MaxLength = 50;
-            guna2TextBox1.Name = "guna2TextBox1";
-            guna2TextBox1.PlaceholderText = "";
-            guna2TextBox1.SelectedText = "";
-            guna2TextBox1.ShadowDecoration.CustomizableEdges = customizableEdges8;
-            guna2TextBox1.Size = new Size(280, 40);
-            guna2TextBox1.TabIndex = 19;
+            txtPassword.BorderRadius = 12;
+            txtPassword.CustomizableEdges = customizableEdges15;
+            txtPassword.DefaultText = "";
+            txtPassword.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
+            txtPassword.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
+            txtPassword.DisabledState.ForeColor = Color.FromArgb(138, 138, 138);
+            txtPassword.DisabledState.PlaceholderForeColor = Color.FromArgb(138, 138, 138);
+            txtPassword.FocusedState.BorderColor = Color.FromArgb(94, 148, 255);
+            txtPassword.Font = new Font("Segoe UI", 9F);
+            txtPassword.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
+            txtPassword.Location = new Point(36, 269);
+            txtPassword.MaxLength = 50;
+            txtPassword.Name = "txtPassword";
+            txtPassword.PasswordChar = '*';
+            txtPassword.PlaceholderText = "";
+            txtPassword.SelectedText = "";
+            txtPassword.ShadowDecoration.CustomizableEdges = customizableEdges16;
+            txtPassword.Size = new Size(280, 40);
+            txtPassword.TabIndex = 19;
             // 
             // lblVersion
             // 
@@ -201,7 +205,7 @@
             CancelButton = btnExit;
             ClientSize = new Size(363, 515);
             Controls.Add(lblVersion);
-            Controls.Add(guna2TextBox1);
+            Controls.Add(txtPassword);
             Controls.Add(lblPassword);
             Controls.Add(lblUserName);
             Controls.Add(btnLogin);
@@ -224,8 +228,7 @@
 
         #endregion
 
-        private Guna.UI2.WinForms.Guna2TextBox txtUserName;
-        private Guna.UI2.WinForms.Guna2TextBox txtPassword; 
+        private Guna.UI2.WinForms.Guna2TextBox txtUserName; 
         private Label lblAppName;
         private Label label2;
         private Guna.UI2.WinForms.Guna2CheckBox chkShowPassword;
@@ -233,7 +236,7 @@
         private Guna.UI2.WinForms.Guna2Button btnLogin;
         private Label lblUserName;
         private Label lblPassword;
-        private Guna.UI2.WinForms.Guna2TextBox guna2TextBox1;
+        private Guna.UI2.WinForms.Guna2TextBox txtPassword;
         private Label lblVersion;
     }
 }

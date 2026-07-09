@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using RepositoryLayer._Entities;
+using RepositoryLayer.People.Enums;
 
 namespace RepositoryLayer.Entities;
 
@@ -21,7 +22,7 @@ public partial class User:Person
 
     public long Permissions { get; set; }
 
-    public byte Status { get; set; }
+    public enPersonStatus Status { get; set; }
 
     public virtual ICollection<AuditLog> AuditLogs { get; set; } = new List<AuditLog>();
     public virtual ICollection<CashSession> CashSessions { get; set; } = new List<CashSession>(); 
