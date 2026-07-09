@@ -70,7 +70,7 @@
             txtUserName.SelectedText = "";
             txtUserName.ShadowDecoration.CustomizableEdges = customizableEdges2;
             txtUserName.Size = new Size(280, 40);
-            txtUserName.TabIndex = 0; 
+            txtUserName.TabIndex = 0;
             // 
             // lblAppName
             // 
@@ -102,7 +102,7 @@
             chkShowPassword.Location = new Point(36, 323);
             chkShowPassword.Name = "chkShowPassword";
             chkShowPassword.Size = new Size(108, 19);
-            chkShowPassword.TabIndex = 14;
+            chkShowPassword.TabIndex = 2;
             chkShowPassword.Tag = "ShowPassword";
             chkShowPassword.Text = "Show Password";
             chkShowPassword.UncheckedState.BorderColor = Color.FromArgb(125, 137, 149);
@@ -124,7 +124,7 @@
             btnExit.Name = "btnExit";
             btnExit.ShadowDecoration.CustomizableEdges = customizableEdges4;
             btnExit.Size = new Size(130, 52);
-            btnExit.TabIndex = 15;
+            btnExit.TabIndex = 4;
             btnExit.Tag = "Exit";
             btnExit.Text = "Exit";
             btnExit.Click += btnExit_Click;
@@ -142,7 +142,7 @@
             btnLogin.Name = "btnLogin";
             btnLogin.ShadowDecoration.CustomizableEdges = customizableEdges6;
             btnLogin.Size = new Size(130, 52);
-            btnLogin.TabIndex = 16;
+            btnLogin.TabIndex = 3;
             btnLogin.Tag = "Login";
             btnLogin.Text = "Login";
             btnLogin.Click += btnLogin_Click;
@@ -187,7 +187,7 @@
             txtPassword.SelectedText = "";
             txtPassword.ShadowDecoration.CustomizableEdges = customizableEdges8;
             txtPassword.Size = new Size(280, 40);
-            txtPassword.TabIndex = 19; 
+            txtPassword.TabIndex = 1;
             // 
             // lblVersion
             // 

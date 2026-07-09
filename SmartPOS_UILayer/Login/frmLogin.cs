@@ -79,8 +79,9 @@ namespace SmartPOS_UILayer.Login
             {
                 case enLoginStatus.InvalidCredentials:
                     {
-                        MessageBox.Show("Invalid credentials"
-                            , "Invalid Credentials"
+                        MessageBox.Show(
+                            GlobalMessages.InvalidCredentialsText
+                            ,GlobalMessages.InvalidCredentialsCaption
                             , MessageBoxButtons.OK
                             , MessageBoxIcon.Error);
                         break;
@@ -88,8 +89,8 @@ namespace SmartPOS_UILayer.Login
 
                 case enLoginStatus.Inactive:
                     {
-                        MessageBox.Show("Unauthorized"
-                            , "User is not active"
+                        MessageBox.Show(GlobalMessages.InactiveUserText
+                            , GlobalMessages.InactiveUserCaption
                             , MessageBoxButtons.OK
                             , MessageBoxIcon.Error);
                         break;
