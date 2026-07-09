@@ -9,11 +9,11 @@ using System.Threading.Tasks;
 
 namespace SmartPOS_UILayer.Controls
 {
-    public class SmartSidebarButton:Guna2Button
+    public class ctrlSmartSidebarButton:Guna2Button
     {
         private readonly Font _normalFont = new("Segoe UI", 10, FontStyle.Regular);
         private readonly Font _boldFont = new("Segoe UI", 10, FontStyle.Bold);
-        public SmartSidebarButton()
+        public ctrlSmartSidebarButton()
         {
             ButtonMode = ButtonMode.RadioButton;
 

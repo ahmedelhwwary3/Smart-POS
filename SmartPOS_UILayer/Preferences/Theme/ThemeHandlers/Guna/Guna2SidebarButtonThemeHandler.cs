@@ -3,14 +3,14 @@ using SmartPOS_UILayer.Preferences.Theme.ThemeHandlers.Interfaces;
 
 namespace SmartPOS_UILayer.Preferences.Theme.ThemeHandlers
 {
-    public class Guna2SidebarButtonThemeHandler : IControlThemeHandler<SmartSidebarButton>
+    public class Guna2SidebarButtonThemeHandler : IControlThemeHandler<ctrlSmartSidebarButton>
     {
         public bool CanHandle(Control control)
         {
-            return control.GetType() == typeof(SmartSidebarButton);
+            return control.GetType() == typeof(ctrlSmartSidebarButton);
         }
 
-        public void Apply(SmartSidebarButton control)
+        public void Apply(ctrlSmartSidebarButton control)
         {
             var theme = ThemeManager.Current;
 
@@ -45,7 +45,7 @@ namespace SmartPOS_UILayer.Preferences.Theme.ThemeHandlers
 
         public void Apply(Control control)
         {
-            Apply((SmartSidebarButton)control);
+            Apply((ctrlSmartSidebarButton)control);
         }
     }
 }

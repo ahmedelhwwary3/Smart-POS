@@ -1,7 +1,36 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using RepositoryLayer; 
+using RepositoryLayer;
+using RepositoryLayer.AuditLogs;
+using RepositoryLayer.BusinessSettings;
+using RepositoryLayer.CashSessions;
+using RepositoryLayer.Categories;
+using RepositoryLayer.InventorySessionItems;
+using RepositoryLayer.InventorySessions;
+using RepositoryLayer.InvoiceItems;
+using RepositoryLayer.Invoices;
+using RepositoryLayer.People;
+using RepositoryLayer.Products;
+using RepositoryLayer.ProductVariants;
+using RepositoryLayer.QuickAccessGroups;
+using RepositoryLayer.QuickAccessItems;
+using RepositoryLayer.UserPreferences;
+using ServiceLayer.AuditLogs;
+using ServiceLayer.BusinessSettings;
+using ServiceLayer.CashSessions;
+using ServiceLayer.Categories;
+using ServiceLayer.InventorySessionItems;
+using ServiceLayer.InventorySessions;
+using ServiceLayer.InvoiceItems;
+using ServiceLayer.Invoices;
+using ServiceLayer.People;
+using ServiceLayer.Products;
+using ServiceLayer.ProductVariants;
+using ServiceLayer.QuickAccessGroups;
+using ServiceLayer.QuickAccessItems;
+using ServiceLayer.UserPreferences;
+using ServiceLayer.Users;
 using SmartPOS_UILayer.CashSessions;
 using SmartPOS_UILayer.Inventory;
 using SmartPOS_UILayer.License;
@@ -61,7 +90,39 @@ namespace SmartPOS_UILayer
             //Settings are setup for 1 time over the application lifetime, so we can use singleton for them
             services.AddSingleton<IPreferenceApplier, ThemeApplier>(); 
             services.AddSingleton<IPreferenceApplier, LanguageApplier>();
-            services.AddSingleton<PreferenceManager>(); 
+            services.AddSingleton<PreferenceManager>();
+             
+            services.AddSingleton<IBusinessSettingService, BusinessSettingService>();
+            services.AddSingleton<ICategoryService, CategoryService>();
+            services.AddSingleton<IAuditLogService, AuditLogService>();
+            services.AddSingleton<ICashSessionService, CashSessionService>();
+            services.AddSingleton<IInventorySessionItemService, InventorySessionItemService>();
+            services.AddSingleton<IInventorySessionService, InventorySessionService>();
+            services.AddSingleton<IInvoiceItemService, InvoiceItemService>();
+            services.AddSingleton<IInvoiceService, InvoiceService>();
+            services.AddSingleton<IPersonService, PersonService>();
+            services.AddSingleton<IProductService, ProductService>();
+            services.AddSingleton<IProductVariantService, ProductVariantService>();
+            services.AddSingleton<IQuickAccessGroupService, QuickAccessGroupService>();
+            services.AddSingleton<IQuickAccessItemService, QuickAccessItemService>();
+            services.AddSingleton<IUserPreferenceService, UserPreferenceService>();
+            services.AddSingleton<IUserService, UserService>(); 
+             
+            services.AddSingleton<IBusinessSettingsRepository, BusinessSettingsRepository>();
+            services.AddSingleton<ICategoryRepository, CategoryRepository>();
+            services.AddSingleton<IAuditLogRepository, AuditLogRepository>();
+            services.AddSingleton<ICashSessionRepository, CashSessionRepository>();
+            services.AddSingleton<IInventorySessionItemRepository, InventorySessionItemRepository>();
+            services.AddSingleton<IInventorySessionRepository, InventorySessionRepository>();
+            services.AddSingleton<IInvoiceItemRepository, InvoiceItemRepository>();
+            services.AddSingleton<IInvoiceRepository, InvoiceRepository>();
+            services.AddSingleton<IPersonRepository, PersonRepository>();
+            services.AddSingleton<IProductRepository, ProductRepository>();
+            services.AddSingleton<IProductVariantRepository, ProductVariantRepository>();
+            services.AddSingleton<IQuickAccessGroupRepository, QuickAccessGroupRepository>();
+            services.AddSingleton<IQuickAccessItemRepository, QuickAccessItemRepository>();
+            services.AddSingleton<IUserPreferencesRepository, UserPreferencesRepository>();
+            services.AddSingleton<IUserService, UserService>();
              
             services.AddTransient<frmCategories>(); 
             services.AddTransient<frmOpenShift>(); 
@@ -73,6 +134,7 @@ namespace SmartPOS_UILayer
             services.AddTransient<frmShiftReview>();
             services.AddTransient<frmUsers>();
             services.AddTransient<frmUserProfile>(); 
+            services.AddTransient<frmDashboard>();
 
             ServiceManager.ServiceProvider = services.BuildServiceProvider();
         }

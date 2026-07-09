@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace SmartPOS_UILayer.Controls
 {
-    public class SmartSidebarFlowLayoutPanel:FlowLayoutPanel
+    public class ctrlSmartSidebarFlowLayoutPanel:FlowLayoutPanel
     {
 
     }

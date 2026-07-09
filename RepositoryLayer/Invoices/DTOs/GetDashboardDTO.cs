@@ -1,0 +1,15 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace RepositoryLayer.Invoices.DTOs
+{
+    public class GetDashboardDTO
+    {
+        public DashboardStatistics Statistics { get; set; }
+
+        public List<DashboardAlertItem> Alerts { get; set; } 
+    }
+}

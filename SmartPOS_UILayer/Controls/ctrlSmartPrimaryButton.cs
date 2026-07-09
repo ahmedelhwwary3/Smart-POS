@@ -7,9 +7,9 @@ using System.Threading.Tasks;
 
 namespace SmartPOS_UILayer.Controls
 {
-    public class SmartPrimaryButton:Guna2Button
+    public class ctrlSmartPrimaryButton:Guna2Button
     {
-        public SmartPrimaryButton()
+        public ctrlSmartPrimaryButton()
         {
             Cursor = Cursors.Hand;
             Animated = true;

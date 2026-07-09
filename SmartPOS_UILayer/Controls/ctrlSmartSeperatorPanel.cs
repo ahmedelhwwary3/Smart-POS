@@ -8,9 +8,9 @@ using System.Threading.Tasks;
 
 namespace SmartPOS_UILayer.Controls
 {
-    public class SmartSeperatorPanel:Guna2Panel
+    public class ctrlSmartSeperatorPanel:Guna2Panel
     {
-        public SmartSeperatorPanel()
+        public ctrlSmartSeperatorPanel()
         {
             BorderThickness = 0;
             BackColor = ThemeManager.Current.SeparatorColor;

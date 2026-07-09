@@ -3,14 +3,14 @@ using SmartPOS_UILayer.Preferences.Theme;
 using SmartPOS_UILayer.Preferences.Theme.ThemeHandlers;
 
 public class SmartSidebarFlowLayoutPanelThemeHandler
-    : IControlThemeHandler<SmartSidebarFlowLayoutPanel>
+    : IControlThemeHandler<ctrlSmartSidebarFlowLayoutPanel>
 {
     public bool CanHandle(Control control)
     {
-        return control.GetType() == typeof(SmartSidebarFlowLayoutPanel);
+        return control.GetType() == typeof(ctrlSmartSidebarFlowLayoutPanel);
     }
 
-    public void Apply(SmartSidebarFlowLayoutPanel panel)
+    public void Apply(ctrlSmartSidebarFlowLayoutPanel panel)
     {
         var theme = ThemeManager.Current;
 
@@ -26,6 +26,6 @@ public class SmartSidebarFlowLayoutPanelThemeHandler
 
     public void Apply(Control control)
     {
-        Apply((SmartSidebarFlowLayoutPanel)control);
+        Apply((ctrlSmartSidebarFlowLayoutPanel)control);
     }
 }
