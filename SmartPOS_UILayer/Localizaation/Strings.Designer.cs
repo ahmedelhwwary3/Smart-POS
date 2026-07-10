@@ -97,6 +97,15 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Reports &amp; Management.
+        /// </summary>
+        internal static string DashboardOption {
+            get {
+                return ResourceManager.GetString("DashboardOption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Exit.
         /// </summary>
         internal static string Exit {
@@ -147,6 +156,15 @@ namespace SmartPOS_UILayer.Localizaation {
         internal static string Password {
             get {
                 return ResourceManager.GetString("Password", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start selling products.
+        /// </summary>
+        internal static string POSOption {
+            get {
+                return ResourceManager.GetString("POSOption", resourceCulture);
             }
         }
         

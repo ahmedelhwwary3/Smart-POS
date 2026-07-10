@@ -129,6 +129,9 @@
   <data name="Dashboard" xml:space="preserve">
     <value>لوحة التحكم</value>
   </data>
+  <data name="DashboardOption" xml:space="preserve">
+    <value>التقارير و الإدارة</value>
+  </data>
   <data name="Exit" xml:space="preserve">
     <value>خروج</value>
   </data>
@@ -146,6 +149,9 @@
   </data>
   <data name="Password" xml:space="preserve">
     <value>كلمة السر</value>
+  </data>
+  <data name="POSOption" xml:space="preserve">
+    <value>ابدأ بيع المنتجات</value>
   </data>
   <data name="Products" xml:space="preserve">
     <value>المنتجات</value>

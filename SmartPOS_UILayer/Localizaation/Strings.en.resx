@@ -129,6 +129,9 @@
   <data name="Dashboard" xml:space="preserve">
     <value>Dashboard</value>
   </data>
+  <data name="DashboardOption" xml:space="preserve">
+    <value>Reports &amp; Management</value>
+  </data>
   <data name="Exit" xml:space="preserve">
     <value>Exit</value>
   </data>
@@ -146,6 +149,9 @@
   </data>
   <data name="Password" xml:space="preserve">
     <value>Password</value>
+  </data>
+  <data name="POSOption" xml:space="preserve">
+    <value>Start selling products</value>
   </data>
   <data name="Products" xml:space="preserve">
     <value>Products</value>

@@ -23,8 +23,7 @@ namespace SmartPOS_UILayer.Preferences.Theme
              
             new SmartSidebarFlowLayoutPanelThemeHandler(),
             new Guna2CheckBoxThemeHandler(),
-            new Guna2SidebarButtonThemeHandler(),
-            new Guna2PrimaryButtonThemeHandler(),
+            new Guna2SidebarButtonThemeHandler(), 
             new Guna2CircleButtonThemeHandler(),
             new Guna2ComboBoxThemeHandler(),
             new Guna2CustomGradientPanelThemeHandler(),

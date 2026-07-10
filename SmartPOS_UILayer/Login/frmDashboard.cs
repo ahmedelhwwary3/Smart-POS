@@ -55,8 +55,9 @@ namespace SmartPOS_UILayer.Login
             lblUserRole.ForeColor = GlobalColors.UserRole;
             lblUserName.ForeColor = GlobalColors.UserName;
             lblVersion.Font = GlobalFonts.Footer;
-            lblVersion.Text = GetApplicationVersion();
+            lblVersion.Text = GetApplicationVersion(); 
             lblAppName.Text = GetApplicationName();
+            lblAppName.Font = GlobalFonts.HeaderTitle;
 
             pnlContent.CustomBorderThickness = new Padding(1, 0, 0, 0);
             pnlContent.CustomBorderColor = ThemeManager.Current.BorderColor;

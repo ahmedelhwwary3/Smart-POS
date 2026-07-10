@@ -15,6 +15,7 @@ namespace SmartPOS_UILayer.Preferences.Theme.ThemeHandlers.Guna
             var theme = ThemeManager.Current;
 
             control.FillColor = theme.SurfaceBackground;
+            control.BackColor=theme.WindowBackground;
             control.Margin = new Padding(0);
             control.BorderColor = theme.BorderColor;
             control.BorderThickness = 0;

@@ -22,8 +22,11 @@ namespace SmartPOS_UILayer.Login
         public frmLogin()
         {
             InitializeComponent();
-            _userService = ServiceManager.ServiceProvider.GetRequiredService<IUserService>();
-            _validator = ServiceManager.ServiceProvider.GetRequiredService<IValidator<LoginRequest>>();
+
+            _userService = ServiceManager.ServiceProvider
+                .GetRequiredService<IUserService>();
+            _validator = ServiceManager.ServiceProvider
+                .GetRequiredService<IValidator<LoginRequest>>();
             ValidationControls = new Dictionary<string, Control>()
             {
                 { nameof(LoginRequest.Password),txtPassword},
@@ -35,8 +38,10 @@ namespace SmartPOS_UILayer.Login
         private void frmLogin_Load(object sender, EventArgs e)
         {
             lblVersion.Font = GlobalFonts.Footer;
-            lblVersion.Text = GetApplicationVersion();
-            lblAppName.Text = GetApplicationName();
+            lblVersion.Text = GetApplicationVersion(); 
+            lblTitle.Text = GetApplicationName();
+            lblTitle.Font= GlobalFonts.MainTitle;
+            lblSubtitle.Font = GlobalFonts.HeaderSubtitle;
         }
 
         private void frmLogin_Shown(object sender, EventArgs e)
@@ -102,6 +107,8 @@ namespace SmartPOS_UILayer.Login
                         ThemeManager.Set(GlobalSessions.User.Theme);
                         LanguageManager.Set(GlobalSessions.User.Language); 
                         this.Hide();
+                        txtPassword.Clear();
+                        txtUserName.Clear();
 
                         // Choose WorkSpace (POS-Dashboard)
                         frmLauncher frm = new frmLauncher(this);

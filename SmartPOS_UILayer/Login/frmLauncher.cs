@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SmartPOS_UILayer.Global;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -16,7 +17,35 @@ namespace SmartPOS_UILayer.Login
         public frmLauncher(frmLogin frm)
         {
             InitializeComponent();
-            _frmLogin=frm;
+            _frmLogin = frm;
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            base.OnLoad(e);
+            lblWelcomeUser.Font = GlobalFonts.HeaderTitle;
+            lblRole.Font = GlobalFonts.HeaderSubtitle;
+            lblWelcomeUser.ForeColor = GlobalColors.UserName;
+            lblRole.ForeColor= GlobalColors.UserRole;
+        }
+
+
+        private void btnLogout_Click(object sender, EventArgs e)
+        {
+            _frmLogin.Show();
+            this.Close();
+        }
+
+        private void btnDashboard_Click(object sender, EventArgs e)
+        {
+            frmDashboard frm = new frmDashboard();
+            frm.ShowDialog(); 
+        }
+
+        private void btnPOS_Click(object sender, EventArgs e)
+        {
+            frmPOS frm = new frmPOS();
+            frm.ShowDialog();
         }
     }
 }
