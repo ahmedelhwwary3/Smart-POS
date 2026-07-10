@@ -117,7 +117,7 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="AuditLogs" xml:space="preserve">
+  <data name="." xml:space="preserve">
     <value>سجلات التدقيق</value>
   </data>
   <data name="Categories" xml:space="preserve">
@@ -129,7 +129,7 @@
   <data name="Dashboard" xml:space="preserve">
     <value>لوحة التحكم</value>
   </data>
-  <data name="DashboardOption" xml:space="preserve">
+  <data name="DashboardDesciprtion" xml:space="preserve">
     <value>التقارير و الإدارة</value>
   </data>
   <data name="Exit" xml:space="preserve">
@@ -150,8 +150,11 @@
   <data name="Password" xml:space="preserve">
     <value>كلمة السر</value>
   </data>
-  <data name="POSOption" xml:space="preserve">
+  <data name="POSDescription" xml:space="preserve">
     <value>ابدأ بيع المنتجات</value>
+  </data>
+  <data name="POSTitle" xml:space="preserve">
+    <value>الكاشير</value>
   </data>
   <data name="Products" xml:space="preserve">
     <value>المنتجات</value>

@@ -117,7 +117,7 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="AuditLogs" xml:space="preserve">
+  <data name="." xml:space="preserve">
     <value>Audit Logs</value>
   </data>
   <data name="Categories" xml:space="preserve">
@@ -129,8 +129,8 @@
   <data name="Dashboard" xml:space="preserve">
     <value>Dashboard</value>
   </data>
-  <data name="DashboardOption" xml:space="preserve">
-    <value>Reports &amp; Management</value>
+  <data name="DashboardDesciprtion" xml:space="preserve">
+    <value>Reports and management</value>
   </data>
   <data name="Exit" xml:space="preserve">
     <value>Exit</value>
@@ -150,8 +150,11 @@
   <data name="Password" xml:space="preserve">
     <value>Password</value>
   </data>
-  <data name="POSOption" xml:space="preserve">
+  <data name="POSDescription" xml:space="preserve">
     <value>Start selling products</value>
+  </data>
+  <data name="POSTitle" xml:space="preserve">
+    <value>Point Of Sale</value>
   </data>
   <data name="Products" xml:space="preserve">
     <value>Products</value>

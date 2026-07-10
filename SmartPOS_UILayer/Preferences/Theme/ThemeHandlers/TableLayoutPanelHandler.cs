@@ -18,8 +18,8 @@ namespace SmartPOS_UILayer.Preferences.Theme.ThemeHandlers
         {
             var theme = ThemeManager.Current;
 
-            table.BackColor = theme.WindowBackground; 
-
+            table.BackColor = theme.WindowBackground;
+            
             table.Margin = Padding.Empty;
             table.Padding = Padding.Empty;
 

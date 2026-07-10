@@ -14,12 +14,28 @@ namespace SmartPOS_UILayer.Preferences.Theme.ThemeHandlers.Guna
         {
             var theme = ThemeManager.Current;
 
+            control.Size = new Size(48, 48);
+
             control.FillColor = theme.PrimaryColor;
             control.ForeColor = theme.PrimaryText;
 
-            control.BorderColor = theme.BorderColor;
-            control.BorderThickness = theme.BorderThickness;
-              
+            control.BorderThickness = 0;
+
+            control.Cursor = Cursors.Hand;
+
+            control.Animated = true;
+            control.UseTransparentBackground = true;
+
+            control.ShadowDecoration.Enabled = true;
+            control.ShadowDecoration.Depth = 8;
+            control.ShadowDecoration.BorderRadius = 24;
+
+            control.HoverState.FillColor = theme.PrimaryHoverColor;
+            control.HoverState.ForeColor = Color.White;
+
+            control.PressedColor = ControlPaint.Dark(theme.PrimaryColor);
+
+            control.ImageSize = new Size(18, 18);
         }
 
         void IGenericControlThemeHandler.Apply(Control control)

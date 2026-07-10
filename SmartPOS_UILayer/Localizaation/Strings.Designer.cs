@@ -63,9 +63,9 @@ namespace SmartPOS_UILayer.Localizaation {
         /// <summary>
         ///   Looks up a localized string similar to Audit Logs.
         /// </summary>
-        internal static string AuditLogs {
+        internal static string _ {
             get {
-                return ResourceManager.GetString("AuditLogs", resourceCulture);
+                return ResourceManager.GetString(".", resourceCulture);
             }
         }
         
@@ -97,11 +97,11 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Reports &amp; Management.
+        ///   Looks up a localized string similar to Reports and management.
         /// </summary>
-        internal static string DashboardOption {
+        internal static string DashboardDesciprtion {
             get {
-                return ResourceManager.GetString("DashboardOption", resourceCulture);
+                return ResourceManager.GetString("DashboardDesciprtion", resourceCulture);
             }
         }
         
@@ -162,9 +162,18 @@ namespace SmartPOS_UILayer.Localizaation {
         /// <summary>
         ///   Looks up a localized string similar to Start selling products.
         /// </summary>
-        internal static string POSOption {
+        internal static string POSDescription {
             get {
-                return ResourceManager.GetString("POSOption", resourceCulture);
+                return ResourceManager.GetString("POSDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Point Of Sale.
+        /// </summary>
+        internal static string POSTitle {
+            get {
+                return ResourceManager.GetString("POSTitle", resourceCulture);
             }
         }
         

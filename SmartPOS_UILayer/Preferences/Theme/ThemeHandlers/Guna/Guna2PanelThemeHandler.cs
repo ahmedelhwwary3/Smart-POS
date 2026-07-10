@@ -15,14 +15,14 @@ namespace SmartPOS_UILayer.Preferences.Theme.ThemeHandlers.Guna
             var theme = ThemeManager.Current;
 
             control.FillColor = theme.SurfaceBackground;
-            control.BackColor=theme.WindowBackground;
+            control.BackColor = theme.WindowBackground;
             control.Margin = new Padding(0);
             control.BorderColor = theme.BorderColor;
             control.BorderThickness = 0;
-            control.BorderRadius = 0; 
+            control.BorderRadius = 0;
         }
 
-        void IGenericControlThemeHandler.Apply(Control control)
+        public void Apply(Control control)
         {
             Apply((Guna2Panel)control);
         }

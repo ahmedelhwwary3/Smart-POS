@@ -36,7 +36,7 @@ namespace SmartPOS_UILayer.Login
 
         public frmDashboard()
         {
-            InitializeComponent();
+            InitializeComponent(); 
         }
          
 

@@ -12,19 +12,17 @@ namespace SmartPOS_UILayer
     public partial class BaseForm : Form
     {
         protected PreferenceManager? Preferences;
+        protected Dictionary<string, Control> ValidationControls;
 
         public BaseForm()
         { 
             InitializeComponent();
-            Preferences = ServiceManager.ServiceProvider?.GetRequiredService<PreferenceManager>();
+            Preferences = ServiceManager.ServiceProvider?
+                .GetRequiredService<PreferenceManager>(); 
         }
         protected override void OnLoad(EventArgs e)
         {
-            base.OnLoad(e);
-
-            MinimumSize = new Size(1366, 768); 
-            StartPosition =FormStartPosition.CenterScreen;
-
+            base.OnLoad(e);  
             Preferences?.Apply(this);
         } 
          
@@ -39,8 +37,18 @@ namespace SmartPOS_UILayer
             return Program.Configuration.GetSection("Application").GetSection("Name").Value
                  ?? throw new Exception("Application Name is not configured");
         }
-
-        protected Dictionary<string, Control> ValidationControls;
+         
+        protected void Exit()
+        {
+            if (MessageBox.Show(
+                 "Are you sure you want to exit SmartPOS?",
+                 "Exit",
+                 MessageBoxButtons.YesNo,
+                 MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                Application.Exit();
+            }
+        }
 
     }
 }
