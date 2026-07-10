@@ -85,8 +85,8 @@ namespace SmartPOS_UILayer.Login
                 case enLoginStatus.InvalidCredentials:
                     {
                         MessageBox.Show(
-                            GlobalMessages.InvalidCredentialsText
-                            ,GlobalMessages.InvalidCredentialsCaption
+                            "Invalid credentials"
+                            , "Invalid credentials"
                             , MessageBoxButtons.OK
                             , MessageBoxIcon.Error);
                         break;

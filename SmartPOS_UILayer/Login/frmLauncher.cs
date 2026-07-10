@@ -26,7 +26,7 @@ namespace SmartPOS_UILayer.Login
             lblWelcomeUser.Font = GlobalFonts.HeaderTitle;
             lblRole.Font = GlobalFonts.HeaderSubtitle;
             lblWelcomeUser.ForeColor = GlobalColors.UserName;
-            lblRole.ForeColor= GlobalColors.UserRole;
+            lblRole.ForeColor = GlobalColors.UserRole;
         }
 
 
@@ -39,13 +39,25 @@ namespace SmartPOS_UILayer.Login
         private void btnDashboard_Click(object sender, EventArgs e)
         {
             frmDashboard frm = new frmDashboard();
-            frm.ShowDialog(); 
+            frm.ShowDialog();
         }
 
         private void btnPOS_Click(object sender, EventArgs e)
         {
             frmPOS frm = new frmPOS();
             frm.ShowDialog();
+        }
+
+        private void btnExit_Click(object sender, EventArgs e)
+        {
+            if (MessageBox.Show(
+                 "Are you sure you want to exit SmartPOS?",
+                 "Exit",
+                 MessageBoxButtons.YesNo,
+                 MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                Application.Exit();
+            }
         }
     }
 }

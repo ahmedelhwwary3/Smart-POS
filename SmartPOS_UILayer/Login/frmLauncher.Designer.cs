@@ -121,6 +121,7 @@
             btnExit.Size = new Size(130, 52);
             btnExit.TabIndex = 0;
             btnExit.Text = "Exit";
+            btnExit.Click += btnExit_Click;
             // 
             // pnlBody
             // 

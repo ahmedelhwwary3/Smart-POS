@@ -15,9 +15,6 @@ namespace SmartPOS_UILayer.Global
         public static string UnauthorizedCaption = "Unauthorized";
 
         public static string InactiveUserText = "User is not active";
-        public static string InactiveUserCaption = "Inactive user";
-
-        public static string InvalidCredentialsText = "Invalid credentials";
-        public static string InvalidCredentialsCaption = "Invalid credentials";
+        public static string InactiveUserCaption = "Inactive user"; 
     }
 }
