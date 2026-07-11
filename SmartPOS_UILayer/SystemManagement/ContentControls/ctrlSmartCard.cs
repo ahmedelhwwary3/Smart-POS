@@ -1,8 +1,10 @@
 ﻿using Guna;
 using Guna.UI2.WinForms;
 using Guna.UI2.WinForms.Suite;
+using Microsoft.Extensions.DependencyInjection;
 using SmartPOS_UILayer.Global;
-using SmartPOS_UILayer.Preferences.Theme;
+using SmartPOS_UILayer.Preferences;
+using SmartPOS_UILayer.Preferences.Preference.Theme;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -17,13 +19,16 @@ namespace SmartPOS_UILayer.SystemManagement.ContentControls
 {
     public partial class ctrlSmartCard : UserControl
     {
+        private readonly IPreferencesManager _preferencesManager;
         public ctrlSmartCard()
         {
             InitializeComponent();
+            _preferencesManager = ServiceManager.ServiceProvider
+           .GetRequiredService<IPreferencesManager>();
             lblDescription.BackColor = pnlCard.FillColor;
             lblTitle.BackColor = pnlCard.FillColor;
             lblValue.BackColor = pnlCard.FillColor;
-            pnlCard.Radius = ThemeManager.Current.BorderRadius;
+            pnlCard.Radius = _preferencesManager.ThemeManager.CurrentTheme.BorderRadius;
         }
 
         public string Title

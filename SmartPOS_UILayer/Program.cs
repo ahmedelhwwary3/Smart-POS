@@ -18,8 +18,9 @@ using RepositoryLayer.ProductVariants;
 using RepositoryLayer.QuickAccessGroups;
 using RepositoryLayer.QuickAccessItems;
 using RepositoryLayer.UserPreferences;
+using RepositoryLayer.UserPreferences.Enums;
 using RepositoryLayer.Users;
-using ServiceLayer.AuditLogs; 
+using ServiceLayer.AuditLogs;
 using ServiceLayer.BusinessSettings;
 using ServiceLayer.CashSessions;
 using ServiceLayer.Categories;
@@ -40,12 +41,17 @@ using SmartPOS_UILayer.License;
 using SmartPOS_UILayer.Login;
 using SmartPOS_UILayer.Login.Validators;
 using SmartPOS_UILayer.Preferences;
-using SmartPOS_UILayer.Preferences.Language;
-using SmartPOS_UILayer.Preferences.Theme;
+using SmartPOS_UILayer.Preferences.Preference;
+using SmartPOS_UILayer.Preferences.Preference.Language;
+using SmartPOS_UILayer.Preferences.Preference.Theme;
+using SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers;
+using SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Guna;
+using SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Interfaces;
 using SmartPOS_UILayer.Products;
 using SmartPOS_UILayer.Shift;
-using SmartPOS_UILayer.SystemMangement; 
+using SmartPOS_UILayer.SystemMangement;
 using SmartPOS_UILayer.Users;
+using lng=SmartPOS_UILayer.Preferences.Preference.Language;
 using System.Configuration;
 
 namespace SmartPOS_UILayer
@@ -89,12 +95,54 @@ namespace SmartPOS_UILayer
 
             services.AddDbContext<SmartPOSDbContext>(options =>
                 options.UseSqlServer(
-                    Configuration.GetConnectionString("SmartPOSDb")));
+                    Configuration.GetConnectionString("SmartPOSDb"))
+                .LogTo(Console.WriteLine)
+                .EnableSensitiveDataLogging());
 
             //Settings are setup for 1 time over the application lifetime, so we can use singleton for them
             services.AddSingleton<IPreferenceApplier, ThemeApplier>(); 
             services.AddSingleton<IPreferenceApplier, LanguageApplier>();
-            services.AddSingleton<PreferenceManager>();
+
+            services.AddSingleton<IPreferencesManager,PreferencesManager>();
+            services.AddSingleton<lng.ILanguageManager,lng.LanguageManager>();
+            services.AddSingleton<IThemeManager, ThemeManager>();
+
+            // 28 guna + 6 winForms
+            services.AddSingleton<IGenericControlThemeHandler, FormThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, TableLayoutPanelHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, FlowLayoutPanelThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, PanelThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, SmartSidebarFlowLayoutPanelThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, LabelThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, Guna2CheckBoxThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, Guna2CircleButtonThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, Guna2CirclePictureBoxThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, Guna2SidebarButtonThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, Guna2ComboBoxThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, Guna2CustomGradientPanelThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, Guna2DataGridViewThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, Guna2DateTimePickerThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, Guna2GradientButtonThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, Guna2GradientCircleButtonThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, Guna2GradientPanelThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, Guna2GroupBoxThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, Guna2HScrollBarThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, Guna2HtmlLabelThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, Guna2ImageButtonThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, Guna2ImageCheckBoxThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, Guna2ImageRadioButtonThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, Guna2NumericUpDownThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, Guna2PanelThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, Guna2ProgressBarThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, Guna2RadioButtonThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, Guna2SeparatorThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, Guna2TabControlThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, Guna2TabPageThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, Guna2TextBoxThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, Guna2TileButtonThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, Guna2ToggleSwitchThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, Guna2TrackBarThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, Guna2VScrollBarThemeHandler>();  
 
             services.AddSingleton<IValidator<LoginRequest>,LoginValidator>();
 

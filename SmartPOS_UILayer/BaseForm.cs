@@ -1,8 +1,7 @@
 ﻿
 using Guna.UI2.WinForms;
 using Microsoft.Extensions.DependencyInjection;
-using SmartPOS_UILayer.Preferences;
-using SmartPOS_UILayer.Preferences.Theme;
+using SmartPOS_UILayer.Preferences; 
 using System.ComponentModel;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -11,19 +10,19 @@ namespace SmartPOS_UILayer
 {
     public partial class BaseForm : Form
     {
-        protected PreferenceManager? Preferences;
+        protected IPreferencesManager? PreferencesManager;
         protected Dictionary<string, Control> ValidationControls;
 
         public BaseForm()
         { 
             InitializeComponent();
-            Preferences = ServiceManager.ServiceProvider?
-                .GetRequiredService<PreferenceManager>(); 
+            PreferencesManager = ServiceManager.ServiceProvider?
+                .GetRequiredService<IPreferencesManager>(); 
         }
         protected override void OnLoad(EventArgs e)
         {
             base.OnLoad(e);  
-            Preferences?.Apply(this);
+            PreferencesManager?.ApplyAll(this);
         } 
          
         protected string GetApplicationVersion()

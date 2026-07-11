@@ -42,7 +42,7 @@ public class UserService : IUserService
             Status=user.Status,
             UserName=user.UserName,
             Language=user.UserPreferences?.Language??enLanguage.English_en,
-            Theme=user.UserPreferences?.Theme??enThemeMode.Light
+            Theme=user.UserPreferences?.Theme??enTheme.Light
         };
         return new LoginResult(enLoginStatus.Succeeded,userSessionDTO);
     }

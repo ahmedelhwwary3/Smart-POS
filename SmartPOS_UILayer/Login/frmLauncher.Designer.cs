@@ -83,13 +83,14 @@
             tblLauncher.Controls.Add(pnlFooter, 0, 2);
             tblLauncher.Controls.Add(pnlBody, 0, 1);
             tblLauncher.Controls.Add(pnlHeader, 0, 0);
+            tblLauncher.Dock = DockStyle.Fill;
             tblLauncher.Location = new Point(0, 0);
             tblLauncher.Name = "tblLauncher";
             tblLauncher.RowCount = 3;
             tblLauncher.RowStyles.Add(new RowStyle(SizeType.Percent, 12.902256F));
             tblLauncher.RowStyles.Add(new RowStyle(SizeType.Percent, 75.18797F));
             tblLauncher.RowStyles.Add(new RowStyle(SizeType.Percent, 11.9097748F));
-            tblLauncher.Size = new Size(683, 618);
+            tblLauncher.Size = new Size(605, 623);
             tblLauncher.TabIndex = 0;
             // 
             // pnlFooter
@@ -99,10 +100,10 @@
             pnlFooter.CustomBorderThickness = new Padding(0, 1, 0, 0);
             pnlFooter.CustomizableEdges = customizableEdges5;
             pnlFooter.Dock = DockStyle.Fill;
-            pnlFooter.Location = new Point(3, 546);
+            pnlFooter.Location = new Point(3, 551);
             pnlFooter.Name = "pnlFooter";
             pnlFooter.ShadowDecoration.CustomizableEdges = customizableEdges6;
-            pnlFooter.Size = new Size(677, 69);
+            pnlFooter.Size = new Size(599, 69);
             pnlFooter.TabIndex = 2;
             // 
             // btnLogout
@@ -114,11 +115,11 @@
             btnLogout.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
             btnLogout.Font = new Font("Segoe UI", 9F);
             btnLogout.ForeColor = Color.White;
-            btnLogout.Location = new Point(54, 16);
+            btnLogout.Location = new Point(37, 16);
             btnLogout.Name = "btnLogout";
             btnLogout.ShadowDecoration.CustomizableEdges = customizableEdges2;
             btnLogout.Size = new Size(130, 52);
-            btnLogout.TabIndex = 1;
+            btnLogout.TabIndex = 2;
             btnLogout.Text = "Logout";
             btnLogout.Click += btnLogout_Click;
             // 
@@ -131,11 +132,11 @@
             btnExit.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
             btnExit.Font = new Font("Segoe UI", 9F);
             btnExit.ForeColor = Color.White;
-            btnExit.Location = new Point(493, 14);
+            btnExit.Location = new Point(436, 14);
             btnExit.Name = "btnExit";
             btnExit.ShadowDecoration.CustomizableEdges = customizableEdges4;
             btnExit.Size = new Size(130, 52);
-            btnExit.TabIndex = 0;
+            btnExit.TabIndex = 3;
             btnExit.Text = "Exit";
             // 
             // pnlBody
@@ -145,10 +146,10 @@
             pnlBody.Controls.Add(pnlDashboard);
             pnlBody.CustomizableEdges = customizableEdges17;
             pnlBody.Dock = DockStyle.Fill;
-            pnlBody.Location = new Point(3, 82);
+            pnlBody.Location = new Point(3, 83);
             pnlBody.Name = "pnlBody";
             pnlBody.ShadowDecoration.CustomizableEdges = customizableEdges18;
-            pnlBody.Size = new Size(677, 458);
+            pnlBody.Size = new Size(599, 462);
             pnlBody.TabIndex = 1;
             // 
             // pnlPOS
@@ -161,7 +162,7 @@
             pnlPOS.Controls.Add(lblPOSTitle);
             pnlPOS.Controls.Add(lblPOSDecsription);
             pnlPOS.CustomizableEdges = customizableEdges10;
-            pnlPOS.Location = new Point(344, 62);
+            pnlPOS.Location = new Point(311, 62);
             pnlPOS.Name = "pnlPOS";
             pnlPOS.ShadowDecoration.CustomizableEdges = customizableEdges11;
             pnlPOS.Size = new Size(250, 345);
@@ -183,7 +184,7 @@
             btnPOS.ShadowDecoration.CustomizableEdges = customizableEdges7;
             btnPOS.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
             btnPOS.Size = new Size(79, 78);
-            btnPOS.TabIndex = 18;
+            btnPOS.TabIndex = 1;
             btnPOS.Click += btnPOS_Click;
             // 
             // guna2PictureBox2
@@ -230,7 +231,7 @@
             pnlDashboard.Controls.Add(lblDashboardTitle);
             pnlDashboard.Controls.Add(lblDashboardDescription);
             pnlDashboard.CustomizableEdges = customizableEdges15;
-            pnlDashboard.Location = new Point(74, 62);
+            pnlDashboard.Location = new Point(41, 62);
             pnlDashboard.Name = "pnlDashboard";
             pnlDashboard.ShadowDecoration.CustomizableEdges = customizableEdges16;
             pnlDashboard.Size = new Size(250, 345);
@@ -252,7 +253,7 @@
             btnDashboard.ShadowDecoration.CustomizableEdges = customizableEdges12;
             btnDashboard.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
             btnDashboard.Size = new Size(79, 78);
-            btnDashboard.TabIndex = 19;
+            btnDashboard.TabIndex = 0;
             btnDashboard.Click += btnDashboard_Click;
             // 
             // guna2PictureBox1
@@ -299,7 +300,7 @@
             pnlHeader.Location = new Point(3, 3);
             pnlHeader.Name = "pnlHeader";
             pnlHeader.ShadowDecoration.CustomizableEdges = customizableEdges20;
-            pnlHeader.Size = new Size(677, 73);
+            pnlHeader.Size = new Size(599, 74);
             pnlHeader.TabIndex = 0;
             // 
             // lblRole
@@ -327,7 +328,7 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             CancelButton = btnLogout;
-            ClientSize = new Size(686, 623);
+            ClientSize = new Size(605, 623);
             Controls.Add(tblLauncher);
             FormBorderStyle = FormBorderStyle.FixedToolWindow;
             MaximizeBox = false;
@@ -335,6 +336,7 @@
             Name = "frmLauncher";
             StartPosition = FormStartPosition.CenterScreen;
             Tag = "";
+            Text = "";
             tblLauncher.ResumeLayout(false);
             pnlFooter.ResumeLayout(false);
             pnlBody.ResumeLayout(false);

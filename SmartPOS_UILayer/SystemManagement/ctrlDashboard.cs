@@ -4,7 +4,8 @@ using Microsoft.Extensions.DependencyInjection;
 using RepositoryLayer.Invoices.DTOs;
 using RepositoryLayer.Invoices.Enums;
 using ServiceLayer.Invoices;
-using SmartPOS_UILayer.Preferences.Theme;
+using SmartPOS_UILayer.Preferences;
+using SmartPOS_UILayer.Preferences.Preference.Theme;
 using SmartPOS_UILayer.Resources;
 using SmartPOS_UILayer.SecurityAlerts;
 using SmartPOS_UILayer.SystemManagement.ContentControls;
@@ -21,13 +22,17 @@ using System.Windows.Forms;
 namespace SmartPOS_UILayer.SystemMangement
 {
     public partial class ctrlDashboard : BaseDashboardUserControl
-    { 
-        private readonly IInvoiceService _invoiceService = 
-            ServiceManager.ServiceProvider.GetRequiredService<IInvoiceService>();
+    {
+        private readonly IInvoiceService _invoiceService;
+
+        private readonly IPreferencesManager _preferencesManager =
+            ServiceManager.ServiceProvider.GetRequiredService<IPreferencesManager>();
 
         public ctrlDashboard()
         {
             InitializeComponent(); 
+            _invoiceService = ServiceManager.ServiceProvider
+                .GetRequiredService<IInvoiceService>();
         }
 
         private void ctrlDashboard_Load(object sender, EventArgs e)
@@ -47,7 +52,7 @@ namespace SmartPOS_UILayer.SystemMangement
             {
                 var alertRow = new ctrlSmartAlertPanel()
                 {
-                    BackColor = ThemeManager.Current.WindowBackground,
+                    BackColor = _preferencesManager.ThemeManager.CurrentTheme.WindowBackground,
                     AlertMessage = "NoAlert",
                     ShowAlertIcon = false
                 };
@@ -58,7 +63,7 @@ namespace SmartPOS_UILayer.SystemMangement
             {
                 var alertRow = new ctrlSmartAlertPanel()
                 {
-                    BackColor = ThemeManager.Current.WindowBackground,
+                    BackColor = _preferencesManager.ThemeManager.CurrentTheme.WindowBackground,
                     Cursor = Cursors.Hand,
                     AlertType = alert.Type,
                     AlertMessage=GetAlertMessage(alert.Title,alert.Count)

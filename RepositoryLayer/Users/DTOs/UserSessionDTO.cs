@@ -23,7 +23,7 @@ namespace RepositoryLayer.Users.DTOs
 
         public required enLanguage Language { get; init; }
 
-        public required enThemeMode Theme { get; init; }
+        public required enTheme Theme { get; init; }
 
     }
 }

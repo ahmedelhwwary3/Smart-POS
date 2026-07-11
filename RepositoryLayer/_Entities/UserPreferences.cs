@@ -15,7 +15,7 @@ public partial class UserPreferences
 
     public enLanguage Language { get; set; }
 
-    public enThemeMode Theme { get; set; } 
+    public enTheme Theme { get; set; } 
 
     public virtual User Person { get; set; } = null!;
 }

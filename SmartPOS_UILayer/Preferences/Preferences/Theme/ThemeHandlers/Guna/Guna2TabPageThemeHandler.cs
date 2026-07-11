@@ -1,0 +1,32 @@
+using Guna.UI2.WinForms;
+using SmartPOS_UILayer.Preferences.Preference.Theme;
+using SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Interfaces;
+
+namespace SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Guna
+{
+    public class Guna2TabPageThemeHandler : IControlThemeHandler<Guna2TabControl>
+    {
+        private readonly IThemeManager _themeManager;
+        public Guna2TabPageThemeHandler(IThemeManager themeManager)
+        {
+            _themeManager = themeManager;
+        }
+
+        public bool CanHandle(Control control)
+        {
+            return control.GetType() == typeof(Guna2TabControl);
+        }
+
+        public void Apply(Guna2TabControl control)
+        {
+            var theme = _themeManager.CurrentTheme;
+
+        }
+
+        void IGenericControlThemeHandler.Apply(Control control)
+        {
+            Apply((Guna2TabControl)control);
+        }
+    }
+}
+

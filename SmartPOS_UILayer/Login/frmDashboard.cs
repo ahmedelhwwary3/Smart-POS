@@ -2,16 +2,14 @@
 using Guna.UI2.WinForms;
 using Guna.UI2.WinForms.Enums;
 using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection; 
+using Microsoft.Extensions.DependencyInjection;
 using SmartPOS_UILayer.Controls;
-using SmartPOS_UILayer.Global; 
-using SmartPOS_UILayer.CashSessions;
 using SmartPOS_UILayer.Global;
+using SmartPOS_UILayer.CashSessions; 
 using SmartPOS_UILayer.Inventory;
 using SmartPOS_UILayer.People;
 using SmartPOS_UILayer.Preferences;
-using SmartPOS_UILayer.Preferences.Theme;
-using SmartPOS_UILayer.Products; 
+using SmartPOS_UILayer.Products;
 using SmartPOS_UILayer.SystemManagement;
 using SmartPOS_UILayer.SystemMangement;
 using SmartPOS_UILayer.Users;
@@ -27,12 +25,12 @@ using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using SmartPOS_UILayer.Preferences.Preference.Theme;
 
 namespace SmartPOS_UILayer.Login
 {
     public partial class frmDashboard : BaseForm
-    {
-         
+    { 
 
         public frmDashboard()
         {
@@ -44,10 +42,14 @@ namespace SmartPOS_UILayer.Login
         {
             base.OnLoad(e); 
               
-            pnlVersion.BackColor = ThemeManager.Current.SidebarBackground; 
-            pnlHeader.BackColor = ThemeManager.Current.SurfaceBackground;
-            flwNavigation.BackColor= ThemeManager.Current.SidebarBackground;
-            pbBigLogo.BackColor = ThemeManager.Current.SidebarBackground;
+            pnlVersion.BackColor = 
+                PreferencesManager.ThemeManager.CurrentTheme.SurfaceBackground; 
+            pnlHeader.BackColor =
+                PreferencesManager.ThemeManager.CurrentTheme.SurfaceBackground;
+            flwNavigation.BackColor=
+                PreferencesManager.ThemeManager.CurrentTheme.SidebarBackground;
+            pbBigLogo.BackColor =
+                PreferencesManager.ThemeManager.CurrentTheme.SidebarBackground;
             btnNotifications.FillColor = Color.Transparent;
             btnSearch.FillColor = Color.Transparent;
             //Cards= ThemeManager.Current.SurfaceBackground;
@@ -60,13 +62,16 @@ namespace SmartPOS_UILayer.Login
             lblAppName.Font = GlobalFonts.HeaderTitle;
 
             pnlContent.CustomBorderThickness = new Padding(1, 0, 0, 0);
-            pnlContent.CustomBorderColor = ThemeManager.Current.BorderColor;
+            pnlContent.CustomBorderColor =
+                PreferencesManager.ThemeManager.CurrentTheme.BorderColor;
 
             pnlFooter.CustomBorderThickness = new Padding(0, 1, 0, 0);
-            pnlFooter.CustomBorderColor = ThemeManager.Current.BorderColor;
+            pnlFooter.CustomBorderColor =
+                PreferencesManager.ThemeManager.CurrentTheme.BorderColor;
 
             pnlHeader.CustomBorderThickness = new Padding(0, 0, 0, 1);
-            pnlHeader.CustomBorderColor = ThemeManager.Current.BorderColor;
+            pnlHeader.CustomBorderColor =
+                PreferencesManager.ThemeManager.CurrentTheme.BorderColor;
 
             btnDashboard.PerformClick();
             Navigate();
@@ -183,7 +188,7 @@ namespace SmartPOS_UILayer.Login
                 });
             }
             pnlContent.CustomBorderThickness = new Padding(1, 0, 0, 0);
-            pnlContent.CustomBorderColor = ThemeManager.Current.BorderColor;
+            pnlContent.CustomBorderColor = PreferencesManager.ThemeManager.CurrentTheme.BorderColor;
         }
     }
 }

@@ -9,8 +9,8 @@ using SmartPOS_UILayer.Global;
 using SmartPOS_UILayer.Global.Helpers;
 using SmartPOS_UILayer.Login.Validators;
 using SmartPOS_UILayer.Preferences;
-using SmartPOS_UILayer.Preferences.Language;
-using SmartPOS_UILayer.Preferences.Theme;
+using SmartPOS_UILayer.Preferences.Preference.Language;
+using SmartPOS_UILayer.Preferences.Preference.Theme;
 using System.ComponentModel;
 
 namespace SmartPOS_UILayer.Login
@@ -18,7 +18,7 @@ namespace SmartPOS_UILayer.Login
     public partial class frmLogin : BaseForm
     {
         private IUserService _userService;
-        private IValidator<LoginRequest> _validator;
+        private IValidator<LoginRequest> _validator; 
         public frmLogin()
         {
             InitializeComponent();
@@ -31,25 +31,22 @@ namespace SmartPOS_UILayer.Login
             {
                 { nameof(LoginRequest.Password),txtPassword},
                 { nameof(LoginRequest.UserName),txtUserName}
-            };
+            }; 
         }
 
-
-        private void frmLogin_Load(object sender, EventArgs e)
+        protected override void OnLoad(EventArgs e)
         {
+            base.OnLoad(e);
+
+           PreferencesManager.GetAllFromRegistry(); 
+
             lblVersion.Font = GlobalFonts.Footer;
-            lblVersion.Text = GetApplicationVersion(); 
+            lblVersion.Text = GetApplicationVersion();
             lblTitle.Text = GetApplicationName();
-            lblTitle.Font= GlobalFonts.MainTitle;
+            lblTitle.Font = GlobalFonts.MainTitle;
             lblSubtitle.Font = GlobalFonts.HeaderSubtitle;
         }
-
-        private void frmLogin_Shown(object sender, EventArgs e)
-        {
-            MinimumSize = new Size(379, 554);
-            Size = new Size(379, 554);
-        }
-         
+            
         private void chkShowPassword_CheckedChanged(object sender, EventArgs e)
         {
             // null character
@@ -104,8 +101,7 @@ namespace SmartPOS_UILayer.Login
                 default:
                     {
                         // Set user preferences 
-                        ThemeManager.Set(GlobalSessions.User.Theme);
-                        LanguageManager.Set(GlobalSessions.User.Language); 
+                        PreferencesManager.SaveAllToRegistry();
                         this.Hide();
                         txtPassword.Clear();
                         txtUserName.Clear();

@@ -1,0 +1,32 @@
+﻿
+using SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Interfaces; 
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace SmartPOS_UILayer.Preferences.Preference.Theme
+{
+    public class ThemeApplier:IPreferenceApplier
+    {
+        private readonly IEnumerable<IGenericControlThemeHandler> _handlers;
+
+        public ThemeApplier(IEnumerable<IGenericControlThemeHandler>handlers)
+        {
+            _handlers=handlers;
+        }
+          
+        public void Apply(Control control)
+        {
+            foreach (var handler in _handlers)
+            {
+                if (handler.CanHandle(control))
+                {
+                    handler.Apply(control);
+                    return;
+                }
+            }
+        } 
+    }
+}

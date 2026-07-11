@@ -1,5 +1,10 @@
-﻿using SmartPOS_UILayer.Global;
-using SmartPOS_UILayer.Preferences.Theme;
+﻿using Microsoft.Extensions.DependencyInjection;
+using RepositoryLayer.Users.Enums;
+using ServiceLayer.Users;
+using SmartPOS_UILayer.Global;
+using SmartPOS_UILayer.Preferences;
+using SmartPOS_UILayer.Preferences.Preference;
+using SmartPOS_UILayer.Preferences.Preference.Theme;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -8,23 +13,20 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using RepositoryLayer.Users.Enums;
 using System.Windows.Forms;
-using ServiceLayer.Users;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace SmartPOS_UILayer.Login
 {
     public partial class frmLauncher : BaseForm
     {
         private readonly frmLogin _frmLogin;
-        private readonly IUserService _userService;
+        private readonly IUserService _userService; 
         public frmLauncher(frmLogin frm)
         {
             InitializeComponent();
             _frmLogin = frm;
             _userService = ServiceManager.ServiceProvider
-                .GetRequiredService<IUserService>();
+                .GetRequiredService<IUserService>(); 
         }
 
         protected override async void OnLoad(EventArgs e)
@@ -32,22 +34,22 @@ namespace SmartPOS_UILayer.Login
             await HandleUserOptions();
             base.OnLoad(e); 
             lblWelcomeUser.Font = GlobalFonts.HeaderTitle;
-            lblRole.Font = GlobalFonts.HeaderSubtitle;
+            lblRole.Font = GlobalFonts.HeaderTitle; 
             lblDashboardDescription.Font = GlobalFonts.HeaderSubtitle;
             lblDashboardTitle.Font = GlobalFonts.HeaderTitle;
             lblPOSTitle.Font = GlobalFonts.HeaderTitle;
             lblPOSDecsription.Font = GlobalFonts.HeaderSubtitle;
              
-            lblDashboardDescription.ForeColor = ThemeManager.Current.SecondaryText;
-            lblDashboardTitle.ForeColor = ThemeManager.Current.PrimaryText;
-            lblPOSTitle.ForeColor = ThemeManager.Current.PrimaryText;
-            lblPOSDecsription.ForeColor = ThemeManager.Current.SecondaryText;
+            lblDashboardDescription.ForeColor = PreferencesManager.ThemeManager.CurrentTheme.SecondaryText;
+            lblDashboardTitle.ForeColor = PreferencesManager.ThemeManager.CurrentTheme.PrimaryText;
+            lblPOSTitle.ForeColor = PreferencesManager.ThemeManager.CurrentTheme.PrimaryText;
+            lblPOSDecsription.ForeColor = PreferencesManager.ThemeManager.CurrentTheme.SecondaryText;
             lblWelcomeUser.ForeColor = GlobalColors.UserName;
             lblRole.ForeColor = GlobalColors.UserRole;
 
-            pnlHeader.CustomBorderColor = ThemeManager.Current.SeparatorColor;
+            pnlHeader.CustomBorderColor = PreferencesManager.ThemeManager.CurrentTheme.SeparatorColor;
             pnlHeader.CustomBorderThickness = new Padding(0, 0, 0, 2);
-            pnlFooter.CustomBorderColor = ThemeManager.Current.SeparatorColor;
+            pnlFooter.CustomBorderColor = PreferencesManager.ThemeManager.CurrentTheme.SeparatorColor;
             pnlFooter.CustomBorderThickness = new Padding(0, 2, 0, 0);
 
             btnDashboard.Cursor=Cursors.Hand;

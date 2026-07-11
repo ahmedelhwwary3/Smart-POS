@@ -1,0 +1,40 @@
+using Guna.UI2.WinForms;
+using SmartPOS_UILayer.Preferences.Preference.Theme;
+using SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Interfaces;
+
+namespace SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Guna
+{
+    public class Guna2ComboBoxThemeHandler : IControlThemeHandler<Guna2ComboBox>
+    {
+        private readonly IThemeManager _themeManager;
+        public Guna2ComboBoxThemeHandler(IThemeManager themeManager)
+        {
+            _themeManager = themeManager;
+        }
+        public bool CanHandle(Control control)
+        {
+            return control.GetType() == typeof(Guna2ComboBox);
+        }
+
+        public void Apply(Guna2ComboBox control)
+        {
+            var theme = _themeManager.CurrentTheme;
+
+            control.FillColor = theme.InputBackground;
+            control.ForeColor = theme.InputText;
+
+            control.BorderColor = theme.InputBorder;
+            control.FocusedColor = theme.InputFocusedBorder;
+
+            control.BorderRadius = theme.BorderRadius;
+            control.BorderThickness = theme.BorderThickness;
+             
+        }
+
+        void IGenericControlThemeHandler.Apply(Control control)
+        {
+            Apply((Guna2ComboBox)control);
+        }
+    }
+}
+

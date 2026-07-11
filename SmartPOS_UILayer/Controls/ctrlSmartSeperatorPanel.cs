@@ -1,5 +1,6 @@
 ﻿using Guna.UI2.WinForms;
-using SmartPOS_UILayer.Preferences.Theme;
+using Microsoft.Extensions.DependencyInjection;
+using SmartPOS_UILayer.Preferences.Preference.Theme;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,10 +11,13 @@ namespace SmartPOS_UILayer.Controls
 {
     public class ctrlSmartSeperatorPanel:Guna2Panel
     {
+        private readonly IThemeManager _themeManager;
         public ctrlSmartSeperatorPanel()
         {
+            _themeManager = ServiceManager.ServiceProvider
+                .GetRequiredService<IThemeManager>();
             BorderThickness = 0;
-            BackColor = ThemeManager.Current.SeparatorColor;
+            BackColor = _themeManager.CurrentTheme.SeparatorColor;
         }
     }
 }

@@ -29,14 +29,14 @@
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges9 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges10 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges11 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges12 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges13 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges14 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges15 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges16 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges1 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges2 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges3 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges4 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges5 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges6 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges7 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges8 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             txtUserName = new Guna.UI2.WinForms.Guna2TextBox();
             lblTitle = new Label();
             lblSubtitle = new Label();
@@ -54,7 +54,7 @@
             // txtUserName
             // 
             txtUserName.BorderRadius = 12;
-            txtUserName.CustomizableEdges = customizableEdges9;
+            txtUserName.CustomizableEdges = customizableEdges1;
             txtUserName.DefaultText = "";
             txtUserName.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             txtUserName.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
@@ -68,7 +68,7 @@
             txtUserName.Name = "txtUserName";
             txtUserName.PlaceholderText = "";
             txtUserName.SelectedText = "";
-            txtUserName.ShadowDecoration.CustomizableEdges = customizableEdges10;
+            txtUserName.ShadowDecoration.CustomizableEdges = customizableEdges2;
             txtUserName.Size = new Size(280, 40);
             txtUserName.TabIndex = 0;
             // 
@@ -76,7 +76,7 @@
             // 
             lblTitle.AutoSize = true;
             lblTitle.Font = new Font("Poppins SemiBold", 26.25F, FontStyle.Bold);
-            lblTitle.Location = new Point(9, 23);
+            lblTitle.Location = new Point(80, 27);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(345, 62);
             lblTitle.TabIndex = 12;
@@ -86,7 +86,7 @@
             // 
             lblSubtitle.AutoSize = true;
             lblSubtitle.Font = new Font("Poppins Medium", 12F, FontStyle.Bold);
-            lblSubtitle.Location = new Point(54, 89);
+            lblSubtitle.Location = new Point(99, 89);
             lblSubtitle.Name = "lblSubtitle";
             lblSubtitle.Size = new Size(255, 28);
             lblSubtitle.TabIndex = 13;
@@ -113,7 +113,7 @@
             // 
             // btnExit
             // 
-            btnExit.CustomizableEdges = customizableEdges11;
+            btnExit.CustomizableEdges = customizableEdges3;
             btnExit.DisabledState.BorderColor = Color.DarkGray;
             btnExit.DisabledState.CustomBorderColor = Color.DarkGray;
             btnExit.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -122,7 +122,7 @@
             btnExit.ForeColor = Color.White;
             btnExit.Location = new Point(186, 377);
             btnExit.Name = "btnExit";
-            btnExit.ShadowDecoration.CustomizableEdges = customizableEdges12;
+            btnExit.ShadowDecoration.CustomizableEdges = customizableEdges4;
             btnExit.Size = new Size(130, 52);
             btnExit.TabIndex = 4;
             btnExit.Tag = "Exit";
@@ -131,7 +131,7 @@
             // 
             // btnLogin
             // 
-            btnLogin.CustomizableEdges = customizableEdges13;
+            btnLogin.CustomizableEdges = customizableEdges5;
             btnLogin.DisabledState.BorderColor = Color.DarkGray;
             btnLogin.DisabledState.CustomBorderColor = Color.DarkGray;
             btnLogin.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -140,7 +140,7 @@
             btnLogin.ForeColor = Color.White;
             btnLogin.Location = new Point(36, 377);
             btnLogin.Name = "btnLogin";
-            btnLogin.ShadowDecoration.CustomizableEdges = customizableEdges14;
+            btnLogin.ShadowDecoration.CustomizableEdges = customizableEdges6;
             btnLogin.Size = new Size(130, 52);
             btnLogin.TabIndex = 3;
             btnLogin.Tag = "Login";
@@ -170,7 +170,7 @@
             // txtPassword
             // 
             txtPassword.BorderRadius = 12;
-            txtPassword.CustomizableEdges = customizableEdges15;
+            txtPassword.CustomizableEdges = customizableEdges7;
             txtPassword.DefaultText = "";
             txtPassword.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             txtPassword.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
@@ -185,7 +185,7 @@
             txtPassword.PasswordChar = '*';
             txtPassword.PlaceholderText = "";
             txtPassword.SelectedText = "";
-            txtPassword.ShadowDecoration.CustomizableEdges = customizableEdges16;
+            txtPassword.ShadowDecoration.CustomizableEdges = customizableEdges8;
             txtPassword.Size = new Size(280, 40);
             txtPassword.TabIndex = 1;
             // 
@@ -193,7 +193,7 @@
             // 
             lblVersion.AutoSize = true;
             lblVersion.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblVersion.Location = new Point(148, 486);
+            lblVersion.Location = new Point(153, 485);
             lblVersion.Name = "lblVersion";
             lblVersion.Size = new Size(54, 20);
             lblVersion.TabIndex = 20;
@@ -210,7 +210,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
             CancelButton = btnExit;
-            ClientSize = new Size(363, 515);
+            ClientSize = new Size(351, 515);
             Controls.Add(lblVersion);
             Controls.Add(txtPassword);
             Controls.Add(lblPassword);
@@ -224,13 +224,10 @@
             FormBorderStyle = FormBorderStyle.FixedToolWindow;
             MaximizeBox = false;
             MinimizeBox = false;
-            MinimumSize = new Size(379, 554);
             Name = "frmLogin";
             StartPosition = FormStartPosition.CenterScreen;
             Tag = "Login";
             Text = "";
-            Load += frmLogin_Load;
-            Shown += frmLogin_Shown;
             ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
             ResumeLayout(false);
             PerformLayout();
