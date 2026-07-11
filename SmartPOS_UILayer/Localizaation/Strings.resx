@@ -117,7 +117,7 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="." xml:space="preserve">
+  <data name="AuditLogs" xml:space="preserve">
     <value>Audit Logs</value>
   </data>
   <data name="Categories" xml:space="preserve">
@@ -150,8 +150,8 @@
   <data name="Password" xml:space="preserve">
     <value>Password</value>
   </data>
-  <data name="POSDescription" xml:space="preserve">
-    <value>Start selling products</value>
+  <data name="OpenNewShift" xml:space="preserve">
+    <value>Open new shift</value>
   </data>
   <data name="POSTitle" xml:space="preserve">
     <value>Point Of Sale</value>
@@ -188,5 +188,8 @@
   </data>
   <data name="Users" xml:space="preserve">
     <value>Users</value>
+  </data>
+  <data name="ResumeShift" xml:space="preserve">
+    <value>Resume Shift</value>
   </data>
 </root>

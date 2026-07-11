@@ -21,10 +21,7 @@ namespace SmartPOS_UILayer.Preferences.Theme.ThemeHandlers.Guna
             // Border
             control.BorderColor = Color.FromArgb(225, 228, 232);
             control.BorderThickness = 1;
-            control.BorderRadius = 20;
-
-            // Mouse
-            control.Cursor = Cursors.Hand;
+            control.BorderRadius = 20; 
              
             control.UseTransparentBackground = true;
 

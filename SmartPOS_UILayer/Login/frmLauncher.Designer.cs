@@ -165,7 +165,7 @@
             pnlPOS.Name = "pnlPOS";
             pnlPOS.ShadowDecoration.CustomizableEdges = customizableEdges11;
             pnlPOS.Size = new Size(250, 345);
-            pnlPOS.TabIndex = 18; 
+            pnlPOS.TabIndex = 18;
             // 
             // btnPOS
             // 
@@ -178,7 +178,7 @@
             btnPOS.ForeColor = Color.White;
             btnPOS.Image = Resources.Icons.arrow;
             btnPOS.ImageSize = new Size(64, 64);
-            btnPOS.Location = new Point(88, 257);
+            btnPOS.Location = new Point(97, 257);
             btnPOS.Name = "btnPOS";
             btnPOS.ShadowDecoration.CustomizableEdges = customizableEdges7;
             btnPOS.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
@@ -234,7 +234,7 @@
             pnlDashboard.Name = "pnlDashboard";
             pnlDashboard.ShadowDecoration.CustomizableEdges = customizableEdges16;
             pnlDashboard.Size = new Size(250, 345);
-            pnlDashboard.TabIndex = 6; 
+            pnlDashboard.TabIndex = 6;
             // 
             // btnDashboard
             // 
@@ -247,7 +247,7 @@
             btnDashboard.ForeColor = Color.White;
             btnDashboard.Image = Resources.Icons.arrow;
             btnDashboard.ImageSize = new Size(64, 64);
-            btnDashboard.Location = new Point(86, 257);
+            btnDashboard.Location = new Point(95, 257);
             btnDashboard.Name = "btnDashboard";
             btnDashboard.ShadowDecoration.CustomizableEdges = customizableEdges12;
             btnDashboard.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;

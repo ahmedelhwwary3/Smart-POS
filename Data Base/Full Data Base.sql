@@ -523,7 +523,7 @@ CREATE TABLE CashSessions
 
     ReviewedAt DATETIME2 NULL,
 
-    ReviewedBy INT NULL,
+    ReviewedByUserId INT NULL,
 
     CONSTRAINT PK_CashSessions
         PRIMARY KEY(SessionId),
@@ -532,8 +532,8 @@ CREATE TABLE CashSessions
         FOREIGN KEY(UserId)
         REFERENCES Users(Id),
 
-    CONSTRAINT FK_CashSessions_ReviewedBy
-        FOREIGN KEY(ReviewedBy)
+    CONSTRAINT FK_CashSessions_ReviewedByUser
+        FOREIGN KEY(ReviewedByUserId)
         REFERENCES Users(Id),
 
     CONSTRAINT CK_CashSessions_Status

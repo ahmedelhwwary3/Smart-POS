@@ -46,4 +46,9 @@ public class UserService : IUserService
         };
         return new LoginResult(enLoginStatus.Succeeded,userSessionDTO);
     }
+
+    public async Task<bool> HasOpenShiftAsync(int Id)
+    {
+        return await _repo.HasOpenShiftAsync(Id);
+    }
 }

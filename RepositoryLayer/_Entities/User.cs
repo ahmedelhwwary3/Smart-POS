@@ -20,7 +20,7 @@ public partial class User:Person
 
     public byte Role { get; set; }
 
-    public long Permissions { get; set; }
+    public enPermissions Permissions { get; set; }
 
     public enUserStatus Status { get; set; }
 

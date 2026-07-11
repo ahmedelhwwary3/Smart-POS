@@ -3,16 +3,17 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
+using RepositoryLayer.CashSessions.Enums;
 
 namespace RepositoryLayer.Entities;
 
-[Index("PersonId", "Status", Name = "IX_CashSessions_User_Status")]
+[Index("UserId", "Status", Name = "IX_CashSessions_User_Status")]
 public partial class CashSession
 {
     [Key]
     public int SessionId { get; set; }
 
-    public int PersonId { get; set; }
+    public int UserId { get; set; }
 
     public DateOnly BusinessDate { get; set; }
 
@@ -25,7 +26,7 @@ public partial class CashSession
     [Column(TypeName = "decimal(18, 2)")]
     public decimal? ManagerClosingCash { get; set; }
 
-    public byte Status { get; set; }
+    public enCashSessionStatus Status { get; set; }
 
     public DateTime OpenedAt { get; set; }
 
@@ -33,9 +34,9 @@ public partial class CashSession
 
     public DateTime? ReviewedAt { get; set; }
 
-    public int? ReviewedBy { get; set; } 
+    public int? ReviewedByUserId { get; set; } 
     public virtual InventorySession? InventorySession { get; set; } 
     public virtual ICollection<Invoice> Invoices { get; set; } = new List<Invoice>(); 
-    public virtual User Person { get; set; } = null!; 
-    public virtual User? ReviewedByNavigation { get; set; }
+    public virtual User User { get; set; } = null!; 
+    public virtual User? ReviewedByUser { get; set; }
 }

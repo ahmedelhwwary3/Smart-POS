@@ -11,5 +11,6 @@ namespace RepositoryLayer.Users
     public interface IUserRepository:IRepository<User>
     {
         Task<User?> GetUserSessionByUserNameAsync(string userName);
+        Task<bool> HasOpenShiftAsync(int Id);
     }
 }

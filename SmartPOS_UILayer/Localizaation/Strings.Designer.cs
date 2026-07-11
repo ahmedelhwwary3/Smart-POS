@@ -63,9 +63,9 @@ namespace SmartPOS_UILayer.Localizaation {
         /// <summary>
         ///   Looks up a localized string similar to Audit Logs.
         /// </summary>
-        internal static string _ {
+        internal static string AuditLogs {
             get {
-                return ResourceManager.GetString(".", resourceCulture);
+                return ResourceManager.GetString("AuditLogs", resourceCulture);
             }
         }
         
@@ -151,20 +151,20 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Open new shift.
+        /// </summary>
+        internal static string OpenNewShift {
+            get {
+                return ResourceManager.GetString("OpenNewShift", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Password.
         /// </summary>
         internal static string Password {
             get {
                 return ResourceManager.GetString("Password", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Start selling products.
-        /// </summary>
-        internal static string POSDescription {
-            get {
-                return ResourceManager.GetString("POSDescription", resourceCulture);
             }
         }
         
@@ -192,6 +192,15 @@ namespace SmartPOS_UILayer.Localizaation {
         internal static string Reports {
             get {
                 return ResourceManager.GetString("Reports", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Resume Shift.
+        /// </summary>
+        internal static string ResumeShift {
+            get {
+                return ResourceManager.GetString("ResumeShift", resourceCulture);
             }
         }
         

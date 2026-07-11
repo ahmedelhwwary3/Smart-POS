@@ -117,7 +117,7 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="." xml:space="preserve">
+  <data name="AuditLogs" xml:space="preserve">
     <value>سجلات التدقيق</value>
   </data>
   <data name="Categories" xml:space="preserve">
@@ -150,8 +150,8 @@
   <data name="Password" xml:space="preserve">
     <value>كلمة السر</value>
   </data>
-  <data name="POSDescription" xml:space="preserve">
-    <value>ابدأ بيع المنتجات</value>
+  <data name="OpenNewShift" xml:space="preserve">
+    <value>فتح وردية جديدة</value>
   </data>
   <data name="POSTitle" xml:space="preserve">
     <value>الكاشير</value>
@@ -188,5 +188,8 @@
   </data>
   <data name="Users" xml:space="preserve">
     <value>المستخدمون</value>
+  </data>
+  <data name="ResumeShift" xml:space="preserve">
+    <value>متابعة الوردية</value>
   </data>
 </root>

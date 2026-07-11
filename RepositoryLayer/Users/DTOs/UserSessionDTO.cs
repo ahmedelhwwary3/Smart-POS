@@ -17,7 +17,7 @@ namespace RepositoryLayer.Users.DTOs
 
         public required byte Role { get; init; }
 
-        public required long Permissions { get; init; }
+        public required enPermissions Permissions { get; init; }
 
         public required enUserStatus Status { get; init; }
 

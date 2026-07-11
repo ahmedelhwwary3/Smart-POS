@@ -13,14 +13,14 @@ namespace RepositoryLayer.CashSessions.Configurations
     {
         public void Configure(EntityTypeBuilder<CashSession> builder)
         {
-            builder.HasOne(d => d.Person)
+            builder.HasOne(d => d.User)
                 .WithMany(p => p.CashSessions)
                 .OnDelete(DeleteBehavior.NoAction)
                 .HasConstraintName("FK_CashSessions_User");
 
-            builder.HasOne(d => d.ReviewedByNavigation)
+            builder.HasOne(d => d.ReviewedByUser)
                 .WithMany()
-                .HasConstraintName("FK_CashSessions_ReviewedBy");
+                .HasConstraintName("FK_CashSessions_ReviewedByUser");
 
         }
     }

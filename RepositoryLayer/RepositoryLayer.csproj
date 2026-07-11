@@ -24,7 +24,6 @@
     <Folder Include="BusinessSettings\Enums\" />
     <Folder Include="BusinessSettings\Results\" />
     <Folder Include="CashSessions\DTOs\" />
-    <Folder Include="CashSessions\Enums\" />
     <Folder Include="CashSessions\Results\" />
     <Folder Include="Categories\DTOs\" />
     <Folder Include="Categories\Enums\" />
