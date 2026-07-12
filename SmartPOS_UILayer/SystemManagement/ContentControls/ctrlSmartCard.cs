@@ -28,7 +28,7 @@ namespace SmartPOS_UILayer.SystemManagement.ContentControls
             lblDescription.BackColor = pnlCard.FillColor;
             lblTitle.BackColor = pnlCard.FillColor;
             lblValue.BackColor = pnlCard.FillColor;
-            pnlCard.Radius = _preferencesManager.ThemeManager.CurrentTheme.BorderRadius;
+            pnlCard.Radius = _preferencesManager.Theme.Current.BorderRadius;
         }
 
         public string Title

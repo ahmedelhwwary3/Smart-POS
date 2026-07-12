@@ -20,7 +20,9 @@ namespace SmartPOS_UILayer.Login
     public partial class frmLauncher : BaseForm
     {
         private readonly frmLogin _frmLogin;
-        private readonly IUserService _userService;
+        private readonly IUserService _userService; 
+        public event EventHandler OnLogout;  
+
         public frmLauncher(frmLogin frm)
         {
             InitializeComponent();
@@ -40,16 +42,16 @@ namespace SmartPOS_UILayer.Login
             lblPOSTitle.Font = GlobalFonts.HeaderTitle;
             lblPOSDecsription.Font = GlobalFonts.HeaderSubtitle;
 
-            lblDashboardDescription.ForeColor = PreferencesManager.ThemeManager.CurrentTheme.SecondaryText;
-            lblDashboardTitle.ForeColor = PreferencesManager.ThemeManager.CurrentTheme.PrimaryText;
-            lblPOSTitle.ForeColor = PreferencesManager.ThemeManager.CurrentTheme.PrimaryText;
-            lblPOSDecsription.ForeColor = PreferencesManager.ThemeManager.CurrentTheme.SecondaryText;
+            lblDashboardDescription.ForeColor = Preferences.Theme.Current.SecondaryText;
+            lblDashboardTitle.ForeColor = Preferences.Theme.Current.PrimaryText;
+            lblPOSTitle.ForeColor = Preferences.Theme.Current.PrimaryText;
+            lblPOSDecsription.ForeColor = Preferences.Theme.Current.SecondaryText;
             lblWelcomeUser.ForeColor = GlobalColors.UserName;
             lblRole.ForeColor = GlobalColors.UserRole;
 
-            pnlHeader.CustomBorderColor = PreferencesManager.ThemeManager.CurrentTheme.SeparatorColor;
+            pnlHeader.CustomBorderColor = Preferences.Theme.Current.SeparatorColor;
             pnlHeader.CustomBorderThickness = new Padding(0, 0, 0, 2);
-            pnlFooter.CustomBorderColor = PreferencesManager.ThemeManager.CurrentTheme.SeparatorColor;
+            pnlFooter.CustomBorderColor = Preferences.Theme.Current.SeparatorColor;
             pnlFooter.CustomBorderThickness = new Padding(0, 2, 0, 0);
 
             btnDashboard.Cursor = Cursors.Hand;
@@ -72,6 +74,8 @@ namespace SmartPOS_UILayer.Login
 
         private void btnLogout_Click(object sender, EventArgs e)
         {
+            OnLogout?.Invoke(this,new EventArgs());
+            GlobalSessions.User = null; 
             _frmLogin.Show();
             this.Close();
         }

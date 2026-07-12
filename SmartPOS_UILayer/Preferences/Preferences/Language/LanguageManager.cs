@@ -11,15 +11,13 @@ namespace SmartPOS_UILayer.Preferences.Preference.Language
 {
     public class LanguageManager:ILanguageManager
     {
-        public CultureInfo CurrentCulture { get; set; }
-            = new CultureInfo("en-US");
+        public CultureInfo Current { get; set; }
 
-        public enLanguage CurrentMode { get; set; }
-            = enLanguage.English_en;
+        public enLanguage CurrentMode { get; set; } 
          
         public void Set(enLanguage language)  
         {
-            CultureInfo.CurrentCulture = language switch
+            Current = language switch
             {
                 enLanguage.Arabic_ar => new CultureInfo("ar-EG"),
                 _ => new CultureInfo("en-US") 

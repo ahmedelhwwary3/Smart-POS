@@ -1,4 +1,5 @@
-using SmartPOS_UILayer.Controls;
+﻿using SmartPOS_UILayer.Controls;
+using SmartPOS_UILayer.Preferences;
 using SmartPOS_UILayer.Preferences.Preference.Theme;
 using SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Interfaces;
 
@@ -17,7 +18,7 @@ public class SmartSidebarFlowLayoutPanelThemeHandler
 
     public void Apply(ctrlSmartSidebarFlowLayoutPanel panel)
     {
-        var theme = _themeManager.CurrentTheme;
+        var theme = _themeManager.Current;
 
         panel.SuspendLayout();
 
@@ -34,3 +35,5 @@ public class SmartSidebarFlowLayoutPanelThemeHandler
         Apply((ctrlSmartSidebarFlowLayoutPanel)control);
     }
 }
+
+

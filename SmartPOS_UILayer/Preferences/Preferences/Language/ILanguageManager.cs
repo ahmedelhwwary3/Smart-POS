@@ -10,6 +10,6 @@ namespace SmartPOS_UILayer.Preferences.Preference.Language
 {
     public interface ILanguageManager:IPreferenceManager<enLanguage>
     {
-        CultureInfo CurrentCulture { get; set; }
+        CultureInfo Current { get; set; }
     }
 }

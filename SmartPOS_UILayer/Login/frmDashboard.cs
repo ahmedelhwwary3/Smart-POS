@@ -43,13 +43,13 @@ namespace SmartPOS_UILayer.Login
             base.OnLoad(e); 
              
             pnlVersion.BackColor = 
-                PreferencesManager.ThemeManager.CurrentTheme.SurfaceBackground; 
+                Preferences.Theme.Current.SurfaceBackground; 
             pnlHeader.BackColor =
-                PreferencesManager.ThemeManager.CurrentTheme.SurfaceBackground;
+                Preferences.Theme.Current.SurfaceBackground;
             flwNavigation.BackColor=
-                PreferencesManager.ThemeManager.CurrentTheme.SidebarBackground;
+                Preferences.Theme.Current.SidebarBackground;
             pbLogoImage.BackColor =
-                PreferencesManager.ThemeManager.CurrentTheme.SidebarBackground;
+                Preferences.Theme.Current.SidebarBackground;
 
             lblUserRole.ForeColor = GlobalColors.UserRole;
             lblUserName.ForeColor = GlobalColors.UserName;
@@ -60,15 +60,15 @@ namespace SmartPOS_UILayer.Login
 
             pnlContent.CustomBorderThickness = new Padding(1, 0, 0, 0);
             pnlContent.CustomBorderColor =
-                PreferencesManager.ThemeManager.CurrentTheme.BorderColor;
+                Preferences.Theme.Current.BorderColor;
 
             pnlFooter.CustomBorderThickness = new Padding(0, 1, 0, 0);
             pnlFooter.CustomBorderColor =
-                PreferencesManager.ThemeManager.CurrentTheme.BorderColor;
+                Preferences.Theme.Current.BorderColor;
 
             pnlHeader.CustomBorderThickness = new Padding(0, 0, 0, 1);
             pnlHeader.CustomBorderColor =
-                PreferencesManager.ThemeManager.CurrentTheme.BorderColor;
+                Preferences.Theme.Current.BorderColor;
 
             //btnDashboard.PerformClick();
             //Navigate();

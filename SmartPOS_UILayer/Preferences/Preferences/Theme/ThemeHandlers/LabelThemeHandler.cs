@@ -1,4 +1,4 @@
-using SmartPOS_UILayer.Preferences.Preference.Theme;
+﻿using SmartPOS_UILayer.Preferences.Preference.Theme;
 using SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Interfaces; 
 using System;
 using System.Collections.Generic;
@@ -22,7 +22,7 @@ namespace SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers
 
         public void Apply(Label label)
         {
-            var theme = _themeManager.CurrentTheme;
+            var theme = _themeManager.Current;
 
             label.ForeColor = theme.PrimaryText;
             label.BackColor = Color.Transparent;
@@ -35,4 +35,6 @@ namespace SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers
         }
     }
 }
+
+
 

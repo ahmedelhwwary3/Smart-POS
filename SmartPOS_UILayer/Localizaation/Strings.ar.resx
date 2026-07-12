@@ -192,4 +192,7 @@
   <data name="ResumeShift" xml:space="preserve">
     <value>متابعة الوردية</value>
   </data>
+  <data name="LoginSubtitle" xml:space="preserve">
+    <value>إدارة متجرك بثقة وأمان</value>
+  </data>
 </root>

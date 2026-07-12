@@ -52,7 +52,7 @@ namespace SmartPOS_UILayer.SystemMangement
             {
                 var alertRow = new ctrlSmartAlertPanel()
                 {
-                    BackColor = _preferencesManager.ThemeManager.CurrentTheme.WindowBackground,
+                    BackColor = _preferencesManager.Theme.Current.WindowBackground,
                     AlertMessage = "NoAlert",
                     ShowAlertIcon = false
                 };
@@ -63,7 +63,7 @@ namespace SmartPOS_UILayer.SystemMangement
             {
                 var alertRow = new ctrlSmartAlertPanel()
                 {
-                    BackColor = _preferencesManager.ThemeManager.CurrentTheme.WindowBackground,
+                    BackColor = _preferencesManager.Theme.Current.WindowBackground,
                     Cursor = Cursors.Hand,
                     AlertType = alert.Type,
                     AlertMessage=GetAlertMessage(alert.Title,alert.Count)

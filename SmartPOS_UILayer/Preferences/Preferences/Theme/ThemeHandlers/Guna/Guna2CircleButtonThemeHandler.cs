@@ -1,4 +1,4 @@
-using Guna.UI2.WinForms;
+﻿using Guna.UI2.WinForms;
 using SmartPOS_UILayer.Preferences.Preference.Theme;
 using SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Interfaces;
 
@@ -18,7 +18,7 @@ namespace SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Guna
 
         public void Apply(Guna2CircleButton control)
         {
-            var theme = _themeManager.CurrentTheme;
+            var theme = _themeManager.Current;
 
             control.Size = new Size(48, 48);
 
@@ -47,4 +47,6 @@ namespace SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Guna
         }
     }
 }
+
+
 

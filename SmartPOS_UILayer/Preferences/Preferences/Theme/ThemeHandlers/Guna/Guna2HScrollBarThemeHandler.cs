@@ -1,4 +1,4 @@
-using Guna.UI2.WinForms;
+﻿using Guna.UI2.WinForms;
 using SmartPOS_UILayer.Preferences.Preference.Theme;
 using SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Interfaces;
 
@@ -18,7 +18,7 @@ namespace SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Guna
 
         public void Apply(Guna2HScrollBar control)
         {
-            var theme = _themeManager.CurrentTheme;
+            var theme = _themeManager.Current;
 
         }
 
@@ -28,4 +28,6 @@ namespace SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Guna
         }
     }
 }
+
+
 

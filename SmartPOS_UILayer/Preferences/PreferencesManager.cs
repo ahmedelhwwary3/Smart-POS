@@ -1,14 +1,18 @@
-﻿
+﻿ 
+using Microsoft.Win32; 
+using SmartPOS_UILayer.Preferences.Helpers; 
+using SmartPOS_UILayer.Preferences.Preference;
+using SmartPOS_UILayer.Preferences.Preference.Theme;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using RepositoryLayer.UserPreferences.Enums;
 using System.Threading.Tasks;
+using me=SmartPOS_UILayer.Preferences.Preference.Language;
 using FluentValidation.Resources;
-using SmartPOS_UILayer.Preferences.Helpers; 
-using SmartPOS_UILayer.Preferences.Preference;
-using SmartPOS_UILayer.Preferences.Preference.Theme;
-using lng=SmartPOS_UILayer.Preferences.Preference.Language;
+using SmartPOS_UILayer.Preferences.Preference.Language;
+using SmartPOS_UILayer.Global;
 
 namespace SmartPOS_UILayer.Preferences
 {
@@ -17,19 +21,22 @@ namespace SmartPOS_UILayer.Preferences
     /// </summary>
     public class PreferencesManager:IPreferencesManager
     {
-        private readonly IEnumerable<IPreferenceApplier> _appliers;
-        public PreferencesManager(IEnumerable<IPreferenceApplier>appliers)
+        private readonly IEnumerable<IPreferenceApplier> _appliers; 
+
+        public PreferencesManager(
+            IEnumerable<IPreferenceApplier>appliers
+            ,IThemeManager theme
+            ,me.ILanguageManager language)
         {
             _appliers = appliers;
-            ThemeManager=new ThemeManager();
-            LanguageManager=new lng.LanguageManager();
+            Theme=theme;
+            Language=language;
         }
 
-        public IThemeManager ThemeManager {  get; } 
+        public IThemeManager Theme {  get; }  
+        public me.ILanguageManager Language { get; } 
 
-        public lng.ILanguageManager LanguageManager { get; } 
-
-        public void ApplyAll(Form form)
+        public void ApplyAllFromCurrent(Form form)
         {
             var controls = ControlWalker.Walk(form);
             foreach (Control control in controls)
@@ -41,16 +48,56 @@ namespace SmartPOS_UILayer.Preferences
             } 
         }
 
-        public void SaveAllToRegistry()
+        public void SaveAllToRegistry((enTheme Theme, enLanguage Lanugage) preferences)
         {
-            //ThemeManager.CurrentMode;
-            //LanguageManager.CurrentCulture;
+            if (!Environment.Is64BitProcess)
+                return;
+
+            using (RegistryKey baseKey = RegistryKey.OpenBaseKey(RegistryHive.CurrentUser, RegistryView.Registry64))
+            using (RegistryKey subKey = baseKey?.CreateSubKey(GlobalKeys.RegistryPathKey, writable: true))
+            {
+                subKey?.SetValue(GlobalKeys.RegistryThemeKey,
+                    (int)preferences.Theme, RegistryValueKind.DWord);
+
+                subKey?.SetValue(GlobalKeys.RegistryLanguageKey,
+                    (int)preferences.Lanugage, RegistryValueKind.DWord);
+            }
         }
 
-        public void GetAllFromRegistry()
+        public void GetAllFromRegistry(out (enTheme Theme, enLanguage Lanugage) preferences)
         {
-            //ThemeManager.CurrentMode;
-            //LanguageManager.CurrentCulture;
+            preferences.Theme = enTheme.Light;
+            preferences.Lanugage = enLanguage.English_en;
+
+            if (!Environment.Is64BitProcess)
+                return; 
+
+            using (RegistryKey baseKey = RegistryKey.OpenBaseKey(RegistryHive.CurrentUser, RegistryView.Registry64))
+            using (RegistryKey subKey = baseKey?.OpenSubKey(GlobalKeys.RegistryPathKey, writable: false))
+            {
+                if (subKey == null)
+                    return;
+
+                preferences.Theme = (enTheme)(int)subKey
+                    .GetValue(GlobalKeys.RegistryThemeKey, (int)enTheme.Light);
+
+                preferences.Lanugage = (enLanguage)(int)subKey
+                    .GetValue(GlobalKeys.RegistryLanguageKey,(int)enLanguage.English_en);
+            } 
+        }
+
+        public void SetAllFromRegistry()
+        {
+            (enTheme Theme, enLanguage Lanugage) preferences;
+            GetAllFromRegistry(out preferences);
+            this.Theme.Set(preferences.Theme);
+            this.Language.Set(preferences.Lanugage);
+        }
+          
+        public void ApplyAllFromRegistry(Form form)
+        {
+            SetAllFromRegistry();
+            ApplyAllFromCurrent(form);
         }
     }
 }

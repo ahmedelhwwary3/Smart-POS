@@ -29,18 +29,18 @@ namespace SmartPOS_UILayer
         protected override void OnLoad(EventArgs e)
         {
             base.OnLoad(e);
-            BackColor = _preferencesManager.ThemeManager.CurrentTheme.WindowBackground;
+            BackColor = _preferencesManager.Theme.Current.WindowBackground;
             lblLastUpdatedValue.Text = DateTime.UtcNow.ToString(
-                GlobalFormats.DashboardDateTime, _preferencesManager.LanguageManager.CurrentCulture);
-            lblLastUpdatedValue.ForeColor = _preferencesManager.ThemeManager.CurrentTheme.SecondaryText;
-            lblSubtitle.ForeColor = _preferencesManager.ThemeManager.CurrentTheme.SecondaryText;
-            lblLastUpdatedText.ForeColor = _preferencesManager.ThemeManager.CurrentTheme.PrimaryText;
-            pnlSeperator.FillColor = _preferencesManager.ThemeManager.CurrentTheme.SeparatorColor;
+                GlobalFormats.DashboardDateTime, _preferencesManager.Language.Current);
+            lblLastUpdatedValue.ForeColor = _preferencesManager.Theme.Current.SecondaryText;
+            lblSubtitle.ForeColor = _preferencesManager.Theme.Current.SecondaryText;
+            lblLastUpdatedText.ForeColor = _preferencesManager.Theme.Current.PrimaryText;
+            pnlSeperator.FillColor = _preferencesManager.Theme.Current.SeparatorColor;
             pnlHeader.Margin = new Padding(0);
             pnlHeader.BorderRadius = 0;
             pnlHeader.BorderThickness = 0;
             pnlHeader.Padding = new Padding(0); 
-            pnlHeader.BackColor= _preferencesManager.ThemeManager.CurrentTheme.SurfaceBackground;
+            pnlHeader.BackColor= _preferencesManager.Theme.Current.SurfaceBackground;
         }
 
         public string Title
@@ -67,7 +67,7 @@ namespace SmartPOS_UILayer
         {
             get => Convert.ToDateTime(lblLastUpdatedValue.Text);
             set { lblTitle.Text = value.ToString(
-                GlobalFormats.DashboardDateTime, _preferencesManager.LanguageManager.CurrentCulture); }
+                GlobalFormats.DashboardDateTime, _preferencesManager.Language.Current); }
         }
     }
 }

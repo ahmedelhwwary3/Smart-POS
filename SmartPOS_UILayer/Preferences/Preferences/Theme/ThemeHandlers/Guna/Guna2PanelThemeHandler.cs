@@ -1,4 +1,4 @@
-using Guna.UI2.WinForms;
+﻿using Guna.UI2.WinForms;
 using SmartPOS_UILayer.Preferences.Preference.Theme;
 using SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Interfaces; 
 
@@ -9,7 +9,7 @@ namespace SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Guna
         private readonly IThemeManager _themeManager;
         public Guna2PanelThemeHandler(IThemeManager themeManager)
         {
-            _themeManager= themeManager;
+            _themeManager = themeManager;
         }
         public bool CanHandle(Control control)
         {
@@ -18,7 +18,7 @@ namespace SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Guna
 
         public void Apply(Guna2Panel control)
         {
-            var theme = _themeManager.CurrentTheme;
+            var theme = _themeManager.Current;
 
             control.FillColor = theme.SurfaceBackground;
             control.BackColor = theme.WindowBackground;
@@ -34,4 +34,6 @@ namespace SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Guna
         }
     }
 }
+
+
 

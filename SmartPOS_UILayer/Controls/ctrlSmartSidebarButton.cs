@@ -54,7 +54,7 @@ namespace SmartPOS_UILayer.Controls
             if (!Checked)
                 return;
 
-            using var brush = new SolidBrush(_preferencesManager?.ThemeManager.CurrentTheme.SidebarIndicator ?? Color.Red);
+            using var brush = new SolidBrush(_preferencesManager?.Theme.Current.SidebarIndicator ?? Color.Red);
             e.Graphics.FillRectangle(
                 brush??new SolidBrush(Color.Red),
                 0,

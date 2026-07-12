@@ -1,4 +1,4 @@
-using SmartPOS_UILayer.Preferences.Preference.Theme;
+﻿using SmartPOS_UILayer.Preferences.Preference.Theme;
 using SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Interfaces; 
 
 namespace SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers
@@ -17,7 +17,7 @@ namespace SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers
 
         public void Apply(FlowLayoutPanel panel)
         {
-            var theme = _themeManager.CurrentTheme;
+            var theme = _themeManager.Current;
 
             panel.SuspendLayout();
 
@@ -35,3 +35,5 @@ namespace SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers
         }
     }
 }
+
+

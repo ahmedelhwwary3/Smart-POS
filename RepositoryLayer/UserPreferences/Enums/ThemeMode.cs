@@ -10,6 +10,6 @@ namespace RepositoryLayer.UserPreferences.Enums
     {
         Light = 1,
         Dark = 2,
-        HighContrast = 3
+        Midnight = 3
     }
 }

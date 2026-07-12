@@ -8,7 +8,7 @@ namespace RepositoryLayer.UserPreferences.Enums
 {
     public enum enLanguage:byte
     {
-        Arabic_ar = 0,English_en=1
+        Arabic_ar = 1,English_en=2
     }
     
 }

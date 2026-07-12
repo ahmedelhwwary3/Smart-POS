@@ -1,4 +1,4 @@
-using SmartPOS_UILayer.Preferences.Preference.Theme;
+﻿using SmartPOS_UILayer.Preferences.Preference.Theme;
 using SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Interfaces; 
 using System;
 using System.Collections.Generic;
@@ -22,8 +22,7 @@ namespace SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers
 
         public void Apply(Form form)
         {
-            var theme = _themeManager.CurrentTheme;
-
+            var theme = _themeManager.Current; 
             form.BackColor = theme.WindowBackground;
             form.ForeColor = theme.PrimaryText; 
         }
@@ -34,4 +33,6 @@ namespace SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers
         }
     }
 }
+
+
 

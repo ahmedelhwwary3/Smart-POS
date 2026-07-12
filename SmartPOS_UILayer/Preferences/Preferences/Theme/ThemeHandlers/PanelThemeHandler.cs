@@ -1,4 +1,4 @@
-using Guna.UI2.WinForms;
+﻿using Guna.UI2.WinForms;
 using SmartPOS_UILayer.Preferences.Preference.Theme;
 using SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Interfaces; 
 using System;
@@ -23,7 +23,7 @@ namespace SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers
 
         public void Apply(Panel control)
         {
-            var theme = _themeManager.CurrentTheme;
+            var theme = _themeManager.Current;
 
             control.BackColor = theme.SurfaceBackground;
         }
@@ -34,5 +34,7 @@ namespace SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers
         }
     }
 }
+
+
 
 

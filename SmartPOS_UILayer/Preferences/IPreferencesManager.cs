@@ -1,4 +1,5 @@
 ﻿using FluentValidation.Resources;
+using RepositoryLayer.UserPreferences.Enums;
 using SmartPOS_UILayer.Preferences.Preference.Theme;
 using System;
 using System.Collections.Generic;
@@ -11,10 +12,12 @@ namespace SmartPOS_UILayer.Preferences
 {
     public interface IPreferencesManager
     {
-        void ApplyAll(Form form);
-        void SaveAllToRegistry(); 
-        void GetAllFromRegistry();
-        IThemeManager ThemeManager { get; }
-        lng.ILanguageManager LanguageManager { get; }
+        void ApplyAllFromCurrent(Form form);
+        void ApplyAllFromRegistry(Form form);
+        void SaveAllToRegistry((enTheme Theme, enLanguage Lanugage) preferences); 
+        void GetAllFromRegistry(out(enTheme Theme, enLanguage Lanugage) preferences);
+        void SetAllFromRegistry();
+        IThemeManager Theme { get; }
+        lng.ILanguageManager Language { get; }
     }
 }

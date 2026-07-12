@@ -18,7 +18,7 @@ namespace SmartPOS_UILayer.Login
     public partial class frmLogin : BaseForm
     {
         private IUserService _userService;
-        private IValidator<LoginRequest> _validator; 
+        private IValidator<LoginRequest> _validator;
         public frmLogin()
         {
             InitializeComponent();
@@ -31,22 +31,35 @@ namespace SmartPOS_UILayer.Login
             {
                 { nameof(LoginRequest.Password),txtPassword},
                 { nameof(LoginRequest.UserName),txtUserName}
-            }; 
+            };
         }
 
         protected override void OnLoad(EventArgs e)
         {
+            Preferences.ApplyAllFromRegistry(this);
+            CustomizeFormControls();
             base.OnLoad(e);
+         
+            
+        }
 
-           PreferencesManager.GetAllFromRegistry(); 
-
+        public void CustomizeFormControls()
+        {
+            this.BackColor = Preferences.Theme.Current.SurfaceBackground;
+            chkShowPassword.ForeColor = Preferences.Theme.Current.PrimaryText;
             lblVersion.Font = GlobalFonts.Footer;
             lblVersion.Text = GetApplicationVersion();
             lblTitle.Text = GetApplicationName();
             lblTitle.Font = GlobalFonts.MainTitle;
-            lblSubtitle.Font = GlobalFonts.HeaderSubtitle;
+            lblSubtitle.Font = GlobalFonts.HeaderTitle;
         }
-            
+
+        public void ApplyPreferencesFromRegistry(object sender,EventArgs args)
+        {  
+            Preferences.ApplyAllFromRegistry(this);
+            CustomizeFormControls();
+        }
+
         private void chkShowPassword_CheckedChanged(object sender, EventArgs e)
         {
             // null character
@@ -62,17 +75,19 @@ namespace SmartPOS_UILayer.Login
             };
 
             var validationResult = _validator.Validate(request);
-            if(!validationResult.IsValid)
+            if (!validationResult.IsValid)
             {
                 ValidationHelper.ShowErrors(
-                    validationResult,errorProvider1,this.ValidationControls);
+                    validationResult, errorProvider1, this.ValidationControls);
                 return;
-            } 
+            }
 
             LoginResult loginResult = await _userService.LoginAsync(request);
             GlobalSessions.User = loginResult.User;
+            Preferences.Theme.Set(GlobalSessions.User.Theme);
+            Preferences.Language.Set(GlobalSessions.User.Language);
             HandleLoginResultCases(loginResult.Status);
-            
+
         }
 
         private void HandleLoginResultCases(enLoginStatus status)
@@ -100,14 +115,16 @@ namespace SmartPOS_UILayer.Login
 
                 default:
                     {
+                        var preferences = (GlobalSessions.User.Theme, GlobalSessions.User.Language);
                         // Set user preferences 
-                        PreferencesManager.SaveAllToRegistry();
+                        Preferences.SaveAllToRegistry(preferences);
                         this.Hide();
                         txtPassword.Clear();
                         txtUserName.Clear();
 
                         // Choose WorkSpace (POS-Dashboard)
                         frmLauncher frm = new frmLauncher(this);
+                        frm.OnLogout += ApplyPreferencesFromRegistry;
                         frm.ShowDialog();
                         break;
                     }

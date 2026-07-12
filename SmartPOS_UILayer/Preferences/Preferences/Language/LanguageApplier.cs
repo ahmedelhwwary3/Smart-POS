@@ -13,19 +13,20 @@ namespace SmartPOS_UILayer.Preferences.Preference.Language
 {
     public class LanguageApplier : IPreferenceApplier
     {
-        private readonly ILanguageManager _languageManager; 
+        private readonly ILanguageManager _languageManager;
+        private readonly ResourceManager _resources;
+
         public LanguageApplier(
             ILanguageManager languageManager)
         {
-            _languageManager= languageManager; 
+            _languageManager= languageManager;
+            _resources = Strings.ResourceManager;
         }
-        private readonly ResourceManager 
-            _resourceManager = Strings.ResourceManager;
-
+        
         private string Get(string key)
         {
-            return _resourceManager.GetString(key,
-                _languageManager.CurrentCulture) ?? key;
+            return _resources.GetString(key,
+                _languageManager.Current) ?? key;
         }
 
         public void Apply(Control control)

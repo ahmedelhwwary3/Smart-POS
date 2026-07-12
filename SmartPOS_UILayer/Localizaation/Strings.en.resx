@@ -192,4 +192,7 @@
   <data name="ResumeShift" xml:space="preserve">
     <value>Resume Shift</value>
   </data>
+  <data name="LoginSubtitle" xml:space="preserve">
+    <value>Secure Retail Management</value>
+  </data>
 </root>

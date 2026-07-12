@@ -10,6 +10,6 @@ namespace SmartPOS_UILayer.Preferences.Preference.Theme
 {
     public interface IThemeManager:IPreferenceManager<enTheme>
     {
-        ThemeStyle CurrentTheme { get; set; }
+        ThemeStyle Current { get; set; }
     }
 }

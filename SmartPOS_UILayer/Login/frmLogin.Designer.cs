@@ -90,6 +90,7 @@
             lblSubtitle.Name = "lblSubtitle";
             lblSubtitle.Size = new Size(255, 28);
             lblSubtitle.TabIndex = 13;
+            lblSubtitle.Tag = "LoginSubtitle";
             lblSubtitle.Text = "Secure Retail Management";
             // 
             // chkShowPassword
