@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -18,29 +19,35 @@ namespace SmartPOS_UILayer
 {
     public partial class BaseDashboardUserControl : UserControl
     {
-        private readonly IPreferencesManager _preferencesManager;
+        protected IPreferencesManager Preferences;
+        protected IServiceProvider ServiceProvider;
         public BaseDashboardUserControl()
         {
             InitializeComponent();
-            _preferencesManager = ServiceManager.ServiceProvider
+            ServiceProvider = Program.ServiceProvider;
+            if (ServiceProvider == null)
+                return;
+
+            Preferences = ServiceProvider
                 .GetRequiredService<IPreferencesManager>();
         }
          
         protected override void OnLoad(EventArgs e)
         {
-            base.OnLoad(e);
-            BackColor = _preferencesManager.Theme.Current.WindowBackground;
+            base.OnLoad(e); 
+
+            BackColor = Preferences?.Theme?.Current?.WindowBackground??Color.White;
             lblLastUpdatedValue.Text = DateTime.UtcNow.ToString(
-                GlobalFormats.DashboardDateTime, _preferencesManager.Language.Current);
-            lblLastUpdatedValue.ForeColor = _preferencesManager.Theme.Current.SecondaryText;
-            lblSubtitle.ForeColor = _preferencesManager.Theme.Current.SecondaryText;
-            lblLastUpdatedText.ForeColor = _preferencesManager.Theme.Current.PrimaryText;
-            pnlSeperator.FillColor = _preferencesManager.Theme.Current.SeparatorColor;
+                GlobalFormats.DashboardDateTime, Preferences?.Language?.Current??CultureInfo.CurrentCulture);
+            lblLastUpdatedValue.ForeColor = Preferences?.Theme?.Current?.SecondaryText??Color.White;
+            lblSubtitle.ForeColor = Preferences?.Theme?.Current?.SecondaryText??Color.Red;
+            lblLastUpdatedText.ForeColor = Preferences?.Theme?.Current?.PrimaryText??Color.White;
+            pnlSeperator.FillColor = Preferences?.Theme?.Current?.SeparatorColor ?? Color.White;
             pnlHeader.Margin = new Padding(0);
             pnlHeader.BorderRadius = 0;
             pnlHeader.BorderThickness = 0;
             pnlHeader.Padding = new Padding(0); 
-            pnlHeader.BackColor= _preferencesManager.Theme.Current.SurfaceBackground;
+            pnlHeader.BackColor= Preferences?.Theme?.Current?.SurfaceBackground ??Color.White;
         }
 
         public string Title
@@ -67,7 +74,7 @@ namespace SmartPOS_UILayer
         {
             get => Convert.ToDateTime(lblLastUpdatedValue.Text);
             set { lblTitle.Text = value.ToString(
-                GlobalFormats.DashboardDateTime, _preferencesManager.Language.Current); }
+                GlobalFormats.DashboardDateTime, Preferences?.Language?.Current??CultureInfo.CurrentCulture); }
         }
     }
 }

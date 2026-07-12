@@ -10,17 +10,22 @@ namespace SmartPOS_UILayer
 {
     public partial class BaseForm : Form
     {
-        protected IPreferencesManager? Preferences;
+        protected IPreferencesManager Preferences;
         protected Dictionary<string, Control> ValidationControls;
+        protected IServiceProvider ServiceProvider;
 
         public BaseForm()
-        { 
+        {
             InitializeComponent();
-            Preferences = ServiceManager.ServiceProvider?
-                .GetRequiredService<IPreferencesManager>(); 
+            ServiceProvider = Program.ServiceProvider;
+            if (ServiceProvider == null)
+                return;
+
+            Preferences = ServiceProvider
+                .GetRequiredService<IPreferencesManager>();
         }
         protected override void OnLoad(EventArgs e)
-        {
+        { 
             base.OnLoad(e);  
             Preferences?.ApplyAllFromCurrent(this);
         } 

@@ -19,20 +19,21 @@ namespace SmartPOS_UILayer.Login
 {
     public partial class frmLauncher : BaseForm
     {
-        private readonly frmLogin _frmLogin;
-        private readonly IUserService _userService; 
+        private frmLogin _frmLogin;
+        private IUserService _userService; 
         public event EventHandler OnLogout;  
 
         public frmLauncher(frmLogin frm)
         {
             InitializeComponent();
             _frmLogin = frm;
-            _userService = ServiceManager.ServiceProvider
-                .GetRequiredService<IUserService>();
         }
 
         protected override async void OnLoad(EventArgs e)
         {
+            _userService = ServiceProvider
+                .GetRequiredService<IUserService>();
+
             await HandleUserOptions();
             base.OnLoad(e);
             lblWelcomeUser.Font = GlobalFonts.HeaderTitle;
@@ -60,22 +61,22 @@ namespace SmartPOS_UILayer.Login
 
         private async Task HandleUserOptions()
         {
-            bool hasDashboardAccess = (GlobalSessions.User.Permissions &
+            bool hasDashboardAccess = (Session.User.Permissions &
                 enPermissions.ViewDashboard) == enPermissions.ViewDashboard;
             pnlDashboard.Enabled = hasDashboardAccess;
 
-            bool hasPOSAccess = (GlobalSessions.User.Permissions &
+            bool hasPOSAccess = (Session.User.Permissions &
                 enPermissions.UsePOS) == enPermissions.UsePOS;
             pnlPOS.Enabled = hasPOSAccess;
 
-            bool hasOpenShift = await _userService.HasOpenShiftAsync(GlobalSessions.User.Id);
+            bool hasOpenShift = await _userService.HasOpenShiftAsync(Session.User.Id);
             lblPOSDecsription.Tag = hasOpenShift ? "ResumeShift" : "OpenNewShift";
         }
 
         private void btnLogout_Click(object sender, EventArgs e)
         {
             OnLogout?.Invoke(this,new EventArgs());
-            GlobalSessions.User = null; 
+            Session.User = null; 
             _frmLogin.Show();
             this.Close();
         }

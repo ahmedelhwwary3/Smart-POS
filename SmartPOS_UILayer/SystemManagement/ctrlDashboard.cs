@@ -23,26 +23,29 @@ namespace SmartPOS_UILayer.SystemMangement
 {
     public partial class ctrlDashboard : BaseDashboardUserControl
     {
-        private readonly IInvoiceService _invoiceService;
-
-        private readonly IPreferencesManager _preferencesManager =
-            ServiceManager.ServiceProvider.GetRequiredService<IPreferencesManager>();
+        private IInvoiceService _invoiceService; 
 
         public ctrlDashboard()
         {
-            InitializeComponent(); 
-            _invoiceService = ServiceManager.ServiceProvider
-                .GetRequiredService<IInvoiceService>();
+            InitializeComponent();
+            if (ServiceProvider == null)
+                return;
+
+            _invoiceService = ServiceProvider
+             .GetRequiredService<IInvoiceService>();
         }
 
-        private void ctrlDashboard_Load(object sender, EventArgs e)
-        {
-            var dashboard = _invoiceService.GetDashboardAsync().Result;// await
+        private async void ctrlDashboard_Load(object sender, EventArgs e)
+        { 
+            var dashboard =await _invoiceService.GetDashboardAsync();
+            if (dashboard == null)
+                throw new Exception("Loading dashboard failed");
+
             string today = " today";
             Title = "Dashboard";
             Subitle = "SystemOverview";
             ctrlInvoices.Title = "Invoices";
-            ctrlInvoices.Value = (dashboard.Statistics.TodayTakeaway).ToString()+today;
+            ctrlInvoices.Value = (dashboard?.Statistics?.TodayTakeaway)?.ToString()+today;
             ctrlInvoices.Icon =Icons.invoice;
 
             flwAlerts.Controls.Clear();
@@ -52,7 +55,7 @@ namespace SmartPOS_UILayer.SystemMangement
             {
                 var alertRow = new ctrlSmartAlertPanel()
                 {
-                    BackColor = _preferencesManager.Theme.Current.WindowBackground,
+                    BackColor = Preferences?.Theme.Current.WindowBackground??Color.Red,
                     AlertMessage = "NoAlert",
                     ShowAlertIcon = false
                 };
@@ -63,7 +66,7 @@ namespace SmartPOS_UILayer.SystemMangement
             {
                 var alertRow = new ctrlSmartAlertPanel()
                 {
-                    BackColor = _preferencesManager.Theme.Current.WindowBackground,
+                    BackColor = Preferences?.Theme.Current.WindowBackground ?? Color.Red,
                     Cursor = Cursors.Hand,
                     AlertType = alert.Type,
                     AlertMessage=GetAlertMessage(alert.Title,alert.Count)

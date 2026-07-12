@@ -21,22 +21,24 @@ namespace SmartPOS_UILayer.Login
         private IValidator<LoginRequest> _validator;
         public frmLogin()
         {
-            InitializeComponent();
+            InitializeComponent(); 
+        }
 
-            _userService = ServiceManager.ServiceProvider
+        protected override void OnLoad(EventArgs e)
+        {  
+            _userService = ServiceProvider
                 .GetRequiredService<IUserService>();
-            _validator = ServiceManager.ServiceProvider
+
+            _validator = ServiceProvider
                 .GetRequiredService<IValidator<LoginRequest>>();
+
             ValidationControls = new Dictionary<string, Control>()
             {
                 { nameof(LoginRequest.Password),txtPassword},
                 { nameof(LoginRequest.UserName),txtUserName}
             };
-        }
 
-        protected override void OnLoad(EventArgs e)
-        {
-            Preferences.ApplyAllFromRegistry(this);
+            Preferences?.ApplyAllFromRegistry(this);
             CustomizeFormControls();
             base.OnLoad(e);
          
@@ -45,6 +47,9 @@ namespace SmartPOS_UILayer.Login
 
         public void CustomizeFormControls()
         {
+            if (Preferences == null)
+                return;
+
             this.BackColor = Preferences.Theme.Current.SurfaceBackground;
             chkShowPassword.ForeColor = Preferences.Theme.Current.PrimaryText;
             lblVersion.Font = GlobalFonts.Footer;
@@ -83,9 +88,9 @@ namespace SmartPOS_UILayer.Login
             }
 
             LoginResult loginResult = await _userService.LoginAsync(request);
-            GlobalSessions.User = loginResult.User;
-            Preferences.Theme.Set(GlobalSessions.User.Theme);
-            Preferences.Language.Set(GlobalSessions.User.Language);
+            Session.User = loginResult.User;
+            Preferences.Theme.Set(Session.User.Theme);
+            Preferences.Language.Set(Session.User.Language);
             HandleLoginResultCases(loginResult.Status);
 
         }
@@ -115,7 +120,7 @@ namespace SmartPOS_UILayer.Login
 
                 default:
                     {
-                        var preferences = (GlobalSessions.User.Theme, GlobalSessions.User.Language);
+                        var preferences = (Session.User.Theme, Session.User.Language);
                         // Set user preferences 
                         Preferences.SaveAllToRegistry(preferences);
                         this.Hide();

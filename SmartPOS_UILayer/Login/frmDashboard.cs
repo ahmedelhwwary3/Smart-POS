@@ -30,23 +30,23 @@ using SmartPOS_UILayer.Preferences.Preference.Theme;
 namespace SmartPOS_UILayer.Login
 {
     public partial class frmDashboard : BaseForm
-    { 
+    {
 
         public frmDashboard()
         {
-            InitializeComponent(); 
+            InitializeComponent();
         }
-         
+
 
         protected override void OnLoad(EventArgs e)
         {
-            base.OnLoad(e); 
-             
-            pnlVersion.BackColor = 
-                Preferences.Theme.Current.SurfaceBackground; 
+            base.OnLoad(e);
+
+            pnlVersion.BackColor =
+                Preferences.Theme.Current.SurfaceBackground;
             pnlHeader.BackColor =
                 Preferences.Theme.Current.SurfaceBackground;
-            flwNavigation.BackColor=
+            flwNavigation.BackColor =
                 Preferences.Theme.Current.SidebarBackground;
             pbLogoImage.BackColor =
                 Preferences.Theme.Current.SidebarBackground;
@@ -54,7 +54,7 @@ namespace SmartPOS_UILayer.Login
             lblUserRole.ForeColor = GlobalColors.UserRole;
             lblUserName.ForeColor = GlobalColors.UserName;
             lblVersion.Font = GlobalFonts.Footer;
-            lblVersion.Text = GetApplicationVersion(); 
+            lblVersion.Text = GetApplicationVersion();
             lblAppName.Text = GetApplicationName();
             lblAppName.Font = GlobalFonts.HeaderTitle;
 
@@ -70,133 +70,121 @@ namespace SmartPOS_UILayer.Login
             pnlHeader.CustomBorderColor =
                 Preferences.Theme.Current.BorderColor;
 
-            //btnDashboard.PerformClick();
-            //Navigate();
-
-            //btnDashboard;
-            //btnSales;
-            //btnReturns;
-            //btnInvoices;
-            //btnProducts;
-            //btnCategories;
-            //btnInventory;
-            //btnUsers;
-            //btnCustomers;
-            //btnSuppliers;
-            //btnReports;
-            //pnlSeperator2;
-            //btnSettings;
-            //btnSecurityAlerts;
-            //btnAuditLogs;
+            btnDashboard.PerformClick();
 
 
-    } 
-         
-        //private void Navigate()
-        //{
-        //    pnlContent.Controls.Clear();
-        //    if(btnDashboard.Checked)
-        //    {
-        //        pnlContent.Controls.Add(new ctrlDashboard()
-        //        {
-        //            Dock = DockStyle.Fill,
-        //        });
-        //    }
-        //    else if (btnSales.Checked)
-        //    {
-        //        pnlContent.Controls.Add(new ctrlSales()
-        //        {
-        //            Dock = DockStyle.Fill,
-        //        });
-        //    }
-        //    else if (btnReturns.Checked)
-        //    {
-        //        pnlContent.Controls.Add(new ctrlReturns()
-        //        {
-        //            Dock = DockStyle.Fill,
-        //        });
-        //    }
-        //    else if (btnInvoices.Checked)
-        //    {
-        //        pnlContent.Controls.Add(new ctrlInvoices()
-        //        {
-        //            Dock = DockStyle.Fill,
-        //        });
-        //    }
-        //    else if (btnProducts.Checked)
-        //    {
-        //        pnlContent.Controls.Add(new ctrlProducts()
-        //        {
-        //            Dock = DockStyle.Fill,
-        //        });
+        }
 
-        //    }
-        //    else if (btnCategories.Checked)
-        //    {
-        //        pnlContent.Controls.Add(new ctrlCategories()
-        //        {
-        //            Dock = DockStyle.Fill,
-        //        });
-        //    }
-        //    else if (btnInventory.Checked)
-        //    {
-        //        pnlContent.Controls.Add(new ctrlInventory()
-        //        {
-        //            Dock = DockStyle.Fill,
-        //        });
-        //    }
-        //    else if (btnUsers.Checked)
-        //    {
-        //        pnlContent.Controls.Add(new ctrlUsers()
-        //        {
-        //            Dock = DockStyle.Fill,
-        //        });
-        //    }
-        //    else if (btnCustomers.Checked)
-        //    {
-        //        pnlContent.Controls.Add(new ctrlCustomers()
-        //        {
-        //            Dock = DockStyle.Fill,
-        //        });
+        private void Navigate()
+        {
+            pnlContent.Controls.Clear();
+            if (btnDashboard.Checked)
+            {
+                pnlContent.Controls.Add(new ctrlDashboard()
+                {
+                    Dock = DockStyle.Fill,
+                });
+            }
+            else if (btnSales.Checked)
+            {
+                pnlContent.Controls.Add(new ctrlSales()
+                {
+                    Dock = DockStyle.Fill,
+                });
+            }
+            else if (btnReturns.Checked)
+            {
+                pnlContent.Controls.Add(new ctrlReturns()
+                {
+                    Dock = DockStyle.Fill,
+                });
+            }
+            else if (btnInvoices.Checked)
+            {
+                pnlContent.Controls.Add(new ctrlInvoices()
+                {
+                    Dock = DockStyle.Fill,
+                });
+            }
+            else if (btnProducts.Checked)
+            {
+                pnlContent.Controls.Add(new ctrlProducts()
+                {
+                    Dock = DockStyle.Fill,
+                });
 
-        //    }
-        //    else if (btnSuppliers.Checked)
-        //    {
-        //        pnlContent.Controls.Add(new ctrlSuppliers()
-        //        {
-        //            Dock = DockStyle.Fill,
-        //        });
-        //    }
-        //    else if (btnReports.Checked)
-        //    {
-        //        pnlContent.Controls.Add(new ctrlReports()
-        //        {
-        //            Dock = DockStyle.Fill,
-        //        });
-        //    }
-        //    else if (btnSettings.Checked)
-        //    {
-        //        pnlContent.Controls.Add(new ctrlSettings()
-        //        {
-        //            Dock = DockStyle.Fill,
-        //        });
-        //    }
-        //    else if (btnSecurityAlerts.Checked)
-        //    {
-        //        pnlContent.Controls.Add(new ctrlSecurityAlerts()
-        //        {
-        //            Dock = DockStyle.Fill,
-        //        });
-        //    }
-        //    else if (btnAuditLogs.Checked)
-        //    {
-        //        pnlContent.Controls.Add(new ctrlAuditLogs()
-        //        {
-        //            Dock = DockStyle.Fill,
-        //        });
-        //    }
-        //    pnlContent.CustomBorderThickness = new Padding(1, 0, 0, 0);
-        //    pnlContent.CustomBorderColor = PreferencesManager.ThemeManager.CurrentTheme.BorderColor;
-        //}
+            }
+            else if (btnCategories.Checked)
+            {
+                pnlContent.Controls.Add(new ctrlCategories()
+                {
+                    Dock = DockStyle.Fill,
+                });
+            }
+            else if (btnInventory.Checked)
+            {
+                pnlContent.Controls.Add(new ctrlInventory()
+                {
+                    Dock = DockStyle.Fill,
+                });
+            }
+            else if (btnUsers.Checked)
+            {
+                pnlContent.Controls.Add(new ctrlUsers()
+                {
+                    Dock = DockStyle.Fill,
+                });
+            }
+            else if (btnCustomers.Checked)
+            {
+                pnlContent.Controls.Add(new ctrlCustomers()
+                {
+                    Dock = DockStyle.Fill,
+                });
+
+            }
+            else if (btnSuppliers.Checked)
+            {
+                pnlContent.Controls.Add(new ctrlSuppliers()
+                {
+                    Dock = DockStyle.Fill,
+                });
+            }
+            else if (btnReports.Checked)
+            {
+                pnlContent.Controls.Add(new ctrlReports()
+                {
+                    Dock = DockStyle.Fill,
+                });
+            }
+            else if (btnSettings.Checked)
+            {
+                pnlContent.Controls.Add(new ctrlSettings()
+                {
+                    Dock = DockStyle.Fill,
+                });
+            }
+            else if (btnSecurityAlerts.Checked)
+            {
+                pnlContent.Controls.Add(new ctrlSecurityAlerts()
+                {
+                    Dock = DockStyle.Fill,
+                });
+            }
+            else if (btnAuditLogs.Checked)
+            {
+                pnlContent.Controls.Add(new ctrlAuditLogs()
+                {
+                    Dock = DockStyle.Fill,
+                });
+            }
+            pnlContent.CustomBorderThickness = new Padding(1, 0, 0, 0);
+            pnlContent.CustomBorderColor = Preferences.Theme.Current.BorderColor;
+        }
+
+        private void btnSidebarNavigation_Click(object sender, EventArgs e)
+        {
+            Navigate();
+        }
     }
 }

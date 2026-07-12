@@ -119,7 +119,7 @@
             btnLogout.Name = "btnLogout";
             btnLogout.ShadowDecoration.CustomizableEdges = customizableEdges2;
             btnLogout.Size = new Size(130, 52);
-            btnLogout.TabIndex = 2;
+            btnLogout.TabIndex = 0;
             btnLogout.Text = "Logout";
             btnLogout.Click += btnLogout_Click;
             // 
@@ -136,7 +136,7 @@
             btnExit.Name = "btnExit";
             btnExit.ShadowDecoration.CustomizableEdges = customizableEdges4;
             btnExit.Size = new Size(130, 52);
-            btnExit.TabIndex = 3;
+            btnExit.TabIndex = 1;
             btnExit.Text = "Exit";
             btnExit.Click += btnExit_Click;
             // 

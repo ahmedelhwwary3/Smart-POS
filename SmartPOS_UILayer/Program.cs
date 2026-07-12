@@ -58,7 +58,8 @@ namespace SmartPOS_UILayer
 {
     public static class Program
     {
-        public static IConfiguration Configuration { get; private set; } = null!; 
+        public static IConfiguration Configuration { get; private set; } = null!;
+        public static IServiceProvider ServiceProvider { get; private set; } = null!;
         /// <summary>
         ///  The main entry point for the application.
         /// </summary>
@@ -79,7 +80,7 @@ namespace SmartPOS_UILayer
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(ServiceManager.ServiceProvider.GetRequiredService<frmLogin>());
+            Application.Run(ServiceProvider.GetRequiredService<frmLogin>());
         }
         private static void ConfigureAppSettings()
         {
@@ -191,7 +192,7 @@ namespace SmartPOS_UILayer
             services.AddTransient<frmDashboard>(); 
             services.AddTransient<frmLogin>(); 
 
-            ServiceManager.ServiceProvider = services.BuildServiceProvider();
+            ServiceProvider = services.BuildServiceProvider();
         }
     }
 }

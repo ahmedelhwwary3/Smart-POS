@@ -14,11 +14,11 @@ namespace SmartPOS_UILayer.Controls
 {
     public class ctrlSmartSidebarButton:Guna2Button
     { 
-        private readonly IPreferencesManager? _preferencesManager;
+        private readonly IPreferencesManager? _preferencesManager; 
         public ctrlSmartSidebarButton()
         {
-            _preferencesManager = ServiceManager.ServiceProvider
-           ?.GetRequiredService<IPreferencesManager>();
+            _preferencesManager = Program.ServiceProvider
+                ?.GetRequiredService<IPreferencesManager>();
 
             ButtonMode = ButtonMode.RadioButton;
 

@@ -292,6 +292,7 @@ namespace SmartPOS_UILayer.Login
             btnDashboard.TextAlign = HorizontalAlignment.Left;
             btnDashboard.TextOffset = new Point(24, 0);
             btnDashboard.UseTransparentBackground = true;
+            btnDashboard.Click += btnSidebarNavigation_Click;
             // 
             // btnSales
             // 
@@ -316,6 +317,7 @@ namespace SmartPOS_UILayer.Login
             btnSales.TextAlign = HorizontalAlignment.Left;
             btnSales.TextOffset = new Point(24, 0);
             btnSales.UseTransparentBackground = true;
+            btnSales.Click += btnSidebarNavigation_Click;
             // 
             // btnReturns
             // 
@@ -340,6 +342,7 @@ namespace SmartPOS_UILayer.Login
             btnReturns.TextAlign = HorizontalAlignment.Left;
             btnReturns.TextOffset = new Point(24, 0);
             btnReturns.UseTransparentBackground = true;
+            btnReturns.Click += btnSidebarNavigation_Click;
             // 
             // btnInvoices
             // 
@@ -364,6 +367,7 @@ namespace SmartPOS_UILayer.Login
             btnInvoices.TextAlign = HorizontalAlignment.Left;
             btnInvoices.TextOffset = new Point(24, 0);
             btnInvoices.UseTransparentBackground = true;
+            btnInvoices.Click += btnSidebarNavigation_Click;
             // 
             // btnProducts
             // 
@@ -388,6 +392,7 @@ namespace SmartPOS_UILayer.Login
             btnProducts.TextAlign = HorizontalAlignment.Left;
             btnProducts.TextOffset = new Point(24, 0);
             btnProducts.UseTransparentBackground = true;
+            btnProducts.Click += btnSidebarNavigation_Click;
             // 
             // btnCategories
             // 
@@ -412,6 +417,7 @@ namespace SmartPOS_UILayer.Login
             btnCategories.TextAlign = HorizontalAlignment.Left;
             btnCategories.TextOffset = new Point(24, 0);
             btnCategories.UseTransparentBackground = true;
+            btnCategories.Click += btnSidebarNavigation_Click;
             // 
             // btnInventory
             // 
@@ -436,6 +442,7 @@ namespace SmartPOS_UILayer.Login
             btnInventory.TextAlign = HorizontalAlignment.Left;
             btnInventory.TextOffset = new Point(24, 0);
             btnInventory.UseTransparentBackground = true;
+            btnInventory.Click += btnSidebarNavigation_Click;
             // 
             // btnUsers
             // 
@@ -460,6 +467,7 @@ namespace SmartPOS_UILayer.Login
             btnUsers.TextAlign = HorizontalAlignment.Left;
             btnUsers.TextOffset = new Point(24, 0);
             btnUsers.UseTransparentBackground = true;
+            btnUsers.Click += btnSidebarNavigation_Click;
             // 
             // btnCustomers
             // 
@@ -484,6 +492,7 @@ namespace SmartPOS_UILayer.Login
             btnCustomers.TextAlign = HorizontalAlignment.Left;
             btnCustomers.TextOffset = new Point(24, 0);
             btnCustomers.UseTransparentBackground = true;
+            btnCustomers.Click += btnSidebarNavigation_Click;
             // 
             // btnSuppliers
             // 
@@ -508,6 +517,7 @@ namespace SmartPOS_UILayer.Login
             btnSuppliers.TextAlign = HorizontalAlignment.Left;
             btnSuppliers.TextOffset = new Point(24, 0);
             btnSuppliers.UseTransparentBackground = true;
+            btnSuppliers.Click += btnSidebarNavigation_Click;
             // 
             // btnReports
             // 
@@ -532,6 +542,7 @@ namespace SmartPOS_UILayer.Login
             btnReports.TextAlign = HorizontalAlignment.Left;
             btnReports.TextOffset = new Point(24, 0);
             btnReports.UseTransparentBackground = true;
+            btnReports.Click += btnSidebarNavigation_Click;
             // 
             // btnSettings
             // 
@@ -556,6 +567,7 @@ namespace SmartPOS_UILayer.Login
             btnSettings.TextAlign = HorizontalAlignment.Left;
             btnSettings.TextOffset = new Point(24, 0);
             btnSettings.UseTransparentBackground = true;
+            btnSettings.Click += btnSidebarNavigation_Click;
             // 
             // btnSecurityAlerts
             // 
@@ -580,6 +592,7 @@ namespace SmartPOS_UILayer.Login
             btnSecurityAlerts.TextAlign = HorizontalAlignment.Left;
             btnSecurityAlerts.TextOffset = new Point(24, 0);
             btnSecurityAlerts.UseTransparentBackground = true;
+            btnSecurityAlerts.Click += btnSidebarNavigation_Click;
             // 
             // btnAuditLogs
             // 
@@ -604,6 +617,7 @@ namespace SmartPOS_UILayer.Login
             btnAuditLogs.TextAlign = HorizontalAlignment.Left;
             btnAuditLogs.TextOffset = new Point(24, 0);
             btnAuditLogs.UseTransparentBackground = true;
+            btnAuditLogs.Click += btnSidebarNavigation_Click;
             // 
             // pnlHeader
             // 

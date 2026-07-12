@@ -20,11 +20,16 @@ namespace SmartPOS_UILayer.SystemManagement.ContentControls
     public partial class ctrlSmartCard : UserControl
     {
         private readonly IPreferencesManager _preferencesManager;
+        private readonly IServiceProvider ServiceProvider;
         public ctrlSmartCard()
         {
             InitializeComponent();
-            _preferencesManager = ServiceManager.ServiceProvider
-           .GetRequiredService<IPreferencesManager>();
+            if (ServiceProvider == null)
+                return;
+
+            _preferencesManager = ServiceProvider
+                .GetRequiredService<IPreferencesManager>();
+
             lblDescription.BackColor = pnlCard.FillColor;
             lblTitle.BackColor = pnlCard.FillColor;
             lblValue.BackColor = pnlCard.FillColor;
