@@ -186,5 +186,10 @@ namespace SmartPOS_UILayer.Login
         {
             Navigate();
         }
+
+        private void pnlContent_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }

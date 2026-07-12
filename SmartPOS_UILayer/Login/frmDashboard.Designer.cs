@@ -200,10 +200,11 @@ namespace SmartPOS_UILayer.Login
             tblNavigation.Controls.Add(flwNavigation, 0, 0);
             tblNavigation.Dock = DockStyle.Fill;
             tblNavigation.Location = new Point(0, 0);
+            tblNavigation.Margin = new Padding(0);
             tblNavigation.Name = "tblNavigation";
             tblNavigation.RowCount = 2;
             tblNavigation.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tblNavigation.RowStyles.Add(new RowStyle(SizeType.Absolute, 35F));
+            tblNavigation.RowStyles.Add(new RowStyle(SizeType.Absolute, 30F));
             tblNavigation.Size = new Size(239, 669);
             tblNavigation.TabIndex = 2;
             // 
@@ -211,11 +212,11 @@ namespace SmartPOS_UILayer.Login
             // 
             pnlVersion.Controls.Add(lblVersion);
             pnlVersion.CustomizableEdges = customizableEdges3;
-            pnlVersion.Dock = DockStyle.Bottom;
-            pnlVersion.Location = new Point(3, 637);
+            pnlVersion.Dock = DockStyle.Fill;
+            pnlVersion.Location = new Point(3, 642);
             pnlVersion.Name = "pnlVersion";
             pnlVersion.ShadowDecoration.CustomizableEdges = customizableEdges4;
-            pnlVersion.Size = new Size(233, 29);
+            pnlVersion.Size = new Size(233, 24);
             pnlVersion.TabIndex = 1;
             // 
             // lblVersion
@@ -250,7 +251,7 @@ namespace SmartPOS_UILayer.Login
             flwNavigation.FlowDirection = FlowDirection.TopDown;
             flwNavigation.Location = new Point(3, 3);
             flwNavigation.Name = "flwNavigation";
-            flwNavigation.Size = new Size(233, 628);
+            flwNavigation.Size = new Size(233, 633);
             flwNavigation.TabIndex = 2;
             flwNavigation.WrapContents = false;
             // 
@@ -787,6 +788,7 @@ namespace SmartPOS_UILayer.Login
             pnlContent.ShadowDecoration.CustomizableEdges = customizableEdges54;
             pnlContent.Size = new Size(1115, 669);
             pnlContent.TabIndex = 5;
+            pnlContent.Paint += pnlContent_Paint;
             // 
             // guna2Panel1
             // 
@@ -833,27 +835,16 @@ namespace SmartPOS_UILayer.Login
 
         #endregion
         private TableLayoutPanel tblMain; 
-        private Guna.UI2.WinForms.Guna2Panel pnlFooter;
-        private Guna.UI2.WinForms.Guna2Panel pnlSideMenu;
         private Guna.UI2.WinForms.Guna2Panel guna2Panel1;
-        private Label lblUserRole;
-        private Guna.UI2.WinForms.Guna2CircleButton btnNotifications;
-        private Label lblUserName;
-        private Label lblAppName;
-        private Guna.UI2.WinForms.Guna2PictureBox pbLogoIcon;
-        private Guna.UI2.WinForms.Guna2TextBox guna2TextBox1;
-        private Guna.UI2.WinForms.Guna2CircleButton btnSearch;
-        private Guna.UI2.WinForms.Guna2Panel pnlHeader;
-        private Guna.UI2.WinForms.Guna2Panel pnlUser;
-        private Guna.UI2.WinForms.Guna2Panel pnlLogo;
-        private Guna.UI2.WinForms.Guna2Panel pnlSearch;
-        private Guna.UI2.WinForms.Guna2Panel pnlSidebar;
-        private TableLayoutPanel tblNavigation;
-        private Guna.UI2.WinForms.Guna2Panel pnlVersion;
-        private Label lblVersion; 
         private Guna.UI2.WinForms.Guna2Panel pnlContent;
         private ctrlDashboard ctrlDashboard;
         private PictureBox pictureBox1;
+        private Guna.UI2.WinForms.Guna2Panel pnlFooter;
+        private Guna.UI2.WinForms.Guna2Panel pnlSideMenu;
+        private Guna.UI2.WinForms.Guna2Panel pnlSidebar;
+        private TableLayoutPanel tblNavigation;
+        private Guna.UI2.WinForms.Guna2Panel pnlVersion;
+        private Label lblVersion;
         private ctrlSmartSidebarFlowLayoutPanel flwNavigation;
         private Guna.UI2.WinForms.Guna2PictureBox pbLogoImage;
         private ctrlSmartSidebarButton btnDashboard;
@@ -866,9 +857,20 @@ namespace SmartPOS_UILayer.Login
         private ctrlSmartSidebarButton btnUsers;
         private ctrlSmartSidebarButton btnCustomers;
         private ctrlSmartSidebarButton btnSuppliers;
-        private ctrlSmartSidebarButton btnReports; 
+        private ctrlSmartSidebarButton btnReports;
         private ctrlSmartSidebarButton btnSettings;
         private ctrlSmartSidebarButton btnSecurityAlerts;
         private ctrlSmartSidebarButton btnAuditLogs;
+        private Guna.UI2.WinForms.Guna2Panel pnlHeader;
+        private Guna.UI2.WinForms.Guna2Panel pnlUser;
+        private Label lblUserRole;
+        private Label lblUserName;
+        private Guna.UI2.WinForms.Guna2CircleButton btnNotifications;
+        private Guna.UI2.WinForms.Guna2Panel pnlLogo;
+        private Label lblAppName;
+        private Guna.UI2.WinForms.Guna2PictureBox pbLogoIcon;
+        private Guna.UI2.WinForms.Guna2Panel pnlSearch;
+        private Guna.UI2.WinForms.Guna2TextBox guna2TextBox1;
+        private Guna.UI2.WinForms.Guna2CircleButton btnSearch;
     }
 }
