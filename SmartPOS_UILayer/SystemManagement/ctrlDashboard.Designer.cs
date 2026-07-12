@@ -35,8 +35,7 @@
             ctrlSales = new SmartPOS_UILayer.SystemManagement.ContentControls.ctrlSmartCard();
             ctrlInvoices = new SmartPOS_UILayer.SystemManagement.ContentControls.ctrlSmartCard();
             ctrlProducts = new SmartPOS_UILayer.SystemManagement.ContentControls.ctrlSmartCard();
-            ctrlUsers = new SmartPOS_UILayer.SystemManagement.ContentControls.ctrlSmartCard();
-            ctrlSmartSeperatorPanel1 = new SmartPOS_UILayer.Controls.ctrlSmartSeperatorPanel();
+            ctrlUsers = new SmartPOS_UILayer.SystemManagement.ContentControls.ctrlSmartCard(); 
             lbl1 = new Label();
             guna2ShadowPanel2 = new Guna.UI2.WinForms.Guna2ShadowPanel();
             llNewSales = new LinkLabel();
@@ -86,14 +85,7 @@
             ctrlUsers.TabIndex = 5;
             // 
             // ctrlSmartSeperatorPanel1
-            // 
-            ctrlSmartSeperatorPanel1.BackColor = Color.FromArgb(225, 230, 238);
-            ctrlSmartSeperatorPanel1.CustomizableEdges = customizableEdges1;
-            ctrlSmartSeperatorPanel1.Location = new Point(89, 28);
-            ctrlSmartSeperatorPanel1.Name = "ctrlSmartSeperatorPanel1";
-            ctrlSmartSeperatorPanel1.ShadowDecoration.CustomizableEdges = customizableEdges2;
-            ctrlSmartSeperatorPanel1.Size = new Size(173, 1);
-            ctrlSmartSeperatorPanel1.TabIndex = 24;
+            //  
             // 
             // lbl1
             // 
@@ -203,8 +195,7 @@
             // pnlAlertsTitle
             // 
             pnlAlertsTitle.BackColor = Color.White;
-            pnlAlertsTitle.Controls.Add(lbl1);
-            pnlAlertsTitle.Controls.Add(ctrlSmartSeperatorPanel1);
+            pnlAlertsTitle.Controls.Add(lbl1); 
             pnlAlertsTitle.CustomizableEdges = customizableEdges3;
             pnlAlertsTitle.Dock = DockStyle.Fill;
             pnlAlertsTitle.Location = new Point(3, 3);
@@ -260,8 +251,7 @@
         private SystemManagement.ContentControls.ctrlSmartCard ctrlInvoices;
         private SystemManagement.ContentControls.ctrlSmartCard ctrlProducts;
         private SystemManagement.ContentControls.ctrlSmartCard ctrlUsers;
-        private Label lbl1;
-        private Controls.ctrlSmartSeperatorPanel ctrlSmartSeperatorPanel1;
+        private Label lbl1; 
         private Guna.UI2.WinForms.Guna2ShadowPanel guna2ShadowPanel2;
         private Label lblQuickActions;
         private FlowLayoutPanel flwAlerts;

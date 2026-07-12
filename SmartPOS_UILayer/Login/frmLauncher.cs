@@ -20,26 +20,26 @@ namespace SmartPOS_UILayer.Login
     public partial class frmLauncher : BaseForm
     {
         private readonly frmLogin _frmLogin;
-        private readonly IUserService _userService; 
+        private readonly IUserService _userService;
         public frmLauncher(frmLogin frm)
         {
             InitializeComponent();
             _frmLogin = frm;
             _userService = ServiceManager.ServiceProvider
-                .GetRequiredService<IUserService>(); 
+                .GetRequiredService<IUserService>();
         }
 
         protected override async void OnLoad(EventArgs e)
         {
             await HandleUserOptions();
-            base.OnLoad(e); 
+            base.OnLoad(e);
             lblWelcomeUser.Font = GlobalFonts.HeaderTitle;
-            lblRole.Font = GlobalFonts.HeaderTitle; 
+            lblRole.Font = GlobalFonts.HeaderTitle;
             lblDashboardDescription.Font = GlobalFonts.HeaderSubtitle;
             lblDashboardTitle.Font = GlobalFonts.HeaderTitle;
             lblPOSTitle.Font = GlobalFonts.HeaderTitle;
             lblPOSDecsription.Font = GlobalFonts.HeaderSubtitle;
-             
+
             lblDashboardDescription.ForeColor = PreferencesManager.ThemeManager.CurrentTheme.SecondaryText;
             lblDashboardTitle.ForeColor = PreferencesManager.ThemeManager.CurrentTheme.PrimaryText;
             lblPOSTitle.ForeColor = PreferencesManager.ThemeManager.CurrentTheme.PrimaryText;
@@ -52,22 +52,22 @@ namespace SmartPOS_UILayer.Login
             pnlFooter.CustomBorderColor = PreferencesManager.ThemeManager.CurrentTheme.SeparatorColor;
             pnlFooter.CustomBorderThickness = new Padding(0, 2, 0, 0);
 
-            btnDashboard.Cursor=Cursors.Hand;
+            btnDashboard.Cursor = Cursors.Hand;
             btnPOS.Cursor = Cursors.Hand;
         }
 
         private async Task HandleUserOptions()
         {
-            bool hasDashboardAccess= (GlobalSessions.User.Permissions & 
+            bool hasDashboardAccess = (GlobalSessions.User.Permissions &
                 enPermissions.ViewDashboard) == enPermissions.ViewDashboard;
             pnlDashboard.Enabled = hasDashboardAccess;
 
-            bool hasPOSAccess= (GlobalSessions.User.Permissions &
-                enPermissions.UsePOS) == enPermissions.UsePOS; 
+            bool hasPOSAccess = (GlobalSessions.User.Permissions &
+                enPermissions.UsePOS) == enPermissions.UsePOS;
             pnlPOS.Enabled = hasPOSAccess;
 
-            bool hasOpenShift =await _userService.HasOpenShiftAsync(GlobalSessions.User.Id);
-            lblPOSDecsription.Tag = hasOpenShift ? "ResumeShift" : "OpenNewShift"; 
+            bool hasOpenShift = await _userService.HasOpenShiftAsync(GlobalSessions.User.Id);
+            lblPOSDecsription.Tag = hasOpenShift ? "ResumeShift" : "OpenNewShift";
         }
 
         private void btnLogout_Click(object sender, EventArgs e)
@@ -75,7 +75,7 @@ namespace SmartPOS_UILayer.Login
             _frmLogin.Show();
             this.Close();
         }
-         
+
         private void btnPOS_Click(object sender, EventArgs e)
         {
             frmPOS frm = new frmPOS();
@@ -86,6 +86,11 @@ namespace SmartPOS_UILayer.Login
         {
             frmDashboard frm = new frmDashboard();
             frm.ShowDialog();
+        }
+
+        private void btnExit_Click(object sender, EventArgs e)
+        {
+            Exit();
         }
     }
 }

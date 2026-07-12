@@ -18,7 +18,7 @@ namespace SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Guna
 
         public void Apply(ctrlSmartSidebarButton control)
         {
-            var theme = _themeManager.CurrentTheme;
+            var theme = _themeManager.CurrentTheme; 
 
             // Normal
             control.FillColor = Color.Transparent;

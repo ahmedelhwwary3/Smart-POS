@@ -23,6 +23,7 @@ namespace SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Guna
             control.Size = new Size(48, 48);
 
             control.FillColor = theme.PrimaryColor;
+            control.FocusedColor= Color.Transparent;
             control.ForeColor = theme.PrimaryText;
 
             control.BorderThickness = 0;
@@ -30,11 +31,7 @@ namespace SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Guna
             control.Cursor = Cursors.Hand;
 
             control.Animated = true;
-            control.UseTransparentBackground = true;
-
-            control.ShadowDecoration.Enabled = true;
-            control.ShadowDecoration.Depth = 8;
-            control.ShadowDecoration.BorderRadius = 24;
+            control.UseTransparentBackground = true; 
 
             control.HoverState.FillColor = theme.PrimaryHoverColor;
             control.HoverState.ForeColor = Color.White;

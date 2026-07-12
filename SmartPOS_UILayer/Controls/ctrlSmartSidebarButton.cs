@@ -1,6 +1,7 @@
 ﻿using Guna.UI2.WinForms;
 using Guna.UI2.WinForms.Enums;
 using Microsoft.Extensions.DependencyInjection;
+using SmartPOS_UILayer.Global;
 using SmartPOS_UILayer.Preferences;
 using SmartPOS_UILayer.Preferences.Preference.Theme;
 using System;
@@ -12,14 +13,12 @@ using System.Threading.Tasks;
 namespace SmartPOS_UILayer.Controls
 {
     public class ctrlSmartSidebarButton:Guna2Button
-    {
-        private readonly Font _normalFont = new("Segoe UI", 10, FontStyle.Regular);
-        private readonly Font _boldFont = new("Segoe UI", 10, FontStyle.Bold);
-        private readonly IPreferencesManager _preferencesManager;
+    { 
+        private readonly IPreferencesManager? _preferencesManager;
         public ctrlSmartSidebarButton()
         {
             _preferencesManager = ServiceManager.ServiceProvider
-           .GetRequiredService<IPreferencesManager>();
+           ?.GetRequiredService<IPreferencesManager>();
 
             ButtonMode = ButtonMode.RadioButton;
 
@@ -44,7 +43,8 @@ namespace SmartPOS_UILayer.Controls
         protected override void OnCheckedChanged(EventArgs e)
         {
             base.OnCheckedChanged(e);
-            this.Font = this.Checked ? _boldFont : _normalFont; 
+            this.Font = this.Checked ? GlobalFonts.CheckedNavigationButton 
+                : GlobalFonts.UncheckedNavigationButton; 
         }
 
         protected override void OnPaint(PaintEventArgs e)
@@ -54,10 +54,9 @@ namespace SmartPOS_UILayer.Controls
             if (!Checked)
                 return;
 
-            using var brush = new SolidBrush(_preferencesManager.ThemeManager.CurrentTheme.SidebarIndicator);
-
+            using var brush = new SolidBrush(_preferencesManager?.ThemeManager.CurrentTheme.SidebarIndicator ?? Color.Red);
             e.Graphics.FillRectangle(
-                brush,
+                brush??new SolidBrush(Color.Red),
                 0,
                 0,
                 4,
