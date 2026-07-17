@@ -106,6 +106,24 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Delivery invoices.
+        /// </summary>
+        internal static string DeliveryInvoices {
+            get {
+                return ResourceManager.GetString("DeliveryInvoices", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delivery.
+        /// </summary>
+        internal static string DeliverySales {
+            get {
+                return ResourceManager.GetString("DeliverySales", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Exit.
         /// </summary>
         internal static string Exit {
@@ -160,6 +178,15 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to New sales.
+        /// </summary>
+        internal static string NewSales {
+            get {
+                return ResourceManager.GetString("NewSales", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Open new shift.
         /// </summary>
         internal static string OpenNewShift {
@@ -192,6 +219,15 @@ namespace SmartPOS_UILayer.Localizaation {
         internal static string Products {
             get {
                 return ResourceManager.GetString("Products", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Quick actions.
+        /// </summary>
+        internal static string QuickActions {
+            get {
+                return ResourceManager.GetString("QuickActions", resourceCulture);
             }
         }
         
@@ -273,6 +309,24 @@ namespace SmartPOS_UILayer.Localizaation {
         internal static string SystemOverview {
             get {
                 return ResourceManager.GetString("SystemOverview", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Takeaway invoices.
+        /// </summary>
+        internal static string TakeawayInvoices {
+            get {
+                return ResourceManager.GetString("TakeawayInvoices", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Takeaway sales.
+        /// </summary>
+        internal static string TakeawaySales {
+            get {
+                return ResourceManager.GetString("TakeawaySales", resourceCulture);
             }
         }
         

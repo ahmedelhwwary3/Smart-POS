@@ -9,6 +9,7 @@ using SmartPOS_UILayer.Preferences.Preference.Theme;
 using SmartPOS_UILayer.Resources;
 using SmartPOS_UILayer.SecurityAlerts;
 using SmartPOS_UILayer.SystemManagement.ContentControls;
+using RepositoryLayer.UserPreferences.Enums;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -18,6 +19,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using SmartPOS_UILayer.Global;
+using System.Diagnostics;
 
 namespace SmartPOS_UILayer.SystemMangement
 {
@@ -35,27 +38,53 @@ namespace SmartPOS_UILayer.SystemMangement
              .GetRequiredService<IInvoiceService>();
         }
 
-        private async void ctrlDashboard_Load(object sender, EventArgs e)
-        { 
-            var dashboard =await _invoiceService.GetDashboardAsync();
+        protected override async void OnLoad(EventArgs e)
+        {
+            base.OnLoad(e);
+
+            var dashboard = await _invoiceService.GetDashboardAsync();
             if (dashboard == null)
                 throw new Exception("Loading dashboard failed");
 
-            string today = " today";
+            this.BackColor = Preferences.Theme.Current.WindowBackground;
+            pnlAlerts.BorderColor=Preferences.Theme.Current.BorderColor;
+            pnlAlerts.BorderRadius = Preferences.Theme.Current.BorderRadius;
+            pnlAlerts.FillColor = Preferences.Theme.Current.SurfaceBackground;
+            string today = Preferences.Language.CurrentMode == enLanguage.English_en ? "\t\ttoday" : "اليوم\t\t";
             Title = "Dashboard";
             Subitle = "SystemOverview";
-            ctrlInvoices.Title = "Invoices";
-            ctrlInvoices.Value = (dashboard?.Statistics?.TodayTakeaway)?.ToString()+today;
-            ctrlInvoices.Icon =Icons.invoice;
 
+            ctrlTakeawayInvoices.Title = "TakeawayInvoices";
+            ctrlTakeawayInvoices.Value = (dashboard?.Statistics?.TakeawayInvoices)?.ToString() + today;
+            ctrlTakeawayInvoices.Icon = Icons.invoice;
+
+            ctrlTakeawaySales.Title = "TakeawaySales";
+            ctrlTakeawaySales.Value = (dashboard?.Statistics?.TakeawaySales)?.ToString() + today;
+            ctrlTakeawaySales.Icon = Icons.sales;
+
+            ctrlDeliveryInvoices.Title = "DeliveryInvoices";
+            ctrlDeliveryInvoices.Value = (dashboard?.Statistics?.DeliveryInvoices)?.ToString() + today;
+            ctrlDeliveryInvoices.Icon = Icons.inventory;
+
+            ctrlDeliverySales.Title = "DeliverySales";
+            ctrlDeliverySales.Value = (dashboard?.Statistics?.DeliverySales)?.ToString() + today;
+            ctrlDeliverySales.Icon = Icons.delivery;
+
+            ctrlNewClients.Title = "NewClients";
+            ctrlNewClients.Value = (dashboard?.Statistics?.NewClients)?.ToString() + today;
+            ctrlNewClients.Icon = Icons.users;
+
+            lblQuickActions.Font = GlobalFonts.HeaderSubtitle;
+            lblQuickActions.ForeColor = Preferences.Theme.Current.SecondaryText;
+              
             flwAlerts.Controls.Clear();
-
 
             if (dashboard.Alerts.Count == 0)
             {
                 var alertRow = new ctrlSmartAlertPanel()
                 {
-                    BackColor = Preferences?.Theme.Current.WindowBackground??Color.Red,
+                    BackColor = Preferences?.Theme.Current.WindowBackground ?? Color.Red,
+                    Dock = DockStyle.Top,
                     AlertMessage = "NoAlert",
                     ShowAlertIcon = false
                 };
@@ -69,12 +98,12 @@ namespace SmartPOS_UILayer.SystemMangement
                     BackColor = Preferences?.Theme.Current.WindowBackground ?? Color.Red,
                     Cursor = Cursors.Hand,
                     AlertType = alert.Type,
-                    AlertMessage=GetAlertMessage(alert.Title,alert.Count)
+                    AlertMessage = GetAlertMessage(alert.Title, alert.Count)
                 };
                 flwAlerts.Controls.Add(alertRow);
                 alertRow.Click += Navigate;
-            } 
-        } 
+            }
+        }
 
         private void Navigate(object sender,EventArgs e)
         {

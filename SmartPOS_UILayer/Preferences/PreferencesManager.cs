@@ -1,18 +1,19 @@
 ﻿ 
+using FluentValidation.Resources;
 using Microsoft.Win32; 
+using RepositoryLayer.UserPreferences.Enums;
+using SmartPOS_UILayer.Global;
 using SmartPOS_UILayer.Preferences.Helpers; 
 using SmartPOS_UILayer.Preferences.Preference;
+using SmartPOS_UILayer.Preferences.Preference.Language;
 using SmartPOS_UILayer.Preferences.Preference.Theme;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
-using RepositoryLayer.UserPreferences.Enums;
 using System.Threading.Tasks;
 using me=SmartPOS_UILayer.Preferences.Preference.Language;
-using FluentValidation.Resources;
-using SmartPOS_UILayer.Preferences.Preference.Language;
-using SmartPOS_UILayer.Global;
 
 namespace SmartPOS_UILayer.Preferences
 {
@@ -36,14 +37,15 @@ namespace SmartPOS_UILayer.Preferences
         public IThemeManager Theme {  get; }  
         public me.ILanguageManager Language { get; } 
 
-        public void ApplyAllFromCurrent(Form form)
+        public void ApplyAllFromCurrent(Control root)
         {
-            var controls = ControlWalker.Walk(form);
-            foreach (Control control in controls)
+            var controls = ControlWalker.Walk(root);
+            foreach (Control ctrl in controls)
             {
+                //Debug.WriteLine($"{"DEBUG: "}{control.GetType().Name}");
                 foreach (var applier in _appliers)
                 {
-                    applier.Apply(control);
+                    applier.Apply(ctrl);
                 }
             } 
         }
@@ -94,10 +96,10 @@ namespace SmartPOS_UILayer.Preferences
             this.Language.Set(preferences.Lanugage);
         }
           
-        public void ApplyAllFromRegistry(Form form)
+        public void ApplyAllFromRegistry(Control root)
         {
             SetAllFromRegistry();
-            ApplyAllFromCurrent(form);
+            ApplyAllFromCurrent(root);
         }
     }
 }

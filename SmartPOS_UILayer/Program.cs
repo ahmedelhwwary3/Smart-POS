@@ -53,6 +53,7 @@ using SmartPOS_UILayer.SystemMangement;
 using SmartPOS_UILayer.Users;
 using lng=SmartPOS_UILayer.Preferences.Preference.Language;
 using System.Configuration;
+using SmartPOS_UILayer.Preferences.Preferences.Theme.ThemeHandlers;
 
 namespace SmartPOS_UILayer
 {
@@ -115,6 +116,7 @@ namespace SmartPOS_UILayer
             services.AddSingleton<IGenericControlThemeHandler, PanelThemeHandler>();
             services.AddSingleton<IGenericControlThemeHandler, SmartSidebarFlowLayoutPanelThemeHandler>();
             services.AddSingleton<IGenericControlThemeHandler, LabelThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, LinkLabelThemeHandler>();
             services.AddSingleton<IGenericControlThemeHandler, Guna2CheckBoxThemeHandler>();
             services.AddSingleton<IGenericControlThemeHandler, Guna2CircleButtonThemeHandler>();
             services.AddSingleton<IGenericControlThemeHandler, Guna2CirclePictureBoxThemeHandler>();

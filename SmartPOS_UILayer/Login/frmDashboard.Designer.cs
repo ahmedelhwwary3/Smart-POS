@@ -787,8 +787,7 @@ namespace SmartPOS_UILayer.Login
             pnlContent.Name = "pnlContent";
             pnlContent.ShadowDecoration.CustomizableEdges = customizableEdges54;
             pnlContent.Size = new Size(1115, 669);
-            pnlContent.TabIndex = 5;
-            pnlContent.Paint += pnlContent_Paint;
+            pnlContent.TabIndex = 5; 
             // 
             // guna2Panel1
             // 

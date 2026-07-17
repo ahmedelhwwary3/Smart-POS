@@ -31,12 +31,14 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ctrlDashboard));
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges1 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges2 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            ctrlSales = new SmartPOS_UILayer.SystemManagement.ContentControls.ctrlSmartCard();
-            ctrlInvoices = new SmartPOS_UILayer.SystemManagement.ContentControls.ctrlSmartCard();
-            ctrlProducts = new SmartPOS_UILayer.SystemManagement.ContentControls.ctrlSmartCard();
-            ctrlUsers = new SmartPOS_UILayer.SystemManagement.ContentControls.ctrlSmartCard();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges3 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges4 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            ctrlDeliveryInvoices = new SmartPOS_UILayer.SystemManagement.ContentControls.ctrlSmartCard();
+            ctrlTakeawayInvoices = new SmartPOS_UILayer.SystemManagement.ContentControls.ctrlSmartCard();
+            ctrlDeliverySales = new SmartPOS_UILayer.SystemManagement.ContentControls.ctrlSmartCard();
+            ctrlTakeawaySales = new SmartPOS_UILayer.SystemManagement.ContentControls.ctrlSmartCard();
             lbl1 = new Label();
-            guna2ShadowPanel2 = new Guna.UI2.WinForms.Guna2ShadowPanel();
+            pnlQuickActions = new Guna.UI2.WinForms.Guna2ShadowPanel();
             llNewSales = new LinkLabel();
             llProducts = new LinkLabel();
             llInventory = new LinkLabel();
@@ -46,91 +48,94 @@
             flwAlerts = new FlowLayoutPanel();
             pnlAlertsTitle = new Guna.UI2.WinForms.Guna2Panel();
             tblAlerts = new TableLayoutPanel();
-            guna2ShadowPanel2.SuspendLayout();
+            ctrlNewClients = new SmartPOS_UILayer.SystemManagement.ContentControls.ctrlSmartCard();
+            pnlAlerts = new Guna.UI2.WinForms.Guna2Panel();
+            pnlQuickActions.SuspendLayout();
             pnlAlertsTitle.SuspendLayout();
             tblAlerts.SuspendLayout();
+            pnlAlerts.SuspendLayout();
             SuspendLayout();
             // 
-            // ctrlSales
+            // ctrlDeliveryInvoices
             // 
-            ctrlSales.BackColor = Color.Transparent;
-            ctrlSales.Description = "";
-            ctrlSales.Icon = (Image)resources.GetObject("ctrlSales.Icon");
-            ctrlSales.Location = new Point(154, 114);
-            ctrlSales.Name = "ctrlSales";
-            ctrlSales.Size = new Size(242, 181);
-            ctrlSales.TabIndex = 2;
-            ctrlSales.Title = "";
-            ctrlSales.Value = "";
+            ctrlDeliveryInvoices.BackColor = Color.Transparent;
+            ctrlDeliveryInvoices.Description = "";
+            ctrlDeliveryInvoices.Icon = (Image)resources.GetObject("ctrlDeliveryInvoices.Icon");
+            ctrlDeliveryInvoices.Location = new Point(1101, 131);
+            ctrlDeliveryInvoices.Name = "ctrlDeliveryInvoices";
+            ctrlDeliveryInvoices.Size = new Size(426, 235);
+            ctrlDeliveryInvoices.TabIndex = 2;
+            ctrlDeliveryInvoices.Title = "";
+            ctrlDeliveryInvoices.Value = "";
             // 
-            // ctrlInvoices
+            // ctrlTakeawayInvoices
             // 
-            ctrlInvoices.BackColor = Color.Transparent;
-            ctrlInvoices.Description = "";
-            ctrlInvoices.Icon = (Image)resources.GetObject("ctrlInvoices.Icon");
-            ctrlInvoices.Location = new Point(497, 114);
-            ctrlInvoices.Name = "ctrlInvoices";
-            ctrlInvoices.Size = new Size(242, 181);
-            ctrlInvoices.TabIndex = 3;
-            ctrlInvoices.Title = "";
-            ctrlInvoices.Value = "";
+            ctrlTakeawayInvoices.BackColor = Color.Transparent;
+            ctrlTakeawayInvoices.Description = "";
+            ctrlTakeawayInvoices.Icon = (Image)resources.GetObject("ctrlTakeawayInvoices.Icon");
+            ctrlTakeawayInvoices.Location = new Point(1101, 437);
+            ctrlTakeawayInvoices.Name = "ctrlTakeawayInvoices";
+            ctrlTakeawayInvoices.Size = new Size(426, 235);
+            ctrlTakeawayInvoices.TabIndex = 3;
+            ctrlTakeawayInvoices.Title = "";
+            ctrlTakeawayInvoices.Value = "";
             // 
-            // ctrlProducts
+            // ctrlDeliverySales
             // 
-            ctrlProducts.BackColor = Color.Transparent;
-            ctrlProducts.Description = "";
-            ctrlProducts.Icon = (Image)resources.GetObject("ctrlProducts.Icon");
-            ctrlProducts.Location = new Point(840, 114);
-            ctrlProducts.Name = "ctrlProducts";
-            ctrlProducts.Size = new Size(242, 181);
-            ctrlProducts.TabIndex = 4;
-            ctrlProducts.Title = "";
-            ctrlProducts.Value = "";
+            ctrlDeliverySales.BackColor = Color.Transparent;
+            ctrlDeliverySales.Description = "";
+            ctrlDeliverySales.Icon = (Image)resources.GetObject("ctrlDeliverySales.Icon");
+            ctrlDeliverySales.Location = new Point(67, 131);
+            ctrlDeliverySales.Name = "ctrlDeliverySales";
+            ctrlDeliverySales.Size = new Size(426, 235);
+            ctrlDeliverySales.TabIndex = 4;
+            ctrlDeliverySales.Title = "";
+            ctrlDeliverySales.Value = "";
             // 
-            // ctrlUsers
+            // ctrlTakeawaySales
             // 
-            ctrlUsers.BackColor = Color.Transparent;
-            ctrlUsers.Description = "";
-            ctrlUsers.Icon = (Image)resources.GetObject("ctrlUsers.Icon");
-            ctrlUsers.Location = new Point(1183, 114);
-            ctrlUsers.Name = "ctrlUsers";
-            ctrlUsers.Size = new Size(242, 181);
-            ctrlUsers.TabIndex = 5;
-            ctrlUsers.Title = "";
-            ctrlUsers.Value = "";
+            ctrlTakeawaySales.BackColor = Color.Transparent;
+            ctrlTakeawaySales.Description = "";
+            ctrlTakeawaySales.Icon = (Image)resources.GetObject("ctrlTakeawaySales.Icon");
+            ctrlTakeawaySales.Location = new Point(67, 437);
+            ctrlTakeawaySales.Name = "ctrlTakeawaySales";
+            ctrlTakeawaySales.Size = new Size(426, 235);
+            ctrlTakeawaySales.TabIndex = 5;
+            ctrlTakeawaySales.Title = "";
+            ctrlTakeawaySales.Value = "";
             // 
             // lbl1
             // 
             lbl1.AutoSize = true;
-            lbl1.Location = new Point(110, 8);
+            lbl1.Location = new Point(157, 9);
             lbl1.Name = "lbl1";
             lbl1.Size = new Size(121, 15);
             lbl1.TabIndex = 19;
             lbl1.Tag = "RecentSecurityAlerts";
             lbl1.Text = "Recent Security Alerts";
             // 
-            // guna2ShadowPanel2
+            // pnlQuickActions
             // 
-            guna2ShadowPanel2.BackColor = Color.Transparent;
-            guna2ShadowPanel2.Controls.Add(llNewSales);
-            guna2ShadowPanel2.Controls.Add(llProducts);
-            guna2ShadowPanel2.Controls.Add(llInventory);
-            guna2ShadowPanel2.Controls.Add(llReports);
-            guna2ShadowPanel2.Controls.Add(llUsers);
-            guna2ShadowPanel2.Controls.Add(lblQuickActions);
-            guna2ShadowPanel2.FillColor = Color.White;
-            guna2ShadowPanel2.Location = new Point(160, 712);
-            guna2ShadowPanel2.Margin = new Padding(0);
-            guna2ShadowPanel2.Name = "guna2ShadowPanel2";
-            guna2ShadowPanel2.ShadowColor = Color.Black;
-            guna2ShadowPanel2.ShadowDepth = 50;
-            guna2ShadowPanel2.Size = new Size(1257, 144);
-            guna2ShadowPanel2.TabIndex = 30;
+            pnlQuickActions.BackColor = Color.Transparent;
+            pnlQuickActions.Controls.Add(llNewSales);
+            pnlQuickActions.Controls.Add(llProducts);
+            pnlQuickActions.Controls.Add(llInventory);
+            pnlQuickActions.Controls.Add(llReports);
+            pnlQuickActions.Controls.Add(llUsers);
+            pnlQuickActions.Controls.Add(lblQuickActions);
+            pnlQuickActions.FillColor = Color.White;
+            pnlQuickActions.Location = new Point(399, 699);
+            pnlQuickActions.Margin = new Padding(0);
+            pnlQuickActions.Name = "pnlQuickActions";
+            pnlQuickActions.ShadowColor = Color.Black;
+            pnlQuickActions.ShadowDepth = 50;
+            pnlQuickActions.Size = new Size(799, 144);
+            pnlQuickActions.TabIndex = 30;
             // 
             // llNewSales
             // 
             llNewSales.AutoSize = true;
-            llNewSales.Location = new Point(322, 93);
+            llNewSales.Location = new Point(76, 86);
             llNewSales.Name = "llNewSales";
             llNewSales.Size = new Size(57, 15);
             llNewSales.TabIndex = 29;
@@ -141,7 +146,7 @@
             // llProducts
             // 
             llProducts.AutoSize = true;
-            llProducts.Location = new Point(478, 93);
+            llProducts.Location = new Point(233, 86);
             llProducts.Name = "llProducts";
             llProducts.Size = new Size(54, 15);
             llProducts.TabIndex = 28;
@@ -152,7 +157,7 @@
             // llInventory
             // 
             llInventory.AutoSize = true;
-            llInventory.Location = new Point(631, 93);
+            llInventory.Location = new Point(387, 86);
             llInventory.Name = "llInventory";
             llInventory.Size = new Size(57, 15);
             llInventory.TabIndex = 27;
@@ -163,7 +168,7 @@
             // llReports
             // 
             llReports.AutoSize = true;
-            llReports.Location = new Point(787, 93);
+            llReports.Location = new Point(544, 86);
             llReports.Name = "llReports";
             llReports.Size = new Size(47, 15);
             llReports.TabIndex = 26;
@@ -174,7 +179,7 @@
             // llUsers
             // 
             llUsers.AutoSize = true;
-            llUsers.Location = new Point(933, 93);
+            llUsers.Location = new Point(691, 86);
             llUsers.Name = "llUsers";
             llUsers.Size = new Size(35, 15);
             llUsers.TabIndex = 25;
@@ -200,7 +205,7 @@
             flwAlerts.FlowDirection = FlowDirection.TopDown;
             flwAlerts.Location = new Point(3, 43);
             flwAlerts.Name = "flwAlerts";
-            flwAlerts.Size = new Size(579, 305);
+            flwAlerts.Size = new Size(420, 189);
             flwAlerts.TabIndex = 31;
             flwAlerts.WrapContents = false;
             // 
@@ -213,58 +218,90 @@
             pnlAlertsTitle.Location = new Point(3, 3);
             pnlAlertsTitle.Name = "pnlAlertsTitle";
             pnlAlertsTitle.ShadowDecoration.CustomizableEdges = customizableEdges2;
-            pnlAlertsTitle.Size = new Size(579, 34);
+            pnlAlertsTitle.Size = new Size(420, 34);
             pnlAlertsTitle.TabIndex = 0;
             // 
             // tblAlerts
             // 
+            tblAlerts.BackColor = Color.Transparent;
             tblAlerts.ColumnCount = 1;
             tblAlerts.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
             tblAlerts.Controls.Add(flwAlerts, 0, 1);
             tblAlerts.Controls.Add(pnlAlertsTitle, 0, 0);
-            tblAlerts.Location = new Point(497, 325);
+            tblAlerts.Dock = DockStyle.Fill;
+            tblAlerts.Location = new Point(0, 0);
             tblAlerts.Name = "tblAlerts";
             tblAlerts.RowCount = 2;
             tblAlerts.RowStyles.Add(new RowStyle(SizeType.Absolute, 40F));
             tblAlerts.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tblAlerts.Size = new Size(585, 351);
+            tblAlerts.Size = new Size(426, 235);
             tblAlerts.TabIndex = 32;
+            // 
+            // ctrlNewClients
+            // 
+            ctrlNewClients.BackColor = Color.Transparent;
+            ctrlNewClients.Description = "";
+            ctrlNewClients.Icon = (Image)resources.GetObject("ctrlNewClients.Icon");
+            ctrlNewClients.Location = new Point(584, 131);
+            ctrlNewClients.Name = "ctrlNewClients";
+            ctrlNewClients.Size = new Size(426, 235);
+            ctrlNewClients.TabIndex = 33;
+            ctrlNewClients.Title = "";
+            ctrlNewClients.Value = "";
+            // 
+            // pnlAlerts
+            // 
+            pnlAlerts.BorderColor = Color.FromArgb(192, 255, 192);
+            pnlAlerts.BorderRadius = 7;
+            pnlAlerts.BorderThickness = 10;
+            pnlAlerts.Controls.Add(tblAlerts);
+            pnlAlerts.CustomBorderThickness = new Padding(5);
+            pnlAlerts.CustomizableEdges = customizableEdges3;
+            pnlAlerts.FillColor = Color.Lime;
+            pnlAlerts.Location = new Point(584, 437);
+            pnlAlerts.Name = "pnlAlerts";
+            pnlAlerts.ShadowDecoration.CustomizableEdges = customizableEdges4;
+            pnlAlerts.Size = new Size(426, 235);
+            pnlAlerts.TabIndex = 34;
             // 
             // ctrlDashboard
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            Controls.Add(tblAlerts);
-            Controls.Add(guna2ShadowPanel2);
-            Controls.Add(ctrlUsers);
-            Controls.Add(ctrlProducts);
-            Controls.Add(ctrlInvoices);
-            Controls.Add(ctrlSales);
+            BackColor = Color.Gray;
+            Controls.Add(pnlAlerts);
+            Controls.Add(ctrlNewClients);
+            Controls.Add(pnlQuickActions);
+            Controls.Add(ctrlTakeawaySales);
+            Controls.Add(ctrlDeliverySales);
+            Controls.Add(ctrlTakeawayInvoices);
+            Controls.Add(ctrlDeliveryInvoices);
             Name = "ctrlDashboard";
             Size = new Size(1587, 856);
-            Load += ctrlDashboard_Load;
-            Controls.SetChildIndex(ctrlSales, 0);
-            Controls.SetChildIndex(ctrlInvoices, 0);
-            Controls.SetChildIndex(ctrlProducts, 0);
-            Controls.SetChildIndex(ctrlUsers, 0);
-            Controls.SetChildIndex(guna2ShadowPanel2, 0);
-            Controls.SetChildIndex(tblAlerts, 0);
-            guna2ShadowPanel2.ResumeLayout(false);
-            guna2ShadowPanel2.PerformLayout();
+            Controls.SetChildIndex(ctrlDeliveryInvoices, 0);
+            Controls.SetChildIndex(ctrlTakeawayInvoices, 0);
+            Controls.SetChildIndex(ctrlDeliverySales, 0);
+            Controls.SetChildIndex(ctrlTakeawaySales, 0);
+            Controls.SetChildIndex(pnlQuickActions, 0);
+            Controls.SetChildIndex(ctrlNewClients, 0);
+            Controls.SetChildIndex(pnlAlerts, 0);
+            pnlQuickActions.ResumeLayout(false);
+            pnlQuickActions.PerformLayout();
             pnlAlertsTitle.ResumeLayout(false);
             pnlAlertsTitle.PerformLayout();
             tblAlerts.ResumeLayout(false);
+            pnlAlerts.ResumeLayout(false);
             ResumeLayout(false);
         }
 
         #endregion
 
-        private SystemManagement.ContentControls.ctrlSmartCard ctrlSales;
-        private SystemManagement.ContentControls.ctrlSmartCard ctrlInvoices;
-        private SystemManagement.ContentControls.ctrlSmartCard ctrlProducts;
-        private SystemManagement.ContentControls.ctrlSmartCard ctrlUsers;
+        private SystemManagement.ContentControls.ctrlSmartCard ctrlDeliveryInvoices;
+        private SystemManagement.ContentControls.ctrlSmartCard ctrlTakeawayInvoices;
+        private SystemManagement.ContentControls.ctrlSmartCard ctrlDeliverySales;
+        private SystemManagement.ContentControls.ctrlSmartCard ctrlTakeawaySales;
         private Label lbl1; 
-        private Guna.UI2.WinForms.Guna2ShadowPanel guna2ShadowPanel2;
+        private Guna.UI2.WinForms.Guna2ShadowPanel pnlQuickActions;
         private Label lblQuickActions;
         private FlowLayoutPanel flwAlerts;
         private Guna.UI2.WinForms.Guna2Panel pnlAlertsTitle;
@@ -274,5 +311,7 @@
         private LinkLabel llInventory;
         private LinkLabel llReports;
         private LinkLabel llUsers;
+        private SystemManagement.ContentControls.ctrlSmartCard ctrlNewClients;
+        private Guna.UI2.WinForms.Guna2Panel pnlAlerts;
     }
 }

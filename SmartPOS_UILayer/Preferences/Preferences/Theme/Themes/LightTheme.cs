@@ -10,10 +10,10 @@ namespace SmartPOS_UILayer.Preferences.Preference.Theme.Themes
 
             #region Background
 
-            WindowBackground = Color.FromArgb(236, 241, 247),
+            WindowBackground = Color.FromArgb(248, 250, 252),
 
             SurfaceBackground = Color.White,
-
+        
             SurfaceHover = Color.FromArgb(246, 248, 251),
 
             SurfaceForeground = Color.FromArgb(31, 41, 55),
@@ -74,7 +74,7 @@ namespace SmartPOS_UILayer.Preferences.Preference.Theme.Themes
 
             #region Borders
 
-            BorderColor = Color.FromArgb(213, 220, 230),
+            BorderColor = Color.FromArgb(224, 228, 234),
 
             BorderHoverColor = Color.FromArgb(180, 190, 204),
 
@@ -144,7 +144,7 @@ namespace SmartPOS_UILayer.Preferences.Preference.Theme.Themes
 
             #region Sidebar
 
-            SidebarBackground = Color.FromArgb(69, 85, 107),
+            SidebarBackground = Color.FromArgb(51, 65, 85),
 
             SidebarText = Color.FromArgb(241, 245, 249),
 

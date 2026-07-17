@@ -15,17 +15,6 @@ public class InvoiceService : IInvoiceService
 
     public async Task<GetDashboardDTO> GetDashboardAsync()
     { 
-        return new GetDashboardDTO()
-        {
-            Alerts = new List<DashboardAlertItem>()
-            {
-                new DashboardAlertItem(){Count = 1,Title="Title One",Type=enDashboardAlertType.FailedLogin},
-                new DashboardAlertItem(){Count = 5,Title="Title Two",Type=enDashboardAlertType.LicenseExpiring},
-            }, Statistics = new DashboardStatistics()
-            {
-                AvailableProducts = 200, TodayDelivery = 20,
-                TodayTakeaway = 40, TodaySales = 3000
-            }
-        };
+        return await _repo.GetDashboardAsync();
     }
 }

@@ -12,8 +12,8 @@ namespace SmartPOS_UILayer.Preferences
 {
     public interface IPreferencesManager
     {
-        void ApplyAllFromCurrent(Form form);
-        void ApplyAllFromRegistry(Form form);
+        void ApplyAllFromCurrent(Control control);
+        void ApplyAllFromRegistry(Control control);
         void SaveAllToRegistry((enTheme Theme, enLanguage Lanugage) preferences); 
         void GetAllFromRegistry(out(enTheme Theme, enLanguage Lanugage) preferences);
         void SetAllFromRegistry();

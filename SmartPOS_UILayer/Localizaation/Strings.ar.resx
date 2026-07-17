@@ -195,4 +195,25 @@
   <data name="LoginSubtitle" xml:space="preserve">
     <value>إدارة متجرك بثقة وأمان</value>
   </data>
+  <data name="DeliverySales" xml:space="preserve">
+    <value>مبيعات التوصيل</value>
+  </data>
+  <data name="TakeawayInvoices" xml:space="preserve">
+    <value>فواتير التيك أواي</value>
+  </data>
+  <data name="DeliveryInvoices" xml:space="preserve">
+    <value>فواتير التوصيل</value>
+  </data>
+  <data name="TakeawaySales" xml:space="preserve">
+    <value>مبيعات التيك أواي</value>
+  </data>
+  <data name="QuickActions" xml:space="preserve">
+    <value>اختصارات سريعة</value>
+  </data>
+  <data name="NewSales" xml:space="preserve">
+    <value>المبيعات الجديدة</value>
+  </data>
+  <data name="RecentSecurityAlerts" xml:space="preserve">
+    <value>أخر التنبيهات الأمنية</value>
+  </data>
 </root>

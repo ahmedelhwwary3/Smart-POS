@@ -195,4 +195,25 @@
   <data name="LoginSubtitle" xml:space="preserve">
     <value>Secure Retail Management</value>
   </data>
+  <data name="DeliverySales" xml:space="preserve">
+    <value>Delivery sales</value>
+  </data>
+  <data name="TakeawayInvoices" xml:space="preserve">
+    <value>Takeaway invoices</value>
+  </data>
+  <data name="DeliveryInvoices" xml:space="preserve">
+    <value>Delivery invoices</value>
+  </data>
+  <data name="TakeawaySales" xml:space="preserve">
+    <value>Takeaway sales</value>
+  </data>
+  <data name="QuickActions" xml:space="preserve">
+    <value>Quick actions</value>
+  </data>
+  <data name="NewSales" xml:space="preserve">
+    <value>New sales</value>
+  </data>
+  <data name="RecentSecurityAlerts" xml:space="preserve">
+    <value>Recent security alerts</value>
+  </data>
 </root>

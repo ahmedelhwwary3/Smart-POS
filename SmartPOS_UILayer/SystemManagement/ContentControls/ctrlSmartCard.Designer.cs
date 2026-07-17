@@ -41,6 +41,7 @@
             // lblTitle
             // 
             lblTitle.AutoSize = true;
+            lblTitle.BackColor = SystemColors.ActiveBorder;
             lblTitle.Location = new Point(74, 30);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(29, 15);
@@ -50,6 +51,7 @@
             // lblValue
             // 
             lblValue.AutoSize = true;
+            lblValue.BackColor = SystemColors.ActiveBorder;
             lblValue.Location = new Point(19, 56);
             lblValue.Name = "lblValue";
             lblValue.Size = new Size(35, 15);
@@ -59,7 +61,7 @@
             // lblDescription
             // 
             lblDescription.AutoSize = true;
-            lblDescription.BackColor = Color.Transparent;
+            lblDescription.BackColor = SystemColors.ActiveBorder;
             lblDescription.ForeColor = SystemColors.ControlText;
             lblDescription.Location = new Point(19, 75);
             lblDescription.Name = "lblDescription";
@@ -76,9 +78,10 @@
             pnlCard.FillColor = Color.White;
             pnlCard.Location = new Point(0, 0);
             pnlCard.Name = "pnlCard";
-            pnlCard.Radius = 10;
+            pnlCard.Radius = 7;
             pnlCard.ShadowColor = Color.Black;
-            pnlCard.ShadowDepth = 50;
+            pnlCard.ShadowDepth = 20;
+            pnlCard.ShadowShift = 2;
             pnlCard.Size = new Size(232, 108);
             pnlCard.TabIndex = 22;
             // 

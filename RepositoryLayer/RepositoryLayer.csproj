@@ -53,7 +53,6 @@
     <Folder Include="QuickAccessItems\DTOs\" />
     <Folder Include="QuickAccessItems\Enums\" />
     <Folder Include="QuickAccessItems\Results\" />
-    <Folder Include="SecurityAlerts\" />
     <Folder Include="UserPreferences\DTOs\" />
     <Folder Include="UserPreferences\Results\" />
     <Folder Include="Users\Results\" />

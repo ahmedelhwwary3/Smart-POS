@@ -179,17 +179,13 @@ namespace SmartPOS_UILayer.Login
                 });
             }
             pnlContent.CustomBorderThickness = new Padding(1, 0, 0, 0);
-            pnlContent.CustomBorderColor = Preferences.Theme.Current.BorderColor;
+            pnlContent.CustomBorderColor = Preferences.Theme.Current.BorderColor; 
         }
 
         private void btnSidebarNavigation_Click(object sender, EventArgs e)
         {
             Navigate();
         }
-
-        private void pnlContent_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
+         
     }
 }

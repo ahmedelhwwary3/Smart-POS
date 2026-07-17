@@ -65,7 +65,7 @@
             Controls.Add(pbAlert);
             Controls.Add(lblAlert);
             Name = "ctrlSmartAlertPanel";
-            Size = new Size(329, 40);
+            Size = new Size(410, 40);
             ((System.ComponentModel.ISupportInitialize)pbAlert).EndInit();
             ResumeLayout(false);
             PerformLayout();

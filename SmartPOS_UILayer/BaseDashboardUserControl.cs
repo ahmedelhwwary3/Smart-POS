@@ -34,7 +34,11 @@ namespace SmartPOS_UILayer
          
         protected override void OnLoad(EventArgs e)
         {
-            base.OnLoad(e); 
+            if (ServiceProvider == null)
+                return;
+
+            base.OnLoad(e);
+            //Preferences.ApplyAllFromCurrent(this);
 
             BackColor = Preferences?.Theme?.Current?.WindowBackground??Color.White;
             lblLastUpdatedValue.Text = DateTime.UtcNow.ToString(
