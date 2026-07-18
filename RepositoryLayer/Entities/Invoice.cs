@@ -53,6 +53,6 @@ public partial class Invoice
     [InverseProperty("Invoice")]
     public virtual ICollection<InvoiceItem> InvoiceItems { get; set; } = new List<InvoiceItem>(); 
     public virtual User User { get; set; }
-    public virtual Person? Customer { get; set; }
+    public virtual Customer? Customer { get; set; }
     public virtual CashSession Session { get; set; } = null!;
 }

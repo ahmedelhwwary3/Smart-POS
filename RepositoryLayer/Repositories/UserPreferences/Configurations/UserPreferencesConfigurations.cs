@@ -15,7 +15,7 @@ namespace RepositoryLayer.Repositories.UserPreferences.Configurations
             builder.Property(e => e.UserId)
                 .ValueGeneratedNever();
 
-            builder.HasOne(d => d.Person).WithOne(p => p.UserPreferences)
+            builder.HasOne(d => d.User).WithOne(p => p.UserPreferences)
                 .OnDelete(DeleteBehavior.NoAction)
                 .HasConstraintName("FK_UserPreferences_Users");
         }

@@ -17,5 +17,5 @@ public partial class UserPreferences
 
     public enTheme Theme { get; set; } 
 
-    public virtual User Person { get; set; } = null!;
+    public virtual User User { get; set; } = null!;
 }

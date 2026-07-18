@@ -10,6 +10,6 @@ namespace RepositoryLayer.Repositories.Invoices
 {
     public interface IInvoiceRepository:IRepository<Invoice>
     {
-        Task<GetDashboardDTO> GetDashboardAsync();
+        Task<GetDashboardDTO> GetDashboardAsync(int cashSessionId);
     }
 }

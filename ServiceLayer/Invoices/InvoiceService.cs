@@ -13,8 +13,8 @@ public class InvoiceService : IInvoiceService
         _repo = repo;
     }
 
-    public async Task<GetDashboardDTO> GetDashboardAsync()
+    public async Task<GetDashboardDTO> GetDashboardAsync(int cashSessionId)
     { 
-        return await _repo.GetDashboardAsync();
+        return await _repo.GetDashboardAsync(cashSessionId);
     }
 }

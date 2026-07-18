@@ -10,6 +10,10 @@ namespace RepositoryLayer.Repositories.Invoices.DTOs
     {
         public DashboardTodayStatistics Statistics { get; set; }
 
-        public List<DashboardAlertItem> Alerts { get; set; } 
+        public List<DashboardFailedLoginAlertItem> FailedLoginAlerts { get; set; }
+
+        public List<DashboardLowStockAlertItem> LowStockAlerts { get; set; }
+
+        public DashboardLicenseAlert  LicenseExpiredAlert { get; set; }
     }
 }

@@ -15,10 +15,15 @@ namespace RepositoryLayer.Repositories.AuditLogs.Configurations
     {
         public void Configure(EntityTypeBuilder<AuditLog> builder)
         {
-            builder.HasOne(d => d.Person)
-                .WithMany(p => p.AuditLogs)
+            builder.HasOne(d => d.CreatedByUser)
+                .WithMany(p => p.CreatedAuditLogs)
                 .OnDelete(DeleteBehavior.NoAction)
-                .HasConstraintName("FK_AuditLogs_User");
+                .HasConstraintName("FK_AuditLogs_CreatedByUser");
+
+            builder.HasOne(d => d.ReviewedByUser)
+               .WithMany(p => p.ReviewedAuditLogs)
+               .OnDelete(DeleteBehavior.NoAction)
+               .HasConstraintName("FK_AuditLogs_ReviewedByUser");
         }
     }
 }

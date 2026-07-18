@@ -17,6 +17,6 @@ namespace RepositoryLayer.Repositories.Invoices.DTOs
 
         public decimal DeliverySales { get; set; }
 
-        public decimal NewClients { get; set; } 
+        public decimal NewCustomers { get; set; } 
     }
 }

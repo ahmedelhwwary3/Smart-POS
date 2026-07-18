@@ -17,7 +17,6 @@
 
   <ItemGroup>
     <Folder Include="Repositories\AuditLogs\DTOs\" />
-    <Folder Include="Repositories\AuditLogs\Enums\" />
     <Folder Include="Repositories\AuditLogs\Results\" />
     <Folder Include="Repositories\BusinessSettings\Configurations\" />
     <Folder Include="Repositories\BusinessSettings\DTOs\" />

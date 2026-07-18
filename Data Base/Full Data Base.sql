@@ -831,12 +831,16 @@ GO
     System audit log.
 
 ==============================================================================*/
+ 
+
 
 CREATE TABLE AuditLogs
 (
     AuditId BIGINT IDENTITY(1,1),
 
-    UserId INT NULL,
+    ReviewedByUserId INT NULL,
+
+    CreatedByUserId INT NOT NULL,
 
     Action TINYINT NOT NULL,
 
@@ -849,13 +853,19 @@ CREATE TABLE AuditLogs
     Details NVARCHAR(MAX) NULL,
 
     CreatedAt DATETIME2 NOT NULL,
+    
+    ReviewedAt DATETIME2 NULL,
 
     CONSTRAINT PK_AuditLogs
-        PRIMARY KEY(AuditId),
-
-    CONSTRAINT FK_AuditLogs_User
-        FOREIGN KEY(UserId)
-        REFERENCES Users(Id),
+    PRIMARY KEY(AuditId), 
+     
+    CONSTRAINT FK_AuditLogs_ReviewedByUser
+    FOREIGN KEY(ReviewedByUserId)
+    REFERENCES Users(Id),
+    
+    CONSTRAINT FK_AuditLogs_CreatedByUser
+    FOREIGN KEY(CreatedByUserId)
+    REFERENCES Users(Id),
 
     CONSTRAINT CK_Audit_Severity
         CHECK(Severity IN (1,2,3))
@@ -866,8 +876,12 @@ CREATE INDEX IX_AuditLogs_Date
 ON AuditLogs(CreatedAt DESC);
 GO
 
-CREATE INDEX IX_AuditLogs_User
-ON AuditLogs(UserId);
+CREATE INDEX IX_AuditLogs_ReviewedByUser
+ON AuditLogs(ReviewedByUserId);
+GO
+
+CREATE INDEX IX_AuditLogs_CreatedByUser
+ON AuditLogs(CreatedByUserId);
 GO
 
 CREATE INDEX IX_AuditLogs_Entity

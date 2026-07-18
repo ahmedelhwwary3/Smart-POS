@@ -23,7 +23,8 @@ public partial class User:Person
 
     public enUserStatus Status { get; set; }
 
-    public virtual ICollection<AuditLog> AuditLogs { get; set; } = new List<AuditLog>();
+    public virtual ICollection<AuditLog> CreatedAuditLogs { get; set; } = new List<AuditLog>(); 
+    public virtual ICollection<AuditLog> ReviewedAuditLogs { get; set; } = new List<AuditLog>();
     public virtual ICollection<CashSession> CashSessions { get; set; } = new List<CashSession>(); 
     public virtual ICollection<InventorySession> InventorySessions { get; set; } = new List<InventorySession>();
     public virtual ICollection<QuickAccessGroup> QuickAccessGroups { get; set; } = new List<QuickAccessGroup>();

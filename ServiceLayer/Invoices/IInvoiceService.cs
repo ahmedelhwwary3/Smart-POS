@@ -4,5 +4,5 @@ namespace ServiceLayer.Invoices;
 
 public interface IInvoiceService
 {
-     Task<GetDashboardDTO> GetDashboardAsync();
+     Task<GetDashboardDTO> GetDashboardAsync(int cashSessionId);
 }
