@@ -1,4 +1,4 @@
-using RepositoryLayer.CashSessions;
+using RepositoryLayer.Repositories.CashSessions;
 
 namespace ServiceLayer.CashSessions;
 

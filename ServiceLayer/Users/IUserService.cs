@@ -1,5 +1,5 @@
-using RepositoryLayer.Authentication.DTOs;
-using RepositoryLayer.Authentication.Results;
+using RepositoryLayer.Repositories.Authentication.DTOs;
+using RepositoryLayer.Repositories.Authentication.Results;
 
 namespace ServiceLayer.Users;
 

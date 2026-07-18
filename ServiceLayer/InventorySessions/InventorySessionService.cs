@@ -1,4 +1,4 @@
-using RepositoryLayer.InventorySessions;
+using RepositoryLayer.Repositories.InventorySessions;
 
 namespace ServiceLayer.InventorySessions;
 

@@ -1,4 +1,4 @@
-using RepositoryLayer.BusinessSettings;
+using RepositoryLayer.Repositories.BusinessSettings;
 
 namespace ServiceLayer.BusinessSettings;
 

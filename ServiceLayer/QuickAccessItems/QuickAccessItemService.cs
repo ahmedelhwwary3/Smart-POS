@@ -1,4 +1,4 @@
-using RepositoryLayer.QuickAccessItems;
+using RepositoryLayer.Repositories.QuickAccessItems;
 
 namespace ServiceLayer.QuickAccessItems;
 

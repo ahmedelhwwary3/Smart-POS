@@ -1,4 +1,4 @@
-using RepositoryLayer.QuickAccessGroups;
+using RepositoryLayer.Repositories.QuickAccessGroups;
 
 namespace ServiceLayer.QuickAccessGroups;
 

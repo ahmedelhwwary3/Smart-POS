@@ -1,4 +1,4 @@
-using RepositoryLayer.Invoices.DTOs;
+using RepositoryLayer.Repositories.Invoices.DTOs;
 
 namespace ServiceLayer.Invoices;
 

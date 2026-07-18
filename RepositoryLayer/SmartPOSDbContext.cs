@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
-using RepositoryLayer._Entities;
 using RepositoryLayer.Entities;
 
 namespace RepositoryLayer;
@@ -17,9 +16,13 @@ public partial class SmartPOSDbContext : DbContext
     {
     }
 
-    public virtual DbSet<AuditLog> AuditLogs { get; set; }
+    public virtual DbSet<Customer> Customers { get; set; }
 
-    public virtual DbSet<Entities.BusinessSettings> BusinessSettings { get; set; }
+    public virtual DbSet<Supplier> Suppliers { get; set; }
+
+    public virtual DbSet<AuditLog> AuditLogs { get; set; }
+    
+    public virtual DbSet<BusinessSettings> BusinessSettings { get; set; }
 
     public virtual DbSet<CashSession> CashSessions { get; set; }
 
@@ -45,7 +48,7 @@ public partial class SmartPOSDbContext : DbContext
 
     public virtual DbSet<User> Users { get; set; }
 
-    public virtual DbSet<Entities.UserPreferences> UserPreferences { get; set; } 
+    public virtual DbSet<UserPreferences> UserPreferences { get; set; } 
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

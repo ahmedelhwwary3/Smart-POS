@@ -1,4 +1,4 @@
-using RepositoryLayer.ProductVariants;
+using RepositoryLayer.Repositories.ProductVariants;
 
 namespace ServiceLayer.ProductVariants;
 

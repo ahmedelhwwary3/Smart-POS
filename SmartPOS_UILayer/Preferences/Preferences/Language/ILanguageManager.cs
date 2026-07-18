@@ -1,4 +1,4 @@
-﻿using RepositoryLayer.UserPreferences.Enums;
+﻿using RepositoryLayer.Repositories.UserPreferences.Enums;
 using System;
 using System.Collections.Generic;
 using System.Globalization;

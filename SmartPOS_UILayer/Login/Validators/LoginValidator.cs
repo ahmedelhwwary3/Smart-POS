@@ -1,5 +1,5 @@
 ﻿using FluentValidation;
-using RepositoryLayer.Authentication.DTOs;
+using RepositoryLayer.Repositories.Authentication.DTOs;
 using System;
 using System.Collections.Generic;
 using System.Linq;

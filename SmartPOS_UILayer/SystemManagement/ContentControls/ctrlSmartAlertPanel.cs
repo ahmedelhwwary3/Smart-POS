@@ -1,4 +1,4 @@
-﻿using RepositoryLayer.Invoices.Enums;
+﻿using RepositoryLayer.Repositories.Invoices.Enums;
 using SmartPOS_UILayer.Global;
 using System;
 using System.Collections.Generic;

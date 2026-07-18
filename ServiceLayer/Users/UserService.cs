@@ -1,10 +1,11 @@
-using RepositoryLayer.Authentication.DTOs;
-using RepositoryLayer.Authentication.Results;
-using RepositoryLayer.Users;
-using RepositoryLayer.Authentication.Enums;
-using RepositoryLayer.Users.DTOs;
-using RepositoryLayer.Users.Enums;
-using RepositoryLayer.UserPreferences.Enums;
+ 
+using RepositoryLayer.Repositories.Users;
+using RepositoryLayer.Repositories.UserPreferences.Enums;
+using RepositoryLayer.Repositories.Users.Enums;
+using RepositoryLayer.Repositories.Authentication.DTOs;
+using RepositoryLayer.Repositories.Authentication.Enums;
+using RepositoryLayer.Repositories.Authentication.Results;
+using RepositoryLayer.Repositories.Users.DTOs;
 
 namespace ServiceLayer.Users;
 

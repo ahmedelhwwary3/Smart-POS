@@ -39,16 +39,27 @@ CREATE TABLE People
 
     FullName NVARCHAR(100) NOT NULL,
 
-    Phone VARCHAR(20) NULL,
+    Phone VARCHAR(20) NOT NULL,
 
-    Address NVARCHAR(300) NULL,
-
-    Notes NVARCHAR(300) NULL,
+    Address NVARCHAR(300) NULL, 
 
     CONSTRAINT PK_People
         PRIMARY KEY (Id)
 );
 GO
+
+CREATE UNIQUE INDEX UQ_People_Phone
+ON People (Phone)
+WHERE Phone IS NOT NULL;
+GO
+
+/*==============================================================*/
+/* Index: Customer Full Name                                    */
+/*==============================================================*/
+CREATE INDEX IX_People_FullName
+ON People (FullName ASC);
+GO
+
 
 /*==============================================================================
     TABLE: Users
@@ -80,10 +91,7 @@ CREATE TABLE Users
 
     CONSTRAINT FK_Users_People
         FOREIGN KEY (Id)
-        REFERENCES People(Id),
-
-    CONSTRAINT UQ_Users_UserName
-        UNIQUE (UserName),
+        REFERENCES People(Id), 
 
     CONSTRAINT CK_Users_Role
         CHECK (Role IN (1,2,3)),
@@ -101,6 +109,42 @@ CREATE UNIQUE INDEX UQ_Users_UserName
 ON Users(UserName)
 WHERE Status <> 3;
 GO
+
+
+
+/*==============================================================*/
+/* Table: Customers                                              */
+/* Description: Stores customer-specific information.            */
+/*==============================================================*/
+CREATE TABLE Customers
+(
+    -- Same ID as the related Person.
+    Id INT PRIMARY KEY, 
+
+    -- Internal notes about the customer.
+    Notes NVARCHAR(300) NULL,
+
+    CONSTRAINT FK_Customers_People
+        FOREIGN KEY (Id)
+        REFERENCES People(Id)
+);
+GO 
+
+/*==============================================================*/
+/* Table: Suppliers                                              */
+/* Description: Stores supplier-specific information.           */
+/*==============================================================*/
+CREATE TABLE Suppliers
+(
+    -- Same ID as the related Person.
+    Id INT PRIMARY KEY, 
+
+    CONSTRAINT FK_Suppliers_People
+        FOREIGN KEY (Id)
+        REFERENCES People(Id)
+);
+GO
+ 
 
 /*==============================================================================
     TABLE: UserPreferences

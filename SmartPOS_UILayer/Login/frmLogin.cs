@@ -1,9 +1,9 @@
 using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
-using RepositoryLayer.Authentication.DTOs;
-using RepositoryLayer.Authentication.Enums;
-using RepositoryLayer.Authentication.Results;
+using RepositoryLayer.Repositories.Authentication.DTOs;
+using RepositoryLayer.Repositories.Authentication.Enums;
+using RepositoryLayer.Repositories.Authentication.Results;
 using ServiceLayer.Users;
 using SmartPOS_UILayer.Global;
 using SmartPOS_UILayer.Global.Helpers;

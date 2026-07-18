@@ -1,5 +1,5 @@
 ﻿using Microsoft.Extensions.Configuration;
-using RepositoryLayer.Users.DTOs;
+using RepositoryLayer.Repositories.Users.DTOs;
 using System;
 using System.Collections.Generic;
 using System.Linq;

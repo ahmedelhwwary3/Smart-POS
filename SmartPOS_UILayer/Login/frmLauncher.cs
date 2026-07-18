@@ -1,5 +1,5 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using RepositoryLayer.Users.Enums;
+using RepositoryLayer.Repositories.Users.Enums;
 using ServiceLayer.Users;
 using SmartPOS_UILayer.Global;
 using SmartPOS_UILayer.Preferences;

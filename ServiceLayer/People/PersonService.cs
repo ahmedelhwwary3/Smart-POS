@@ -1,4 +1,4 @@
-using RepositoryLayer.People;
+using RepositoryLayer.Repositories.People;
 
 namespace ServiceLayer.People;
 

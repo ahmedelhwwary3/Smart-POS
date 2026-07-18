@@ -1,12 +1,12 @@
 ﻿using FluentValidation.Resources;
-using RepositoryLayer.UserPreferences.Enums;
+using RepositoryLayer.Repositories.UserPreferences.Enums;
 using SmartPOS_UILayer.Preferences.Preference.Theme;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using lng= SmartPOS_UILayer.Preferences.Preference.Language;
+using lng = SmartPOS_UILayer.Preferences.Preference.Language;
 
 namespace SmartPOS_UILayer.Preferences
 {

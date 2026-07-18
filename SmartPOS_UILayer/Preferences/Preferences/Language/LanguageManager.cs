@@ -4,8 +4,8 @@ using System.Globalization;
 using System.Linq;
 using System.Resources;
 using SmartPOS_UILayer.Localizaation;
-using System.Text; 
-using RepositoryLayer.UserPreferences.Enums;
+using System.Text;
+using RepositoryLayer.Repositories.UserPreferences.Enums;
 
 namespace SmartPOS_UILayer.Preferences.Preference.Language
 {

@@ -1,4 +1,4 @@
-using RepositoryLayer.UserPreferences;
+using RepositoryLayer.Repositories.UserPreferences;
 
 namespace ServiceLayer.UserPreferences;
 

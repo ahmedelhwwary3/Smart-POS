@@ -1,6 +1,6 @@
-using RepositoryLayer.Invoices;
-using RepositoryLayer.Invoices.DTOs;
-using RepositoryLayer.Invoices.Enums;
+ 
+using RepositoryLayer.Repositories.Invoices;
+using RepositoryLayer.Repositories.Invoices.DTOs;
 
 namespace ServiceLayer.Invoices;
 

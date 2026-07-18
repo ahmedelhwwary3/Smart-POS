@@ -1,4 +1,4 @@
-using RepositoryLayer.AuditLogs;
+using RepositoryLayer.Repositories.AuditLogs;
 
 namespace ServiceLayer.AuditLogs;
 

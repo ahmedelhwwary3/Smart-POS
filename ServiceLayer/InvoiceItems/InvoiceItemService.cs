@@ -1,4 +1,4 @@
-using RepositoryLayer.InvoiceItems;
+using RepositoryLayer.Repositories.InvoiceItems;
 
 namespace ServiceLayer.InvoiceItems;
 

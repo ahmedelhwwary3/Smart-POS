@@ -1,9 +1,9 @@
-﻿ 
+﻿
 using FluentValidation.Resources;
-using Microsoft.Win32; 
-using RepositoryLayer.UserPreferences.Enums;
+using Microsoft.Win32;
+using RepositoryLayer.Repositories.UserPreferences.Enums;
 using SmartPOS_UILayer.Global;
-using SmartPOS_UILayer.Preferences.Helpers; 
+using SmartPOS_UILayer.Preferences.Helpers;
 using SmartPOS_UILayer.Preferences.Preference;
 using SmartPOS_UILayer.Preferences.Preference.Language;
 using SmartPOS_UILayer.Preferences.Preference.Theme;
@@ -13,7 +13,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using me=SmartPOS_UILayer.Preferences.Preference.Language;
+using me = SmartPOS_UILayer.Preferences.Preference.Language;
 
 namespace SmartPOS_UILayer.Preferences
 {

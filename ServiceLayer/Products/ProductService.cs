@@ -1,4 +1,4 @@
-using RepositoryLayer.Products;
+using RepositoryLayer.Repositories.Products;
 
 namespace ServiceLayer.Products;
 

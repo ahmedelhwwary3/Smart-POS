@@ -1,4 +1,4 @@
-using RepositoryLayer.Categories;
+using RepositoryLayer.Repositories.Categories;
 
 namespace ServiceLayer.Categories;
 

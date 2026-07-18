@@ -1,0 +1,15 @@
+﻿using RepositoryLayer.Entities;
+using RepositoryLayer.Repositories.Invoices.DTOs;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace RepositoryLayer.Repositories.Invoices
+{
+    public interface IInvoiceRepository:IRepository<Invoice>
+    {
+        Task<GetDashboardDTO> GetDashboardAsync();
+    }
+}
