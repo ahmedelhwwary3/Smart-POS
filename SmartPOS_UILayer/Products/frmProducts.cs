@@ -12,7 +12,7 @@ namespace SmartPOS_UILayer.Products
 {
     public partial class frmProducts : BaseForm
     {
-        public frmProducts()
+        public frmProducts(int? variantId=null)
         {
             InitializeComponent();
         }

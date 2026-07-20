@@ -1,5 +1,5 @@
-﻿using SmartPOS_UILayer.Preferences.Preference.Theme;
-using SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Interfaces; 
+﻿using SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Interfaces;
+using SmartPOS_UILayer.Preferences.Preferences.Theme.Manager;
 using System;
 using System.Collections.Generic;
 using System.Linq;

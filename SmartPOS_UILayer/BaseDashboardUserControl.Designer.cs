@@ -53,13 +53,13 @@
             pnlHeader.Name = "pnlHeader";
             pnlHeader.Padding = new Padding(20, 18, 20, 12);
             pnlHeader.ShadowDecoration.CustomizableEdges = customizableEdges2;
-            pnlHeader.Size = new Size(825, 92);
+            pnlHeader.Size = new Size(825, 109);
             pnlHeader.TabIndex = 0;
             // 
             // lblSubtitle
             // 
             lblSubtitle.AutoSize = true;
-            lblSubtitle.Location = new Point(100, 62);
+            lblSubtitle.Location = new Point(105, 76);
             lblSubtitle.Name = "lblSubtitle";
             lblSubtitle.Size = new Size(47, 15);
             lblSubtitle.TabIndex = 5;
@@ -69,7 +69,7 @@
             // lblLastUpdatedValue
             // 
             lblLastUpdatedValue.AutoSize = true;
-            lblLastUpdatedValue.Location = new Point(457, 62);
+            lblLastUpdatedValue.Location = new Point(610, 73);
             lblLastUpdatedValue.Name = "lblLastUpdatedValue";
             lblLastUpdatedValue.Size = new Size(30, 15);
             lblLastUpdatedValue.TabIndex = 4;
@@ -79,7 +79,7 @@
             // lblLastUpdatedText
             // 
             lblLastUpdatedText.AutoSize = true;
-            lblLastUpdatedText.Location = new Point(356, 62);
+            lblLastUpdatedText.Location = new Point(531, 73);
             lblLastUpdatedText.Name = "lblLastUpdatedText";
             lblLastUpdatedText.Size = new Size(79, 15);
             lblLastUpdatedText.TabIndex = 2;
@@ -90,7 +90,7 @@
             // 
             lblTitle.AutoSize = true;
             lblTitle.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblTitle.Location = new Point(95, 26);
+            lblTitle.Location = new Point(100, 37);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(56, 30);
             lblTitle.TabIndex = 1;
@@ -101,7 +101,7 @@
             // 
             pnlSeperator.CustomizableEdges = customizableEdges3;
             pnlSeperator.Dock = DockStyle.Top;
-            pnlSeperator.Location = new Point(0, 92);
+            pnlSeperator.Location = new Point(0, 109);
             pnlSeperator.Margin = new Padding(0, 12, 0, 18);
             pnlSeperator.Name = "pnlSeperator";
             pnlSeperator.ShadowDecoration.CustomizableEdges = customizableEdges4;
@@ -115,7 +115,7 @@
             Controls.Add(pnlSeperator);
             Controls.Add(pnlHeader);
             Name = "BaseDashboardUserControl";
-            Size = new Size(825, 656); 
+            Size = new Size(825, 656);
             pnlHeader.ResumeLayout(false);
             pnlHeader.PerformLayout();
             ResumeLayout(false);

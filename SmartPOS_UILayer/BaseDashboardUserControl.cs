@@ -1,9 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using SmartPOS_UILayer.Global;
-using SmartPOS_UILayer.Global;
-using SmartPOS_UILayer.Preferences;
-using SmartPOS_UILayer.Preferences.Preference.Language;
-using SmartPOS_UILayer.Preferences.Preference.Theme;
+using SmartPOS_UILayer.Global; 
+using SmartPOS_UILayer.Preferences; 
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -58,8 +55,7 @@ namespace SmartPOS_UILayer
         {
             get => lblTitle.Text;
             set
-            { 
-                lblTitle.Text = GlobalMethods.GetSeperatedString(value);
+            {  
                 lblTitle.Tag= value;
             }
         }
@@ -68,8 +64,7 @@ namespace SmartPOS_UILayer
         {
             get => lblSubtitle.Text;
             set
-            {
-                lblSubtitle.Text = GlobalMethods.GetSeperatedString(value);
+            { 
                 lblSubtitle.Tag = value;
             }
         }

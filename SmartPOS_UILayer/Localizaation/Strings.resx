@@ -126,10 +126,10 @@
   <data name="Customers" xml:space="preserve">
     <value>Customers</value>
   </data>
-  <data name="Dashboard" xml:space="preserve">
+  <data name="DashboardStatistics" xml:space="preserve">
     <value>Dashboard</value>
   </data>
-  <data name="DashboardDesciprtion" xml:space="preserve">
+  <data name="DashboardDescription" xml:space="preserve">
     <value>Reports and management</value>
   </data>
   <data name="Exit" xml:space="preserve">
@@ -212,5 +212,50 @@
   </data>
   <data name="NewSales" xml:space="preserve">
     <value>New sales</value>
+  </data>
+  <data name="RecentSecurityAlerts" xml:space="preserve">
+    <value>Recent security alerts</value>
+  </data>
+  <data name="NewCustomers" xml:space="preserve">
+    <value>New customers</value>
+  </data>
+  <data name="TakeawayInvoicesDescription" xml:space="preserve">
+    <value>Total number of takeaway invoices.</value>
+  </data>
+  <data name="TakeawaySalesDescription" xml:space="preserve">
+    <value>Total revenue from takeaway orders.</value>
+  </data>
+  <data name="DeliveryInvoicesDescription" xml:space="preserve">
+    <value>Total number of delivery invoices.</value>
+  </data>
+  <data name="DeliverySalesDescription" xml:space="preserve">
+    <value>Total revenue from delivery orders.</value>
+  </data>
+  <data name="NewCustomersDescription" xml:space="preserve">
+    <value>Number of newly registered customers.</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Count" xml:space="preserve">
+    <value>Count :</value>
+  </data>
+  <data name="IsExpired" xml:space="preserve">
+    <value>Is expired :</value>
+  </data>
+  <data name="DaysRemaining" xml:space="preserve">
+    <value>Days remaining :</value>
+  </data>
+  <data name="ExpirationDate" xml:space="preserve">
+    <value>Expiration date :</value>
+  </data>
+  <data name="FailedLoginAlerts" xml:space="preserve">
+    <value>Failed login alerts</value>
+  </data>
+  <data name="LowStockAlerts" xml:space="preserve">
+    <value>Low stock alerts</value>
+  </data>
+  <data name="LicenseAlerts" xml:space="preserve">
+    <value>License alerts</value>
   </data>
 </root>

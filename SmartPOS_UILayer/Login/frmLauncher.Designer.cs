@@ -288,7 +288,7 @@
             lblDashboardDescription.Name = "lblDashboardDescription";
             lblDashboardDescription.Size = new Size(126, 15);
             lblDashboardDescription.TabIndex = 4;
-            lblDashboardDescription.Tag = "DashboardDesciprtion";
+            lblDashboardDescription.Tag = "DashboardDescription";
             lblDashboardDescription.Text = "Dashboard description";
             // 
             // pnlHeader

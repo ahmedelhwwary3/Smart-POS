@@ -50,6 +50,15 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Images.resx</DependentUpon>
     </Compile>
+    <Compile Update="SystemManagement\CardsControls\ctrlLicenseAlertCard.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="SystemManagement\CardsControls\ctrlFailedLoginAlertCard.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="SystemManagement\CardsControls\ctrlLowStockAlertCard.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
   </ItemGroup>
 
   <ItemGroup>

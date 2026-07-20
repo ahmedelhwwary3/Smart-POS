@@ -1,7 +1,7 @@
 ﻿using SmartPOS_UILayer.Controls;
 using SmartPOS_UILayer.Preferences;
-using SmartPOS_UILayer.Preferences.Preference.Theme;
 using SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Interfaces;
+using SmartPOS_UILayer.Preferences.Preferences.Theme.Manager;
 
 public class SmartSidebarFlowLayoutPanelThemeHandler
     : IControlThemeHandler<ctrlSmartSidebarFlowLayoutPanel>

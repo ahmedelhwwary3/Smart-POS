@@ -28,7 +28,7 @@ namespace SmartPOS_UILayer.Global
                     word = string.Empty; 
                 }
 
-                word.Append(input[i]);
+                word+= input[i];
             }
             words.Add(word); // Add the last word
 

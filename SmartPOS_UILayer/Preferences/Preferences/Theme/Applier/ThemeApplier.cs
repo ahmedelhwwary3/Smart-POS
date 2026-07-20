@@ -1,5 +1,4 @@
-﻿
-using SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Interfaces; 
+﻿using SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -7,9 +6,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace SmartPOS_UILayer.Preferences.Preference.Theme
+namespace SmartPOS_UILayer.Preferences.Preferences.Theme.Applier
 {
-    public class ThemeApplier:IPreferenceApplier
+    public class ThemeApplier:IThemeApplier
     {
         private readonly IEnumerable<IGenericControlThemeHandler> _handlers;
 

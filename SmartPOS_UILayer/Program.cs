@@ -1,7 +1,7 @@
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection; 
+using Microsoft.Extensions.DependencyInjection;
 using ServiceLayer.AuditLogs;
 using ServiceLayer.BusinessSettings;
 using ServiceLayer.CashSessions;
@@ -24,8 +24,6 @@ using SmartPOS_UILayer.Login;
 using SmartPOS_UILayer.Login.Validators;
 using SmartPOS_UILayer.Preferences;
 using SmartPOS_UILayer.Preferences.Preference;
-using SmartPOS_UILayer.Preferences.Preference.Language;
-using SmartPOS_UILayer.Preferences.Preference.Theme;
 using SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers;
 using SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Guna;
 using SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Interfaces;
@@ -33,7 +31,6 @@ using SmartPOS_UILayer.Products;
 using SmartPOS_UILayer.Shift;
 using SmartPOS_UILayer.SystemMangement;
 using SmartPOS_UILayer.Users;
-using lng = SmartPOS_UILayer.Preferences.Preference.Language;
 using System.Configuration;
 using SmartPOS_UILayer.Preferences.Preferences.Theme.ThemeHandlers;
 using RepositoryLayer.Repositories.InvoiceItems;
@@ -53,6 +50,10 @@ using RepositoryLayer.Repositories.Users;
 using RepositoryLayer.Repositories.Invoices;
 using RepositoryLayer.Repositories.Authentication.DTOs;
 using RepositoryLayer;
+using SmartPOS_UILayer.Preferences.Preferences.Language.Applier;
+using SmartPOS_UILayer.Preferences.Preferences.Language.Manager;
+using SmartPOS_UILayer.Preferences.Preferences.Theme.Applier;
+using SmartPOS_UILayer.Preferences.Preferences.Theme.Manager;
 
 namespace SmartPOS_UILayer
 {
@@ -80,7 +81,7 @@ namespace SmartPOS_UILayer
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(ServiceProvider.GetRequiredService<frmDashboard>());
+            Application.Run(ServiceProvider.GetRequiredService<frmLogin>());
         }
         private static void ConfigureAppSettings()
         {
@@ -100,12 +101,13 @@ namespace SmartPOS_UILayer
                 .LogTo(Console.WriteLine)
                 .EnableSensitiveDataLogging());
 
-            //Settings are setup for 1 time over the application lifetime, so we can use singleton for them
-            services.AddSingleton<IPreferenceApplier, ThemeApplier>(); 
-            services.AddSingleton<IPreferenceApplier, LanguageApplier>();
+            //Settings are setup for 1 time over the application lifetime, so we can use singleton for them 
+
+            services.AddSingleton<ILanguageApplier, LanguageApplier>();
+            services.AddSingleton<IThemeApplier, ThemeApplier>();
 
             services.AddSingleton<IPreferencesManager,PreferencesManager>();
-            services.AddSingleton<lng.ILanguageManager,lng.LanguageManager>();
+            services.AddSingleton<ILanguageManager, LanguageManager>();
             services.AddSingleton<IThemeManager, ThemeManager>();
 
             // 28 guna + 6 winForms

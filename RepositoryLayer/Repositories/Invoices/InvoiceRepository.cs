@@ -24,7 +24,7 @@ namespace RepositoryLayer.Repositories.Invoices
                     UserId = g.Key.CreatedByUserId,
                     UserName = g.Key.UserName,
                 }).ToListAsync();
-             
+
             var sessionTakeawayInvoicesQuery = Context.Invoices
                 .Where(i => i.SessionId == cashSessionId &&
                 i.CustomerId == null);
@@ -63,9 +63,9 @@ namespace RepositoryLayer.Repositories.Invoices
             new DashboardLowStockAlertItem
             {
                 Barcode = v.Barcode,
-                CurrentQuantity = v.Quantity,
+                Quantity = v.Quantity,
                 MinimumQuantity = v.MinimumQuantity,
-                ProductId = v.ProductId,
+                VariantId = v.VariantId,
                 ProductName = v.Product.Name,
                 VariantName = v.Name
             }).ToListAsync();
@@ -79,8 +79,9 @@ namespace RepositoryLayer.Repositories.Invoices
                     TakeawayInvoices = sessionTakeawayinvoicesCount,
                     TakeawaySales = sessionTakeawayinvoicesSales,
                     NewCustomers = newCustomersCount
-                },FailedLoginAlerts= failedLoginAlert,
-                LowStockAlerts= lowStockAlerts
+                },
+                FailedLoginAlerts = failedLoginAlert,
+                LowStockAlerts = lowStockAlerts
             };
         }
     }

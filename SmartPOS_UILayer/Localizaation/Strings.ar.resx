@@ -126,10 +126,10 @@
   <data name="Customers" xml:space="preserve">
     <value>العملاء</value>
   </data>
-  <data name="Dashboard" xml:space="preserve">
-    <value>لوحة التحكم</value>
+  <data name="DashboardStatistics" xml:space="preserve">
+    <value>إحصائيات لوحة التحكم اليوم</value>
   </data>
-  <data name="DashboardDesciprtion" xml:space="preserve">
+  <data name="DashboardDescription" xml:space="preserve">
     <value>التقارير و الإدارة</value>
   </data>
   <data name="Exit" xml:space="preserve">
@@ -215,5 +215,47 @@
   </data>
   <data name="RecentSecurityAlerts" xml:space="preserve">
     <value>أخر التنبيهات الأمنية</value>
+  </data>
+  <data name="NewCustomers" xml:space="preserve">
+    <value>العملاء الجدد</value>
+  </data>
+  <data name="TakeawayInvoicesDescription" xml:space="preserve">
+    <value>(إجمالي عدد فواتير الطلبات الخارجية (تيك أواي.</value>
+  </data>
+  <data name="TakeawaySalesDescription" xml:space="preserve">
+    <value>.إجمالي مبيعات الطلبات الخارجية (تيك أواي)</value>
+  </data>
+  <data name="DeliveryInvoicesDescription" xml:space="preserve">
+    <value>.إجمالي عدد فواتير التوصيل</value>
+  </data>
+  <data name="DeliverySalesDescription" xml:space="preserve">
+    <value>.إجمالي مبيعات التوصيل</value>
+  </data>
+  <data name="NewCustomersDescription" xml:space="preserve">
+    <value>.عدد العملاء الجدد المسجلين</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>لوحة التحكم</value>
+  </data>
+  <data name="Count" xml:space="preserve">
+    <value>العدد :</value>
+  </data>
+  <data name="IsExpired" xml:space="preserve">
+    <value>منتهي الصلاحية :</value>
+  </data>
+  <data name="DaysRemaining" xml:space="preserve">
+    <value>الأيام المتبقية :</value>
+  </data>
+  <data name="ExpirationDate" xml:space="preserve">
+    <value>تاريخ الانتهاء :</value>
+  </data>
+  <data name="FailedLoginAlerts" xml:space="preserve">
+    <value>تنبيهات تسجيل الدخول الفاشلة</value>
+  </data>
+  <data name="LowStockAlerts" xml:space="preserve">
+    <value>تنبيهات نقص المخزون</value>
+  </data>
+  <data name="LicenseAlerts" xml:space="preserve">
+    <value>تنبيهات الرخصة</value>
   </data>
 </root>

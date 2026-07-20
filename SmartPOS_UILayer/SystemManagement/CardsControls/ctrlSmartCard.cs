@@ -15,34 +15,42 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace SmartPOS_UILayer.SystemManagement.ContentControls
+namespace SmartPOS_UILayer.SystemManagement.CardControls
 {
     public partial class ctrlSmartCard : UserControl
     {
-        private readonly IPreferencesManager _preferencesManager;
-        private readonly IServiceProvider ServiceProvider;
+        protected IPreferencesManager Preferences;
+        protected IServiceProvider ServiceProvider;
         public ctrlSmartCard()
         {
-            InitializeComponent();
+            InitializeComponent(); 
+
+            ServiceProvider = Program.ServiceProvider;
             if (ServiceProvider == null)
                 return;
 
-            _preferencesManager = ServiceProvider
+            Preferences = ServiceProvider
                 .GetRequiredService<IPreferencesManager>();
 
             lblDescription.BackColor = pnlCard.FillColor;
             lblTitle.BackColor = pnlCard.FillColor;
-            lblValue.BackColor = pnlCard.FillColor;
-            pnlCard.Radius = _preferencesManager.Theme.Current.BorderRadius;
+            lblDescription.BackColor = pnlCard.FillColor;
+
+            lblDescription.ForeColor = Preferences.Theme.Current.SecondaryText;
+            lblTitle.ForeColor = Preferences.Theme.Current.PrimaryColor;
+            lblValue.ForeColor = Preferences.Theme.Current.PrimaryText;
+
+            lblTitle.Font = GlobalFonts.MainTitle;
+            lblValue.Font= GlobalFonts.HeaderTitle;
+            lblDescription.Font = GlobalFonts.HeaderSubtitle;
+            pnlCard.Radius = Preferences.Theme.Current.BorderRadius;
         }
 
         public string Title
         {
             get => lblTitle.Text;
             set
-            {
-                lblTitle.Text =
-                GlobalMethods.GetSeperatedString(value);
+            { 
                 lblTitle.Tag = value;
             }
         }
@@ -51,9 +59,7 @@ namespace SmartPOS_UILayer.SystemManagement.ContentControls
         {
             get => lblValue.Text;
             set
-            {
-                lblValue.Text =
-                    GlobalMethods.GetSeperatedString(value);
+            { 
                 lblValue.Tag = value;
             }
         }
@@ -62,9 +68,7 @@ namespace SmartPOS_UILayer.SystemManagement.ContentControls
         {
             get => lblDescription.Text;
             set
-            {
-                lblDescription.Text =
-                    GlobalMethods.GetSeperatedString(value);
+            { 
                 lblDescription.Tag = value;
             }
         }

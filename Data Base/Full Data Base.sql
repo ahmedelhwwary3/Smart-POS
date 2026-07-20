@@ -609,6 +609,8 @@ CREATE TABLE Invoices
 
     SessionId INT NOT NULL,
 
+    CustomerId INT NULL,
+
     InvoiceNumber INT NOT NULL,
 
     BusinessDate DATE NOT NULL,
@@ -643,6 +645,10 @@ CREATE TABLE Invoices
     CONSTRAINT FK_Invoices_Users
         FOREIGN KEY(UserId)
         REFERENCES Users(Id),
+
+    CONSTRAINT FK_Invoices_Customers
+        FOREIGN KEY(CustomerId)
+        REFERENCES Customers(Id),
 
     CONSTRAINT CK_Invoices_Status
         CHECK(Status IN (1,2,3,4)),
@@ -846,7 +852,7 @@ CREATE TABLE AuditLogs
 
     Severity TINYINT NOT NULL,
 
-    EntityName NVARCHAR(100) NOT NULL,
+    EntityName NVARCHAR(100) NULL,
 
     EntityId BIGINT NULL,
 

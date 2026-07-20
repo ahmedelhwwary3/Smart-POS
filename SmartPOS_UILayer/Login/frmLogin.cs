@@ -6,11 +6,7 @@ using RepositoryLayer.Repositories.Authentication.Enums;
 using RepositoryLayer.Repositories.Authentication.Results;
 using ServiceLayer.Users;
 using SmartPOS_UILayer.Global;
-using SmartPOS_UILayer.Global.Helpers;
-using SmartPOS_UILayer.Login.Validators;
-using SmartPOS_UILayer.Preferences;
-using SmartPOS_UILayer.Preferences.Preference.Language;
-using SmartPOS_UILayer.Preferences.Preference.Theme;
+using SmartPOS_UILayer.Global.Helpers; 
 using System.ComponentModel;
 
 namespace SmartPOS_UILayer.Login

@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.Configuration;
+using RepositoryLayer.Repositories.CashSessions.DTOs;
 using RepositoryLayer.Repositories.Users.DTOs;
 using System;
 using System.Collections.Generic;
@@ -11,5 +12,6 @@ namespace SmartPOS_UILayer.Global
     public static class Session
     {
         public static UserSessionDTO? User {  get; set; } 
+        public static CashSessionDTO? CashSession { get; set; }
     }
 }

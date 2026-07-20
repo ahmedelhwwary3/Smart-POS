@@ -5,8 +5,7 @@ using ServiceLayer.Invoices;
 using SmartPOS_UILayer.Preferences;
 using SmartPOS_UILayer.Preferences.Preference.Theme;
 using SmartPOS_UILayer.Resources;
-using SmartPOS_UILayer.SecurityAlerts;
-using SmartPOS_UILayer.SystemManagement.ContentControls;
+using SmartPOS_UILayer.SecurityAlerts; 
 using RepositoryLayer.Repositories.Invoices.Enums;
 using RepositoryLayer.Repositories.UserPreferences.Enums;
 using System;
@@ -20,6 +19,10 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using SmartPOS_UILayer.Global;
 using System.Diagnostics;
+using RepositoryLayer.Repositories.Invoices.DTOs;
+using SmartPOS_UILayer.Products;
+using SmartPOS_UILayer.Global.Helpers;
+using SmartPOS_UILayer.SystemManagement.CardControls;
 
 namespace SmartPOS_UILayer.SystemMangement
 {
@@ -28,115 +31,179 @@ namespace SmartPOS_UILayer.SystemMangement
         private IInvoiceService _invoiceService; 
 
         public ctrlDashboard()
-        {
+        { 
             InitializeComponent();
+
             if (ServiceProvider == null)
                 return;
 
             _invoiceService = ServiceProvider
-             .GetRequiredService<IInvoiceService>();
+             .GetRequiredService<IInvoiceService>(); 
         }
 
         protected override async void OnLoad(EventArgs e)
         {
             base.OnLoad(e);
 
-            var dashboard = await _invoiceService.GetDashboardAsync();
-            if (dashboard == null)
-                throw new Exception("Loading dashboard failed");
+            var dashboard = await _invoiceService
+                .GetDashboardAsync(1 /*Session.CashSession.SessionId*/);
 
-            this.BackColor = Preferences.Theme.Current.WindowBackground;
-            pnlAlerts.BorderColor=Preferences.Theme.Current.BorderColor;
-            pnlAlerts.BorderRadius = Preferences.Theme.Current.BorderRadius;
-            pnlAlerts.FillColor = Preferences.Theme.Current.SurfaceBackground;
-            string today = Preferences.Language.CurrentMode == enLanguage.English_en ? "\t\ttoday" : "اليوم\t\t";
-            Title = "Dashboard";
+            dashboard.LicenseAlert = LicenseHelper.Test01;
+             
+            Title = "DashboardStatistics";
             Subitle = "SystemOverview";
 
             ctrlTakeawayInvoices.Title = "TakeawayInvoices";
-            ctrlTakeawayInvoices.Value = (dashboard?.Statistics?.TakeawayInvoices)?.ToString() + today;
-            ctrlTakeawayInvoices.Icon = Icons.invoice;
+            ctrlTakeawayInvoices.Description = "TakeawayInvoicesDescription";
+            ctrlTakeawayInvoices.Value = (dashboard.Statistics.TakeawayInvoices).ToString();
+            ctrlTakeawayInvoices.Icon = Icons.invoice128; 
 
             ctrlTakeawaySales.Title = "TakeawaySales";
-            ctrlTakeawaySales.Value = (dashboard?.Statistics?.TakeawaySales)?.ToString() + today;
-            ctrlTakeawaySales.Icon = Icons.sales;
+            ctrlTakeawaySales.Description = "TakeawaySalesDescription";
+            ctrlTakeawaySales.Value = (dashboard.Statistics.TakeawaySales).ToString("F2");
+            ctrlTakeawaySales.Icon = Icons.sales128; 
 
             ctrlDeliveryInvoices.Title = "DeliveryInvoices";
-            ctrlDeliveryInvoices.Value = (dashboard?.Statistics?.DeliveryInvoices)?.ToString() + today;
-            ctrlDeliveryInvoices.Icon = Icons.inventory;
+            ctrlDeliveryInvoices.Description = "DeliveryInvoicesDescription";
+            ctrlDeliveryInvoices.Value = (dashboard.Statistics.DeliveryInvoices).ToString();
+            ctrlDeliveryInvoices.Icon = Icons.invoice128; 
 
             ctrlDeliverySales.Title = "DeliverySales";
-            ctrlDeliverySales.Value = (dashboard?.Statistics?.DeliverySales)?.ToString() + today;
-            ctrlDeliverySales.Icon = Icons.delivery;
+            ctrlDeliverySales.Description = "DeliverySalesDescription";
+            ctrlDeliverySales.Value = (dashboard.Statistics.DeliverySales).ToString("F2");
+            ctrlDeliverySales.Icon = Icons.sales128; 
 
-            ctrlNewClients.Title = "NewClients";
-            ctrlNewClients.Value = (dashboard?.Statistics?.NewClients)?.ToString() + today;
-            ctrlNewClients.Icon = Icons.users;
+            ctrlNewCustomers.Title = "NewCustomers";
+            ctrlNewCustomers.Description = "NewCustomersDescription";
+            ctrlNewCustomers.Value = (dashboard.Statistics.NewCustomers).ToString();
+            ctrlNewCustomers.Icon = Icons.customers128;
+             
+            Preferences.ApplyLanguageFromCurrent(this); 
+            FillAlertsInFlowLayoutPanels(dashboard);
+            this.BackColor = Preferences.Theme.Current.WindowBackground;
 
-            lblQuickActions.Font = GlobalFonts.HeaderSubtitle;
-            lblQuickActions.ForeColor = Preferences.Theme.Current.SecondaryText;
-              
-            flwAlerts.Controls.Clear();
+            lblFailedLoginAlerts.BackColor = pnlFailedLoginAlerts.FillColor;
+            pnlLoginAlertsHeader.CustomBorderColor = Preferences.Theme.Current.BorderColor;
 
-            if (dashboard.Alerts.Count == 0)
+            lblLicenseAlerts.BackColor = pnlFailedLoginAlerts.FillColor;
+            pnlLicenseAlertHeader.CustomBorderColor = Preferences.Theme.Current.BorderColor;
+
+            lblLowStockAlerts.BackColor = pnlFailedLoginAlerts.FillColor;
+            pnlLowStockAlertsHeader.CustomBorderColor = Preferences.Theme.Current.BorderColor;
+         
+            lblFailedLoginAlerts.Font = GlobalFonts.MainTitle; 
+            lblFailedLoginAlerts.ForeColor = Preferences.Theme.Current.PrimaryColor;
+
+            lblLicenseAlerts.Font = GlobalFonts.MainTitle;
+            lblLicenseAlerts.ForeColor = Preferences.Theme.Current.PrimaryColor;
+
+            lblLowStockAlerts.Font = GlobalFonts.MainTitle;
+            lblLowStockAlerts.ForeColor = Preferences.Theme.Current.PrimaryColor;
+        }
+
+        private void FillAlertsInFlowLayoutPanels(GetDashboardDTO dashboard)
+        {
+            FillFailedLoginAlertsInFlowLayoutPanel(dashboard.FailedLoginAlerts);
+            FillLowStockAlertsInFlowLayoutPanel(dashboard.LowStockAlerts);
+            FillLicenseAlertsInFlowLayoutPanel(dashboard.LicenseAlert);
+        }
+
+        private void FillLowStockAlertsInFlowLayoutPanel(List<DashboardLowStockAlertItem>alerts)
+        { 
+            if (alerts.Count == 0)
             {
-                var alertRow = new ctrlSmartAlertPanel()
+                var emptyRow = new ctrlLowStockAlertCard()
                 {
                     BackColor = Preferences?.Theme.Current.WindowBackground ?? Color.Red,
                     Dock = DockStyle.Top,
-                    AlertMessage = "NoAlert",
-                    ShowAlertIcon = false
+                    EmptyCard = true
                 };
-                flwAlerts.Controls.Add(alertRow);
+                flwLowStockAlerts.Controls.Add(emptyRow);
             }
-
-            foreach (var alert in dashboard.Alerts)
+            else
             {
-                var alertRow = new ctrlSmartAlertPanel()
+
+                foreach (var alert in alerts)
+                {
+                    var alertRow = new ctrlLowStockAlertCard()
+                    {
+                        BackColor = Preferences?.Theme.Current.WindowBackground ?? Color.Red,
+                        Cursor = Cursors.Hand,  
+                        Quantities=(min:alert.MinimumQuantity,quantity:alert.Quantity),
+                        Product=alert.ProductName,
+                        VariantId=alert.VariantId,
+                        Variant=alert.VariantName ,
+                        EmptyCard = false
+                    };
+                    flwLowStockAlerts.Controls.Add(alertRow);
+                    alertRow.Click += OpenProductVariantScreen;
+                }
+            }
+        }
+        private void FillFailedLoginAlertsInFlowLayoutPanel(List<DashboardFailedLoginAlertItem> alerts)
+        {
+            if (alerts.Count == 0)
+            {
+                var emptyRow = new ctrlFailedLoginAlertCard()
                 {
                     BackColor = Preferences?.Theme.Current.WindowBackground ?? Color.Red,
-                    Cursor = Cursors.Hand,
-                    AlertType = alert.Type,
-                    AlertMessage = GetAlertMessage(alert.Title, alert.Count)
+                    Dock = DockStyle.Top,
+                    EmptyCard = true
                 };
-                flwAlerts.Controls.Add(alertRow);
-                alertRow.Click += Navigate;
+                flwFailedLoginAlerts.Controls.Add(emptyRow);
             }
-        }
-
-        private void Navigate(object sender,EventArgs e)
-        {
-            if (sender is not ctrlSmartAlertPanel row)
-                throw new Exception("Failed to cast ctrlSmartAlertPanel");
-
-            if (row.AlertType == null)
-                return;
-
-            switch(row.AlertType)
+            else
             {
-                case enDashboardAlertType.FailedLogin:
-                    {
-                        var frm = new frmFailedLoginAlerts();
-                        frm.ShowDialog();
-                        break;
-                    }
 
-                case enDashboardAlertType.LowStock:
+                foreach (var alert in alerts)
+                {
+                    var alertRow = new ctrlFailedLoginAlertCard()
                     {
-                        var frm = new frmLowStockAlerts();
-                        frm.ShowDialog();
-                        break;
-                    }
-
-                default:
-                    {
-                        var frm = new frmFailedLoginAlerts();
-                        frm.ShowDialog();
-                        break;
-                    }
+                        BackColor = Preferences?.Theme.Current.WindowBackground ?? Color.Red,
+                        Cursor = Cursors.Hand, 
+                        UserId= alert.UserId,
+                        UserName= alert.UserName,
+                        AttemptsCount=alert.FailedAttemptsCount,
+                        FailedAttemptsText= "Count",
+                        EmptyCard =false
+                    };
+                    flwFailedLoginAlerts.Controls.Add(alertRow);
+                    alertRow.Click += OpenFailedLoginScreen;
+                }
             }
+        } 
+        private void FillLicenseAlertsInFlowLayoutPanel(DashboardLicenseAlert alert)
+        {
+            var alertRow = new ctrlLicenseAlertCard()
+            {
+                BackColor = Preferences?.Theme.Current.WindowBackground ?? Color.Red,
+                IsExpired=alert.IsExpired,
+                IsExpiredText="IsExpired",
+                DaysRemaining=alert.DaysRemaining,
+                DaysRemainingText= "DaysRemaining",
+                ExpirationDate= alert.ExpirationDate,
+                ExpirationDateText= "ExpirationDate"
+
+            };
+            flwLicenseALert.Controls.Add(alertRow); 
         }
-        private string GetAlertMessage(string title,int count)
-            =>title + " " + count;
+         
+        private void OpenFailedLoginScreen(object sender,EventArgs e)
+        {
+            if (sender is not ctrlFailedLoginAlertCard card)
+                throw new Exception("Failed to cast ctrlFailedLoginAlertCard");
+
+            frmFailedLoginAlerts frm = new frmFailedLoginAlerts();
+            frm.ShowDialog(); 
+        }
+
+        private void OpenProductVariantScreen(object sender, EventArgs e)
+        {
+            if (sender is not ctrlLowStockAlertCard card)
+                throw new Exception("Failed to cast ctrlLowStockAlertCard");
+
+            frmProducts frm = new frmProducts(card.VariantId);
+            frm.ShowDialog();
+        }
     }
 }

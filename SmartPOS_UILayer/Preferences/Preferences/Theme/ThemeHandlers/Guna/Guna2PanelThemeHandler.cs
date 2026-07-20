@@ -1,6 +1,6 @@
 ﻿using Guna.UI2.WinForms;
-using SmartPOS_UILayer.Preferences.Preference.Theme;
-using SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Interfaces; 
+using SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Interfaces;
+using SmartPOS_UILayer.Preferences.Preferences.Theme.Manager;
 
 namespace SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Guna
 {

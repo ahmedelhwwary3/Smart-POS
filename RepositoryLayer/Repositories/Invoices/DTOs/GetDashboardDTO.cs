@@ -14,6 +14,6 @@ namespace RepositoryLayer.Repositories.Invoices.DTOs
 
         public List<DashboardLowStockAlertItem> LowStockAlerts { get; set; }
 
-        public DashboardLicenseAlert  LicenseExpiredAlert { get; set; }
+        public DashboardLicenseAlert  LicenseAlert { get; set; }
     }
 }

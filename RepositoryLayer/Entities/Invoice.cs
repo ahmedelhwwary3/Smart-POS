@@ -21,9 +21,10 @@ public partial class Invoice
 
     public int UserId { get; set; }
 
-    public int CustomerId { get; set; }
-
-
+    public int? CustomerId { get; set; }
+      
+    public virtual Customer? Customer { get; set; }
+     
     [StringLength(100)]
     public string? CustomerNameSnapshot { get; set; }
 
@@ -53,6 +54,5 @@ public partial class Invoice
     [InverseProperty("Invoice")]
     public virtual ICollection<InvoiceItem> InvoiceItems { get; set; } = new List<InvoiceItem>(); 
     public virtual User User { get; set; }
-    public virtual Customer? Customer { get; set; }
     public virtual CashSession Session { get; set; } = null!;
 }

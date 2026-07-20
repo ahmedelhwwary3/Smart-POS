@@ -1,19 +1,21 @@
 ﻿
 using FluentValidation.Resources;
 using Microsoft.Win32;
+using RepositoryLayer.Entities;
 using RepositoryLayer.Repositories.UserPreferences.Enums;
 using SmartPOS_UILayer.Global;
 using SmartPOS_UILayer.Preferences.Helpers;
 using SmartPOS_UILayer.Preferences.Preference;
-using SmartPOS_UILayer.Preferences.Preference.Language;
-using SmartPOS_UILayer.Preferences.Preference.Theme;
+using SmartPOS_UILayer.Preferences.Preferences.Language.Applier;
+using SmartPOS_UILayer.Preferences.Preferences.Theme.Applier;
+using SmartPOS_UILayer.Preferences.Preferences.Theme.Manager;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using me = SmartPOS_UILayer.Preferences.Preference.Language;
+using me=SmartPOS_UILayer.Preferences.Preferences.Language.Manager;
 
 namespace SmartPOS_UILayer.Preferences
 {
@@ -21,17 +23,20 @@ namespace SmartPOS_UILayer.Preferences
     /// Unit Of Work Design Pattern
     /// </summary>
     public class PreferencesManager:IPreferencesManager
-    {
-        private readonly IEnumerable<IPreferenceApplier> _appliers; 
+    { 
+        private readonly ILanguageApplier _languageApplier;
+        private readonly IThemeApplier _themeApplier;
 
         public PreferencesManager(
-            IEnumerable<IPreferenceApplier>appliers
-            ,IThemeManager theme
-            ,me.ILanguageManager language)
+            ILanguageApplier languageApplier
+            ,IThemeApplier themeApplier
+            , IThemeManager themeManager
+            ,me.ILanguageManager languageManager)
         {
-            _appliers = appliers;
-            Theme=theme;
-            Language=language;
+            _languageApplier= languageApplier;
+            _themeApplier= themeApplier;
+            Theme=themeManager;
+            Language=languageManager;
         }
 
         public IThemeManager Theme {  get; }  
@@ -41,14 +46,11 @@ namespace SmartPOS_UILayer.Preferences
         {
             var controls = ControlWalker.Walk(root);
             foreach (Control ctrl in controls)
-            {
-                //Debug.WriteLine($"{"DEBUG: "}{control.GetType().Name}");
-                foreach (var applier in _appliers)
-                {
-                    applier.Apply(ctrl);
-                }
+            { 
+                _languageApplier.Apply(ctrl);
+                _themeApplier.Apply(ctrl);
             } 
-        }
+        } 
 
         public void SaveAllToRegistry((enTheme Theme, enLanguage Lanugage) preferences)
         {
@@ -86,6 +88,24 @@ namespace SmartPOS_UILayer.Preferences
                 preferences.Lanugage = (enLanguage)(int)subKey
                     .GetValue(GlobalKeys.RegistryLanguageKey,(int)enLanguage.English_en);
             } 
+        }
+
+        public void ApplyThemeFromCurrent(Control root)
+        {
+            var controls = ControlWalker.Walk(root);
+            foreach (Control ctrl in controls)
+            {
+                _themeApplier.Apply(ctrl);
+            }
+        }
+
+        public void ApplyLanguageFromCurrent(Control root)
+        {
+            var controls = ControlWalker.Walk(root);
+            foreach (Control ctrl in controls)
+            {
+                _languageApplier.Apply(ctrl);
+            }
         }
 
         public void SetAllFromRegistry()

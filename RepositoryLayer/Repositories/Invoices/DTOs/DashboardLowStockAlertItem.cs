@@ -8,7 +8,7 @@ namespace RepositoryLayer.Repositories.Invoices.DTOs
 {
     public class DashboardLowStockAlertItem
     {
-        public int ProductId { get; set; }
+        public int VariantId { get; set; }
 
         public string VariantName { get; set; }  
 
@@ -16,7 +16,7 @@ namespace RepositoryLayer.Repositories.Invoices.DTOs
 
         public string ProductName { get; set; } 
 
-        public decimal CurrentQuantity { get; set; }
+        public decimal Quantity { get; set; }
 
         public decimal MinimumQuantity { get; set; }
     }

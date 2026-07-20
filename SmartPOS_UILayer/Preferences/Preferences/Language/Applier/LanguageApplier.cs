@@ -1,7 +1,7 @@
-﻿ 
-using SmartPOS_UILayer.Localizaation;
+﻿using SmartPOS_UILayer.Localizaation;
 using SmartPOS_UILayer.Preferences.Preference;
 using SmartPOS_UILayer.Preferences.Preference.Theme;
+using SmartPOS_UILayer.Preferences.Preferences.Language.Manager;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,9 +9,9 @@ using System.Resources;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace SmartPOS_UILayer.Preferences.Preference.Language
+namespace SmartPOS_UILayer.Preferences.Preferences.Language.Applier
 {
-    public class LanguageApplier : IPreferenceApplier
+    public class LanguageApplier : ILanguageApplier
     {
         private readonly ILanguageManager _languageManager;
         private readonly ResourceManager _resources;
@@ -23,7 +23,7 @@ namespace SmartPOS_UILayer.Preferences.Preference.Language
             _resources = Strings.ResourceManager;
         }
         
-        private string Get(string key)
+        public string Get(string key)
         {
             return _resources.GetString(key,
                 _languageManager.Current) ?? key;

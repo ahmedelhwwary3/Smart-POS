@@ -1,18 +1,21 @@
-﻿using RepositoryLayer.Repositories.UserPreferences.Enums;
+﻿using RepositoryLayer.Entities;
+using RepositoryLayer.Repositories.UserPreferences.Enums;
+using SmartPOS_UILayer.Preferences.Helpers;
 using SmartPOS_UILayer.Preferences.Preference.Theme.Themes;
+using SmartPOS_UILayer.Preferences.Preferences.Theme.Applier;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace SmartPOS_UILayer.Preferences.Preference.Theme
+namespace SmartPOS_UILayer.Preferences.Preferences.Theme.Manager
 {
     public class ThemeManager:IThemeManager
-    {
+    { 
         public ThemeStyle Current { get; set; } = LightTheme.Instance;
 
-        public enTheme CurrentMode { get; set; } = enTheme.Light;
+        public enTheme Mode { get; set; } = enTheme.Light;
 
         public void Set(enTheme mode)
         {
@@ -22,7 +25,8 @@ namespace SmartPOS_UILayer.Preferences.Preference.Theme
                 enTheme.Dark => DarkTheme.Instance,
                 _ => LightTheme.Instance
             }; 
-            CurrentMode = mode;
-        } 
+            Mode = mode;
+        }
+        
     }
 }
