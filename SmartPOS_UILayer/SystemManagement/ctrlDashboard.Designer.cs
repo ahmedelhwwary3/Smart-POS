@@ -35,11 +35,11 @@
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges4 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges5 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges6 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            ctrlDeliveryInvoices = new SmartPOS_UILayer.SystemManagement.CardControls.ctrlSmartCard();
-            ctrlTakeawayInvoices = new SmartPOS_UILayer.SystemManagement.CardControls.ctrlSmartCard();
-            ctrlDeliverySales = new SmartPOS_UILayer.SystemManagement.CardControls.ctrlSmartCard();
-            ctrlTakeawaySales = new SmartPOS_UILayer.SystemManagement.CardControls.ctrlSmartCard();
-            ctrlNewCustomers = new SmartPOS_UILayer.SystemManagement.CardControls.ctrlSmartCard();
+            ctrlDeliveryInvoices = new SmartPOS_UILayer.SystemManagement.CardControls.ctrlKPICard();
+            ctrlTakeawayInvoices = new SmartPOS_UILayer.SystemManagement.CardControls.ctrlKPICard();
+            ctrlDeliverySales = new SmartPOS_UILayer.SystemManagement.CardControls.ctrlKPICard();
+            ctrlTakeawaySales = new SmartPOS_UILayer.SystemManagement.CardControls.ctrlKPICard();
+            ctrlNewCustomers = new SmartPOS_UILayer.SystemManagement.CardControls.ctrlKPICard();
             pnlFailedLoginAlerts = new Guna.UI2.WinForms.Guna2ShadowPanel();
             tblFailedLoginAlerts = new TableLayoutPanel();
             pnlLoginAlertsHeader = new Guna.UI2.WinForms.Guna2Panel();
@@ -71,9 +71,9 @@
             ctrlDeliveryInvoices.BackColor = Color.Transparent;
             ctrlDeliveryInvoices.Description = "Description";
             ctrlDeliveryInvoices.Icon = (Image)resources.GetObject("ctrlDeliveryInvoices.Icon");
-            ctrlDeliveryInvoices.Location = new Point(189, 392);
+            ctrlDeliveryInvoices.Location = new Point(309, 365);
             ctrlDeliveryInvoices.Name = "ctrlDeliveryInvoices";
-            ctrlDeliveryInvoices.Size = new Size(402, 233);
+            ctrlDeliveryInvoices.Size = new Size(432, 226);
             ctrlDeliveryInvoices.TabIndex = 2;
             ctrlDeliveryInvoices.Title = "Title";
             ctrlDeliveryInvoices.Value = "Value";
@@ -83,9 +83,9 @@
             ctrlTakeawayInvoices.BackColor = Color.Transparent;
             ctrlTakeawayInvoices.Description = "Description";
             ctrlTakeawayInvoices.Icon = (Image)resources.GetObject("ctrlTakeawayInvoices.Icon");
-            ctrlTakeawayInvoices.Location = new Point(1061, 392);
+            ctrlTakeawayInvoices.Location = new Point(881, 365);
             ctrlTakeawayInvoices.Name = "ctrlTakeawayInvoices";
-            ctrlTakeawayInvoices.Size = new Size(403, 233);
+            ctrlTakeawayInvoices.Size = new Size(429, 226);
             ctrlTakeawayInvoices.TabIndex = 3;
             ctrlTakeawayInvoices.Title = "Title";
             ctrlTakeawayInvoices.Value = "Value";
@@ -97,7 +97,7 @@
             ctrlDeliverySales.Icon = (Image)resources.GetObject("ctrlDeliverySales.Icon");
             ctrlDeliverySales.Location = new Point(189, 131);
             ctrlDeliverySales.Name = "ctrlDeliverySales";
-            ctrlDeliverySales.Size = new Size(402, 233);
+            ctrlDeliverySales.Size = new Size(370, 228);
             ctrlDeliverySales.TabIndex = 4;
             ctrlDeliverySales.Title = "Title";
             ctrlDeliverySales.Value = "Value";
@@ -107,9 +107,9 @@
             ctrlTakeawaySales.BackColor = Color.Transparent;
             ctrlTakeawaySales.Description = "Description";
             ctrlTakeawaySales.Icon = (Image)resources.GetObject("ctrlTakeawaySales.Icon");
-            ctrlTakeawaySales.Location = new Point(1062, 131);
+            ctrlTakeawaySales.Location = new Point(625, 131);
             ctrlTakeawaySales.Name = "ctrlTakeawaySales";
-            ctrlTakeawaySales.Size = new Size(402, 233);
+            ctrlTakeawaySales.Size = new Size(370, 228);
             ctrlTakeawaySales.TabIndex = 5;
             ctrlTakeawaySales.Title = "Title";
             ctrlTakeawaySales.Value = "Value";
@@ -119,9 +119,9 @@
             ctrlNewCustomers.BackColor = Color.Transparent;
             ctrlNewCustomers.Description = "Description";
             ctrlNewCustomers.Icon = (Image)resources.GetObject("ctrlNewCustomers.Icon");
-            ctrlNewCustomers.Location = new Point(625, 131);
+            ctrlNewCustomers.Location = new Point(1062, 131);
             ctrlNewCustomers.Name = "ctrlNewCustomers";
-            ctrlNewCustomers.Size = new Size(402, 233);
+            ctrlNewCustomers.Size = new Size(370, 228);
             ctrlNewCustomers.TabIndex = 33;
             ctrlNewCustomers.Tag = "";
             ctrlNewCustomers.Title = "Title";
@@ -132,13 +132,13 @@
             pnlFailedLoginAlerts.BackColor = Color.Transparent;
             pnlFailedLoginAlerts.Controls.Add(tblFailedLoginAlerts);
             pnlFailedLoginAlerts.FillColor = Color.White;
-            pnlFailedLoginAlerts.Location = new Point(189, 649);
+            pnlFailedLoginAlerts.Location = new Point(141, 597);
             pnlFailedLoginAlerts.Name = "pnlFailedLoginAlerts";
             pnlFailedLoginAlerts.Radius = 7;
             pnlFailedLoginAlerts.ShadowColor = Color.Black;
             pnlFailedLoginAlerts.ShadowDepth = 10;
             pnlFailedLoginAlerts.ShadowShift = 2;
-            pnlFailedLoginAlerts.Size = new Size(402, 233);
+            pnlFailedLoginAlerts.Size = new Size(392, 301);
             pnlFailedLoginAlerts.TabIndex = 38;
             // 
             // tblFailedLoginAlerts
@@ -153,7 +153,7 @@
             tblFailedLoginAlerts.RowCount = 2;
             tblFailedLoginAlerts.RowStyles.Add(new RowStyle(SizeType.Absolute, 65F));
             tblFailedLoginAlerts.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tblFailedLoginAlerts.Size = new Size(402, 233);
+            tblFailedLoginAlerts.Size = new Size(392, 301);
             tblFailedLoginAlerts.TabIndex = 0;
             // 
             // pnlLoginAlertsHeader
@@ -165,13 +165,13 @@
             pnlLoginAlertsHeader.Location = new Point(3, 3);
             pnlLoginAlertsHeader.Name = "pnlLoginAlertsHeader";
             pnlLoginAlertsHeader.ShadowDecoration.CustomizableEdges = customizableEdges2;
-            pnlLoginAlertsHeader.Size = new Size(396, 59);
+            pnlLoginAlertsHeader.Size = new Size(386, 59);
             pnlLoginAlertsHeader.TabIndex = 0;
             // 
             // lblFailedLoginAlerts
             // 
             lblFailedLoginAlerts.AutoSize = true;
-            lblFailedLoginAlerts.Location = new Point(57, 16);
+            lblFailedLoginAlerts.Location = new Point(41, 16);
             lblFailedLoginAlerts.Name = "lblFailedLoginAlerts";
             lblFailedLoginAlerts.Size = new Size(111, 15);
             lblFailedLoginAlerts.TabIndex = 0;
@@ -185,7 +185,7 @@
             flwFailedLoginAlerts.FlowDirection = FlowDirection.TopDown;
             flwFailedLoginAlerts.Location = new Point(3, 68);
             flwFailedLoginAlerts.Name = "flwFailedLoginAlerts";
-            flwFailedLoginAlerts.Size = new Size(396, 162);
+            flwFailedLoginAlerts.Size = new Size(386, 230);
             flwFailedLoginAlerts.TabIndex = 1;
             flwFailedLoginAlerts.WrapContents = false;
             // 
@@ -194,13 +194,13 @@
             pnlLowStockAlerts.BackColor = Color.Transparent;
             pnlLowStockAlerts.Controls.Add(tblLowStockAlerts);
             pnlLowStockAlerts.FillColor = Color.White;
-            pnlLowStockAlerts.Location = new Point(625, 392);
+            pnlLowStockAlerts.Location = new Point(554, 597);
             pnlLowStockAlerts.Name = "pnlLowStockAlerts";
             pnlLowStockAlerts.Radius = 7;
             pnlLowStockAlerts.ShadowColor = Color.Black;
             pnlLowStockAlerts.ShadowDepth = 10;
             pnlLowStockAlerts.ShadowShift = 2;
-            pnlLowStockAlerts.Size = new Size(402, 495);
+            pnlLowStockAlerts.Size = new Size(484, 301);
             pnlLowStockAlerts.TabIndex = 39;
             // 
             // tblLowStockAlerts
@@ -215,7 +215,7 @@
             tblLowStockAlerts.RowCount = 2;
             tblLowStockAlerts.RowStyles.Add(new RowStyle(SizeType.Absolute, 65F));
             tblLowStockAlerts.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tblLowStockAlerts.Size = new Size(402, 495);
+            tblLowStockAlerts.Size = new Size(484, 301);
             tblLowStockAlerts.TabIndex = 0;
             // 
             // pnlLowStockAlertsHeader
@@ -227,13 +227,13 @@
             pnlLowStockAlertsHeader.Location = new Point(3, 3);
             pnlLowStockAlertsHeader.Name = "pnlLowStockAlertsHeader";
             pnlLowStockAlertsHeader.ShadowDecoration.CustomizableEdges = customizableEdges4;
-            pnlLowStockAlertsHeader.Size = new Size(396, 59);
+            pnlLowStockAlertsHeader.Size = new Size(478, 59);
             pnlLowStockAlertsHeader.TabIndex = 0;
             // 
             // lblLowStockAlerts
             // 
             lblLowStockAlerts.AutoSize = true;
-            lblLowStockAlerts.Location = new Point(109, 18);
+            lblLowStockAlerts.Location = new Point(83, 18);
             lblLowStockAlerts.Name = "lblLowStockAlerts";
             lblLowStockAlerts.Size = new Size(101, 15);
             lblLowStockAlerts.TabIndex = 0;
@@ -247,7 +247,7 @@
             flwLowStockAlerts.FlowDirection = FlowDirection.TopDown;
             flwLowStockAlerts.Location = new Point(3, 68);
             flwLowStockAlerts.Name = "flwLowStockAlerts";
-            flwLowStockAlerts.Size = new Size(396, 424);
+            flwLowStockAlerts.Size = new Size(478, 230);
             flwLowStockAlerts.TabIndex = 1;
             flwLowStockAlerts.WrapContents = false;
             // 
@@ -256,13 +256,13 @@
             pnlLicenseAlerts.BackColor = Color.Transparent;
             pnlLicenseAlerts.Controls.Add(tblLicenseAlerts);
             pnlLicenseAlerts.FillColor = Color.White;
-            pnlLicenseAlerts.Location = new Point(1059, 649);
+            pnlLicenseAlerts.Location = new Point(1062, 597);
             pnlLicenseAlerts.Name = "pnlLicenseAlerts";
             pnlLicenseAlerts.Radius = 7;
             pnlLicenseAlerts.ShadowColor = Color.Black;
             pnlLicenseAlerts.ShadowDepth = 10;
             pnlLicenseAlerts.ShadowShift = 2;
-            pnlLicenseAlerts.Size = new Size(405, 233);
+            pnlLicenseAlerts.Size = new Size(395, 301);
             pnlLicenseAlerts.TabIndex = 40;
             // 
             // tblLicenseAlerts
@@ -277,7 +277,7 @@
             tblLicenseAlerts.RowCount = 2;
             tblLicenseAlerts.RowStyles.Add(new RowStyle(SizeType.Absolute, 65F));
             tblLicenseAlerts.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tblLicenseAlerts.Size = new Size(405, 233);
+            tblLicenseAlerts.Size = new Size(395, 301);
             tblLicenseAlerts.TabIndex = 0;
             // 
             // pnlLicenseAlertHeader
@@ -289,13 +289,13 @@
             pnlLicenseAlertHeader.Location = new Point(3, 3);
             pnlLicenseAlertHeader.Name = "pnlLicenseAlertHeader";
             pnlLicenseAlertHeader.ShadowDecoration.CustomizableEdges = customizableEdges6;
-            pnlLicenseAlertHeader.Size = new Size(399, 59);
+            pnlLicenseAlertHeader.Size = new Size(389, 59);
             pnlLicenseAlertHeader.TabIndex = 0;
             // 
             // lblLicenseAlerts
             // 
             lblLicenseAlerts.AutoSize = true;
-            lblLicenseAlerts.Location = new Point(132, 17);
+            lblLicenseAlerts.Location = new Point(102, 17);
             lblLicenseAlerts.Name = "lblLicenseAlerts";
             lblLicenseAlerts.Size = new Size(89, 15);
             lblLicenseAlerts.TabIndex = 0;
@@ -309,7 +309,7 @@
             flwLicenseALert.FlowDirection = FlowDirection.TopDown;
             flwLicenseALert.Location = new Point(3, 68);
             flwLicenseALert.Name = "flwLicenseALert";
-            flwLicenseALert.Size = new Size(399, 162);
+            flwLicenseALert.Size = new Size(389, 230);
             flwLicenseALert.TabIndex = 1;
             flwLicenseALert.WrapContents = false;
             // 
@@ -327,7 +327,7 @@
             Controls.Add(ctrlTakeawayInvoices);
             Controls.Add(ctrlDeliveryInvoices);
             Name = "ctrlDashboard";
-            Size = new Size(1587, 856);
+            Size = new Size(1609, 856);
             Controls.SetChildIndex(ctrlDeliveryInvoices, 0);
             Controls.SetChildIndex(ctrlTakeawayInvoices, 0);
             Controls.SetChildIndex(ctrlDeliverySales, 0);
@@ -353,11 +353,11 @@
 
         #endregion
 
-        private SystemManagement.CardControls.ctrlSmartCard ctrlDeliveryInvoices;
-        private SystemManagement.CardControls.ctrlSmartCard ctrlTakeawayInvoices;
-        private SystemManagement.CardControls.ctrlSmartCard ctrlDeliverySales;
-        private SystemManagement.CardControls.ctrlSmartCard ctrlTakeawaySales;
-        private SystemManagement.CardControls.ctrlSmartCard ctrlNewCustomers;
+        private SystemManagement.CardControls.ctrlKPICard ctrlDeliveryInvoices;
+        private SystemManagement.CardControls.ctrlKPICard ctrlTakeawayInvoices;
+        private SystemManagement.CardControls.ctrlKPICard ctrlDeliverySales;
+        private SystemManagement.CardControls.ctrlKPICard ctrlTakeawaySales;
+        private SystemManagement.CardControls.ctrlKPICard ctrlNewCustomers;
         private Guna.UI2.WinForms.Guna2ShadowPanel pnlFailedLoginAlerts;
         private TableLayoutPanel tblFailedLoginAlerts;
         private Guna.UI2.WinForms.Guna2Panel pnlLoginAlertsHeader;

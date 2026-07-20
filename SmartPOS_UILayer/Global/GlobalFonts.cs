@@ -13,7 +13,7 @@ namespace SmartPOS_UILayer.Global
         public static readonly Font CheckedNavigationButton = new("Segoe UI", 10, FontStyle.Regular);
 
 
-        public static readonly Font MainTitle = new("Segoe UI", 16f, FontStyle.Bold);
+        public static readonly Font MainTitle = new("Segoe UI", 16f, FontStyle.Bold); 
 
         public static readonly Font HeaderTitle = new("Segoe UI", 12f, FontStyle.Bold);
 

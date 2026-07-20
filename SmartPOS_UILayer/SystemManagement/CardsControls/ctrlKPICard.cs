@@ -17,11 +17,11 @@ using System.Windows.Forms;
 
 namespace SmartPOS_UILayer.SystemManagement.CardControls
 {
-    public partial class ctrlSmartCard : UserControl
+    public partial class ctrlKPICard : UserControl
     {
         protected IPreferencesManager Preferences;
         protected IServiceProvider ServiceProvider;
-        public ctrlSmartCard()
+        public ctrlKPICard()
         {
             InitializeComponent(); 
 
@@ -37,11 +37,11 @@ namespace SmartPOS_UILayer.SystemManagement.CardControls
             lblDescription.BackColor = pnlCard.FillColor;
 
             lblDescription.ForeColor = Preferences.Theme.Current.SecondaryText;
-            lblTitle.ForeColor = Preferences.Theme.Current.PrimaryColor;
+            lblTitle.ForeColor = Preferences.Theme.Current.PrimaryText;
             lblValue.ForeColor = Preferences.Theme.Current.PrimaryText;
 
-            lblTitle.Font = GlobalFonts.MainTitle;
-            lblValue.Font= GlobalFonts.HeaderTitle;
+            lblTitle.Font = GlobalFonts.HeaderTitle;
+            lblValue.Font= GlobalFonts.MainTitle;
             lblDescription.Font = GlobalFonts.HeaderSubtitle;
             pnlCard.Radius = Preferences.Theme.Current.BorderRadius;
         }
@@ -81,8 +81,7 @@ namespace SmartPOS_UILayer.SystemManagement.CardControls
             {
                 pbIcon.Image = value; 
             }
-        } 
-
+        }  
 
     }
 }

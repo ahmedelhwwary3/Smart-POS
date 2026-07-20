@@ -74,7 +74,7 @@
             // lblQuantityOverMinimum
             // 
             lblQuantityOverMinimum.AutoSize = true;
-            lblQuantityOverMinimum.Location = new Point(307, 15);
+            lblQuantityOverMinimum.Location = new Point(353, 15);
             lblQuantityOverMinimum.Name = "lblQuantityOverMinimum";
             lblQuantityOverMinimum.Size = new Size(53, 15);
             lblQuantityOverMinimum.TabIndex = 39;
@@ -83,16 +83,16 @@
             // 
             // prgQuantitiesRate
             // 
-            prgQuantitiesRate.Location = new Point(307, 37);
+            prgQuantitiesRate.Location = new Point(353, 43);
             prgQuantitiesRate.Name = "prgQuantitiesRate";
-            prgQuantitiesRate.Size = new Size(53, 21);
+            prgQuantitiesRate.Size = new Size(53, 15);
             prgQuantitiesRate.TabIndex = 40;
             // 
             // lblNoAlerts
             // 
             lblNoAlerts.AutoSize = true;
             lblNoAlerts.Font = new Font("Segoe UI", 12F);
-            lblNoAlerts.Location = new Point(165, 26);
+            lblNoAlerts.Location = new Point(138, 26);
             lblNoAlerts.Name = "lblNoAlerts";
             lblNoAlerts.Size = new Size(73, 21);
             lblNoAlerts.TabIndex = 41;
@@ -112,7 +112,7 @@
             Controls.Add(pbIcon);
             Controls.Add(lblProductName);
             Name = "ctrlLowStockAlertCard";
-            Size = new Size(373, 70);
+            Size = new Size(424, 70);
             ((System.ComponentModel.ISupportInitialize)pbIcon).EndInit();
             ResumeLayout(false);
             PerformLayout();

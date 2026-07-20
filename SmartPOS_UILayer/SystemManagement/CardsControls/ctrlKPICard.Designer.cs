@@ -1,6 +1,6 @@
 ﻿namespace SmartPOS_UILayer.SystemManagement.CardControls
 {
-    partial class ctrlSmartCard
+    partial class ctrlKPICard
     {
         /// <summary> 
         /// Required designer variable.
@@ -42,7 +42,7 @@
             // 
             lblTitle.AutoSize = true;
             lblTitle.BackColor = Color.Transparent;
-            lblTitle.Location = new Point(155, 74);
+            lblTitle.Location = new Point(159, 71);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(29, 15);
             lblTitle.TabIndex = 19;
@@ -52,7 +52,7 @@
             // 
             lblValue.AutoSize = true;
             lblValue.BackColor = Color.Transparent;
-            lblValue.Location = new Point(70, 160);
+            lblValue.Location = new Point(29, 155);
             lblValue.Name = "lblValue";
             lblValue.Size = new Size(35, 15);
             lblValue.TabIndex = 20;
@@ -63,7 +63,7 @@
             lblDescription.AutoSize = true;
             lblDescription.BackColor = Color.Transparent;
             lblDescription.ForeColor = SystemColors.ControlText;
-            lblDescription.Location = new Point(70, 199);
+            lblDescription.Location = new Point(29, 195);
             lblDescription.Name = "lblDescription";
             lblDescription.Size = new Size(67, 15);
             lblDescription.TabIndex = 21;
@@ -84,27 +84,28 @@
             pnlCard.ShadowColor = Color.Black;
             pnlCard.ShadowDepth = 10;
             pnlCard.ShadowShift = 2;
-            pnlCard.Size = new Size(414, 231);
+            pnlCard.Size = new Size(395, 231);
             pnlCard.TabIndex = 22;
             // 
             // pbIcon
             // 
+            pbIcon.BackgroundImageLayout = ImageLayout.None;
             pbIcon.Image = Resources.Icons.takeaway128;
             pbIcon.ImageRotate = 0F;
-            pbIcon.Location = new Point(14, 13);
+            pbIcon.Location = new Point(29, 18);
             pbIcon.Name = "pbIcon";
             pbIcon.ShadowDecoration.CustomizableEdges = customizableEdges1;
             pbIcon.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
-            pbIcon.Size = new Size(129, 132);
+            pbIcon.Size = new Size(110, 110);
             pbIcon.TabIndex = 20;
             pbIcon.TabStop = false;
             // 
-            // ctrlSmartCard
+            // ctrlKPICard
             // 
             BackColor = Color.Transparent;
             Controls.Add(pnlCard);
-            Name = "ctrlSmartCard";
-            Size = new Size(414, 231);
+            Name = "ctrlKPICard";
+            Size = new Size(395, 231);
             pnlCard.ResumeLayout(false);
             pnlCard.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pbIcon).EndInit();

@@ -77,28 +77,27 @@ namespace SmartPOS_UILayer.SystemMangement
             ctrlNewCustomers.Description = "NewCustomersDescription";
             ctrlNewCustomers.Value = (dashboard.Statistics.NewCustomers).ToString();
             ctrlNewCustomers.Icon = Icons.customers128;
-             
-            Preferences.ApplyLanguageFromCurrent(this); 
+
+            lblFailedLoginAlerts.Font = GlobalFonts.MainTitle;
+            lblLicenseAlerts.Font = GlobalFonts.MainTitle;
+            lblLowStockAlerts.Font = GlobalFonts.MainTitle;
+
             FillAlertsInFlowLayoutPanels(dashboard);
+            Preferences.ApplyLanguageFromCurrent(this); 
+            
             this.BackColor = Preferences.Theme.Current.WindowBackground;
 
-            lblFailedLoginAlerts.BackColor = pnlFailedLoginAlerts.FillColor;
-            pnlLoginAlertsHeader.CustomBorderColor = Preferences.Theme.Current.BorderColor;
-
+            lblFailedLoginAlerts.BackColor = pnlFailedLoginAlerts.FillColor; 
             lblLicenseAlerts.BackColor = pnlFailedLoginAlerts.FillColor;
-            pnlLicenseAlertHeader.CustomBorderColor = Preferences.Theme.Current.BorderColor;
-
             lblLowStockAlerts.BackColor = pnlFailedLoginAlerts.FillColor;
+
+            pnlLoginAlertsHeader.CustomBorderColor = Preferences.Theme.Current.BorderColor;
+            pnlLicenseAlertHeader.CustomBorderColor = Preferences.Theme.Current.BorderColor;
             pnlLowStockAlertsHeader.CustomBorderColor = Preferences.Theme.Current.BorderColor;
-         
-            lblFailedLoginAlerts.Font = GlobalFonts.MainTitle; 
-            lblFailedLoginAlerts.ForeColor = Preferences.Theme.Current.PrimaryColor;
-
-            lblLicenseAlerts.Font = GlobalFonts.MainTitle;
-            lblLicenseAlerts.ForeColor = Preferences.Theme.Current.PrimaryColor;
-
-            lblLowStockAlerts.Font = GlobalFonts.MainTitle;
-            lblLowStockAlerts.ForeColor = Preferences.Theme.Current.PrimaryColor;
+          
+            lblFailedLoginAlerts.ForeColor = Preferences.Theme.Current.DangerColor;
+            lblLicenseAlerts.ForeColor = Preferences.Theme.Current.DangerColor;
+            lblLowStockAlerts.ForeColor = Preferences.Theme.Current.DangerColor;
         }
 
         private void FillAlertsInFlowLayoutPanels(GetDashboardDTO dashboard)
@@ -106,7 +105,7 @@ namespace SmartPOS_UILayer.SystemMangement
             FillFailedLoginAlertsInFlowLayoutPanel(dashboard.FailedLoginAlerts);
             FillLowStockAlertsInFlowLayoutPanel(dashboard.LowStockAlerts);
             FillLicenseAlertsInFlowLayoutPanel(dashboard.LicenseAlert);
-        }
+        } 
 
         private void FillLowStockAlertsInFlowLayoutPanel(List<DashboardLowStockAlertItem>alerts)
         { 
@@ -140,6 +139,7 @@ namespace SmartPOS_UILayer.SystemMangement
                 }
             }
         }
+
         private void FillFailedLoginAlertsInFlowLayoutPanel(List<DashboardFailedLoginAlertItem> alerts)
         {
             if (alerts.Count == 0)
@@ -163,8 +163,7 @@ namespace SmartPOS_UILayer.SystemMangement
                         Cursor = Cursors.Hand, 
                         UserId= alert.UserId,
                         UserName= alert.UserName,
-                        AttemptsCount=alert.FailedAttemptsCount,
-                        FailedAttemptsText= "Count",
+                        AttemptsCount=alert.FailedAttemptsCount, 
                         EmptyCard =false
                     };
                     flwFailedLoginAlerts.Controls.Add(alertRow);
@@ -172,13 +171,13 @@ namespace SmartPOS_UILayer.SystemMangement
                 }
             }
         } 
+
         private void FillLicenseAlertsInFlowLayoutPanel(DashboardLicenseAlert alert)
         {
             var alertRow = new ctrlLicenseAlertCard()
             {
                 BackColor = Preferences?.Theme.Current.WindowBackground ?? Color.Red,
-                IsExpired=alert.IsExpired,
-                IsExpiredText="IsExpired",
+                IsExpired=alert.IsExpired, 
                 DaysRemaining=alert.DaysRemaining,
                 DaysRemainingText= "DaysRemaining",
                 ExpirationDate= alert.ExpirationDate,
@@ -186,8 +185,8 @@ namespace SmartPOS_UILayer.SystemMangement
 
             };
             flwLicenseALert.Controls.Add(alertRow); 
-        }
-         
+        } 
+
         private void OpenFailedLoginScreen(object sender,EventArgs e)
         {
             if (sender is not ctrlFailedLoginAlertCard card)
@@ -195,7 +194,7 @@ namespace SmartPOS_UILayer.SystemMangement
 
             frmFailedLoginAlerts frm = new frmFailedLoginAlerts();
             frm.ShowDialog(); 
-        }
+        } 
 
         private void OpenProductVariantScreen(object sender, EventArgs e)
         {

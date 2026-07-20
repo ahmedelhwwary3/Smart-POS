@@ -28,18 +28,9 @@ namespace SmartPOS_UILayer.SystemManagement.CardControls
             set
             { 
                 _isExpired= value;
-                lblIsExpired.Text = value.ToString();
+                lblLicenseStatus.Tag = value == true ? "Expired" : "Valid";
             } 
-        }
-
-        public string IsExpiredText
-        {
-            get => lblIsExpiredText.Text;
-            set
-            {
-                lblIsExpiredText.Tag = value;
-            }
-        }
+        } 
 
         public int DaysRemaining
         {

@@ -31,16 +31,7 @@ namespace SmartPOS_UILayer.SystemManagement.CardControls
                 lblAttemptsCount.Text = value.ToString();
             }
         }
-
-        public string FailedAttemptsText
-        {
-            get => lblAttempts.Text;
-            set
-            {
-                lblAttempts.Tag = value;
-            }
-        }
-
+         
         public string UserName
         {
             get => lblUserName.Text;

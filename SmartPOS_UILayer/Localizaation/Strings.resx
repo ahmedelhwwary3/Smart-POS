@@ -240,8 +240,8 @@
   <data name="Count" xml:space="preserve">
     <value>Count :</value>
   </data>
-  <data name="IsExpired" xml:space="preserve">
-    <value>Is expired :</value>
+  <data name="LicenseStatus" xml:space="preserve">
+    <value>License status :</value>
   </data>
   <data name="DaysRemaining" xml:space="preserve">
     <value>Days remaining :</value>
@@ -257,5 +257,11 @@
   </data>
   <data name="LicenseAlerts" xml:space="preserve">
     <value>License alerts</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>Expired</value>
+  </data>
+  <data name="Valid" xml:space="preserve">
+    <value>Valid</value>
   </data>
 </root>

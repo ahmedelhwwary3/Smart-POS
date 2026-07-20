@@ -127,7 +127,7 @@
     <value>العملاء</value>
   </data>
   <data name="DashboardStatistics" xml:space="preserve">
-    <value>إحصائيات لوحة التحكم اليوم</value>
+    <value>إحصائيات اليوم</value>
   </data>
   <data name="DashboardDescription" xml:space="preserve">
     <value>التقارير و الإدارة</value>
@@ -220,10 +220,10 @@
     <value>العملاء الجدد</value>
   </data>
   <data name="TakeawayInvoicesDescription" xml:space="preserve">
-    <value>(إجمالي عدد فواتير الطلبات الخارجية (تيك أواي.</value>
+    <value>إجمالي فواتير التيك أواي</value>
   </data>
   <data name="TakeawaySalesDescription" xml:space="preserve">
-    <value>.إجمالي مبيعات الطلبات الخارجية (تيك أواي)</value>
+    <value>إجمالي مبيعات التيك أواي (</value>
   </data>
   <data name="DeliveryInvoicesDescription" xml:space="preserve">
     <value>.إجمالي عدد فواتير التوصيل</value>
@@ -240,8 +240,8 @@
   <data name="Count" xml:space="preserve">
     <value>العدد :</value>
   </data>
-  <data name="IsExpired" xml:space="preserve">
-    <value>منتهي الصلاحية :</value>
+  <data name="LicenseStatus" xml:space="preserve">
+    <value>حالة الرخصة :</value>
   </data>
   <data name="DaysRemaining" xml:space="preserve">
     <value>الأيام المتبقية :</value>
@@ -257,5 +257,11 @@
   </data>
   <data name="LicenseAlerts" xml:space="preserve">
     <value>تنبيهات الرخصة</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>منتهية</value>
+  </data>
+  <data name="Valid" xml:space="preserve">
+    <value>صالخة</value>
   </data>
 </root>

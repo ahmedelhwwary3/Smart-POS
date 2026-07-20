@@ -53,18 +53,18 @@
             // lblAttempts
             // 
             lblAttempts.AutoSize = true;
-            lblAttempts.Location = new Point(277, 15);
+            lblAttempts.Location = new Point(248, 15);
             lblAttempts.Name = "lblAttempts";
             lblAttempts.Size = new Size(62, 15);
             lblAttempts.TabIndex = 39;
-            lblAttempts.Tag = "";
+            lblAttempts.Tag = "Count";
             lblAttempts.Text = "Attempts :";
             // 
             // lblNoAlerts
             // 
             lblNoAlerts.AutoSize = true;
             lblNoAlerts.Font = new Font("Segoe UI", 12F);
-            lblNoAlerts.Location = new Point(166, 10);
+            lblNoAlerts.Location = new Point(145, 10);
             lblNoAlerts.Name = "lblNoAlerts";
             lblNoAlerts.Size = new Size(73, 21);
             lblNoAlerts.TabIndex = 41;
@@ -75,7 +75,7 @@
             // lblAttemptsCount
             // 
             lblAttemptsCount.AutoSize = true;
-            lblAttemptsCount.Location = new Point(342, 15);
+            lblAttemptsCount.Location = new Point(313, 15);
             lblAttemptsCount.Name = "lblAttemptsCount";
             lblAttemptsCount.Size = new Size(13, 15);
             lblAttemptsCount.TabIndex = 42;
@@ -103,7 +103,7 @@
             Controls.Add(lblAttempts);
             Controls.Add(pbIcon);
             Name = "ctrlFailedLoginAlertCard";
-            Size = new Size(373, 39);
+            Size = new Size(340, 39);
             ((System.ComponentModel.ISupportInitialize)pbIcon).EndInit();
             ResumeLayout(false);
             PerformLayout();

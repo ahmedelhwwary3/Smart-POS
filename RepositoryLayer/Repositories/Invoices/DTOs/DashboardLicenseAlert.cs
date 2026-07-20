@@ -8,16 +8,10 @@ namespace RepositoryLayer.Repositories.Invoices.DTOs
 {
     public class DashboardLicenseAlert
     {
-        public bool IsExpired { get; }
+        public bool IsExpired => ExpirationDate <= DateTime.UtcNow;
 
-        public int DaysRemaining { get; }
+        public int DaysRemaining => (ExpirationDate - DateTime.UtcNow).Days;
 
-        public DateTime ExpirationDate { get; set; }
-
-        public DashboardLicenseAlert()
-        {
-            IsExpired = ExpirationDate <= DateTime.UtcNow;
-            DaysRemaining = (ExpirationDate - DateTime.UtcNow).Days;
-        }
+        public DateTime ExpirationDate { get; set; } 
     }
 }

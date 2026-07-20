@@ -187,6 +187,15 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Expired.
+        /// </summary>
+        internal static string Expired {
+            get {
+                return ResourceManager.GetString("Expired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Failed login alerts.
         /// </summary>
         internal static string FailedLoginAlerts {
@@ -214,15 +223,6 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Is expired :.
-        /// </summary>
-        internal static string IsExpired {
-            get {
-                return ResourceManager.GetString("IsExpired", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Last updated.
         /// </summary>
         internal static string LastUpdated {
@@ -237,6 +237,15 @@ namespace SmartPOS_UILayer.Localizaation {
         internal static string LicenseAlerts {
             get {
                 return ResourceManager.GetString("LicenseAlerts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to License status :.
+        /// </summary>
+        internal static string LicenseStatus {
+            get {
+                return ResourceManager.GetString("LicenseStatus", resourceCulture);
             }
         }
         
@@ -480,6 +489,15 @@ namespace SmartPOS_UILayer.Localizaation {
         internal static string Users {
             get {
                 return ResourceManager.GetString("Users", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Valid.
+        /// </summary>
+        internal static string Valid {
+            get {
+                return ResourceManager.GetString("Valid", resourceCulture);
             }
         }
     }
