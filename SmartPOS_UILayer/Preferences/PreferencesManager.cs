@@ -58,12 +58,12 @@ namespace SmartPOS_UILayer.Preferences
                 return;
 
             using (RegistryKey baseKey = RegistryKey.OpenBaseKey(RegistryHive.CurrentUser, RegistryView.Registry64))
-            using (RegistryKey subKey = baseKey?.CreateSubKey(GlobalKeys.RegistryPathKey, writable: true))
+            using (RegistryKey subKey = baseKey?.CreateSubKey(RegistryKeys.RegistryPathKey, writable: true))
             {
-                subKey?.SetValue(GlobalKeys.RegistryThemeKey,
+                subKey?.SetValue(RegistryKeys.RegistryThemeKey,
                     (int)preferences.Theme, RegistryValueKind.DWord);
 
-                subKey?.SetValue(GlobalKeys.RegistryLanguageKey,
+                subKey?.SetValue(RegistryKeys.RegistryLanguageKey,
                     (int)preferences.Lanugage, RegistryValueKind.DWord);
             }
         }
@@ -77,16 +77,16 @@ namespace SmartPOS_UILayer.Preferences
                 return; 
 
             using (RegistryKey baseKey = RegistryKey.OpenBaseKey(RegistryHive.CurrentUser, RegistryView.Registry64))
-            using (RegistryKey subKey = baseKey?.OpenSubKey(GlobalKeys.RegistryPathKey, writable: false))
+            using (RegistryKey subKey = baseKey?.OpenSubKey(RegistryKeys.RegistryPathKey, writable: false))
             {
                 if (subKey == null)
                     return;
 
                 preferences.Theme = (enTheme)(int)subKey
-                    .GetValue(GlobalKeys.RegistryThemeKey, (int)enTheme.Light);
+                    .GetValue(RegistryKeys.RegistryThemeKey, (int)enTheme.Light);
 
                 preferences.Lanugage = (enLanguage)(int)subKey
-                    .GetValue(GlobalKeys.RegistryLanguageKey,(int)enLanguage.English_en);
+                    .GetValue(RegistryKeys.RegistryLanguageKey,(int)enLanguage.English_en);
             } 
         }
 

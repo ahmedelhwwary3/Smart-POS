@@ -5,6 +5,7 @@ using SmartPOS_UILayer.Global;
 using SmartPOS_UILayer.Preferences;
 using SmartPOS_UILayer.Preferences.Preference;
 using SmartPOS_UILayer.Preferences.Preference.Theme;
+using RepositoryLayer.Repositories.CashSessions.Enums;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -14,13 +15,14 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using SmartPOS_UILayer.CashSessions;
 
 namespace SmartPOS_UILayer.Login
 {
     public partial class frmLauncher : BaseForm
     {
         private frmLogin _frmLogin;
-        private IUserService _userService; 
+        private bool _userHasOpenShift;
         public event EventHandler OnLogout;  
 
         public frmLauncher(frmLogin frm)
@@ -30,9 +32,7 @@ namespace SmartPOS_UILayer.Login
         }
 
         protected override async void OnLoad(EventArgs e)
-        {
-            _userService = ServiceProvider
-                .GetRequiredService<IUserService>();
+        { 
 
             await HandleUserOptions();
             base.OnLoad(e);
@@ -61,21 +61,18 @@ namespace SmartPOS_UILayer.Login
 
         private async Task HandleUserOptions()
         {
-            bool hasDashboardAccess = (Session.User.Permissions &
-                enPermissions.ViewDashboard) == enPermissions.ViewDashboard;
-            pnlDashboard.Enabled = hasDashboardAccess;
-
-            bool hasPOSAccess = (Session.User.Permissions &
-                enPermissions.UsePOS) == enPermissions.UsePOS;
-            pnlPOS.Enabled = hasPOSAccess;
-
-            bool hasOpenShift = await _userService.HasOpenShiftAsync(Session.User.Id);
-            lblPOSDecsription.Tag = hasOpenShift ? "ResumeShift" : "OpenNewShift";
+            // User in this form already has (dashboard & pos) permissions 
+            //1. user can use POS if he has open shift or no shift is opened
+            _userHasOpenShift = Session.User.Id == Session.Cash.UserId
+                && Session.Cash.Status == enCashSessionStatus.Open;
+            pnlPOS.Enabled = _userHasOpenShift || Session.Cash == null 
+                || Session.Cash.Status!=enCashSessionStatus.Open;
+            lblPOSDecsription.Tag = _userHasOpenShift ? "ResumeShift" : "OpenNewShift"; 
         }
 
         private void btnLogout_Click(object sender, EventArgs e)
         {
-            OnLogout?.Invoke(this,new EventArgs());
+            OnLogout?.Invoke(this,EventArgs.Empty);
             Session.User = null; 
             _frmLogin.Show();
             this.Close();
@@ -83,7 +80,14 @@ namespace SmartPOS_UILayer.Login
 
         private void btnPOS_Click(object sender, EventArgs e)
         {
-            frmPOS frm = new frmPOS();
+            if (_userHasOpenShift)
+            {
+                frmPOS frm1 = new frmPOS();
+                frm1.ShowDialog();
+                return;
+            }
+
+            frmOpenNewShift frm = new frmOpenNewShift(_frmLogin);
             frm.ShowDialog();
         }
 

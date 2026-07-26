@@ -10,6 +10,7 @@ namespace RepositoryLayer.Repositories.Authentication.Enums
     {
         Succeeded = 1,
         Inactive = 2,
-        InvalidCredentials = 3
+        InvalidCredentials = 3,
+        PasswordExpired=4
     }
 }

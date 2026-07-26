@@ -24,7 +24,9 @@ namespace RepositoryLayer.Repositories.Users.DTOs
         public enLanguage Language { get; init; }
 
         public enTheme Theme { get; init; }
-
-        public CashSessionDTO? CashSession { get; init; }
+         
+        public bool HasPermission(enPermissions permission)
+            => (Permissions & permission) == permission;
+         
     }
 }

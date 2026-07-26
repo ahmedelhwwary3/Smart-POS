@@ -1,7 +1,8 @@
 ﻿
 using Guna.UI2.WinForms;
 using Microsoft.Extensions.DependencyInjection;
-using SmartPOS_UILayer.Preferences; 
+using SmartPOS_UILayer.Preferences;
+using SmartPOS_UILayer.Preferences.Preferences.Language.Applier;
 using System.ComponentModel;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -11,6 +12,7 @@ namespace SmartPOS_UILayer
     public partial class BaseForm : Form
     {
         protected IPreferencesManager Preferences;
+        protected ILanguageApplier LanguageApplier;
         protected Dictionary<string, Control> ValidationControls;
         protected IServiceProvider ServiceProvider;
 

@@ -1,14 +1,16 @@
 ﻿using Microsoft.EntityFrameworkCore;
-
+using RepositoryLayer.Entities;
+using RepositoryLayer.Repositories.CashSessions.DTOs;
+using RepositoryLayer.Repositories.CashSessions.Enums;
+using RepositoryLayer.Repositories.UserPreferences.Enums;
+using RepositoryLayer.Repositories.Users.DTOs;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
+using System.Net.NetworkInformation;
 using System.Text;
 using System.Threading.Tasks;
-using RepositoryLayer.Repositories.CashSessions.Enums;
-using RepositoryLayer.Entities;
-using RepositoryLayer.Repositories.Users.DTOs;
-using RepositoryLayer.Repositories.CashSessions.DTOs;
 
 namespace RepositoryLayer.Repositories.Users
 {
@@ -17,34 +19,42 @@ namespace RepositoryLayer.Repositories.Users
 
         public UserRepository(SmartPOSDbContext context) : base(context) { }
 
-        public async Task<UserSessionDTO?> GetUserSessionByUserNameAsync(string userName)
+        public async Task<LoginSessionsDTO> GetLoginSessionsByUserNameAsync(string userName)
         {
+
             return await Context.Users
                 .AsNoTracking()
-                .Select(u => new UserSessionDTO
+                .Select(u => new LoginSessionsDTO()
                 {
-                    UserName = u.UserName,
-                    Id = u.Id,
-                    Language = u.UserPreferences.Language,
-                    Theme = u.UserPreferences.Theme,
-                    Permissions = u.Permissions,
-                    Role = u.Role,
-                    Status = u.Status,
-                    PasswordHash=u.PasswordHash,
+                    UserSession = new UserSessionDTO
+                    {
+                        UserName = u.UserName,
+                        Id = u.Id,
+                        Language = u.UserPreferences.Language,
+                        Theme = u.UserPreferences.Theme,
+                        Permissions = u.Permissions,
+                        Role = u.Role,
+                        Status = u.Status,
+                        PasswordHash = u.PasswordHash,
+                        PasswordChangedAt = u.PasswordChangedAt,
+                        PasswordExpirationDays = Context.BusinessSettings
+                    .Select(s => s.PasswordExpirationDays)
+                    .SingleOrDefault()
+                    },
                     CashSession = Context.CashSessions
-                    .Where(c =>
-                    c.User.UserName == userName && c.Status == enCashSessionStatus.Open)
+                    .OrderByDescending(c => c.SessionId)
+                    .Where(c => c.Status == enCashSessionStatus.Open)
                     .Select(c => new CashSessionDTO
                     {
                         ClosedAt = c.ClosedAt,
                         OpenedAt = c.OpenedAt,
                         SessionId = c.SessionId,
                         UserId = c.UserId,
-                        Status= c.Status,
+                        Status = c.Status,
                     }).SingleOrDefault()
                 })
-                .Where(u => u.UserName == userName)
-                .SingleOrDefaultAsync();
+                .Where(u => u.UserSession.UserName == userName)
+                .FirstOrDefaultAsync();
         }
 
         public async Task<bool> HasOpenShiftAsync(int Id)

@@ -264,4 +264,28 @@
   <data name="Valid" xml:space="preserve">
     <value>صالخة</value>
   </data>
+  <data name="InvalidCredentialsTitle" xml:space="preserve">
+    <value>بيانات تسجيل الدخول غير صحيحة</value>
+  </data>
+  <data name="InvalidCredentialsText" xml:space="preserve">
+    <value>اسم المستخدم أو كلمة المرور غير صحيحين. يرجى المحاولة مرة أخرى.</value>
+  </data>
+  <data name="InactiveUserTitle" xml:space="preserve">
+    <value>الحساب غير نشط</value>
+  </data>
+  <data name="InactiveUserText" xml:space="preserve">
+    <value>هذا الحساب غير نشط. يرجى التواصل مع المسؤول.</value>
+  </data>
+  <data name="PasswordExpiredTitle" xml:space="preserve">
+    <value>انتهت صلاحية كلمة المرور</value>
+  </data>
+  <data name="PasswordExpiredText" xml:space="preserve">
+    <value>يجب تغيير كلمة المرور قبل المتابعة.\n\nاضغط موافق لتغيير كلمة المرور الآن.\nاضغط إلغاء للعودة إلى شاشة تسجيل الدخول.</value>
+  </data>
+  <data name="OpenShiftTitle" xml:space="preserve">
+    <value>توجد وردية مفتوحة</value>
+  </data>
+  <data name="OpenShiftText" xml:space="preserve">
+    <value>توجد بالفعل وردية مفتوحة لهذا المستخدم.</value>
+  </data>
 </root>

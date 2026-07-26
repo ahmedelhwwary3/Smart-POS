@@ -20,7 +20,7 @@ public partial class BusinessSettings
     public string? Phone { get; set; }
 
     [StringLength(300)]
-    public string? Address { get; set; }
+    public string? Address { get; set; } 
 
     public byte Currency { get; set; }
 
@@ -38,5 +38,5 @@ public partial class BusinessSettings
 
     public byte MaxLoginAttempts { get; set; }
 
-    public short PasswordExpirationDays { get; set; }
+    public short? PasswordExpirationDays { get; set; }
 }

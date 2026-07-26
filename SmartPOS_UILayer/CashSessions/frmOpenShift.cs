@@ -1,4 +1,6 @@
-﻿using System;
+﻿using SmartPOS_UILayer.Global;
+using SmartPOS_UILayer.Login;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -10,11 +12,22 @@ using System.Windows.Forms;
 
 namespace SmartPOS_UILayer.CashSessions
 {
-    public partial class frmOpenShift : BaseForm
+    public partial class frmOpenNewShift : BaseForm
     {
-        public frmOpenShift()
+        public event EventHandler OnLogout;
+        private frmLogin _frmLogin;
+        public frmOpenNewShift(frmLogin frmLogin)
         {
             InitializeComponent();
+            _frmLogin = frmLogin;
+        }
+
+        private void btnLogout_Click(object sender, EventArgs e)
+        {
+            OnLogout?.Invoke(this,EventArgs.Empty);
+            Session.User = null;
+            _frmLogin.Show();
+            this.Close();
         }
     }
 }

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace SmartPOS_UILayer.Global
 {
-    public class GlobalKeys
+    public class RegistryKeys
     {
         public const string RegistryThemeKey = "Theme";
         public const string RegistryLanguageKey = "Lanugage";

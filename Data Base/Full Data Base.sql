@@ -80,6 +80,8 @@ CREATE TABLE Users
 
     PasswordHash VARCHAR(255) NOT NULL,
 
+    PasswordChangedAt DATETIME2 NOT NULL DEFAULT GETUTCDATE(),
+
     Role TINYINT NOT NULL,
 
     Permissions BIGINT NOT NULL,
@@ -191,7 +193,7 @@ CREATE TABLE BusinessSettings
 (
     SettingsId TINYINT,
 
-    CompanyName NVARCHAR(150) NOT NULL,
+    CompanyName NVARCHAR(150) NOT NULL, 
 
     Phone VARCHAR(20) NULL,
 
@@ -211,7 +213,7 @@ CREATE TABLE BusinessSettings
 
     MaximumReturnRate DECIMAL(5,2) NOT NULL,
 
-    PasswordExpirationDays SMALLINT NOT NULL,
+    PasswordExpirationDays SMALLINT NULL,
 
     CONSTRAINT PK_BusinessSettings
         PRIMARY KEY(SettingsId),

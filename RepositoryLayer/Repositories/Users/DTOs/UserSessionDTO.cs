@@ -28,7 +28,9 @@ namespace RepositoryLayer.Repositories.Users.DTOs
 
         public enTheme Theme { get; init; }
 
-        public CashSessionDTO? CashSession { get; init; }
+        public DateTime PasswordChangedAt { get; init; }
+
+        public int? PasswordExpirationDays { get; init; } 
 
     }
 }

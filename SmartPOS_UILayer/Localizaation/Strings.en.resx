@@ -264,4 +264,28 @@
   <data name="Valid" xml:space="preserve">
     <value>Valid</value>
   </data>
+  <data name="InvalidCredentialsTitle" xml:space="preserve">
+    <value>Invalid Credentials</value>
+  </data>
+  <data name="InvalidCredentialsText" xml:space="preserve">
+    <value>The username or password is incorrect. Please try again.</value>
+  </data>
+  <data name="InactiveUserTitle" xml:space="preserve">
+    <value>Inactive Account</value>
+  </data>
+  <data name="InactiveUserText" xml:space="preserve">
+    <value>This account is inactive. Please contact your administrator.</value>
+  </data>
+  <data name="PasswordExpiredTitle" xml:space="preserve">
+    <value>Password Expired</value>
+  </data>
+  <data name="PasswordExpiredText" xml:space="preserve">
+    <value>You must change your password before you can continue.\n\nPress OK to change your password now.\nPress Cancel to return to the Login screen.</value>
+  </data>
+  <data name="OpenShiftTitle" xml:space="preserve">
+    <value>Open Shift Exists</value>
+  </data>
+  <data name="OpenShiftText" xml:space="preserve">
+    <value>There is already an open shift for this user.</value>
+  </data>
 </root>

@@ -183,7 +183,7 @@ namespace SmartPOS_UILayer
             services.AddSingleton<IUserRepository, UserRepository>();
              
             services.AddTransient<frmCategories>(); 
-            services.AddTransient<frmOpenShift>(); 
+            services.AddTransient<frmOpenNewShift>(); 
             services.AddTransient<frmInventoryCount>();
             services.AddTransient<frmInventorySummary>();
             services.AddTransient<frmLicense>();

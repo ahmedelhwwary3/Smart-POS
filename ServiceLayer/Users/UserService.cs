@@ -21,7 +21,8 @@ public class UserService : IUserService
     public async Task<LoginResult> LoginAsync(LoginRequest request)
     {
         //1.Check valid request
-        var userSessionDTO = await _repo.GetUserSessionByUserNameAsync(request.UserName);
+        var loginSessionsDTO = await _repo.GetLoginSessionsByUserNameAsync(request.UserName);
+        var userSessionDTO = loginSessionsDTO.UserSession;
         if (userSessionDTO == null)
             return new LoginResult(enLoginStatus.InvalidCredentials);
 
@@ -34,10 +35,18 @@ public class UserService : IUserService
         if(!isValidPassword)
             return new LoginResult(enLoginStatus.InvalidCredentials);
 
+        if(userSessionDTO.PasswordExpirationDays.HasValue)
+        {
+            DateTime expirationDate = userSessionDTO.PasswordChangedAt
+                .AddDays(userSessionDTO.PasswordExpirationDays.Value);
+            bool isPasswordExpired = DateTime.UtcNow >= expirationDate;
+            if (isPasswordExpired)
+                return new LoginResult(enLoginStatus.PasswordExpired);
+        }
+         
         //2.Prepare UI DTO - No Password
         var loginUserDTO = new LoginUserDTO
-        {
-            CashSession = userSessionDTO.CashSession,
+        { 
             Id = userSessionDTO.Id,
             Language = userSessionDTO.Language,
             Permissions = userSessionDTO.Permissions,
@@ -47,7 +56,10 @@ public class UserService : IUserService
             UserName = userSessionDTO.UserName
         };
 
-        return new LoginResult(enLoginStatus.Succeeded, loginUserDTO);
+        return new LoginResult(
+            enLoginStatus.Succeeded, 
+            loginUserDTO,
+            loginSessionsDTO.CashSession);
     }
 
     public async Task<bool> HasOpenShiftAsync(int Id)

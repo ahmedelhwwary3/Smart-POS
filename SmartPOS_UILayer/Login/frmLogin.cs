@@ -7,9 +7,11 @@ using RepositoryLayer.Repositories.Authentication.Results;
 using RepositoryLayer.Repositories.Users.Enums;
 using ServiceLayer.Users;
 using SmartPOS_UILayer.CashSessions;
+using RepositoryLayer.Repositories.CashSessions.Enums;
 using SmartPOS_UILayer.Global;
 using SmartPOS_UILayer.Global.Helpers; 
 using System.ComponentModel;
+using SmartPOS_UILayer.Users;
 
 namespace SmartPOS_UILayer.Login
 {
@@ -85,57 +87,84 @@ namespace SmartPOS_UILayer.Login
                 return;
             }
 
-            LoginResult loginResult = await _userService.LoginAsync(request);
-            Session.User = loginResult.User;
-            Preferences.Theme.Set(Session.User.Theme);
-            Preferences.Language.Set(Session.User.Language);
-            HandleLoginResultCases(loginResult.Status);
-
+            LoginResult loginResult = await _userService.LoginAsync(request); 
+            HandleLoginResultCases(loginResult); 
         }
 
-        private void HandleLoginResultCases(enLoginStatus status)
+        private void HandleLoginResultCases(LoginResult result)
         {
-            switch (status)
+            switch (result.Status)
             {
                 case enLoginStatus.InvalidCredentials:
                     {
                         MessageBox.Show(
-                            "Invalid credentials"
-                            , "Invalid credentials"
-                            , MessageBoxButtons.OK
-                            , MessageBoxIcon.Error);
+                            LanguageApplier.Get(LanguageKeys.InvalidCredentialsText),
+                            LanguageApplier.Get(LanguageKeys.InvalidCredentialsTitle),
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Error);
                         break;
                     }
 
                 case enLoginStatus.Inactive:
                     {
-                        MessageBox.Show(GlobalMessages.InactiveUserText
-                            , GlobalMessages.InactiveUserCaption
-                            , MessageBoxButtons.OK
-                            , MessageBoxIcon.Error);
+                        MessageBox.Show(
+                            LanguageApplier.Get(LanguageKeys.InactiveUserText),
+                            LanguageApplier.Get(LanguageKeys.InactiveUserTitle),
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Error);
                         break;
                     }
 
-                default:
+                case enLoginStatus.PasswordExpired:
                     {
-                        var preferences = (Session.User.Theme, Session.User.Language);
-                        // Set user preferences 
+                        var dialogResult = MessageBox.Show(
+                            LanguageApplier.Get(LanguageKeys.PasswordExpiredText),
+                            LanguageApplier.Get(LanguageKeys.PasswordExpiredTitle),
+                            MessageBoxButtons.OKCancel,
+                            MessageBoxIcon.Warning);
+
+                        if (dialogResult == DialogResult.OK)
+                            ShowChangePasswordScreen();
+
+                        break;
+                    }
+
+                default: // Succeeded
+                    {
+                        Session.User = result.User;
+                        Session.Cash = result.Cash;
+                        Preferences.Theme.Set(Session.User.Theme);
+                        Preferences.Language.Set(Session.User.Language);
+                        var preferences = (Session.User.Theme, Session.User.Language); 
                         Preferences.SaveAllToRegistry(preferences);
+
                         this.Hide();
                         txtPassword.Clear();
                         txtUserName.Clear();
-                        if ((Session.User.Permissions & enPermissions.UsePOS) == enPermissions.UsePOS)
+
+                        bool hasDashboardPermission = 
+                            Session.User.HasPermission(enPermissions.ViewDashboard);
+                        bool hasPOSPermission = 
+                            Session.User.HasPermission(enPermissions.UsePOS);
+
+                        if (hasDashboardPermission && hasPOSPermission)
                         {
-                            if ((Session.User.Permissions & enPermissions.ViewDashboard) == enPermissions.ViewDashboard)
-                            {
-                                ShowLauncherScreens();
-                                return;
-                            }
-                            // Only Cashier (POS)
+                            ShowLauncherScreen();
+                            return;
+                        }
+
+                        if (hasPOSPermission) // POS only
+                        {
                             ShowPOSScreens();
                             return;
                         }
-                        
+
+                        if (hasDashboardPermission) // Dashboard only
+                        {
+                            ShowDashboardScreen();
+                            return;
+                        } 
+
                         break;
                     }
             }
@@ -147,23 +176,48 @@ namespace SmartPOS_UILayer.Login
             frm.ShowDialog();
         }
 
-        private void ShowOpenShiftScreen()
+        private void ShowChangePasswordScreen()
         {
-            frmOpenShift frm = new frmOpenShift();
+            frmChangePassword frm = new frmChangePassword();
+            frm.ShowDialog();
+        }
+
+        private void ShowOpenNewShiftScreen()
+        {
+            frmOpenNewShift frm = new frmOpenNewShift(this);
+            frm.OnLogout += ApplyPreferencesFromRegistry;
             frm.ShowDialog();
         }
 
         private void ShowPOSScreens()
         {
+            if (Session.Cash.Status == enCashSessionStatus.Open)
+            {
+                bool hasUserOpenShift = Session.Cash.UserId == Session.User.Id;
+                if (hasUserOpenShift)
+                {
+                    frmPOS frm = new frmPOS();
+                    frm.ShowDialog();
+                    return;
+                }
 
-            frmPOS frm = new frmPOS();
-            frm.ShowDialog();
+                // No other user can open shift
+                MessageBox.Show(
+                  LanguageApplier.Get(LanguageKeys.OpenShiftText),
+                  LanguageApplier.Get(LanguageKeys.OpenShiftTitle),
+                  MessageBoxButtons.OK,
+                  MessageBoxIcon.Error);
+
+                return;
+            }
+
+            ShowOpenNewShiftScreen();
         }
 
-        private void ShowLauncherScreens()
+        private void ShowLauncherScreen()
         {
             frmLauncher frm = new frmLauncher(this);
-            frm.OnLogout += ApplyPreferencesFromRegistry;
+            frm.OnLogout += ApplyPreferencesFromRegistry;// No LoginUser Preferences (Registry)
             frm.ShowDialog();
         }
 

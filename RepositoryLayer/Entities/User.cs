@@ -17,6 +17,8 @@ public partial class User:Person
     [Unicode(false)]
     public string PasswordHash { get; set; } = null!;
 
+    public DateTime PasswordChangedAt { get; set; }
+
     public byte Role { get; set; }
 
     public enPermissions Permissions { get; set; }

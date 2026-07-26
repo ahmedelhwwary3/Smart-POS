@@ -205,6 +205,42 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to This account is inactive. Please contact your administrator..
+        /// </summary>
+        internal static string InactiveUserText {
+            get {
+                return ResourceManager.GetString("InactiveUserText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Inactive Account.
+        /// </summary>
+        internal static string InactiveUserTitle {
+            get {
+                return ResourceManager.GetString("InactiveUserTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The username or password is incorrect. Please try again..
+        /// </summary>
+        internal static string InvalidCredentialsText {
+            get {
+                return ResourceManager.GetString("InvalidCredentialsText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid Credentials.
+        /// </summary>
+        internal static string InvalidCredentialsTitle {
+            get {
+                return ResourceManager.GetString("InvalidCredentialsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Inventory.
         /// </summary>
         internal static string Inventory {
@@ -313,11 +349,47 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to There is already an open shift for this user..
+        /// </summary>
+        internal static string OpenShiftText {
+            get {
+                return ResourceManager.GetString("OpenShiftText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open Shift Exists.
+        /// </summary>
+        internal static string OpenShiftTitle {
+            get {
+                return ResourceManager.GetString("OpenShiftTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Password.
         /// </summary>
         internal static string Password {
             get {
                 return ResourceManager.GetString("Password", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You must change your password before you can continue.\n\nPress OK to change your password now.\nPress Cancel to return to the Login screen..
+        /// </summary>
+        internal static string PasswordExpiredText {
+            get {
+                return ResourceManager.GetString("PasswordExpiredText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Password Expired.
+        /// </summary>
+        internal static string PasswordExpiredTitle {
+            get {
+                return ResourceManager.GetString("PasswordExpiredTitle", resourceCulture);
             }
         }
         
