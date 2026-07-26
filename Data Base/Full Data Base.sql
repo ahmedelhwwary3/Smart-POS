@@ -187,7 +187,6 @@ GO
         - Only one row is allowed.
         - SettingsId must always equal 1.
 ==============================================================================*/
-
 CREATE TABLE BusinessSettings
 (
     SettingsId TINYINT,
@@ -202,17 +201,15 @@ CREATE TABLE BusinessSettings
 
     EnableDiscounts BIT NOT NULL,
 
-    EnableReturns BIT NOT NULL,
+    CustomerReceiptPrintMode TINYINT NOT NULL,
 
-    AutoPrintInvoice BIT NOT NULL,
-
-    PrintCustomerReceipt BIT NOT NULL,
-
-    PrintInternalReceipt BIT NOT NULL,
+    InternalReceiptPrintMode TINYINT NOT NULL,
 
     MaxSuspendedInvoices TINYINT NOT NULL,
 
-    MaxLoginAttempts TINYINT NOT NULL,
+    FailedLoginAlertThreshold TINYINT NOT NULL,
+
+    MaximumReturnRate DECIMAL(5,2) NOT NULL,
 
     PasswordExpirationDays SMALLINT NOT NULL,
 
@@ -225,17 +222,24 @@ CREATE TABLE BusinessSettings
     CONSTRAINT CK_BusinessSettings_Currency
         CHECK(Currency IN (1,2,3,4,5)),
 
+    CONSTRAINT CK_BusinessSettings_CustomerReceiptPrintMode
+        CHECK(CustomerReceiptPrintMode IN (1,2,3)),
+
+    CONSTRAINT CK_BusinessSettings_InternalReceiptPrintMode
+        CHECK(InternalReceiptPrintMode IN (1,2,3)),
+
     CONSTRAINT CK_BusinessSettings_MaxSuspended
         CHECK(MaxSuspendedInvoices IN (1,2,3)),
 
-    CONSTRAINT CK_BusinessSettings_MaxLoginAttempts
-        CHECK(MaxLoginAttempts >= 1),
+    CONSTRAINT CK_BusinessSettings_FailedLoginAlertThreshold
+        CHECK(FailedLoginAlertThreshold >= 1),
+
+    CONSTRAINT CK_BusinessSettings_MaximumReturnRate
+        CHECK(MaximumReturnRate BETWEEN 0 AND 100),
 
     CONSTRAINT CK_BusinessSettings_PasswordExpiration
         CHECK(PasswordExpirationDays >= 1)
-);
-GO
-
+);GO
 /*==============================================================================
     Seed Data
 ==============================================================================*/
@@ -248,12 +252,11 @@ INSERT INTO BusinessSettings
     Address,
     Currency,
     EnableDiscounts,
-    EnableReturns,
-    AutoPrintInvoice,
-    PrintCustomerReceipt,
-    PrintInternalReceipt,
+    CustomerReceiptPrintMode,
+    InternalReceiptPrintMode,
     MaxSuspendedInvoices,
-    MaxLoginAttempts,
+    FailedLoginAlertThreshold,
+    MaximumReturnRate,
     PasswordExpirationDays
 )
 VALUES
@@ -262,18 +265,21 @@ VALUES
     '',
     '',
     '',
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    2,
-    5,
-    90
+    1,      -- Currency
+    1,      -- Enable Discounts
+
+    3,      -- CustomerReceiptPrintMode (Automatic)
+    1,      -- InternalReceiptPrintMode (Disabled)
+
+    2,      -- Max Suspended Invoices
+
+    5,      -- Failed Login Alert Threshold
+
+    10.00,  -- Maximum Return Rate (%)
+
+    90      -- Password Expiration Days
 );
 GO
-
 
 
 
@@ -735,9 +741,162 @@ CREATE TABLE InvoiceItems
 GO
 
 
+
+
 CREATE INDEX IX_InvoiceItems_InvoiceId
 ON InvoiceItems(InvoiceId);
 GO
+
+
+
+
+/*==============================================================================
+    TABLE: SuspendedInvoices
+
+    Description:
+    Saved draft invoices that can be resumed later.
+
+==============================================================================*/
+
+CREATE TABLE SuspendedInvoices
+(
+    SuspendedInvoiceId BIGINT IDENTITY(1,1),
+
+    SessionId INT NOT NULL,
+
+    CustomerId INT NULL,
+
+    BusinessDate DATE NOT NULL,
+
+    UserId INT NOT NULL,
+
+    CustomerNameSnapshot NVARCHAR(100) NULL,
+
+    CustomerPhoneSnapshot VARCHAR(20) NULL,
+
+    CustomerAddressSnapshot NVARCHAR(300) NULL,
+
+    SubTotal DECIMAL(18,2) NOT NULL,
+
+    DiscountAmount DECIMAL(18,2) NULL,
+
+    DeliveryFee DECIMAL(18,2) NULL,
+
+    Total DECIMAL(18,2) NOT NULL,
+
+    SuspendedAt DATETIME2 NOT NULL,
+
+    LastModifiedAt DATETIME2 NOT NULL,
+
+    CONSTRAINT PK_SuspendedInvoices
+        PRIMARY KEY (SuspendedInvoiceId),
+
+    CONSTRAINT FK_SuspendedInvoices_CashSessions
+        FOREIGN KEY (SessionId)
+        REFERENCES CashSessions(SessionId),
+
+    CONSTRAINT FK_SuspendedInvoices_Users
+        FOREIGN KEY (UserId)
+        REFERENCES Users(Id),
+
+    CONSTRAINT FK_SuspendedInvoices_Customers
+        FOREIGN KEY (CustomerId)
+        REFERENCES Customers(Id)
+);
+GO
+
+/*------------------------------------------------------------------------------
+    Fast lookup by Session
+------------------------------------------------------------------------------*/
+
+CREATE INDEX IX_SuspendedInvoices_SessionId
+ON SuspendedInvoices(SessionId);
+GO
+
+/*------------------------------------------------------------------------------
+    Fast lookup by User
+------------------------------------------------------------------------------*/
+
+CREATE INDEX IX_SuspendedInvoices_UserId
+ON SuspendedInvoices(UserId);
+GO
+
+/*------------------------------------------------------------------------------
+    Recently Suspended
+------------------------------------------------------------------------------*/
+
+CREATE INDEX IX_SuspendedInvoices_SuspendedAt
+ON SuspendedInvoices(SuspendedAt DESC);
+GO
+
+
+
+/*==============================================================================
+    TABLE: SuspendedInvoiceItems
+
+    Description:
+    Items belonging to suspended invoices.
+
+==============================================================================*/
+
+CREATE TABLE SuspendedInvoiceItems
+(
+    ItemId BIGINT IDENTITY(1,1),
+
+    SuspendedInvoiceId BIGINT NOT NULL,
+
+    VariantId INT NOT NULL,
+
+    ProductNameSnapshot NVARCHAR(150) NOT NULL,
+
+    VariantNameSnapshot NVARCHAR(100) NOT NULL,
+
+    UnitPriceSnapshot DECIMAL(18,2) NOT NULL,
+
+    Quantity DECIMAL(18,2) NOT NULL,
+
+    LineTotal DECIMAL(18,2) NOT NULL,
+
+    CONSTRAINT PK_SuspendedInvoiceItems
+        PRIMARY KEY(ItemId),
+
+    CONSTRAINT FK_SuspendedInvoiceItems_Invoices
+        FOREIGN KEY(SuspendedInvoiceId)
+        REFERENCES SuspendedInvoices(SuspendedInvoiceId),
+
+    CONSTRAINT FK_SuspendedInvoiceItems_ProductVariants
+        FOREIGN KEY(VariantId)
+        REFERENCES ProductVariants(VariantId),
+
+    CONSTRAINT CK_SuspendedInvoiceItems_Quantity
+        CHECK (Quantity > 0),
+
+    CONSTRAINT CK_SuspendedInvoiceItems_UnitPrice
+        CHECK (UnitPriceSnapshot >= 0),
+
+    CONSTRAINT CK_SuspendedInvoiceItems_LineTotal
+        CHECK (LineTotal >= 0)
+);
+GO
+
+/*------------------------------------------------------------------------------
+    Invoice Items
+------------------------------------------------------------------------------*/
+
+CREATE INDEX IX_SuspendedInvoiceItems_InvoiceId
+ON SuspendedInvoiceItems(SuspendedInvoiceId);
+GO
+
+/*------------------------------------------------------------------------------
+    Variant
+------------------------------------------------------------------------------*/
+
+CREATE INDEX IX_SuspendedInvoiceItems_VariantId
+ON SuspendedInvoiceItems(VariantId);
+GO
+
+
+
 
  /*==============================================================================
     TABLE: InventorySessions

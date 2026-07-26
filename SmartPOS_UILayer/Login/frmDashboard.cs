@@ -42,14 +42,14 @@ namespace SmartPOS_UILayer.Login
         {
             base.OnLoad(e);
 
-            pnlVersion.BackColor =
+            pnlFooter.BackColor =
                 Preferences.Theme.Current.SurfaceBackground;
             pnlHeader.BackColor =
                 Preferences.Theme.Current.SurfaceBackground;
             flwNavigation.BackColor =
                 Preferences.Theme.Current.SidebarBackground;
-            pbLogoImage.BackColor =
-                Preferences.Theme.Current.SidebarBackground;
+            //pbLogoImage.BackColor =
+            //    Preferences.Theme.Current.SidebarBackground;
 
             lblUserRole.ForeColor = GlobalColors.UserRole;
             lblUserName.ForeColor = GlobalColors.UserName;

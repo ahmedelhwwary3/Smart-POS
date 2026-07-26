@@ -21,31 +21,33 @@ public class UserService : IUserService
     public async Task<LoginResult> LoginAsync(LoginRequest request)
     {
         //1.Check valid request
-        var user = await _repo.GetUserSessionByUserNameAsync(request.UserName);
-        if (user == null)
+        var userSessionDTO = await _repo.GetUserSessionByUserNameAsync(request.UserName);
+        if (userSessionDTO == null)
             return new LoginResult(enLoginStatus.InvalidCredentials);
 
-        if (user.Status == enUserStatus.Inactive)
+        if (userSessionDTO.Status == enUserStatus.Inactive)
             return new LoginResult(enLoginStatus.Inactive);
 
         bool isValidPassword = BCrypt.Net.BCrypt
-            .Verify(request.Password,user.PasswordHash);
+            .Verify(request.Password,userSessionDTO.PasswordHash);
 
         if(!isValidPassword)
             return new LoginResult(enLoginStatus.InvalidCredentials);
 
-        //2.Prepare userSession object
-        var userSessionDTO = new UserSessionDTO()
+        //2.Prepare UI DTO - No Password
+        var loginUserDTO = new LoginUserDTO
         {
-            Id=user.Id,
-            Permissions=user.Permissions,
-            Role=user.Role,
-            Status=user.Status,
-            UserName=user.UserName,
-            Language=user.UserPreferences?.Language??enLanguage.English_en,
-            Theme=user.UserPreferences?.Theme??enTheme.Light
+            CashSession = userSessionDTO.CashSession,
+            Id = userSessionDTO.Id,
+            Language = userSessionDTO.Language,
+            Permissions = userSessionDTO.Permissions,
+            Role = userSessionDTO.Role,
+            Status = userSessionDTO.Status,
+            Theme = userSessionDTO.Theme,
+            UserName = userSessionDTO.UserName
         };
-        return new LoginResult(enLoginStatus.Succeeded,userSessionDTO);
+
+        return new LoginResult(enLoginStatus.Succeeded, loginUserDTO);
     }
 
     public async Task<bool> HasOpenShiftAsync(int Id)

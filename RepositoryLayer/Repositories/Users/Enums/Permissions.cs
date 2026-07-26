@@ -6,8 +6,7 @@ using System.Threading.Tasks;
 
 namespace RepositoryLayer.Repositories.Users.Enums
 {
-    [Flags] // collection of values
-    [Flags]
+    [Flags] // collection of values 
     public enum enPermissions : long
     {
         None = 0,

@@ -6,24 +6,29 @@ using System.Text;
 using System.Threading.Tasks;
 using RepositoryLayer.Repositories.UserPreferences.Enums;
 using RepositoryLayer.Repositories.Users.Enums;
+using RepositoryLayer.Repositories.CashSessions.DTOs;
 
 namespace RepositoryLayer.Repositories.Users.DTOs
 {
     public class UserSessionDTO
     {
-        public required int Id { get; init; }
+        public int Id { get; init; }
 
-        public required string UserName { get; init; }
+        public string UserName { get; init; }
 
-        public required byte Role { get; init; }
+        public string PasswordHash { get; init; }
 
-        public required enPermissions Permissions { get; init; }
+        public byte Role { get; init; }
 
-        public required enUserStatus Status { get; init; }
+        public enPermissions Permissions { get; init; }
 
-        public required enLanguage Language { get; init; }
+        public enUserStatus Status { get; init; }
 
-        public required enTheme Theme { get; init; }
+        public enLanguage Language { get; init; }
+
+        public enTheme Theme { get; init; }
+
+        public CashSessionDTO? CashSession { get; init; }
 
     }
 }

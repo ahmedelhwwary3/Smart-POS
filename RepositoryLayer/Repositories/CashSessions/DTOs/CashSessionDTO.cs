@@ -1,4 +1,5 @@
-﻿using System;
+﻿using RepositoryLayer.Repositories.CashSessions.Enums;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -15,5 +16,7 @@ namespace RepositoryLayer.Repositories.CashSessions.DTOs
         public DateTime OpenedAt { get; set; }
 
         public DateTime? ClosedAt { get; set; }
+
+        public enCashSessionStatus Status { get; set; }
     }
 }

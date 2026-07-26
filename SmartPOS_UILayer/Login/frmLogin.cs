@@ -4,7 +4,9 @@ using Microsoft.IdentityModel.Tokens;
 using RepositoryLayer.Repositories.Authentication.DTOs;
 using RepositoryLayer.Repositories.Authentication.Enums;
 using RepositoryLayer.Repositories.Authentication.Results;
+using RepositoryLayer.Repositories.Users.Enums;
 using ServiceLayer.Users;
+using SmartPOS_UILayer.CashSessions;
 using SmartPOS_UILayer.Global;
 using SmartPOS_UILayer.Global.Helpers; 
 using System.ComponentModel;
@@ -122,14 +124,47 @@ namespace SmartPOS_UILayer.Login
                         this.Hide();
                         txtPassword.Clear();
                         txtUserName.Clear();
-
-                        // Choose WorkSpace (POS-Dashboard)
-                        frmLauncher frm = new frmLauncher(this);
-                        frm.OnLogout += ApplyPreferencesFromRegistry;
-                        frm.ShowDialog();
+                        if ((Session.User.Permissions & enPermissions.UsePOS) == enPermissions.UsePOS)
+                        {
+                            if ((Session.User.Permissions & enPermissions.ViewDashboard) == enPermissions.ViewDashboard)
+                            {
+                                ShowLauncherScreens();
+                                return;
+                            }
+                            // Only Cashier (POS)
+                            ShowPOSScreens();
+                            return;
+                        }
+                        
                         break;
                     }
             }
+        }
+
+        private void ShowDashboardScreen()
+        {
+            frmDashboard frm=new frmDashboard();
+            frm.ShowDialog();
+        }
+
+        private void ShowOpenShiftScreen()
+        {
+            frmOpenShift frm = new frmOpenShift();
+            frm.ShowDialog();
+        }
+
+        private void ShowPOSScreens()
+        {
+
+            frmPOS frm = new frmPOS();
+            frm.ShowDialog();
+        }
+
+        private void ShowLauncherScreens()
+        {
+            frmLauncher frm = new frmLauncher(this);
+            frm.OnLogout += ApplyPreferencesFromRegistry;
+            frm.ShowDialog();
         }
 
         private void btnExit_Click(object sender, EventArgs e)
