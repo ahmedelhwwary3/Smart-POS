@@ -14,7 +14,7 @@ public partial class InventorySession
 
     public int SessionId { get; set; }
 
-    public int? ReviewedBy { get; set; }
+    public int? ReviewedByUserId { get; set; }
 
     public byte Status { get; set; }
 
@@ -27,6 +27,6 @@ public partial class InventorySession
 
     public DateTime? ReviewedAt { get; set; } 
     public virtual ICollection<InventorySessionItem> InventorySessionItems { get; set; } = new List<InventorySessionItem>(); 
-    public virtual User? ReviewedByNavigation { get; set; } 
+    public virtual User? ReviewedByUser { get; set; } 
     public virtual CashSession Session { get; set; } = null!;
 }

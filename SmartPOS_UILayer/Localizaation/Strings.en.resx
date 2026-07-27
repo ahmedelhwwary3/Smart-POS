@@ -300,4 +300,28 @@ Press Cancel to return to the Login screen.</value>
   <data name="ExitAppText" xml:space="preserve">
     <value>Are you sure you want to exit SmartPOS?</value>
   </data>
+  <data name="OpenCashShift" xml:space="preserve">
+    <value>Open Cash Shift</value>
+  </data>
+  <data name="OpeningBalance" xml:space="preserve">
+    <value>Opening balance</value>
+  </data>
+  <data name="OpenShift" xml:space="preserve">
+    <value>Open shift</value>
+  </data>
+  <data name="OpenCashShiftForm" xml:space="preserve">
+    <value>Open cash shift</value>
+  </data>
+  <data name="NegativeCashBalanceTitle" xml:space="preserve">
+    <value>Invalid Opening Balance</value>
+  </data>
+  <data name="NegativeCashBalanceText" xml:space="preserve">
+    <value>The opening cash balance cannot be less than zero.</value>
+  </data>
+  <data name="OpenShiftExistsTitle" xml:space="preserve">
+    <value>Open Shift Already Exists</value>
+  </data>
+  <data name="OpenShiftExistsText" xml:space="preserve">
+    <value>An open shift already exists for your account. Please close the current shift before opening a new one.</value>
+  </data>
 </root>

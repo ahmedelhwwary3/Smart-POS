@@ -224,7 +224,7 @@ namespace SmartPOS_UILayer.Login
                 bool hasUserOpenShift = Session.Cash.UserId == Session.User.Id;
                 if (hasUserOpenShift)
                 {
-                    frmPOS frm = new frmPOS();
+                    frmPOS frm = new frmPOS(this);
                     frm.ShowDialog();
                     return;
                 }

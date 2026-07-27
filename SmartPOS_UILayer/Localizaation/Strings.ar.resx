@@ -298,4 +298,28 @@
   <data name="ExitAppText" xml:space="preserve">
     <value>هل أنت متأكد أنك تريد إغلاق التطبيق ؟</value>
   </data>
+  <data name="OpenCashShift" xml:space="preserve">
+    <value>فتح الوردية</value>
+  </data>
+  <data name="OpeningBalance" xml:space="preserve">
+    <value>الرصيد الافتتاحي</value>
+  </data>
+  <data name="OpenShift" xml:space="preserve">
+    <value>فتح الوردية</value>
+  </data>
+  <data name="OpenCashShiftForm" xml:space="preserve">
+    <value>فتح وردية جديدة</value>
+  </data>
+  <data name="NegativeCashBalanceTitle" xml:space="preserve">
+    <value>رصيد افتتاحي غير صالح</value>
+  </data>
+  <data name="NegativeCashBalanceText" xml:space="preserve">
+    <value>.لا يمكن أن يكون الرصيد الافتتاحي أقل من صفر</value>
+  </data>
+  <data name="OpenShiftExistsTitle" xml:space="preserve">
+    <value>توجد وردية مفتوحة</value>
+  </data>
+  <data name="OpenShiftExistsText" xml:space="preserve">
+    <value>.توجد وردية مفتوحة بالفعل لهذا المستخدم. يرجى إغلاق الوردية الحالية قبل فتح وردية جديدة</value>
+  </data>
 </root>

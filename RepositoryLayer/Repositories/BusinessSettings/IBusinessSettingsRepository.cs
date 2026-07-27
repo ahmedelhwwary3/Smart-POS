@@ -8,5 +8,6 @@ namespace RepositoryLayer.Repositories.BusinessSettings
 {
     public interface IBusinessSettingsRepository:IRepository<Entities.BusinessSettings>
     {
+        Task<TimeOnly> GetGetBusinessDateStartTimeAsync();
     }
 }

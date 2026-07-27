@@ -47,6 +47,7 @@ namespace SmartPOS_UILayer
                 ??throw new Exception("Application Version is not configured"); 
         }
 
+
         protected string GetApplicationName()
         {
             return Program.Configuration.GetSection("Application").GetSection("Name").Value

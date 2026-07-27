@@ -22,7 +22,6 @@
     <Folder Include="Repositories\BusinessSettings\DTOs\" />
     <Folder Include="Repositories\BusinessSettings\Enums\" />
     <Folder Include="Repositories\BusinessSettings\Results\" />
-    <Folder Include="Repositories\CashSessions\Results\" />
     <Folder Include="Repositories\Categories\DTOs\" />
     <Folder Include="Repositories\Categories\Enums\" />
     <Folder Include="Repositories\Categories\Results\" />

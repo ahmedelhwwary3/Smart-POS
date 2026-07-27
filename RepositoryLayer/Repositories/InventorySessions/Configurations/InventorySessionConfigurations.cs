@@ -13,7 +13,7 @@ namespace RepositoryLayer.Repositories.InventorySessions.Configurations
     {
         public void Configure(EntityTypeBuilder<InventorySession> builder)
         {
-            builder.HasOne(d => d.ReviewedByNavigation)
+            builder.HasOne(d => d.ReviewedByUser)
                 .WithMany(p => p.InventorySessions)
                 .HasConstraintName("FK_InventorySessions_ReviewedBy");
 

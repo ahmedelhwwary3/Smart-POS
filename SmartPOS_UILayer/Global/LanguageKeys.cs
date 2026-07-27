@@ -21,6 +21,12 @@ namespace SmartPOS_UILayer.Global
         public const string OpenShiftTitle = nameof(OpenShiftTitle);
         public const string OpenShiftText = nameof(OpenShiftText);
         public const string ExitAppText = nameof(ExitAppText);
+
+        public const string NegativeCashBalanceText = nameof(NegativeCashBalanceText);
+        public const string OpenShiftExistsText = nameof(OpenShiftExistsText);
+        public const string NegativeCashBalanceTitle = nameof(NegativeCashBalanceTitle);
+        public const string OpenShiftExistsTitle = nameof(OpenShiftExistsTitle); 
+
         #endregion
 
         #region frmLogin
@@ -38,7 +44,14 @@ namespace SmartPOS_UILayer.Global
         public const string POSTitle = nameof(POSTitle);
         public const string POSDescription = nameof(POSDescription);
         public const string DashboardDescription = nameof(DashboardDescription);
-        public const string DashboardTitle = nameof(DashboardTitle); 
+        public const string DashboardTitle = nameof(DashboardTitle);
+        #endregion
+
+        #region frmOpenCashShift 
+        public const string OpenCashShiftForm = nameof(OpenCashShiftForm);
+        public const string OpenCashShift = nameof(OpenCashShift);
+        public const string OpenningBalance = nameof(OpenningBalance);
+        public const string OpenShift = nameof(OpenShift); 
         #endregion
     }
 }

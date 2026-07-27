@@ -129,7 +129,7 @@ CREATE TABLE Customers
     CONSTRAINT FK_Customers_People
         FOREIGN KEY (Id)
         REFERENCES People(Id)
-);
+);Users
 GO 
 
 /*==============================================================*/
@@ -193,7 +193,7 @@ CREATE TABLE BusinessSettings
 (
     SettingsId TINYINT,
 
-    CompanyName NVARCHAR(150) NOT NULL, 
+    CompanyName NVARCHAR(150) NOT NULL,
 
     Phone VARCHAR(20) NULL,
 
@@ -214,6 +214,8 @@ CREATE TABLE BusinessSettings
     MaximumReturnRate DECIMAL(5,2) NOT NULL,
 
     PasswordExpirationDays SMALLINT NULL,
+
+    BusinessDayStartTime TIME(0) NOT NULL,
 
     CONSTRAINT PK_BusinessSettings
         PRIMARY KEY(SettingsId),
@@ -240,12 +242,13 @@ CREATE TABLE BusinessSettings
         CHECK(MaximumReturnRate BETWEEN 0 AND 100),
 
     CONSTRAINT CK_BusinessSettings_PasswordExpiration
-        CHECK(PasswordExpirationDays >= 1)
-);GO
+        CHECK(PasswordExpirationDays IS NULL OR PasswordExpirationDays >= 1)
+);
+GO
+
 /*==============================================================================
     Seed Data
 ==============================================================================*/
-
 INSERT INTO BusinessSettings
 (
     SettingsId,
@@ -259,7 +262,8 @@ INSERT INTO BusinessSettings
     MaxSuspendedInvoices,
     FailedLoginAlertThreshold,
     MaximumReturnRate,
-    PasswordExpirationDays
+    PasswordExpirationDays,
+    BusinessDayStartTime
 )
 VALUES
 (
@@ -267,19 +271,21 @@ VALUES
     '',
     '',
     '',
-    1,      -- Currency
-    1,      -- Enable Discounts
+    1,          -- Currency
+    1,          -- Enable Discounts
 
-    3,      -- CustomerReceiptPrintMode (Automatic)
-    1,      -- InternalReceiptPrintMode (Disabled)
+    3,          -- CustomerReceiptPrintMode (Automatic)
+    1,          -- InternalReceiptPrintMode (Disabled)
 
-    2,      -- Max Suspended Invoices
+    2,          -- Max Suspended Invoices
 
-    5,      -- Failed Login Alert Threshold
+    5,          -- Failed Login Alert Threshold
 
-    10.00,  -- Maximum Return Rate (%)
+    10.00,      -- Maximum Return Rate (%)
 
-    90      -- Password Expiration Days
+    90,         -- Password Expiration Days
+
+    '00:00'     -- Business Day Starts
 );
 GO
 
@@ -590,6 +596,15 @@ CREATE TABLE CashSessions
 
     CONSTRAINT CK_CashSessions_Status
         CHECK(Status IN (1,2,3))
+
+        CONSTRAINT CK_CashSessions_OpeningCash
+    CHECK (OpeningCash >= 0),
+
+CONSTRAINT CK_CashSessions_CashierClosingCash
+    CHECK (CashierClosingCash IS NULL OR CashierClosingCash >= 0),
+
+CONSTRAINT CK_CashSessions_ManagerClosingCash
+    CHECK (ManagerClosingCash IS NULL OR ManagerClosingCash >= 0),
 );
 GO
 

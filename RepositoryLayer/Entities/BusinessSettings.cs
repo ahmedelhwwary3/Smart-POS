@@ -39,4 +39,6 @@ public partial class BusinessSettings
     public byte MaxLoginAttempts { get; set; }
 
     public short? PasswordExpirationDays { get; set; }
+
+    public TimeOnly BusinessDayStartTime { get; set; }
 }

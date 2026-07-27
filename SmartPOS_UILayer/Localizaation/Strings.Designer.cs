@@ -340,6 +340,24 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The opening cash balance cannot be less than zero..
+        /// </summary>
+        internal static string NegativeCashBalanceText {
+            get {
+                return ResourceManager.GetString("NegativeCashBalanceText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid Opening Balance.
+        /// </summary>
+        internal static string NegativeCashBalanceTitle {
+            get {
+                return ResourceManager.GetString("NegativeCashBalanceTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to New customers.
         /// </summary>
         internal static string NewCustomers {
@@ -367,11 +385,65 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Open Cash Shift.
+        /// </summary>
+        internal static string OpenCashShift {
+            get {
+                return ResourceManager.GetString("OpenCashShift", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open cash shift.
+        /// </summary>
+        internal static string OpenCashShiftForm {
+            get {
+                return ResourceManager.GetString("OpenCashShiftForm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Opening balance.
+        /// </summary>
+        internal static string OpeningBalance {
+            get {
+                return ResourceManager.GetString("OpeningBalance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Open new shift.
         /// </summary>
         internal static string OpenNewShift {
             get {
                 return ResourceManager.GetString("OpenNewShift", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open shift.
+        /// </summary>
+        internal static string OpenShift {
+            get {
+                return ResourceManager.GetString("OpenShift", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to An open shift already exists for your account. Please close the current shift before opening a new one..
+        /// </summary>
+        internal static string OpenShiftExistsText {
+            get {
+                return ResourceManager.GetString("OpenShiftExistsText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open Shift Already Exists.
+        /// </summary>
+        internal static string OpenShiftExistsTitle {
+            get {
+                return ResourceManager.GetString("OpenShiftExistsTitle", resourceCulture);
             }
         }
         

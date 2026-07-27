@@ -30,7 +30,20 @@
         {
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges1 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges2 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges3 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges4 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges5 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges6 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges7 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges8 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             btnLogout = new Guna.UI2.WinForms.Guna2Button();
+            lblTitle = new Label();
+            lblOpenningBalance = new Label();
+            numOpenningBalance = new Guna.UI2.WinForms.Guna2NumericUpDown();
+            btnOpenShift = new Guna.UI2.WinForms.Guna2Button();
+            pbImage = new Guna.UI2.WinForms.Guna2PictureBox();
+            ((System.ComponentModel.ISupportInitialize)numOpenningBalance).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pbImage).BeginInit();
             SuspendLayout();
             // 
             // btnLogout
@@ -42,27 +55,101 @@
             btnLogout.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
             btnLogout.Font = new Font("Segoe UI", 9F);
             btnLogout.ForeColor = Color.White;
-            btnLogout.Location = new Point(629, 369);
+            btnLogout.Location = new Point(42, 512);
             btnLogout.Name = "btnLogout";
             btnLogout.ShadowDecoration.CustomizableEdges = customizableEdges2;
-            btnLogout.Size = new Size(159, 60);
+            btnLogout.Size = new Size(130, 52);
             btnLogout.TabIndex = 0;
             btnLogout.Text = "Logout";
             btnLogout.Click += btnLogout_Click;
             // 
-            // frmOpenShift
+            // lblTitle
+            // 
+            lblTitle.AutoSize = true;
+            lblTitle.Font = new Font("Poppins SemiBold", 26.25F, FontStyle.Bold);
+            lblTitle.Location = new Point(28, 13);
+            lblTitle.Name = "lblTitle";
+            lblTitle.Size = new Size(312, 62);
+            lblTitle.TabIndex = 13;
+            lblTitle.Text = "Open Cash Shift";
+            // 
+            // lblOpenningBalance
+            // 
+            lblOpenningBalance.AutoSize = true;
+            lblOpenningBalance.Location = new Point(42, 364);
+            lblOpenningBalance.Name = "lblOpenningBalance";
+            lblOpenningBalance.Size = new Size(104, 15);
+            lblOpenningBalance.TabIndex = 19;
+            lblOpenningBalance.Tag = "";
+            lblOpenningBalance.Text = "Openning balance";
+            // 
+            // numOpenningBalance
+            // 
+            numOpenningBalance.BackColor = Color.Transparent;
+            numOpenningBalance.CustomizableEdges = customizableEdges3;
+            numOpenningBalance.Font = new Font("Segoe UI", 9F);
+            numOpenningBalance.Location = new Point(42, 392);
+            numOpenningBalance.Name = "numOpenningBalance";
+            numOpenningBalance.ShadowDecoration.CustomizableEdges = customizableEdges4;
+            numOpenningBalance.Size = new Size(279, 41);
+            numOpenningBalance.TabIndex = 20;
+            // 
+            // btnOpenShift
+            // 
+            btnOpenShift.CustomizableEdges = customizableEdges5;
+            btnOpenShift.DisabledState.BorderColor = Color.DarkGray;
+            btnOpenShift.DisabledState.CustomBorderColor = Color.DarkGray;
+            btnOpenShift.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
+            btnOpenShift.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
+            btnOpenShift.Font = new Font("Segoe UI", 9F);
+            btnOpenShift.ForeColor = Color.White;
+            btnOpenShift.Location = new Point(191, 512);
+            btnOpenShift.Name = "btnOpenShift";
+            btnOpenShift.ShadowDecoration.CustomizableEdges = customizableEdges6;
+            btnOpenShift.Size = new Size(130, 52);
+            btnOpenShift.TabIndex = 21;
+            btnOpenShift.Text = "Open Shift";
+            btnOpenShift.Click += btnOpenShift_Click;
+            // 
+            // pbImage
+            // 
+            pbImage.CustomizableEdges = customizableEdges7;
+            pbImage.Image = Resources.Images.openning_cash256;
+            pbImage.ImageRotate = 0F;
+            pbImage.Location = new Point(42, 72);
+            pbImage.Name = "pbImage";
+            pbImage.ShadowDecoration.CustomizableEdges = customizableEdges8;
+            pbImage.Size = new Size(279, 261);
+            pbImage.TabIndex = 22;
+            pbImage.TabStop = false;
+            // 
+            // frmOpenNewShift
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(365, 599);
+            Controls.Add(pbImage);
+            Controls.Add(btnOpenShift);
+            Controls.Add(numOpenningBalance);
+            Controls.Add(lblOpenningBalance);
+            Controls.Add(lblTitle);
             Controls.Add(btnLogout);
-            Name = "frmOpenShift";
+            Name = "frmOpenNewShift";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "frmOpenShift";
+            ((System.ComponentModel.ISupportInitialize)numOpenningBalance).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pbImage).EndInit();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
 
         private Guna.UI2.WinForms.Guna2Button btnLogout;
+        private Label lblTitle;
+        private Label lblOpenningBalance;
+        private Guna.UI2.WinForms.Guna2NumericUpDown numOpenningBalance;
+        private Guna.UI2.WinForms.Guna2Button btnOpenShift;
+        private Guna.UI2.WinForms.Guna2PictureBox pbImage;
     }
 }

@@ -99,7 +99,7 @@ namespace SmartPOS_UILayer.Login
         {
             if (_userHasOpenShift)
             {
-                frmPOS frm1 = new frmPOS();
+                frmPOS frm1 = new frmPOS(_frmLogin);
                 frm1.ShowDialog();
                 return;
             }

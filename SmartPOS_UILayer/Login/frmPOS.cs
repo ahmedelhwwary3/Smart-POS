@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SmartPOS_UILayer.CashSessions;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,9 +13,14 @@ namespace SmartPOS_UILayer.Login
 {
     public partial class frmPOS : BaseForm
     {
-        public frmPOS()
+        private readonly frmLogin _frmLogin;
+        public frmPOS(
+            frmLogin frmLogin,
+            frmOpenNewShift? frmOpenNewShift=null)
         {
             InitializeComponent(); 
+            _frmLogin=frmLogin;
+            frmOpenNewShift?.Close();
         }
     }
 }

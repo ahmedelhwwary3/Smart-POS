@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace RepositoryLayer.Repositories.CashSessions.Enums
 {
-    public enum enCashSessionStatus
+    public enum enCashSessionStatus:byte
     {
         Open = 1,
 

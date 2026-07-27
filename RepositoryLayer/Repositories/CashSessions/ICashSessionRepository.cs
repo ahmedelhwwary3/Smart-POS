@@ -1,5 +1,6 @@
 ﻿ 
 using RepositoryLayer.Entities;
+using RepositoryLayer.Repositories.CashSessions.DTOs;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,5 +11,8 @@ namespace RepositoryLayer.Repositories.CashSessions
 {
     public interface ICashSessionRepository : IRepository<CashSession>
     {
+        Task<decimal?> GetLastCashSessionOpenningBalanceAsync();
+        Task<bool> ExistsOpenShiftAsync();
+
     }
 }

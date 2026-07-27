@@ -1,13 +1,73 @@
+using RepositoryLayer.Entities;
+using RepositoryLayer.Repositories.BusinessSettings;
 using RepositoryLayer.Repositories.CashSessions;
+using RepositoryLayer.Repositories.CashSessions.DTOs;
+using RepositoryLayer.Repositories.CashSessions.Enums;
+using RepositoryLayer.Repositories.CashSessions.Results;
 
 namespace ServiceLayer.CashSessions;
 
 public class CashSessionService : ICashSessionService
 {
     private readonly ICashSessionRepository _repo;
+    private readonly IBusinessSettingsRepository _settingsRepo;
 
-    public CashSessionService(ICashSessionRepository repo)
+    public CashSessionService(
+        ICashSessionRepository repo,
+        IBusinessSettingsRepository settingsRepo)
     {
         _repo = repo;
+        _settingsRepo= settingsRepo;
+    }
+
+    public async Task<decimal?> GetLastCashSessionOpenningBalanceAsync()
+    {
+        return await _repo.GetLastCashSessionOpenningBalanceAsync();
+    }
+
+    public async Task<OpenNewShiftResult> OpenNewShiftAsync(OpenNewShiftDTO dto)
+    {
+        if (dto.OpeningCash < 0)
+            return new OpenNewShiftResult(enOpenNewShiftStatus.NegativeCashBalance);
+
+        bool openShiftExists = await _repo.ExistsOpenShiftAsync();
+        if (openShiftExists)
+            return new OpenNewShiftResult(enOpenNewShiftStatus.OpenShiftExists);
+
+        var cashSession = new CashSession
+        {
+            UserId= dto.UserId,
+            OpenedAt=DateTime.UtcNow,
+            BusinessDate=await GetBusinessDate(),
+            OpeningCash= dto.OpeningCash,
+            Status=enCashSessionStatus.Open
+        };
+         
+        await _repo.AddAsync(cashSession);
+        int affectedRows = await _repo.SaveChangesAsync();
+
+        var cashSessionDTO = new CashSessionDTO
+        {
+            OpenedAt = cashSession.OpenedAt,
+            SessionId = cashSession.SessionId,
+            Status = cashSession.Status,
+            UserId = cashSession.UserId
+        };
+
+        return new OpenNewShiftResult(enOpenNewShiftStatus.Succeeded, cashSessionDTO);
+    }
+
+    public async Task<DateOnly> GetBusinessDate()
+    {
+        TimeOnly startTime = await _settingsRepo
+            .GetGetBusinessDateStartTimeAsync();
+
+        DateTime dateTimeNow = DateTime.UtcNow;
+
+        var currentTime= TimeOnly.FromDateTime(dateTimeNow);
+        if (currentTime < startTime)
+            return DateOnly.FromDateTime(dateTimeNow.AddDays(-1));
+
+        return DateOnly.FromDateTime(dateTimeNow);
     }
 }
