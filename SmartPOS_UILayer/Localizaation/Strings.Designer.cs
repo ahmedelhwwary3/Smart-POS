@@ -97,15 +97,6 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Dashboard.
-        /// </summary>
-        internal static string Dashboard {
-            get {
-                return ResourceManager.GetString("Dashboard", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Reports and management.
         /// </summary>
         internal static string DashboardDescription {
@@ -120,6 +111,15 @@ namespace SmartPOS_UILayer.Localizaation {
         internal static string DashboardStatistics {
             get {
                 return ResourceManager.GetString("DashboardStatistics", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dashboard.
+        /// </summary>
+        internal static string DashboardTitle {
+            get {
+                return ResourceManager.GetString("DashboardTitle", resourceCulture);
             }
         }
         
@@ -174,6 +174,15 @@ namespace SmartPOS_UILayer.Localizaation {
         internal static string Exit {
             get {
                 return ResourceManager.GetString("Exit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Are you sure you want to exit SmartPOS?.
+        /// </summary>
+        internal static string ExitAppText {
+            get {
+                return ResourceManager.GetString("ExitAppText", resourceCulture);
             }
         }
         
@@ -268,6 +277,15 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Launcher.
+        /// </summary>
+        internal static string Launcher {
+            get {
+                return ResourceManager.GetString("Launcher", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to License alerts.
         /// </summary>
         internal static string LicenseAlerts {
@@ -300,6 +318,15 @@ namespace SmartPOS_UILayer.Localizaation {
         internal static string LoginSubtitle {
             get {
                 return ResourceManager.GetString("LoginSubtitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Logout.
+        /// </summary>
+        internal static string Logout {
+            get {
+                return ResourceManager.GetString("Logout", resourceCulture);
             }
         }
         

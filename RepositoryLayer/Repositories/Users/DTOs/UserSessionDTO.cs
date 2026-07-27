@@ -7,30 +7,32 @@ using System.Threading.Tasks;
 using RepositoryLayer.Repositories.UserPreferences.Enums;
 using RepositoryLayer.Repositories.Users.Enums;
 using RepositoryLayer.Repositories.CashSessions.DTOs;
+using RepositoryLayer.Repositories.Users.Enums;
+using RepositoryLayer.Enums;
 
 namespace RepositoryLayer.Repositories.Users.DTOs
 {
     public class UserSessionDTO
     {
-        public int Id { get; init; }
+        public int Id { get; set; }
 
-        public string UserName { get; init; }
+        public string UserName { get; set; }
 
-        public string PasswordHash { get; init; }
+        public string PasswordHash { get; set; }
 
-        public byte Role { get; init; }
+        public enRole Role { get; init; }
 
-        public enPermissions Permissions { get; init; }
+        public enPermissions Permissions { get; set; }
 
-        public enUserStatus Status { get; init; }
+        public enRecordStatus Status { get; set; }
 
-        public enLanguage Language { get; init; }
+        public enLanguage? Language { get; set; }
 
-        public enTheme Theme { get; init; }
+        public enTheme? Theme { get; set; }
 
-        public DateTime PasswordChangedAt { get; init; }
+        public DateTime PasswordChangedAt { get; set; }
 
-        public int? PasswordExpirationDays { get; init; } 
+        public int? PasswordExpirationDays { get; set; } 
 
     }
 }

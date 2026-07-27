@@ -90,7 +90,7 @@
             lblSubtitle.Name = "lblSubtitle";
             lblSubtitle.Size = new Size(255, 28);
             lblSubtitle.TabIndex = 13;
-            lblSubtitle.Tag = "LoginSubtitle";
+            lblSubtitle.Tag = "";
             lblSubtitle.Text = "Secure Retail Management";
             // 
             // chkShowPassword
@@ -104,7 +104,7 @@
             chkShowPassword.Name = "chkShowPassword";
             chkShowPassword.Size = new Size(108, 19);
             chkShowPassword.TabIndex = 2;
-            chkShowPassword.Tag = "ShowPassword";
+            chkShowPassword.Tag = "";
             chkShowPassword.Text = "Show Password";
             chkShowPassword.UncheckedState.BorderColor = Color.FromArgb(125, 137, 149);
             chkShowPassword.UncheckedState.BorderRadius = 0;
@@ -126,7 +126,7 @@
             btnExit.ShadowDecoration.CustomizableEdges = customizableEdges4;
             btnExit.Size = new Size(130, 52);
             btnExit.TabIndex = 4;
-            btnExit.Tag = "Exit";
+            btnExit.Tag = "";
             btnExit.Text = "Exit";
             btnExit.Click += btnExit_Click;
             // 
@@ -144,7 +144,7 @@
             btnLogin.ShadowDecoration.CustomizableEdges = customizableEdges6;
             btnLogin.Size = new Size(130, 52);
             btnLogin.TabIndex = 3;
-            btnLogin.Tag = "Login";
+            btnLogin.Tag = "";
             btnLogin.Text = "Login";
             btnLogin.Click += btnLogin_Click;
             // 
@@ -155,7 +155,7 @@
             lblUserName.Name = "lblUserName";
             lblUserName.Size = new Size(63, 15);
             lblUserName.TabIndex = 17;
-            lblUserName.Tag = "UserName";
+            lblUserName.Tag = "";
             lblUserName.Text = "User name";
             // 
             // lblPassword
@@ -165,7 +165,7 @@
             lblPassword.Name = "lblPassword";
             lblPassword.Size = new Size(57, 15);
             lblPassword.TabIndex = 18;
-            lblPassword.Tag = "Password";
+            lblPassword.Tag = "";
             lblPassword.Text = "Password";
             // 
             // txtPassword
@@ -227,7 +227,7 @@
             MinimizeBox = false;
             Name = "frmLogin";
             StartPosition = FormStartPosition.CenterScreen;
-            Tag = "Login";
+            Tag = "";
             Text = "";
             ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
             ResumeLayout(false);

@@ -40,10 +40,21 @@ namespace SmartPOS_UILayer.Login
 
             Preferences?.ApplyAllFromRegistry(this);
             CustomizeFormControls();
+            SetLanguageKeys();
             base.OnLoad(e);
          
             
         }
+        protected override void SetLanguageKeys()
+        {
+            this.Tag= LanguageKeys.Login;
+            lblSubtitle.Tag = LanguageKeys.LoginSubtitle;
+            lblPassword.Tag = LanguageKeys.Password;
+            lblUserName.Tag = LanguageKeys.UserName;
+            chkShowPassword.Tag = LanguageKeys.ShowPassword;
+            btnExit.Tag = LanguageKeys.Exit;
+            btnLogin.Tag = LanguageKeys.Login;
+        } 
 
         public void CustomizeFormControls()
         {
@@ -130,43 +141,60 @@ namespace SmartPOS_UILayer.Login
                     }
 
                 default: // Succeeded
-                    {
-                        Session.User = result.User;
-                        Session.Cash = result.Cash;
-                        Preferences.Theme.Set(Session.User.Theme);
-                        Preferences.Language.Set(Session.User.Language);
-                        var preferences = (Session.User.Theme, Session.User.Language); 
-                        Preferences.SaveAllToRegistry(preferences);
-
-                        this.Hide();
-                        txtPassword.Clear();
-                        txtUserName.Clear();
-
-                        bool hasDashboardPermission = 
-                            Session.User.HasPermission(enPermissions.ViewDashboard);
-                        bool hasPOSPermission = 
-                            Session.User.HasPermission(enPermissions.UsePOS);
-
-                        if (hasDashboardPermission && hasPOSPermission)
-                        {
-                            ShowLauncherScreen();
-                            return;
-                        }
-
-                        if (hasPOSPermission) // POS only
-                        {
-                            ShowPOSScreens();
-                            return;
-                        }
-
-                        if (hasDashboardPermission) // Dashboard only
-                        {
-                            ShowDashboardScreen();
-                            return;
-                        } 
-
+                    { 
+                        HandleLoginScreens(result);
                         break;
                     }
+            }
+        }
+         
+        private void HandleLoginScreens(LoginResult result)
+        {
+            Session.User = result.User;
+            Session.Cash = result.Cash;
+
+            HandleUserPreferences();
+              
+            this.Hide();
+            txtPassword.Clear();
+            txtUserName.Clear();
+
+            bool hasDashboardPermission =
+                Session.User.HasPermission(enPermissions.ViewDashboard);
+            bool hasPOSPermission =
+                Session.User.HasPermission(enPermissions.UsePOS);
+
+            if (hasDashboardPermission && hasPOSPermission)
+            {
+                ShowLauncherScreen();
+                return;
+            }
+
+            if (hasPOSPermission) // POS only
+            {
+                ShowPOSScreens();
+                return;
+            }
+
+            if (hasDashboardPermission) // Dashboard only
+            {
+                ShowDashboardScreen();
+                return;
+            }
+        }
+
+        private void HandleUserPreferences()
+        {
+            if (Session.User.Theme.HasValue && Session.User.Language.HasValue)
+            {
+                var language = Session.User.Language.Value;
+                var theme = Session.User.Theme.Value;
+
+                Preferences.Language.Set(language);
+                Preferences.Theme.Set(theme);
+
+                var preferences = (theme, language);
+                Preferences.SaveAllToRegistry(preferences);
             }
         }
 
@@ -191,7 +219,7 @@ namespace SmartPOS_UILayer.Login
 
         private void ShowPOSScreens()
         {
-            if (Session.Cash.Status == enCashSessionStatus.Open)
+            if (Session.Cash!=null && Session.Cash.Status == enCashSessionStatus.Open)
             {
                 bool hasUserOpenShift = Session.Cash.UserId == Session.User.Id;
                 if (hasUserOpenShift)

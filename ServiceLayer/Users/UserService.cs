@@ -1,11 +1,12 @@
  
-using RepositoryLayer.Repositories.Users;
-using RepositoryLayer.Repositories.UserPreferences.Enums;
-using RepositoryLayer.Repositories.Users.Enums;
+using RepositoryLayer.Enums;
 using RepositoryLayer.Repositories.Authentication.DTOs;
 using RepositoryLayer.Repositories.Authentication.Enums;
 using RepositoryLayer.Repositories.Authentication.Results;
+using RepositoryLayer.Repositories.UserPreferences.Enums;
+using RepositoryLayer.Repositories.Users;
 using RepositoryLayer.Repositories.Users.DTOs;
+using RepositoryLayer.Repositories.Users.Enums;
 
 namespace ServiceLayer.Users;
 
@@ -22,11 +23,14 @@ public class UserService : IUserService
     {
         //1.Check valid request
         var loginSessionsDTO = await _repo.GetLoginSessionsByUserNameAsync(request.UserName);
+        if (loginSessionsDTO == null)
+            return new LoginResult(enLoginStatus.InvalidCredentials);
+
         var userSessionDTO = loginSessionsDTO.UserSession;
         if (userSessionDTO == null)
             return new LoginResult(enLoginStatus.InvalidCredentials);
-
-        if (userSessionDTO.Status == enUserStatus.Inactive)
+         
+        if (userSessionDTO.Status == enRecordStatus.Inactive)
             return new LoginResult(enLoginStatus.Inactive);
 
         bool isValidPassword = BCrypt.Net.BCrypt

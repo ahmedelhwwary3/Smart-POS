@@ -234,7 +234,7 @@
   <data name="NewCustomersDescription" xml:space="preserve">
     <value>Number of newly registered customers.</value>
   </data>
-  <data name="Dashboard" xml:space="preserve">
+  <data name="DashboardTitle" xml:space="preserve">
     <value>Dashboard</value>
   </data>
   <data name="Count" xml:space="preserve">
@@ -280,12 +280,24 @@
     <value>Password Expired</value>
   </data>
   <data name="PasswordExpiredText" xml:space="preserve">
-    <value>You must change your password before you can continue.\n\nPress OK to change your password now.\nPress Cancel to return to the Login screen.</value>
+    <value>You must change your password before continuing.
+
+Press OK to change your password now.
+Press Cancel to return to the Login screen.</value>
   </data>
   <data name="OpenShiftTitle" xml:space="preserve">
     <value>Open Shift Exists</value>
   </data>
   <data name="OpenShiftText" xml:space="preserve">
     <value>There is already an open shift for this user.</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>Logout</value>
+  </data>
+  <data name="Launcher" xml:space="preserve">
+    <value>Launcher</value>
+  </data>
+  <data name="ExitAppText" xml:space="preserve">
+    <value>Are you sure you want to exit SmartPOS?</value>
   </data>
 </root>

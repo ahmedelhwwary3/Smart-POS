@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
+using RepositoryLayer.Enums;
 using RepositoryLayer.Repositories.Users.Enums;
 
 namespace RepositoryLayer.Entities;
@@ -19,11 +20,11 @@ public partial class User:Person
 
     public DateTime PasswordChangedAt { get; set; }
 
-    public byte Role { get; set; }
+    public enRole Role { get; set; }
 
     public enPermissions Permissions { get; set; }
 
-    public enUserStatus Status { get; set; }
+    public enRecordStatus Status { get; set; }
 
     public virtual ICollection<AuditLog> CreatedAuditLogs { get; set; } = new List<AuditLog>(); 
     public virtual ICollection<AuditLog> ReviewedAuditLogs { get; set; } = new List<AuditLog>();

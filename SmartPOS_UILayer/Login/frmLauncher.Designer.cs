@@ -65,7 +65,7 @@
             lblDashboardDescription = new Label();
             pnlHeader = new Guna.UI2.WinForms.Guna2Panel();
             lblRole = new Label();
-            lblWelcomeUser = new Label();
+            lblUser = new Label();
             tblLauncher.SuspendLayout();
             pnlFooter.SuspendLayout();
             pnlBody.SuspendLayout();
@@ -209,7 +209,7 @@
             lblPOSTitle.Name = "lblPOSTitle";
             lblPOSTitle.Size = new Size(75, 15);
             lblPOSTitle.TabIndex = 5;
-            lblPOSTitle.Tag = "POSTitle";
+            lblPOSTitle.Tag = "";
             lblPOSTitle.Text = "Point Of Sale";
             // 
             // lblPOSDecsription
@@ -219,7 +219,7 @@
             lblPOSDecsription.Name = "lblPOSDecsription";
             lblPOSDecsription.Size = new Size(91, 15);
             lblPOSDecsription.TabIndex = 4;
-            lblPOSDecsription.Tag = "POSDescription";
+            lblPOSDecsription.Tag = "";
             lblPOSDecsription.Text = "POS description";
             // 
             // pnlDashboard
@@ -278,7 +278,7 @@
             lblDashboardTitle.Name = "lblDashboardTitle";
             lblDashboardTitle.Size = new Size(64, 15);
             lblDashboardTitle.TabIndex = 5;
-            lblDashboardTitle.Tag = "Dashboard";
+            lblDashboardTitle.Tag = "";
             lblDashboardTitle.Text = "Dashboard";
             // 
             // lblDashboardDescription
@@ -288,13 +288,13 @@
             lblDashboardDescription.Name = "lblDashboardDescription";
             lblDashboardDescription.Size = new Size(126, 15);
             lblDashboardDescription.TabIndex = 4;
-            lblDashboardDescription.Tag = "DashboardDescription";
+            lblDashboardDescription.Tag = "";
             lblDashboardDescription.Text = "Dashboard description";
             // 
             // pnlHeader
             // 
             pnlHeader.Controls.Add(lblRole);
-            pnlHeader.Controls.Add(lblWelcomeUser);
+            pnlHeader.Controls.Add(lblUser);
             pnlHeader.CustomBorderThickness = new Padding(0, 0, 0, 1);
             pnlHeader.CustomizableEdges = customizableEdges19;
             pnlHeader.Dock = DockStyle.Fill;
@@ -314,15 +314,15 @@
             lblRole.TabIndex = 15;
             lblRole.Text = "Role";
             // 
-            // lblWelcomeUser
+            // lblUser
             // 
-            lblWelcomeUser.AutoSize = true;
-            lblWelcomeUser.Font = new Font("Poppins Medium", 12F, FontStyle.Bold);
-            lblWelcomeUser.Location = new Point(33, 13);
-            lblWelcomeUser.Name = "lblWelcomeUser";
-            lblWelcomeUser.Size = new Size(148, 28);
-            lblWelcomeUser.TabIndex = 14;
-            lblWelcomeUser.Text = "Welcome User1";
+            lblUser.AutoSize = true;
+            lblUser.Font = new Font("Poppins Medium", 12F, FontStyle.Bold);
+            lblUser.Location = new Point(33, 13);
+            lblUser.Name = "lblUser";
+            lblUser.Size = new Size(148, 28);
+            lblUser.TabIndex = 14;
+            lblUser.Text = "Welcome User1";
             // 
             // frmLauncher
             // 
@@ -331,7 +331,7 @@
             CancelButton = btnLogout;
             ClientSize = new Size(605, 623);
             Controls.Add(tblLauncher);
-            FormBorderStyle = FormBorderStyle.FixedToolWindow;
+            FormBorderStyle = FormBorderStyle.None;
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "frmLauncher";
@@ -359,7 +359,7 @@
         private Guna.UI2.WinForms.Guna2Panel pnlBody;
         private Guna.UI2.WinForms.Guna2Panel pnlHeader;
         private Label lblRole;
-        private Label lblWelcomeUser;
+        private Label lblUser;
         private Guna.UI2.WinForms.Guna2Button btnLogout;
         private Guna.UI2.WinForms.Guna2Button btnExit;
         private Label lblDashboardDescription;

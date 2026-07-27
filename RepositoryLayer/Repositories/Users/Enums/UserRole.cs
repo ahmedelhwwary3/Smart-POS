@@ -6,10 +6,10 @@ using System.Threading.Tasks;
 
 namespace RepositoryLayer.Repositories.Users.Enums
 {
-    public enum enUserStatus:byte
+    public enum enRole : byte
     {
-        Active=1,
-        Inactive=2,
-        Deleted=3
+        Administrator = 1,
+        Manager = 2,
+        Cashier = 3
     }
 }

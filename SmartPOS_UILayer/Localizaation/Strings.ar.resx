@@ -133,7 +133,7 @@
     <value>التقارير و الإدارة</value>
   </data>
   <data name="Exit" xml:space="preserve">
-    <value>خروج</value>
+    <value>إغلاق</value>
   </data>
   <data name="Inventory" xml:space="preserve">
     <value>المخزون</value>
@@ -223,7 +223,7 @@
     <value>إجمالي فواتير التيك أواي</value>
   </data>
   <data name="TakeawaySalesDescription" xml:space="preserve">
-    <value>إجمالي مبيعات التيك أواي (</value>
+    <value>إجمالي مبيعات التيك أواي </value>
   </data>
   <data name="DeliveryInvoicesDescription" xml:space="preserve">
     <value>.إجمالي عدد فواتير التوصيل</value>
@@ -234,7 +234,7 @@
   <data name="NewCustomersDescription" xml:space="preserve">
     <value>.عدد العملاء الجدد المسجلين</value>
   </data>
-  <data name="Dashboard" xml:space="preserve">
+  <data name="DashboardTitle" xml:space="preserve">
     <value>لوحة التحكم</value>
   </data>
   <data name="Count" xml:space="preserve">
@@ -268,24 +268,34 @@
     <value>بيانات تسجيل الدخول غير صحيحة</value>
   </data>
   <data name="InvalidCredentialsText" xml:space="preserve">
-    <value>اسم المستخدم أو كلمة المرور غير صحيحين. يرجى المحاولة مرة أخرى.</value>
+    <value>.اسم المستخدم أو كلمة المرور غير صحيحين. يرجى المحاولة مرة أخرى</value>
   </data>
   <data name="InactiveUserTitle" xml:space="preserve">
     <value>الحساب غير نشط</value>
   </data>
   <data name="InactiveUserText" xml:space="preserve">
-    <value>هذا الحساب غير نشط. يرجى التواصل مع المسؤول.</value>
+    <value>.هذا الحساب غير نشط. يرجى التواصل مع المسؤول </value>
   </data>
   <data name="PasswordExpiredTitle" xml:space="preserve">
     <value>انتهت صلاحية كلمة المرور</value>
   </data>
   <data name="PasswordExpiredText" xml:space="preserve">
-    <value>يجب تغيير كلمة المرور قبل المتابعة.\n\nاضغط موافق لتغيير كلمة المرور الآن.\nاضغط إلغاء للعودة إلى شاشة تسجيل الدخول.</value>
+    <value>.يجب تغيير كلمة المرور قبل المتابعة.
+اضغط "موافق" لتغييرها الآن، أو "إلغاء" للعودة إلى شاشة تسجيل الدخول</value>
   </data>
   <data name="OpenShiftTitle" xml:space="preserve">
     <value>توجد وردية مفتوحة</value>
   </data>
   <data name="OpenShiftText" xml:space="preserve">
-    <value>توجد بالفعل وردية مفتوحة لهذا المستخدم.</value>
+    <value>.توجد بالفعل وردية مفتوحة لهذا المستخدم</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>تسجيل خروج</value>
+  </data>
+  <data name="Launcher" xml:space="preserve">
+    <value>مشغّل النظام</value>
+  </data>
+  <data name="ExitAppText" xml:space="preserve">
+    <value>هل أنت متأكد أنك تريد إغلاق التطبيق ؟</value>
   </data>
 </root>

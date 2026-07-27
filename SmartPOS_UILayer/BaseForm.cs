@@ -1,6 +1,7 @@
 ﻿
 using Guna.UI2.WinForms;
 using Microsoft.Extensions.DependencyInjection;
+using SmartPOS_UILayer.Global;
 using SmartPOS_UILayer.Preferences;
 using SmartPOS_UILayer.Preferences.Preferences.Language.Applier;
 using System.ComponentModel;
@@ -9,7 +10,7 @@ using System.Windows.Forms;
 
 namespace SmartPOS_UILayer
 {
-    public partial class BaseForm : Form
+    public partial class BaseForm : Form  
     {
         protected IPreferencesManager Preferences;
         protected ILanguageApplier LanguageApplier;
@@ -25,6 +26,9 @@ namespace SmartPOS_UILayer
 
             Preferences = ServiceProvider
                 .GetRequiredService<IPreferencesManager>();
+
+            LanguageApplier = ServiceProvider
+                .GetRequiredService<ILanguageApplier>();
         }
         protected override void OnLoad(EventArgs e)
         { 
@@ -32,6 +36,11 @@ namespace SmartPOS_UILayer
             Preferences?.ApplyAllFromCurrent(this);
         } 
            
+        protected virtual void SetLanguageKeys()
+        {
+
+        }
+
         protected string GetApplicationVersion()
         {
            return Program.Configuration.GetSection("Application").GetSection("Version").Value
@@ -47,8 +56,8 @@ namespace SmartPOS_UILayer
         protected void Exit()
         {
             if (MessageBox.Show(
-                 "Are you sure you want to exit SmartPOS?",
-                 "Exit",
+                 LanguageApplier.Get(LanguageKeys.ExitAppText),
+                 LanguageApplier.Get(LanguageKeys.Exit),
                  MessageBoxButtons.YesNo,
                  MessageBoxIcon.Question) == DialogResult.Yes)
             {

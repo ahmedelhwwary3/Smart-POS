@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
+using RepositoryLayer.Enums;
 
 namespace RepositoryLayer.Entities;
 
@@ -17,6 +18,6 @@ public partial class Category
 
     public short DisplayOrder { get; set; }
 
-    public byte Status { get; set; } 
+    public enRecordStatus Status { get; set; } 
     public virtual ICollection<Product> Products { get; set; } = new List<Product>();
 }

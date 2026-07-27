@@ -13,13 +13,13 @@ namespace RepositoryLayer.Repositories.Users.Enums
 
         #region Dashboard
 
-        ViewDashboard = 1L << 0,
+        ViewDashboard = 1L << 0, //1
 
         #endregion
 
         #region POS
 
-        UsePOS = 1L << 1,
+        UsePOS = 1L << 1, //2
 
         ApplyDiscount = 1L << 2,
         ApplyAdditionalCharge = 1L << 3,
@@ -126,6 +126,6 @@ namespace RepositoryLayer.Repositories.Users.Enums
 
         #endregion
 
-        All = ~0L
+        All = ~0L // -1
     }
 }

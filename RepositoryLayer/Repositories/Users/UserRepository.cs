@@ -19,12 +19,16 @@ namespace RepositoryLayer.Repositories.Users
 
         public UserRepository(SmartPOSDbContext context) : base(context) { }
 
-        public async Task<LoginSessionsDTO> GetLoginSessionsByUserNameAsync(string userName)
+        public async Task<LoginSessionsDTO?> GetLoginSessionsByUserNameAsync(string userName)
         {
+            var passwordExpirationQuery = Context.BusinessSettings
+                    .Select(s => s.PasswordExpirationDays);
 
-            return await Context.Users
+            var query = Context.Users
                 .AsNoTracking()
-                .Select(u => new LoginSessionsDTO()
+                .Where(u => u.UserName == userName)
+                .Select(
+                (u => new LoginSessionsDTO()
                 {
                     UserSession = new UserSessionDTO
                     {
@@ -37,10 +41,9 @@ namespace RepositoryLayer.Repositories.Users
                         Status = u.Status,
                         PasswordHash = u.PasswordHash,
                         PasswordChangedAt = u.PasswordChangedAt,
-                        PasswordExpirationDays = Context.BusinessSettings
-                    .Select(s => s.PasswordExpirationDays)
-                    .SingleOrDefault()
+                        PasswordExpirationDays = passwordExpirationQuery.SingleOrDefault()
                     },
+
                     CashSession = Context.CashSessions
                     .OrderByDescending(c => c.SessionId)
                     .Where(c => c.Status == enCashSessionStatus.Open)
@@ -52,9 +55,10 @@ namespace RepositoryLayer.Repositories.Users
                         UserId = c.UserId,
                         Status = c.Status,
                     }).SingleOrDefault()
-                })
-                .Where(u => u.UserSession.UserName == userName)
-                .FirstOrDefaultAsync();
+                }
+                ));
+
+            return await query.FirstOrDefaultAsync();
         }
 
         public async Task<bool> HasOpenShiftAsync(int Id)

@@ -1,4 +1,5 @@
-﻿using RepositoryLayer.Repositories.CashSessions.DTOs;
+﻿using RepositoryLayer.Enums;
+using RepositoryLayer.Repositories.CashSessions.DTOs;
 using RepositoryLayer.Repositories.UserPreferences.Enums;
 using RepositoryLayer.Repositories.Users.Enums;
 using System;
@@ -15,15 +16,15 @@ namespace RepositoryLayer.Repositories.Users.DTOs
 
         public string UserName { get; init; } 
 
-        public byte Role { get; init; }
+        public enRole Role { get; init; }
 
         public enPermissions Permissions { get; init; }
 
-        public enUserStatus Status { get; init; }
+        public enRecordStatus Status { get; init; }
 
-        public enLanguage Language { get; init; }
+        public enLanguage? Language { get; init; }
 
-        public enTheme Theme { get; init; }
+        public enTheme? Theme { get; init; }
          
         public bool HasPermission(enPermissions permission)
             => (Permissions & permission) == permission;
