@@ -22,7 +22,7 @@ namespace SmartPOS_UILayer.Preferences.Preferences.Theme.ThemeHandlers
         {
             var theme = _themeManager.Current;
 
-            link.Font = GlobalFonts.Footer;
+            link.Font = SmartFonts.Caption;
 
             link.LinkColor = theme.SecondaryText;
             link.ActiveLinkColor = theme.PrimaryColor;       

@@ -36,20 +36,14 @@ namespace SmartPOS_UILayer.Login
 
             await HandleUserOptions();
             SetLanguageKeys();
-            base.OnLoad(e);
-            lblUser.Font = GlobalFonts.HeaderTitle;
-            lblRole.Font = GlobalFonts.HeaderTitle;
-            lblDashboardDescription.Font = GlobalFonts.HeaderSubtitle;
-            lblDashboardTitle.Font = GlobalFonts.HeaderTitle;
-            lblPOSTitle.Font = GlobalFonts.HeaderTitle;
-            lblPOSDecsription.Font = GlobalFonts.HeaderSubtitle;
+            lblUser.Text = Session.User.UserName;
+            lblRole.Text = Session.User.Role.ToString();
+            base.OnLoad(e);  
 
             lblDashboardDescription.ForeColor = Preferences.Theme.Current.SecondaryText;
             lblDashboardTitle.ForeColor = Preferences.Theme.Current.PrimaryText;
             lblPOSTitle.ForeColor = Preferences.Theme.Current.PrimaryText;
-            lblPOSDecsription.ForeColor = Preferences.Theme.Current.SecondaryText;
-            lblUser.ForeColor = GlobalColors.UserName;
-            lblRole.ForeColor = GlobalColors.UserRole;
+            lblPOSDecsription.ForeColor = Preferences.Theme.Current.SecondaryText; 
 
             pnlHeader.CustomBorderColor = Preferences.Theme.Current.SeparatorColor;
             pnlHeader.CustomBorderThickness = new Padding(0, 0, 0, 2);
@@ -96,21 +90,23 @@ namespace SmartPOS_UILayer.Login
         }
 
         private void btnPOS_Click(object sender, EventArgs e)
-        {
+        { 
             if (_userHasOpenShift)
             {
-                frmPOS frm1 = new frmPOS(_frmLogin);
-                frm1.ShowDialog();
+                this.Hide();
+                frmPOS frm1 = new frmPOS(frmLauncher:this);
+                frm1.ShowDialog(); 
                 return;
             }
 
-            frmOpenNewShift frm = new frmOpenNewShift(_frmLogin);
+            this.Hide();
+            frmOpenNewShift frm = new frmOpenNewShift(frmLauncher:this);
             frm.ShowDialog();
         }
 
         private void btnDashboard_Click(object sender, EventArgs e)
         {
-            frmDashboard frm = new frmDashboard();
+            frmDashboard frm = new frmDashboard(frmLauncher: this);
             frm.ShowDialog();
         }
 

@@ -20,8 +20,9 @@ namespace SmartPOS_UILayer.Preferences.Preference.Theme.Themes
             #region Text
 
             PrimaryText = Color.FromArgb(245, 245, 245),
-            SecondaryText = Color.FromArgb(215, 215, 215),
-            DisabledText = Color.FromArgb(130, 130, 130),
+            SecondaryText = Color.FromArgb(210, 210, 210),
+            MutedText = Color.FromArgb(165, 165, 165),
+            DisabledText = Color.FromArgb(110, 110, 110),
 
             #endregion
 

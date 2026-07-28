@@ -403,20 +403,20 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Opening balance.
-        /// </summary>
-        internal static string OpeningBalance {
-            get {
-                return ResourceManager.GetString("OpeningBalance", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Open new shift.
         /// </summary>
         internal static string OpenNewShift {
             get {
                 return ResourceManager.GetString("OpenNewShift", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Openning balance.
+        /// </summary>
+        internal static string OpenningBalance {
+            get {
+                return ResourceManager.GetString("OpenningBalance", resourceCulture);
             }
         }
         

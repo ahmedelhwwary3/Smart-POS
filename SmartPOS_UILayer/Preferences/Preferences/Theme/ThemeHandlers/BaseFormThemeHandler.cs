@@ -8,28 +8,28 @@ using System.Threading.Tasks;
 
 namespace SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers
 {
-    public class FormThemeHandler : IControlThemeHandler<Form>
+    public class BaseFormThemeHandler : IControlThemeHandler<BaseForm>
     {
         private readonly IThemeManager _themeManager;
-        public FormThemeHandler(IThemeManager themeManager)
+        public BaseFormThemeHandler(IThemeManager themeManager)
         {
             _themeManager = themeManager;
         }
         public bool CanHandle(Control control)
         {
-            return control.GetType() == typeof(Form);
+            return control is BaseForm;
         }
 
-        public void Apply(Form form)
+        public void Apply(BaseForm form)
         {
             var theme = _themeManager.Current; 
-            form.BackColor = theme.WindowBackground;
+            form.BackColor = theme.SurfaceBackground;
             form.ForeColor = theme.PrimaryText; 
         }
 
         public void Apply(Control control)
         {
-            Apply((Form)control);
+            Apply((BaseForm)control);
         }
     }
 }

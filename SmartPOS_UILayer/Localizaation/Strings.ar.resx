@@ -287,7 +287,7 @@
     <value>توجد وردية مفتوحة</value>
   </data>
   <data name="OpenShiftText" xml:space="preserve">
-    <value>.توجد بالفعل وردية مفتوحة لهذا المستخدم</value>
+    <value>توجد بالفعل وردية مفتوحة.</value>
   </data>
   <data name="Logout" xml:space="preserve">
     <value>تسجيل خروج</value>
@@ -299,9 +299,9 @@
     <value>هل أنت متأكد أنك تريد إغلاق التطبيق ؟</value>
   </data>
   <data name="OpenCashShift" xml:space="preserve">
-    <value>فتح الوردية</value>
+    <value>فتح وردية جديدة</value>
   </data>
-  <data name="OpeningBalance" xml:space="preserve">
+  <data name="OpenningBalance" xml:space="preserve">
     <value>الرصيد الافتتاحي</value>
   </data>
   <data name="OpenShift" xml:space="preserve">
@@ -320,6 +320,6 @@
     <value>توجد وردية مفتوحة</value>
   </data>
   <data name="OpenShiftExistsText" xml:space="preserve">
-    <value>.توجد وردية مفتوحة بالفعل لهذا المستخدم. يرجى إغلاق الوردية الحالية قبل فتح وردية جديدة</value>
+    <value>توجد وردية مفتوحة بالفعل. يرجى إغلاق الوردية الحالية قبل فتح وردية جديدة.</value>
   </data>
 </root>

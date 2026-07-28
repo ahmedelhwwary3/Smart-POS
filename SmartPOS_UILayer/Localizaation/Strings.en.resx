@@ -303,8 +303,8 @@ Press Cancel to return to the Login screen.</value>
   <data name="OpenCashShift" xml:space="preserve">
     <value>Open Cash Shift</value>
   </data>
-  <data name="OpeningBalance" xml:space="preserve">
-    <value>Opening balance</value>
+  <data name="OpenningBalance" xml:space="preserve">
+    <value>Openning balance</value>
   </data>
   <data name="OpenShift" xml:space="preserve">
     <value>Open shift</value>
@@ -322,6 +322,6 @@ Press Cancel to return to the Login screen.</value>
     <value>Open Shift Already Exists</value>
   </data>
   <data name="OpenShiftExistsText" xml:space="preserve">
-    <value>An open shift already exists for your account. Please close the current shift before opening a new one.</value>
+    <value>An open shift already exists. Please close the current shift before opening a new one.</value>
   </data>
 </root>

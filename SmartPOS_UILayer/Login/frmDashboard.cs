@@ -31,10 +31,16 @@ namespace SmartPOS_UILayer.Login
 {
     public partial class frmDashboard : BaseForm
     {
-
-        public frmDashboard()
+        public event EventHandler OnLogout;
+        private readonly frmLauncher _frmLauncher;
+        private readonly frmLogin _frmLogin;
+        public frmDashboard(
+            frmLogin frmLogin=null,
+            frmLauncher frmLauncher = null)
         {
             InitializeComponent();
+            _frmLogin = frmLogin;
+            _frmLauncher = frmLauncher;
         }
 
 
@@ -48,15 +54,11 @@ namespace SmartPOS_UILayer.Login
                 Preferences.Theme.Current.SurfaceBackground;
             flwNavigation.BackColor =
                 Preferences.Theme.Current.SidebarBackground;
-            //pbLogoImage.BackColor =
-            //    Preferences.Theme.Current.SidebarBackground;
 
-            lblUserRole.ForeColor = GlobalColors.UserRole;
-            lblUserName.ForeColor = GlobalColors.UserName;
-            lblVersion.Font = GlobalFonts.Footer;
+            lblVersion.Font = SmartFonts.Caption;
             lblVersion.Text = GetApplicationVersion();
             lblAppName.Text = GetApplicationName();
-            lblAppName.Font = GlobalFonts.HeaderTitle;
+            lblAppName.Font = SmartFonts.SectionTitle;
 
             pnlContent.CustomBorderThickness = new Padding(1, 0, 0, 0);
             pnlContent.CustomBorderColor =
@@ -179,13 +181,27 @@ namespace SmartPOS_UILayer.Login
                 });
             }
             pnlContent.CustomBorderThickness = new Padding(1, 0, 0, 0);
-            pnlContent.CustomBorderColor = Preferences.Theme.Current.BorderColor; 
+            pnlContent.CustomBorderColor = Preferences.Theme.Current.BorderColor;
         }
 
         private void btnSidebarNavigation_Click(object sender, EventArgs e)
         {
             Navigate();
         }
-         
+
+        private void btnLogout_Click(object sender, EventArgs e)
+        {
+            OnLogout?.Invoke(this, EventArgs.Empty);
+            Session.User = null;
+            if (_frmLauncher != null)
+            {
+                _frmLauncher.Show();
+            }
+            else
+            {
+                _frmLogin.Show();
+            }
+            this.Close();
+        }
     }
 }

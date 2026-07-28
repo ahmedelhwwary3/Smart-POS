@@ -54,18 +54,18 @@
             btnExit = new Guna.UI2.WinForms.Guna2Button();
             pnlBody = new Guna.UI2.WinForms.Guna2Panel();
             pnlPOS = new Guna.UI2.WinForms.Guna2GradientPanel();
+            lblPOSDecsription = new SmartPOS_UILayer.Controls.ctrlSmartLabel();
             btnPOS = new Guna.UI2.WinForms.Guna2CircleButton();
             guna2PictureBox2 = new Guna.UI2.WinForms.Guna2PictureBox();
-            lblPOSTitle = new Label();
-            lblPOSDecsription = new Label();
+            lblPOSTitle = new SmartPOS_UILayer.Controls.ctrlSmartLabel();
             pnlDashboard = new Guna.UI2.WinForms.Guna2GradientPanel();
+            lblDashboardDescription = new SmartPOS_UILayer.Controls.ctrlSmartLabel();
+            lblDashboardTitle = new SmartPOS_UILayer.Controls.ctrlSmartLabel();
             btnDashboard = new Guna.UI2.WinForms.Guna2CircleButton();
             guna2PictureBox1 = new Guna.UI2.WinForms.Guna2PictureBox();
-            lblDashboardTitle = new Label();
-            lblDashboardDescription = new Label();
             pnlHeader = new Guna.UI2.WinForms.Guna2Panel();
-            lblRole = new Label();
-            lblUser = new Label();
+            lblRole = new SmartPOS_UILayer.Controls.ctrlSmartLabel();
+            lblUser = new SmartPOS_UILayer.Controls.ctrlSmartLabel();
             tblLauncher.SuspendLayout();
             pnlFooter.SuspendLayout();
             pnlBody.SuspendLayout();
@@ -158,16 +158,26 @@
             pnlPOS.BackColor = Color.Transparent;
             pnlPOS.BorderRadius = 18;
             pnlPOS.BorderThickness = 1;
+            pnlPOS.Controls.Add(lblPOSDecsription);
             pnlPOS.Controls.Add(btnPOS);
             pnlPOS.Controls.Add(guna2PictureBox2);
             pnlPOS.Controls.Add(lblPOSTitle);
-            pnlPOS.Controls.Add(lblPOSDecsription);
             pnlPOS.CustomizableEdges = customizableEdges10;
             pnlPOS.Location = new Point(311, 62);
             pnlPOS.Name = "pnlPOS";
             pnlPOS.ShadowDecoration.CustomizableEdges = customizableEdges11;
             pnlPOS.Size = new Size(250, 345);
             pnlPOS.TabIndex = 18;
+            // 
+            // lblPOSDecsription
+            // 
+            lblPOSDecsription.AutoSize = true;
+            lblPOSDecsription.Location = new Point(39, 203);
+            lblPOSDecsription.Name = "lblPOSDecsription";
+            lblPOSDecsription.Size = new Size(89, 15);
+            lblPOSDecsription.SmartStyle = SmartPOS_UILayer.Controls.Enums.enSmartLabelStyle.Secondary;
+            lblPOSDecsription.TabIndex = 19;
+            lblPOSDecsription.Text = "POSDecsription";
             // 
             // btnPOS
             // 
@@ -205,38 +215,48 @@
             // lblPOSTitle
             // 
             lblPOSTitle.AutoSize = true;
-            lblPOSTitle.Location = new Point(37, 151);
+            lblPOSTitle.Location = new Point(39, 151);
             lblPOSTitle.Name = "lblPOSTitle";
-            lblPOSTitle.Size = new Size(75, 15);
-            lblPOSTitle.TabIndex = 5;
-            lblPOSTitle.Tag = "";
-            lblPOSTitle.Text = "Point Of Sale";
-            // 
-            // lblPOSDecsription
-            // 
-            lblPOSDecsription.AutoSize = true;
-            lblPOSDecsription.Location = new Point(37, 203);
-            lblPOSDecsription.Name = "lblPOSDecsription";
-            lblPOSDecsription.Size = new Size(91, 15);
-            lblPOSDecsription.TabIndex = 4;
-            lblPOSDecsription.Tag = "";
-            lblPOSDecsription.Text = "POS description";
+            lblPOSTitle.Size = new Size(51, 15);
+            lblPOSTitle.SmartFont = SmartPOS_UILayer.Controls.Enums.enSmartLabelFont.SectionTitle;
+            lblPOSTitle.TabIndex = 18;
+            lblPOSTitle.Text = "POSTitle";
             // 
             // pnlDashboard
             // 
             pnlDashboard.BackColor = Color.Transparent;
             pnlDashboard.BorderRadius = 18;
             pnlDashboard.BorderThickness = 1;
+            pnlDashboard.Controls.Add(lblDashboardDescription);
+            pnlDashboard.Controls.Add(lblDashboardTitle);
             pnlDashboard.Controls.Add(btnDashboard);
             pnlDashboard.Controls.Add(guna2PictureBox1);
-            pnlDashboard.Controls.Add(lblDashboardTitle);
-            pnlDashboard.Controls.Add(lblDashboardDescription);
             pnlDashboard.CustomizableEdges = customizableEdges15;
             pnlDashboard.Location = new Point(41, 62);
             pnlDashboard.Name = "pnlDashboard";
             pnlDashboard.ShadowDecoration.CustomizableEdges = customizableEdges16;
             pnlDashboard.Size = new Size(250, 345);
             pnlDashboard.TabIndex = 6;
+            // 
+            // lblDashboardDescription
+            // 
+            lblDashboardDescription.AutoSize = true;
+            lblDashboardDescription.Location = new Point(37, 203);
+            lblDashboardDescription.Name = "lblDashboardDescription";
+            lblDashboardDescription.Size = new Size(51, 15);
+            lblDashboardDescription.SmartStyle = SmartPOS_UILayer.Controls.Enums.enSmartLabelStyle.Secondary;
+            lblDashboardDescription.TabIndex = 20;
+            lblDashboardDescription.Text = "POSTitle";
+            // 
+            // lblDashboardTitle
+            // 
+            lblDashboardTitle.AutoSize = true;
+            lblDashboardTitle.Location = new Point(37, 151);
+            lblDashboardTitle.Name = "lblDashboardTitle";
+            lblDashboardTitle.Size = new Size(86, 15);
+            lblDashboardTitle.SmartFont = SmartPOS_UILayer.Controls.Enums.enSmartLabelFont.SectionTitle;
+            lblDashboardTitle.TabIndex = 19;
+            lblDashboardTitle.Text = "DashboardTitle";
             // 
             // btnDashboard
             // 
@@ -271,26 +291,6 @@
             guna2PictureBox1.TabIndex = 17;
             guna2PictureBox1.TabStop = false;
             // 
-            // lblDashboardTitle
-            // 
-            lblDashboardTitle.AutoSize = true;
-            lblDashboardTitle.Location = new Point(37, 151);
-            lblDashboardTitle.Name = "lblDashboardTitle";
-            lblDashboardTitle.Size = new Size(64, 15);
-            lblDashboardTitle.TabIndex = 5;
-            lblDashboardTitle.Tag = "";
-            lblDashboardTitle.Text = "Dashboard";
-            // 
-            // lblDashboardDescription
-            // 
-            lblDashboardDescription.AutoSize = true;
-            lblDashboardDescription.Location = new Point(37, 203);
-            lblDashboardDescription.Name = "lblDashboardDescription";
-            lblDashboardDescription.Size = new Size(126, 15);
-            lblDashboardDescription.TabIndex = 4;
-            lblDashboardDescription.Tag = "";
-            lblDashboardDescription.Text = "Dashboard description";
-            // 
             // pnlHeader
             // 
             pnlHeader.Controls.Add(lblRole);
@@ -307,21 +307,22 @@
             // lblRole
             // 
             lblRole.AutoSize = true;
-            lblRole.Font = new Font("Poppins Medium", 12F, FontStyle.Bold);
-            lblRole.Location = new Point(33, 42);
+            lblRole.Location = new Point(37, 42);
             lblRole.Name = "lblRole";
-            lblRole.Size = new Size(50, 28);
-            lblRole.TabIndex = 15;
+            lblRole.Size = new Size(30, 15);
+            lblRole.SmartFont = SmartPOS_UILayer.Controls.Enums.enSmartLabelFont.SectionTitle;
+            lblRole.SmartStyle = SmartPOS_UILayer.Controls.Enums.enSmartLabelStyle.Secondary;
+            lblRole.TabIndex = 17;
             lblRole.Text = "Role";
             // 
             // lblUser
             // 
             lblUser.AutoSize = true;
-            lblUser.Font = new Font("Poppins Medium", 12F, FontStyle.Bold);
-            lblUser.Location = new Point(33, 13);
+            lblUser.Location = new Point(37, 16);
             lblUser.Name = "lblUser";
-            lblUser.Size = new Size(148, 28);
-            lblUser.TabIndex = 14;
+            lblUser.Size = new Size(89, 15);
+            lblUser.SmartFont = SmartPOS_UILayer.Controls.Enums.enSmartLabelFont.SectionTitle;
+            lblUser.TabIndex = 16;
             lblUser.Text = "Welcome User1";
             // 
             // frmLauncher
@@ -331,7 +332,6 @@
             CancelButton = btnLogout;
             ClientSize = new Size(605, 623);
             Controls.Add(tblLauncher);
-            FormBorderStyle = FormBorderStyle.None;
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "frmLauncher";
@@ -358,19 +358,19 @@
         private Guna.UI2.WinForms.Guna2Panel pnlFooter;
         private Guna.UI2.WinForms.Guna2Panel pnlBody;
         private Guna.UI2.WinForms.Guna2Panel pnlHeader;
-        private Label lblRole;
-        private Label lblUser;
         private Guna.UI2.WinForms.Guna2Button btnLogout;
-        private Guna.UI2.WinForms.Guna2Button btnExit;
-        private Label lblDashboardDescription;
-        private Guna.UI2.WinForms.Guna2GradientPanel pnlDashboard;
-        private Label lblDashboardTitle;
+        private Guna.UI2.WinForms.Guna2Button btnExit; 
+        private Guna.UI2.WinForms.Guna2GradientPanel pnlDashboard; 
         private Guna.UI2.WinForms.Guna2GradientPanel pnlPOS;
-        private Guna.UI2.WinForms.Guna2PictureBox guna2PictureBox2;
-        private Label lblPOSTitle;
-        private Label lblPOSDecsription;
+        private Guna.UI2.WinForms.Guna2PictureBox guna2PictureBox2; 
         private Guna.UI2.WinForms.Guna2PictureBox guna2PictureBox1;
         private Guna.UI2.WinForms.Guna2CircleButton btnPOS;
         private Guna.UI2.WinForms.Guna2CircleButton btnDashboard;
+        private Controls.ctrlSmartLabel lblRole;
+        private Controls.ctrlSmartLabel lblUser;
+        private Controls.ctrlSmartLabel lblPOSTitle;
+        private Controls.ctrlSmartLabel lblPOSDecsription;
+        private Controls.ctrlSmartLabel lblDashboardDescription;
+        private Controls.ctrlSmartLabel lblDashboardTitle;
     }
 }

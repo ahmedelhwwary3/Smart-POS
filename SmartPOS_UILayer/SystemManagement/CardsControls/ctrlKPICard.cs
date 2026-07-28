@@ -40,9 +40,9 @@ namespace SmartPOS_UILayer.SystemManagement.CardControls
             lblTitle.ForeColor = Preferences.Theme.Current.PrimaryText;
             lblValue.ForeColor = Preferences.Theme.Current.PrimaryText;
 
-            lblTitle.Font = GlobalFonts.HeaderTitle;
-            lblValue.Font= GlobalFonts.MainTitle;
-            lblDescription.Font = GlobalFonts.HeaderSubtitle;
+            lblTitle.Font = SmartFonts.SectionTitle;
+            lblValue.Font= SmartFonts.ScreenTitle;
+            lblDescription.Font = SmartFonts.BodyText;
             pnlCard.Radius = Preferences.Theme.Current.BorderRadius;
         }
 

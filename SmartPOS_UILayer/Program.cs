@@ -109,15 +109,16 @@ namespace SmartPOS_UILayer
             services.AddSingleton<IPreferencesManager,PreferencesManager>();
             services.AddSingleton<ILanguageManager, LanguageManager>();
             services.AddSingleton<IThemeManager, ThemeManager>();
-
-            // 28 guna + 6 winForms
-            services.AddSingleton<IGenericControlThemeHandler, FormThemeHandler>();
+             
+            services.AddSingleton<IGenericControlThemeHandler, SmartLabelThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, SmartSidebarFlowLayoutPanelThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, BaseFormThemeHandler>();
             services.AddSingleton<IGenericControlThemeHandler, TableLayoutPanelHandler>();
             services.AddSingleton<IGenericControlThemeHandler, FlowLayoutPanelThemeHandler>();
-            services.AddSingleton<IGenericControlThemeHandler, PanelThemeHandler>();
-            services.AddSingleton<IGenericControlThemeHandler, SmartSidebarFlowLayoutPanelThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, PanelThemeHandler>(); 
             services.AddSingleton<IGenericControlThemeHandler, LabelThemeHandler>();
             services.AddSingleton<IGenericControlThemeHandler, LinkLabelThemeHandler>();
+
             services.AddSingleton<IGenericControlThemeHandler, Guna2CheckBoxThemeHandler>();
             services.AddSingleton<IGenericControlThemeHandler, Guna2CircleButtonThemeHandler>();
             services.AddSingleton<IGenericControlThemeHandler, Guna2CirclePictureBoxThemeHandler>();

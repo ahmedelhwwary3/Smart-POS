@@ -43,8 +43,8 @@ namespace SmartPOS_UILayer.Controls
         protected override void OnCheckedChanged(EventArgs e)
         {
             base.OnCheckedChanged(e);
-            this.Font = this.Checked ? GlobalFonts.CheckedNavigationButton 
-                : GlobalFonts.UncheckedNavigationButton; 
+            this.Font = this.Checked ? SmartFonts.CheckedNavigationButton 
+                : SmartFonts.UncheckedNavigationButton; 
         }
 
         protected override void OnPaint(PaintEventArgs e)

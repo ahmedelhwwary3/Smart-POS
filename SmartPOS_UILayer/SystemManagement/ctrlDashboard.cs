@@ -78,9 +78,9 @@ namespace SmartPOS_UILayer.SystemMangement
             ctrlNewCustomers.Value = (dashboard.Statistics.NewCustomers).ToString();
             ctrlNewCustomers.Icon = Icons.customers128;
 
-            lblFailedLoginAlerts.Font = GlobalFonts.MainTitle;
-            lblLicenseAlerts.Font = GlobalFonts.MainTitle;
-            lblLowStockAlerts.Font = GlobalFonts.MainTitle;
+            lblFailedLoginAlerts.Font = SmartFonts.ScreenTitle;
+            lblLicenseAlerts.Font = SmartFonts.ScreenTitle;
+            lblLowStockAlerts.Font = SmartFonts.ScreenTitle;
 
             FillAlertsInFlowLayoutPanels(dashboard);
             Preferences.ApplyLanguageFromCurrent(this); 

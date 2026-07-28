@@ -37,11 +37,11 @@
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges7 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges8 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             btnLogout = new Guna.UI2.WinForms.Guna2Button();
-            lblTitle = new Label();
-            lblOpenningBalance = new Label();
             numOpenningBalance = new Guna.UI2.WinForms.Guna2NumericUpDown();
             btnOpenShift = new Guna.UI2.WinForms.Guna2Button();
             pbImage = new Guna.UI2.WinForms.Guna2PictureBox();
+            lblTitle = new SmartPOS_UILayer.Controls.ctrlSmartLabel();
+            lblOpenningBalance = new SmartPOS_UILayer.Controls.ctrlSmartLabel();
             ((System.ComponentModel.ISupportInitialize)numOpenningBalance).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pbImage).BeginInit();
             SuspendLayout();
@@ -55,33 +55,13 @@
             btnLogout.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
             btnLogout.Font = new Font("Segoe UI", 9F);
             btnLogout.ForeColor = Color.White;
-            btnLogout.Location = new Point(42, 512);
+            btnLogout.Location = new Point(191, 508);
             btnLogout.Name = "btnLogout";
             btnLogout.ShadowDecoration.CustomizableEdges = customizableEdges2;
             btnLogout.Size = new Size(130, 52);
             btnLogout.TabIndex = 0;
             btnLogout.Text = "Logout";
             btnLogout.Click += btnLogout_Click;
-            // 
-            // lblTitle
-            // 
-            lblTitle.AutoSize = true;
-            lblTitle.Font = new Font("Poppins SemiBold", 26.25F, FontStyle.Bold);
-            lblTitle.Location = new Point(28, 13);
-            lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(312, 62);
-            lblTitle.TabIndex = 13;
-            lblTitle.Text = "Open Cash Shift";
-            // 
-            // lblOpenningBalance
-            // 
-            lblOpenningBalance.AutoSize = true;
-            lblOpenningBalance.Location = new Point(42, 364);
-            lblOpenningBalance.Name = "lblOpenningBalance";
-            lblOpenningBalance.Size = new Size(104, 15);
-            lblOpenningBalance.TabIndex = 19;
-            lblOpenningBalance.Tag = "";
-            lblOpenningBalance.Text = "Openning balance";
             // 
             // numOpenningBalance
             // 
@@ -103,7 +83,7 @@
             btnOpenShift.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
             btnOpenShift.Font = new Font("Segoe UI", 9F);
             btnOpenShift.ForeColor = Color.White;
-            btnOpenShift.Location = new Point(191, 512);
+            btnOpenShift.Location = new Point(42, 508);
             btnOpenShift.Name = "btnOpenShift";
             btnOpenShift.ShadowDecoration.CustomizableEdges = customizableEdges6;
             btnOpenShift.Size = new Size(130, 52);
@@ -123,16 +103,35 @@
             pbImage.TabIndex = 22;
             pbImage.TabStop = false;
             // 
+            // lblTitle
+            // 
+            lblTitle.AutoSize = true;
+            lblTitle.Location = new Point(111, 42);
+            lblTitle.Name = "lblTitle";
+            lblTitle.Size = new Size(92, 15);
+            lblTitle.SmartFont = SmartPOS_UILayer.Controls.Enums.enSmartLabelFont.ScreenTitle;
+            lblTitle.TabIndex = 23;
+            lblTitle.Text = "Open Cash Shift";
+            // 
+            // lblOpenningBalance
+            // 
+            lblOpenningBalance.AutoSize = true;
+            lblOpenningBalance.Location = new Point(42, 367);
+            lblOpenningBalance.Name = "lblOpenningBalance";
+            lblOpenningBalance.Size = new Size(104, 15);
+            lblOpenningBalance.TabIndex = 24;
+            lblOpenningBalance.Text = "Openning balance";
+            // 
             // frmOpenNewShift
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(365, 599);
+            Controls.Add(lblOpenningBalance);
+            Controls.Add(lblTitle);
             Controls.Add(pbImage);
             Controls.Add(btnOpenShift);
             Controls.Add(numOpenningBalance);
-            Controls.Add(lblOpenningBalance);
-            Controls.Add(lblTitle);
             Controls.Add(btnLogout);
             Name = "frmOpenNewShift";
             StartPosition = FormStartPosition.CenterScreen;
@@ -146,10 +145,10 @@
         #endregion
 
         private Guna.UI2.WinForms.Guna2Button btnLogout;
-        private Label lblTitle;
-        private Label lblOpenningBalance;
         private Guna.UI2.WinForms.Guna2NumericUpDown numOpenningBalance;
         private Guna.UI2.WinForms.Guna2Button btnOpenShift;
         private Guna.UI2.WinForms.Guna2PictureBox pbImage;
+        private Controls.ctrlSmartLabel lblTitle;
+        private Controls.ctrlSmartLabel lblOpenningBalance;
     }
 }

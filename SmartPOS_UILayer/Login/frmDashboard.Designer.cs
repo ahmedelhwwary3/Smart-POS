@@ -66,8 +66,8 @@ namespace SmartPOS_UILayer.Login
             CustomizableEdges customizableEdges28 = new CustomizableEdges();
             CustomizableEdges customizableEdges29 = new CustomizableEdges();
             CustomizableEdges customizableEdges30 = new CustomizableEdges();
-            CustomizableEdges customizableEdges44 = new CustomizableEdges();
-            CustomizableEdges customizableEdges45 = new CustomizableEdges();
+            CustomizableEdges customizableEdges46 = new CustomizableEdges();
+            CustomizableEdges customizableEdges47 = new CustomizableEdges();
             CustomizableEdges customizableEdges36 = new CustomizableEdges();
             CustomizableEdges customizableEdges37 = new CustomizableEdges();
             CustomizableEdges customizableEdges35 = new CustomizableEdges();
@@ -76,12 +76,14 @@ namespace SmartPOS_UILayer.Login
             CustomizableEdges customizableEdges38 = new CustomizableEdges();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmDashboard));
             CustomizableEdges customizableEdges39 = new CustomizableEdges();
-            CustomizableEdges customizableEdges42 = new CustomizableEdges();
-            CustomizableEdges customizableEdges43 = new CustomizableEdges();
-            CustomizableEdges customizableEdges46 = new CustomizableEdges();
-            CustomizableEdges customizableEdges47 = new CustomizableEdges();
+            CustomizableEdges customizableEdges44 = new CustomizableEdges();
+            CustomizableEdges customizableEdges45 = new CustomizableEdges();
             CustomizableEdges customizableEdges48 = new CustomizableEdges();
             CustomizableEdges customizableEdges49 = new CustomizableEdges();
+            CustomizableEdges customizableEdges42 = new CustomizableEdges();
+            CustomizableEdges customizableEdges43 = new CustomizableEdges();
+            CustomizableEdges customizableEdges50 = new CustomizableEdges();
+            CustomizableEdges customizableEdges51 = new CustomizableEdges();
             tblMain = new TableLayoutPanel();
             pnlFooter = new Guna.UI2.WinForms.Guna2Panel();
             lblEmail = new Label();
@@ -116,6 +118,7 @@ namespace SmartPOS_UILayer.Login
             pbLogoIcon = new Guna.UI2.WinForms.Guna2PictureBox();
             pnlSearch = new Guna.UI2.WinForms.Guna2Panel();
             pnlContent = new Guna.UI2.WinForms.Guna2Panel();
+            btnLogout = new Guna.UI2.WinForms.Guna2Button();
             guna2Panel1 = new Guna.UI2.WinForms.Guna2Panel();
             tblMain.SuspendLayout();
             pnlFooter.SuspendLayout();
@@ -127,6 +130,7 @@ namespace SmartPOS_UILayer.Login
             pnlUser.SuspendLayout();
             pnlLogo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pbLogoIcon).BeginInit();
+            pnlSearch.SuspendLayout();
             SuspendLayout();
             // 
             // tblMain
@@ -622,12 +626,12 @@ namespace SmartPOS_UILayer.Login
             pnlHeader.Controls.Add(pnlUser);
             pnlHeader.Controls.Add(pnlLogo);
             pnlHeader.Controls.Add(pnlSearch);
-            pnlHeader.CustomizableEdges = customizableEdges44;
+            pnlHeader.CustomizableEdges = customizableEdges46;
             pnlHeader.Dock = DockStyle.Fill;
             pnlHeader.Location = new Point(3, 3);
             pnlHeader.Name = "pnlHeader";
             pnlHeader.Padding = new Padding(0, 0, 0, 1);
-            pnlHeader.ShadowDecoration.CustomizableEdges = customizableEdges45;
+            pnlHeader.ShadowDecoration.CustomizableEdges = customizableEdges47;
             pnlHeader.Size = new Size(1360, 59);
             pnlHeader.TabIndex = 4;
             // 
@@ -724,32 +728,50 @@ namespace SmartPOS_UILayer.Login
             // 
             // pnlSearch
             // 
-            pnlSearch.CustomizableEdges = customizableEdges42;
+            pnlSearch.Controls.Add(btnLogout);
+            pnlSearch.CustomizableEdges = customizableEdges44;
             pnlSearch.Dock = DockStyle.Fill;
             pnlSearch.Location = new Point(0, 0);
             pnlSearch.Name = "pnlSearch";
-            pnlSearch.ShadowDecoration.CustomizableEdges = customizableEdges43;
+            pnlSearch.ShadowDecoration.CustomizableEdges = customizableEdges45;
             pnlSearch.Size = new Size(1360, 58);
             pnlSearch.TabIndex = 22;
             // 
             // pnlContent
             // 
-            pnlContent.CustomizableEdges = customizableEdges46;
+            pnlContent.CustomizableEdges = customizableEdges48;
             pnlContent.Dock = DockStyle.Fill;
             pnlContent.Location = new Point(248, 68);
             pnlContent.Name = "pnlContent";
-            pnlContent.ShadowDecoration.CustomizableEdges = customizableEdges47;
+            pnlContent.ShadowDecoration.CustomizableEdges = customizableEdges49;
             pnlContent.Size = new Size(1115, 663);
             pnlContent.TabIndex = 5;
+            // 
+            // btnLogout
+            // 
+            btnLogout.CustomizableEdges = customizableEdges42;
+            btnLogout.DisabledState.BorderColor = Color.DarkGray;
+            btnLogout.DisabledState.CustomBorderColor = Color.DarkGray;
+            btnLogout.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
+            btnLogout.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
+            btnLogout.Font = new Font("Segoe UI", 9F);
+            btnLogout.ForeColor = Color.White;
+            btnLogout.Location = new Point(456, 7);
+            btnLogout.Name = "btnLogout";
+            btnLogout.ShadowDecoration.CustomizableEdges = customizableEdges43;
+            btnLogout.Size = new Size(136, 51);
+            btnLogout.TabIndex = 0;
+            btnLogout.Text = "Logout";
+            btnLogout.Click += btnLogout_Click;
             // 
             // guna2Panel1
             // 
             guna2Panel1.BorderRadius = 8;
-            guna2Panel1.CustomizableEdges = customizableEdges48;
+            guna2Panel1.CustomizableEdges = customizableEdges50;
             guna2Panel1.Dock = DockStyle.Fill;
             guna2Panel1.Location = new Point(3, 3);
             guna2Panel1.Name = "guna2Panel1";
-            guna2Panel1.ShadowDecoration.CustomizableEdges = customizableEdges49;
+            guna2Panel1.ShadowDecoration.CustomizableEdges = customizableEdges51;
             guna2Panel1.Size = new Size(1338, 53);
             guna2Panel1.TabIndex = 0;
             // 
@@ -780,6 +802,7 @@ namespace SmartPOS_UILayer.Login
             pnlLogo.ResumeLayout(false);
             pnlLogo.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pbLogoIcon).EndInit();
+            pnlSearch.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -821,5 +844,6 @@ namespace SmartPOS_UILayer.Login
         private Label lblWhatsApp;
         private Label lblDevelopedBy;
         private Label lblEmail;
+        private Guna.UI2.WinForms.Guna2Button btnLogout;
     }
 }

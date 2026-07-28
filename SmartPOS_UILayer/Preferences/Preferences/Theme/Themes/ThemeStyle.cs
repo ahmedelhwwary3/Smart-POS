@@ -34,6 +34,8 @@ namespace SmartPOS_UILayer.Preferences.Preference.Theme.Themes
 
         public required Color DisabledText { get; init; }
 
+        public required Color MutedText { get; init; }
+
         #endregion
 
         #region Palette

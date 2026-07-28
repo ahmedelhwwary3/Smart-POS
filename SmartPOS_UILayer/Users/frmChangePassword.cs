@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SmartPOS_UILayer.Login;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,9 +13,11 @@ namespace SmartPOS_UILayer.Users
 {
     public partial class frmChangePassword : Form
     {
-        public frmChangePassword()
+        private readonly frmLogin _frmLogin;
+        public frmChangePassword(frmLogin frmLogin=null)
         {
             InitializeComponent();
+            _frmLogin = frmLogin;
         }
     }
 }

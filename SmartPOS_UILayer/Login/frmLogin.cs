@@ -21,11 +21,11 @@ namespace SmartPOS_UILayer.Login
         private IValidator<LoginRequest> _validator;
         public frmLogin()
         {
-            InitializeComponent(); 
+            InitializeComponent();
         }
 
         protected override void OnLoad(EventArgs e)
-        {  
+        {
             _userService = ServiceProvider
                 .GetRequiredService<IUserService>();
 
@@ -42,36 +42,32 @@ namespace SmartPOS_UILayer.Login
             CustomizeFormControls();
             SetLanguageKeys();
             base.OnLoad(e);
-         
-            
+
+
         }
         protected override void SetLanguageKeys()
         {
-            this.Tag= LanguageKeys.Login;
-            lblSubtitle.Tag = LanguageKeys.LoginSubtitle;
+            this.Tag = LanguageKeys.Login;
+            lblSubTitle.Tag = LanguageKeys.LoginSubtitle;
             lblPassword.Tag = LanguageKeys.Password;
             lblUserName.Tag = LanguageKeys.UserName;
             chkShowPassword.Tag = LanguageKeys.ShowPassword;
             btnExit.Tag = LanguageKeys.Exit;
             btnLogin.Tag = LanguageKeys.Login;
-        } 
+        }
 
         public void CustomizeFormControls()
         {
             if (Preferences == null)
                 return;
 
-            this.BackColor = Preferences.Theme.Current.SurfaceBackground;
-            chkShowPassword.ForeColor = Preferences.Theme.Current.PrimaryText;
-            lblVersion.Font = GlobalFonts.Footer;
+            chkShowPassword.ForeColor = Preferences.Theme.Current.PrimaryText; 
             lblVersion.Text = GetApplicationVersion();
-            lblTitle.Text = GetApplicationName();
-            lblTitle.Font = GlobalFonts.MainTitle;
-            lblSubtitle.Font = GlobalFonts.HeaderTitle;
+            lblTitle.Text = GetApplicationName(); 
         }
 
-        public void ApplyPreferencesFromRegistry(object sender,EventArgs args)
-        {  
+        public void ApplyPreferencesFromRegistry(object sender, EventArgs args)
+        {
             Preferences.ApplyAllFromRegistry(this);
             CustomizeFormControls();
         }
@@ -98,8 +94,8 @@ namespace SmartPOS_UILayer.Login
                 return;
             }
 
-            LoginResult loginResult = await _userService.LoginAsync(request); 
-            HandleLoginResultCases(loginResult); 
+            LoginResult loginResult = await _userService.LoginAsync(request);
+            HandleLoginResultCases(loginResult);
         }
 
         private void HandleLoginResultCases(LoginResult result)
@@ -141,20 +137,20 @@ namespace SmartPOS_UILayer.Login
                     }
 
                 default: // Succeeded
-                    { 
+                    {
                         HandleLoginScreens(result);
                         break;
                     }
             }
         }
-         
+
         private void HandleLoginScreens(LoginResult result)
         {
             Session.User = result.User;
             Session.Cash = result.Cash;
 
             HandleUserPreferences();
-              
+
             this.Hide();
             txtPassword.Clear();
             txtUserName.Clear();
@@ -200,13 +196,14 @@ namespace SmartPOS_UILayer.Login
 
         private void ShowDashboardScreen()
         {
-            frmDashboard frm=new frmDashboard();
+            frmDashboard frm = new frmDashboard(this);
+            frm.OnLogout += ApplyPreferencesFromRegistry;
             frm.ShowDialog();
         }
 
         private void ShowChangePasswordScreen()
         {
-            frmChangePassword frm = new frmChangePassword();
+            frmChangePassword frm = new frmChangePassword(this);
             frm.ShowDialog();
         }
 
@@ -219,12 +216,13 @@ namespace SmartPOS_UILayer.Login
 
         private void ShowPOSScreens()
         {
-            if (Session.Cash!=null && Session.Cash.Status == enCashSessionStatus.Open)
+            if (Session.Cash != null && Session.Cash.Status == enCashSessionStatus.Open)
             {
                 bool hasUserOpenShift = Session.Cash.UserId == Session.User.Id;
                 if (hasUserOpenShift)
                 {
                     frmPOS frm = new frmPOS(this);
+                    frm.OnLogout += ApplyPreferencesFromRegistry;
                     frm.ShowDialog();
                     return;
                 }
@@ -234,8 +232,7 @@ namespace SmartPOS_UILayer.Login
                   LanguageApplier.Get(LanguageKeys.OpenShiftText),
                   LanguageApplier.Get(LanguageKeys.OpenShiftTitle),
                   MessageBoxButtons.OK,
-                  MessageBoxIcon.Error);
-
+                  MessageBoxIcon.Error); 
                 return;
             }
 
@@ -253,6 +250,10 @@ namespace SmartPOS_UILayer.Login
         {
             this.Close();
         }
-         
+
+        private void lblTitle_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
