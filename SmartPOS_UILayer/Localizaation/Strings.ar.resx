@@ -343,4 +343,58 @@
   <data name="PasswordPattern" xml:space="preserve">
     <value>يجب أن تحتوي كلمة المرور على حرف كبير واحد على الأقل، وحرف صغير واحد على الأقل، ورقم واحد على الأقل.</value>
   </data>
+  <data name="InvalidPasswordPatternTitle" xml:space="preserve">
+    <value>كلمة مرور غير صالحة</value>
+  </data>
+  <data name="InvalidPasswordPatternText" xml:space="preserve">
+    <value>كلمة مرور غير صالحة</value>
+  </data>
+  <data name="UserNotFoundTitle" xml:space="preserve">
+    <value>المستخدم غير موجود</value>
+  </data>
+  <data name="UserNotFoundText" xml:space="preserve">
+    <value>تعذر العثور على المستخدم المحدد.</value>
+  </data>
+  <data name="PasswordNotChangedTitle" xml:space="preserve">
+    <value>يجب أن تكون كلمة المرور الجديدة مختلفة عن كلمة المرور الحالية.</value>
+  </data>
+  <data name="PasswordChangedTitle" xml:space="preserve">
+    <value>تم تغيير كلمة المرور</value>
+  </data>
+  <data name="PasswordChangedText" xml:space="preserve">
+    <value>تم تغيير كلمة المرور بنجاح.</value>
+  </data>
+  <data name="NotMatchedPasswordsTitle" xml:space="preserve">
+    <value>كلمتا المرور غير متطابقتين</value>
+  </data>
+  <data name="NotMatchedPasswordsText" xml:space="preserve">
+    <value>كلمة المرور الجديدة وتأكيد كلمة المرور غير متطابقين.</value>
+  </data>
+  <data name="IncorrectPasswordTitle" xml:space="preserve">
+    <value>كلمة مرور غير صحيحة</value>
+  </data>
+  <data name="IncorrectPasswordText" xml:space="preserve">
+    <value>كلمة المرور الحالية التي أدخلتها غير صحيحة.</value>
+  </data>
+  <data name="InvalidUserId" xml:space="preserve">
+    <value>معرف المستخدم غير صالح.</value>
+  </data>
+  <data name="CurrentPasswordRequired" xml:space="preserve">
+    <value>كلمة المرور الحالية مطلوبة.</value>
+  </data>
+  <data name="NewPasswordRequired" xml:space="preserve">
+    <value>كلمة المرور الجديدة مطلوبة.</value>
+  </data>
+  <data name="ConfirmPasswordRequired" xml:space="preserve">
+    <value>يرجى تأكيد كلمة المرور الجديدة.</value>
+  </data>
+  <data name="PasswordRequired" xml:space="preserve">
+    <value>كلمة المرور مطلوبة.</value>
+  </data>
+  <data name="PasswordLength" xml:space="preserve">
+    <value>يجب أن تتكون كلمة المرور من 8 إلى 20 حرفًا.</value>
+  </data>
+  <data name="UserNameRequired" xml:space="preserve">
+    <value>اسم المستخدم مطلوب.</value>
+  </data>
 </root>

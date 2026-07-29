@@ -69,12 +69,12 @@ namespace SmartPOS_UILayer.CashSessions
 
         private async void btnOpenShift_Click(object sender, EventArgs e)
         {
-            var dto = new OpenNewShiftRequest
+            var request = new OpenNewShiftRequest
             {
                 OpeningCash = numOpenningBalance.Value,
                 UserId = Session.User.Id
             };
-            var result = await _cashSessionService.OpenNewShiftAsync(dto);
+            var result = await _cashSessionService.OpenNewShiftAsync(request);
             HandleOpenNewShiftCases(result);
         }
 

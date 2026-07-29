@@ -27,6 +27,31 @@ namespace SmartPOS_UILayer.Global
         public const string NegativeCashBalanceTitle = nameof(NegativeCashBalanceTitle);
         public const string OpenShiftExistsTitle = nameof(OpenShiftExistsTitle);
 
+        public const string InvalidPasswordPatternText = nameof(InvalidPasswordPatternText);
+        public const string InvalidPasswordPatternTitle = nameof(InvalidPasswordPatternTitle);
+
+        public const string UserNotFoundText = nameof(UserNotFoundText);
+        public const string UserNotFoundTitle = nameof(UserNotFoundTitle);
+
+        public const string PasswordNotChangedText = nameof(PasswordNotChangedText);
+        public const string PasswordNotChangedTitle = nameof(PasswordNotChangedTitle);
+
+        public const string PasswordChangedText = nameof(PasswordChangedText);
+        public const string PasswordChangedTitle = nameof(PasswordChangedTitle); 
+
+        public const string NotMatchedPasswordsTitle = nameof(NotMatchedPasswordsTitle);
+        public const string NotMatchedPasswordsText = nameof(NotMatchedPasswordsText);
+
+        public const string IncorrectPasswordTitle = nameof(IncorrectPasswordTitle);
+        public const string IncorrectPasswordText = nameof(IncorrectPasswordText);
+
+        public const string CurrentPasswordRequired = nameof(CurrentPasswordRequired);
+        public const string NewPasswordRequired = nameof(NewPasswordRequired);
+        public const string ConfirmPasswordRequired = nameof(ConfirmPasswordRequired);
+        public const string InvalidUserId = nameof(InvalidUserId); 
+        public const string PasswordLength = nameof(PasswordLength); 
+        public const string UserNameRequired = nameof(UserNameRequired);
+        public const string PasswordRequired = nameof(PasswordRequired);
         #endregion
 
         #region Validation

@@ -54,6 +54,8 @@ using SmartPOS_UILayer.Preferences.Preferences.Language.Applier;
 using SmartPOS_UILayer.Preferences.Preferences.Language.Manager;
 using SmartPOS_UILayer.Preferences.Preferences.Theme.Applier;
 using SmartPOS_UILayer.Preferences.Preferences.Theme.Manager;
+using RepositoryLayer.Repositories.Users.DTOs;
+using SmartPOS_UILayer.Users.Validators;
 
 namespace SmartPOS_UILayer
 {
@@ -150,6 +152,7 @@ namespace SmartPOS_UILayer
             services.AddSingleton<IGenericControlThemeHandler, Guna2VScrollBarThemeHandler>();  
 
             services.AddSingleton<IValidator<LoginRequest>,LoginValidator>();
+            services.AddSingleton<IValidator<ChangePasswordRequest>, ChangePasswordValidator>();
 
             services.AddSingleton<IBusinessSettingService, BusinessSettingService>();
             services.AddSingleton<ICategoryService, CategoryService>();

@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 namespace SmartPOS_UILayer.Global
 {
     public static class Session
-    {
+    { 
         public static LoginUserResponse? User {  get; set; }
 
         public static CashSessionResponse? Cash { get; set; }

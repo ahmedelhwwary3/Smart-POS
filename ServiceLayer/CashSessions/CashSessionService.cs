@@ -25,9 +25,9 @@ public class CashSessionService : ICashSessionService
         return await _repo.GetLastCashSessionOpenningBalanceAsync();
     }
 
-    public async Task<OpenNewShiftResult> OpenNewShiftAsync(OpenNewShiftRequest dto)
+    public async Task<OpenNewShiftResult> OpenNewShiftAsync(OpenNewShiftRequest request)
     {
-        if (dto.OpeningCash < 0)
+        if (request.OpeningCash < 0)
             return new OpenNewShiftResult(enOpenNewShiftStatus.NegativeCashBalance);
 
         bool openShiftExists = await _repo.ExistsOpenShiftAsync();
@@ -36,17 +36,17 @@ public class CashSessionService : ICashSessionService
 
         var cashSession = new CashSession
         {
-            UserId= dto.UserId,
+            UserId= request.UserId,
             OpenedAt=DateTime.UtcNow,
             BusinessDate=await GetBusinessDate(),
-            OpeningCash= dto.OpeningCash,
+            OpeningCash= request.OpeningCash,
             Status=enCashSessionStatus.Open
         };
          
         await _repo.AddAsync(cashSession);
         int affectedRows = await _repo.SaveChangesAsync();
 
-        var cashSessionDTO = new CashSessionResponse
+        var cashSessionResponse = new CashSessionResponse
         {
             OpenedAt = cashSession.OpenedAt,
             SessionId = cashSession.SessionId,
@@ -54,7 +54,7 @@ public class CashSessionService : ICashSessionService
             UserId = cashSession.UserId
         };
 
-        return new OpenNewShiftResult(enOpenNewShiftStatus.Succeeded, cashSessionDTO);
+        return new OpenNewShiftResult(enOpenNewShiftStatus.Succeeded, cashSessionResponse);
     }
 
     public async Task<DateOnly> GetBusinessDate()

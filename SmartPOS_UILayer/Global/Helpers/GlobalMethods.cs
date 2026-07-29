@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace SmartPOS_UILayer.Global
+namespace SmartPOS_UILayer.Global.Helpers
 {
     public static class GlobalMethods
     {

@@ -17,6 +17,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace SmartPOS_UILayer.Users
 {
@@ -32,25 +33,25 @@ namespace SmartPOS_UILayer.Users
             _validator = ServiceProvider
                 .GetRequiredService<IValidator<ChangePasswordRequest>>();
 
-            _userService=ServiceProvider.GetRequiredService<IUserService>();
+            _userService = ServiceProvider.GetRequiredService<IUserService>();
 
             ValidationControls = new Dictionary<string, Control>()
             {
                 { nameof(ChangePasswordRequest.NewPassword),txtNewPassword},
-                { nameof(ChangePasswordRequest.CurrentPassword),txtCurrentPassword}
+                { nameof(ChangePasswordRequest.CurrentPassword),txtCurrentPassword},
+                { nameof(ChangePasswordRequest.ConfirmPassword),txtConfirmPassword}
             };
         }
 
         protected override void OnLoad(EventArgs e)
         {
-            
             base.OnLoad(e);
         }
 
         protected override void SetLanguageKeys()
         {
             this.Tag = LanguageKeys.ChangePasswordForm;
-            lblTitle.Tag = LanguageKeys.ChangePasswordForm; 
+            lblTitle.Tag = LanguageKeys.ChangePasswordForm;
 
             lblConfirmPassword.Tag = LanguageKeys.ConfirmPassword;
             lblCurrentPassword.Tag = LanguageKeys.CurrentPassword;
@@ -68,42 +69,87 @@ namespace SmartPOS_UILayer.Users
 
         private async void btnSave_Click(object sender, EventArgs e)
         {
-            var dto = new ChangePasswordRequest
+            var request = new ChangePasswordRequest
             {
-                CurrentPassword=lblCurrentPassword.Text.Trim(),
-                NewPassword=lblNewPassword.Text.Trim(),
-                Id=Session.User.Id
+                CurrentPassword = txtCurrentPassword.Text.Trim(),
+                NewPassword = txtNewPassword.Text.Trim(),
+                ConfirmPassword = txtConfirmPassword.Text.Trim(),
+                Id = Session.User.Id
             };
-            var validationResult =await _validator.ValidateAsync(dto);
+            var validationResult = await _validator.ValidateAsync(request);
             if (!validationResult.IsValid)
             {
                 ValidationHelper.ShowErrors(
-                    validationResult,errorProvider1,this.ValidationControls);
+                    validationResult, errorProvider1, this.ValidationControls);
+                return;
             }
 
-            enChangePasswordStatus status = await _userService.ChangePasswordAsync(dto);
+            enChangePasswordStatus status = await _userService.ChangePasswordAsync(request);
+            HandleChangePasswordCases(status);
+        }
+
+        private void HandleChangePasswordCases(enChangePasswordStatus status)
+        {
             switch (status)
             {
-                case enChangePasswordStatus.InvalidLength:
+                case enChangePasswordStatus.InvalidPassword:
                     {
+                        errorProvider1.Clear();
+                        errorProvider1.SetError(txtCurrentPassword,
+                            LanguageKeys.InvalidPasswordPatternTitle);
+                        break;
+                    }
+
+                case enChangePasswordStatus.NotMatchedPasswords:
+                    {
+                        errorProvider1.Clear();
+                        errorProvider1.SetError(txtConfirmPassword,
+                            LanguageKeys.NotMatchedPasswordsTitle);
+                        break;
+                    }
+
+                case enChangePasswordStatus.IncorrectCurrent:
+                    {
+                        errorProvider1.Clear();
+                        errorProvider1.SetError(txtCurrentPassword,
+                            LanguageKeys.IncorrectPasswordTitle);
                         break;
                     }
 
                 case enChangePasswordStatus.UserNotFound:
                     {
+                        errorProvider1.Clear();
+                        errorProvider1.SetError(txtCurrentPassword,
+                            LanguageKeys.UserNotFoundTitle);
                         break;
                     }
 
                 case enChangePasswordStatus.PasswordNotChanged:
                     {
+                        errorProvider1.Clear();
+                        errorProvider1.SetError(txtCurrentPassword,
+                            LanguageKeys.PasswordNotChangedTitle);
                         break;
                     }
-                      
+
                 default: // succeeded
                     {
+                        errorProvider1.Clear();
+                        _frmLogin.Show();
+                        this.Close();
+                        MessageBox.Show(
+                            LanguageApplier.Get(LanguageKeys.PasswordChangedText),
+                            LanguageApplier.Get(LanguageKeys.PasswordChangedTitle),
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Information);
                         break;
                     }
             }
+        }
+
+        private void frmChangePassword_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

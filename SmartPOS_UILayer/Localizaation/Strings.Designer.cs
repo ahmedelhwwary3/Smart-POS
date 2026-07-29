@@ -106,6 +106,15 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Please confirm your new password..
+        /// </summary>
+        internal static string ConfirmPasswordRequired {
+            get {
+                return ResourceManager.GetString("ConfirmPasswordRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Count :.
         /// </summary>
         internal static string Count {
@@ -120,6 +129,15 @@ namespace SmartPOS_UILayer.Localizaation {
         internal static string CurrentPassword {
             get {
                 return ResourceManager.GetString("CurrentPassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Current password is required..
+        /// </summary>
+        internal static string CurrentPasswordRequired {
+            get {
+                return ResourceManager.GetString("CurrentPasswordRequired", resourceCulture);
             }
         }
         
@@ -268,6 +286,24 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The current password you entered is incorrect..
+        /// </summary>
+        internal static string IncorrectPasswordText {
+            get {
+                return ResourceManager.GetString("IncorrectPasswordText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Incorrect Password.
+        /// </summary>
+        internal static string IncorrectPasswordTitle {
+            get {
+                return ResourceManager.GetString("IncorrectPasswordTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The username or password is incorrect. Please try again..
         /// </summary>
         internal static string InvalidCredentialsText {
@@ -282,6 +318,33 @@ namespace SmartPOS_UILayer.Localizaation {
         internal static string InvalidCredentialsTitle {
             get {
                 return ResourceManager.GetString("InvalidCredentialsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid Password.
+        /// </summary>
+        internal static string InvalidPasswordPatternText {
+            get {
+                return ResourceManager.GetString("InvalidPasswordPatternText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid Password.
+        /// </summary>
+        internal static string InvalidPasswordPatternTitle {
+            get {
+                return ResourceManager.GetString("InvalidPasswordPatternTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid user identifier..
+        /// </summary>
+        internal static string InvalidUserId {
+            get {
+                return ResourceManager.GetString("InvalidUserId", resourceCulture);
             }
         }
         
@@ -421,11 +484,38 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to New password is required..
+        /// </summary>
+        internal static string NewPasswordRequired {
+            get {
+                return ResourceManager.GetString("NewPasswordRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to New sales.
         /// </summary>
         internal static string NewSales {
             get {
                 return ResourceManager.GetString("NewSales", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The new password and confirmation password do not match..
+        /// </summary>
+        internal static string NotMatchedPasswordsText {
+            get {
+                return ResourceManager.GetString("NotMatchedPasswordsText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Passwords Do Not Match.
+        /// </summary>
+        internal static string NotMatchedPasswordsTitle {
+            get {
+                return ResourceManager.GetString("NotMatchedPasswordsTitle", resourceCulture);
             }
         }
         
@@ -520,6 +610,24 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Your password has been changed successfully..
+        /// </summary>
+        internal static string PasswordChangedText {
+            get {
+                return ResourceManager.GetString("PasswordChangedText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Password Changed.
+        /// </summary>
+        internal static string PasswordChangedTitle {
+            get {
+                return ResourceManager.GetString("PasswordChangedTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to You must change your password before you can continue.\n\nPress OK to change your password now.\nPress Cancel to return to the Login screen..
         /// </summary>
         internal static string PasswordExpiredText {
@@ -538,11 +646,38 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Password must be between 8 and 20 characters..
+        /// </summary>
+        internal static string PasswordLength {
+            get {
+                return ResourceManager.GetString("PasswordLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The new password must be different from the current password..
+        /// </summary>
+        internal static string PasswordNotChangedTitle {
+            get {
+                return ResourceManager.GetString("PasswordNotChangedTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Password must contain at least one uppercase letter, one lowercase letter, and one number..
         /// </summary>
         internal static string PasswordPattern {
             get {
                 return ResourceManager.GetString("PasswordPattern", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Password is required..
+        /// </summary>
+        internal static string PasswordRequired {
+            get {
+                return ResourceManager.GetString("PasswordRequired", resourceCulture);
             }
         }
         
@@ -714,6 +849,33 @@ namespace SmartPOS_UILayer.Localizaation {
         internal static string UserName {
             get {
                 return ResourceManager.GetString("UserName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Username is required..
+        /// </summary>
+        internal static string UserNameRequired {
+            get {
+                return ResourceManager.GetString("UserNameRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The specified user could not be found..
+        /// </summary>
+        internal static string UserNotFoundText {
+            get {
+                return ResourceManager.GetString("UserNotFoundText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to User Not Found.
+        /// </summary>
+        internal static string UserNotFoundTitle {
+            get {
+                return ResourceManager.GetString("UserNotFoundTitle", resourceCulture);
             }
         }
         

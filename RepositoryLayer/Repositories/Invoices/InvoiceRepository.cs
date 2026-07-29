@@ -12,7 +12,7 @@ namespace RepositoryLayer.Repositories.Invoices
 
         public InvoiceRepository(SmartPOSDbContext context) : base(context) { }
 
-        public async Task<GetDashboardDTO> GetDashboardAsync(int cashSessionId)
+        public async Task<GetDashboardResponse> GetDashboardAsync(int cashSessionId)
         {
             // 1- failedLoginAlert
             var failedLoginAlert = await Context.AuditLogs
@@ -70,7 +70,7 @@ namespace RepositoryLayer.Repositories.Invoices
                 VariantName = v.Name
             }).ToListAsync();
 
-            return new GetDashboardDTO()
+            return new GetDashboardResponse()
             {
                 Statistics = new DashboardTodayStatistics()
                 {

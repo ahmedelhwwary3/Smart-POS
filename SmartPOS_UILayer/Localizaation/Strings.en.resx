@@ -345,4 +345,58 @@ Press Cancel to return to the Login screen.</value>
   <data name="PasswordPattern" xml:space="preserve">
     <value>Password must contain at least one uppercase letter, one lowercase letter, and one number.</value>
   </data>
+  <data name="InvalidPasswordPatternTitle" xml:space="preserve">
+    <value>Invalid Password</value>
+  </data>
+  <data name="InvalidPasswordPatternText" xml:space="preserve">
+    <value>Invalid Password</value>
+  </data>
+  <data name="UserNotFoundTitle" xml:space="preserve">
+    <value>User Not Found</value>
+  </data>
+  <data name="UserNotFoundText" xml:space="preserve">
+    <value>The specified user could not be found.</value>
+  </data>
+  <data name="PasswordNotChangedTitle" xml:space="preserve">
+    <value>The new password must be different from the current password.</value>
+  </data>
+  <data name="PasswordChangedTitle" xml:space="preserve">
+    <value>Password Changed</value>
+  </data>
+  <data name="PasswordChangedText" xml:space="preserve">
+    <value>Your password has been changed successfully.</value>
+  </data>
+  <data name="NotMatchedPasswordsTitle" xml:space="preserve">
+    <value>Passwords Do Not Match</value>
+  </data>
+  <data name="NotMatchedPasswordsText" xml:space="preserve">
+    <value>The new password and confirmation password do not match.</value>
+  </data>
+  <data name="IncorrectPasswordTitle" xml:space="preserve">
+    <value>Incorrect Password</value>
+  </data>
+  <data name="IncorrectPasswordText" xml:space="preserve">
+    <value>The current password you entered is incorrect.</value>
+  </data>
+  <data name="InvalidUserId" xml:space="preserve">
+    <value>Invalid user identifier.</value>
+  </data>
+  <data name="CurrentPasswordRequired" xml:space="preserve">
+    <value>Current password is required.</value>
+  </data>
+  <data name="NewPasswordRequired" xml:space="preserve">
+    <value>New password is required.</value>
+  </data>
+  <data name="ConfirmPasswordRequired" xml:space="preserve">
+    <value>Please confirm your new password.</value>
+  </data>
+  <data name="PasswordRequired" xml:space="preserve">
+    <value>Password is required.</value>
+  </data>
+  <data name="PasswordLength" xml:space="preserve">
+    <value>Password must be between 8 and 20 characters.</value>
+  </data>
+  <data name="UserNameRequired" xml:space="preserve">
+    <value>Username is required.</value>
+  </data>
 </root>

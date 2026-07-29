@@ -1,11 +1,11 @@
 ﻿using Guna.UI2.WinForms;
 using Guna.UI2.WinForms.Suite;
-using Microsoft.Extensions.DependencyInjection; 
+using Microsoft.Extensions.DependencyInjection;
 using ServiceLayer.Invoices;
 using SmartPOS_UILayer.Preferences;
 using SmartPOS_UILayer.Preferences.Preference.Theme;
 using SmartPOS_UILayer.Resources;
-using SmartPOS_UILayer.SecurityAlerts; 
+using SmartPOS_UILayer.SecurityAlerts;
 using RepositoryLayer.Repositories.Invoices.Enums;
 using RepositoryLayer.Repositories.UserPreferences.Enums;
 using System;
@@ -21,8 +21,8 @@ using SmartPOS_UILayer.Global;
 using System.Diagnostics;
 using RepositoryLayer.Repositories.Invoices.DTOs;
 using SmartPOS_UILayer.Products;
-using SmartPOS_UILayer.Global.Helpers;
 using SmartPOS_UILayer.SystemManagement.CardControls;
+using SmartPOS_UILayer.Global.Helpers;
 
 namespace SmartPOS_UILayer.SystemMangement
 {
@@ -100,7 +100,7 @@ namespace SmartPOS_UILayer.SystemMangement
             lblLowStockAlerts.ForeColor = Preferences.Theme.Current.DangerColor;
         }
 
-        private void FillAlertsInFlowLayoutPanels(GetDashboardDTO dashboard)
+        private void FillAlertsInFlowLayoutPanels(GetDashboardResponse dashboard)
         {
             FillFailedLoginAlertsInFlowLayoutPanel(dashboard.FailedLoginAlerts);
             FillLowStockAlertsInFlowLayoutPanel(dashboard.LowStockAlerts);

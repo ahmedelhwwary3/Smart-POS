@@ -9,9 +9,9 @@ using ServiceLayer.Users;
 using SmartPOS_UILayer.CashSessions;
 using RepositoryLayer.Repositories.CashSessions.Enums;
 using SmartPOS_UILayer.Global;
-using SmartPOS_UILayer.Global.Helpers; 
 using System.ComponentModel;
 using SmartPOS_UILayer.Users;
+using SmartPOS_UILayer.Global.Helpers;
 
 namespace SmartPOS_UILayer.Login
 {
@@ -121,8 +121,10 @@ namespace SmartPOS_UILayer.Login
                             MessageBoxIcon.Warning);
 
                         if (dialogResult == DialogResult.OK)
+                        {
+                            InitializeLogin(result);
                             ShowChangePasswordScreen();
-
+                        } 
                         break;
                     }
 
@@ -134,7 +136,7 @@ namespace SmartPOS_UILayer.Login
             }
         }
 
-        private void HandleLoginScreens(LoginResult result)
+        private void InitializeLogin(LoginResult result)
         {
             Session.User = result.User;
             Session.Cash = result.Cash;
@@ -144,6 +146,11 @@ namespace SmartPOS_UILayer.Login
             this.Hide();
             txtPassword.Clear();
             txtUserName.Clear();
+        }
+
+        private void HandleLoginScreens(LoginResult result)
+        {
+            InitializeLogin(result);
 
             bool hasDashboardPermission =
                 Session.User.HasPermission(enPermissions.ViewDashboard);
@@ -167,7 +174,7 @@ namespace SmartPOS_UILayer.Login
                 ShowDashboardScreen();
                 return;
             }
-        }
+        } 
 
         private void HandleUserPreferences()
         {
@@ -192,8 +199,7 @@ namespace SmartPOS_UILayer.Login
         }
 
         private void ShowChangePasswordScreen()
-        {
-            this.Hide();
+        { 
             frmChangePassword frm = new frmChangePassword(this);
             frm.ShowDialog();
         }
@@ -239,12 +245,7 @@ namespace SmartPOS_UILayer.Login
 
         private void btnExit_Click(object sender, EventArgs e)
         {
-            this.Close();
-        }
-
-        private void lblTitle_Click(object sender, EventArgs e)
-        {
-
-        }
+            Application.Exit();
+        } 
     }
 }

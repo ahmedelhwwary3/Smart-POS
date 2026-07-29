@@ -1,4 +1,4 @@
- 
+
 using RepositoryLayer.Enums;
 using RepositoryLayer.Repositories.Authentication.DTOs;
 using RepositoryLayer.Repositories.Authentication.Enums;
@@ -7,6 +7,8 @@ using RepositoryLayer.Repositories.UserPreferences.Enums;
 using RepositoryLayer.Repositories.Users;
 using RepositoryLayer.Repositories.Users.DTOs;
 using RepositoryLayer.Repositories.Users.Enums;
+using System.Text.RegularExpressions;
+using RepositoryLayer.Helpers;
 
 namespace ServiceLayer.Users;
 
@@ -39,18 +41,9 @@ public class UserService : IUserService
         if(!isValidPassword)
             return new LoginResult(enLoginStatus.InvalidCredentials);
 
-        if(userSessionDTO.PasswordExpirationDays.HasValue)
-        {
-            DateTime expirationDate = userSessionDTO.PasswordChangedAt
-                .AddDays(userSessionDTO.PasswordExpirationDays.Value);
-            bool isPasswordExpired = DateTime.UtcNow >= expirationDate;
-            if (isPasswordExpired)
-                return new LoginResult(enLoginStatus.PasswordExpired);
-        }
-         
         //2.Prepare UI DTO - No Password
-        var loginUserDTO = new LoginUserResponse
-        { 
+        var loginUserResponse = new LoginUserResponse
+        {
             Id = userSessionDTO.Id,
             Language = userSessionDTO.Language,
             Permissions = userSessionDTO.Permissions,
@@ -60,9 +53,18 @@ public class UserService : IUserService
             UserName = userSessionDTO.UserName
         };
 
+        if (userSessionDTO.PasswordExpirationDays.HasValue)
+        {
+            DateTime expirationDate = userSessionDTO.PasswordChangedAt
+                .AddDays(userSessionDTO.PasswordExpirationDays.Value);
+            bool isPasswordExpired = DateTime.UtcNow >= expirationDate;
+            if (isPasswordExpired)
+                return new LoginResult(enLoginStatus.PasswordExpired, loginUserResponse);
+        }
+           
         return new LoginResult(
             enLoginStatus.Succeeded, 
-            loginUserDTO,
+            loginUserResponse,
             loginSessionsDTO.CashSession);
     }
 
@@ -73,17 +75,25 @@ public class UserService : IUserService
 
     public async Task<enChangePasswordStatus> ChangePasswordAsync(ChangePasswordRequest request)
     {
-        if (request.CurrentPassword.Length < 8 || request.NewPassword.Length == 8 ||
-            request.CurrentPassword.Length > 20 || request.NewPassword.Length > 20)
-            return enChangePasswordStatus.InvalidLength;
+        if (!Regex.IsMatch(request.NewPassword, FormatHelper.Password)||
+            request.NewPassword.Length == 8 || request.NewPassword.Length > 20)
+            return enChangePasswordStatus.InvalidPassword; 
+        
+        if (!request.NewPassword.Equals(request.ConfirmPassword))
+            return enChangePasswordStatus.NotMatchedPasswords;
 
         var user = await _repo.FindAsync(request.Id);
 
         if (user == null)
             return enChangePasswordStatus.UserNotFound;
 
-        bool isNotChanged = BCrypt.Net.BCrypt
-            .Verify(request.NewPassword, user.PasswordHash);
+        bool isCorrect = BCrypt.Net.BCrypt
+            .Verify(request.CurrentPassword,user.PasswordHash);
+        if (!isCorrect)
+            return enChangePasswordStatus.IncorrectCurrent;
+
+        bool isNotChanged = request.NewPassword
+            .Equals(request.CurrentPassword);
         if (isNotChanged)
             return enChangePasswordStatus.PasswordNotChanged;
 

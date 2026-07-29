@@ -9,8 +9,11 @@ namespace RepositoryLayer.Repositories.Users.Enums
     public enum enChangePasswordStatus
     {
         PasswordNotChanged=1,
-        InvalidLength=2,
-        Succeeded=2,
-        UserNotFound=3
+        InvalidPassword=2, 
+        UserNotFound=3,
+        NotMatchedPasswords=4 ,
+        IncorrectCurrent=5 ,
+        InvalidLength=6 ,
+        Succeeded = 7
     }
 }

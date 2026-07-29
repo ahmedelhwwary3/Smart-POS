@@ -14,11 +14,12 @@ namespace SmartPOS_UILayer.Global.Helpers
             ErrorProvider errorProvider,
             Dictionary<string,Control>ValidationControls)
         {
-            foreach(var e in result.Errors)
-            {
+            errorProvider.Clear();
+            foreach (var e in result.Errors)
+            { 
                 if (!ValidationControls.TryGetValue(
                     e.PropertyName, out Control ctrl))
-                    throw new Exception("Error while validating control inputs");
+                    throw new InvalidOperationException("Error while validating control inputs");
 
                 errorProvider.SetError(ctrl,e.ErrorMessage);
             }
