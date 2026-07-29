@@ -49,7 +49,7 @@ public class UserService : IUserService
         }
          
         //2.Prepare UI DTO - No Password
-        var loginUserDTO = new LoginUserDTO
+        var loginUserDTO = new LoginUserResponse
         { 
             Id = userSessionDTO.Id,
             Language = userSessionDTO.Language,
@@ -69,5 +69,29 @@ public class UserService : IUserService
     public async Task<bool> HasOpenShiftAsync(int Id)
     {
         return await _repo.HasOpenShiftAsync(Id);
+    }
+
+    public async Task<enChangePasswordStatus> ChangePasswordAsync(ChangePasswordRequest request)
+    {
+        if (request.CurrentPassword.Length < 8 || request.NewPassword.Length == 8 ||
+            request.CurrentPassword.Length > 20 || request.NewPassword.Length > 20)
+            return enChangePasswordStatus.InvalidLength;
+
+        var user = await _repo.FindAsync(request.Id);
+
+        if (user == null)
+            return enChangePasswordStatus.UserNotFound;
+
+        bool isNotChanged = BCrypt.Net.BCrypt
+            .Verify(request.NewPassword, user.PasswordHash);
+        if (isNotChanged)
+            return enChangePasswordStatus.PasswordNotChanged;
+
+        user.PasswordChangedAt = DateTime.UtcNow;
+        user.PasswordHash = BCrypt.Net.BCrypt
+            .HashPassword(request.NewPassword);
+
+        int affectedRows = await _repo.SaveChangesAsync();
+        return enChangePasswordStatus.Succeeded;
     }
 }

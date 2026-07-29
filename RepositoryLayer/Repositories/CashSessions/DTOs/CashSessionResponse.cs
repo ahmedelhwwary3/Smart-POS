@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace RepositoryLayer.Repositories.CashSessions.DTOs
 {
-    public class CashSessionDTO
+    public class CashSessionResponse
     {
         public int SessionId { get; set; }
 

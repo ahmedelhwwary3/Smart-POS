@@ -37,6 +37,7 @@
             ClientSize = new Size(120, 78);
             FormBorderStyle = FormBorderStyle.None;
             Name = "BaseForm";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "BaseForm";
             ResumeLayout(false);
         }

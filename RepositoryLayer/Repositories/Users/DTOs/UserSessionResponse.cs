@@ -12,7 +12,7 @@ using RepositoryLayer.Enums;
 
 namespace RepositoryLayer.Repositories.Users.DTOs
 {
-    public class UserSessionDTO
+    public class UserSessionResponse
     {
         public int Id { get; set; }
 

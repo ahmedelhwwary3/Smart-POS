@@ -25,7 +25,7 @@ public class CashSessionService : ICashSessionService
         return await _repo.GetLastCashSessionOpenningBalanceAsync();
     }
 
-    public async Task<OpenNewShiftResult> OpenNewShiftAsync(OpenNewShiftDTO dto)
+    public async Task<OpenNewShiftResult> OpenNewShiftAsync(OpenNewShiftRequest dto)
     {
         if (dto.OpeningCash < 0)
             return new OpenNewShiftResult(enOpenNewShiftStatus.NegativeCashBalance);
@@ -46,7 +46,7 @@ public class CashSessionService : ICashSessionService
         await _repo.AddAsync(cashSession);
         int affectedRows = await _repo.SaveChangesAsync();
 
-        var cashSessionDTO = new CashSessionDTO
+        var cashSessionDTO = new CashSessionResponse
         {
             OpenedAt = cashSession.OpenedAt,
             SessionId = cashSession.SessionId,

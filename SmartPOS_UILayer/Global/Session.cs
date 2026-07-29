@@ -11,8 +11,8 @@ namespace SmartPOS_UILayer.Global
 {
     public static class Session
     {
-        public static LoginUserDTO? User {  get; set; }
+        public static LoginUserResponse? User {  get; set; }
 
-        public static CashSessionDTO? Cash { get; set; }
+        public static CashSessionResponse? Cash { get; set; }
     }
 }

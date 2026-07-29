@@ -41,17 +41,14 @@ namespace SmartPOS_UILayer.Login
             Preferences?.ApplyAllFromRegistry(this);
             CustomizeFormControls();
             SetLanguageKeys();
-            base.OnLoad(e);
-
-
+            base.OnLoad(e); 
         }
         protected override void SetLanguageKeys()
         {
             this.Tag = LanguageKeys.Login;
             lblSubTitle.Tag = LanguageKeys.LoginSubtitle;
             lblPassword.Tag = LanguageKeys.Password;
-            lblUserName.Tag = LanguageKeys.UserName;
-            chkShowPassword.Tag = LanguageKeys.ShowPassword;
+            lblUserName.Tag = LanguageKeys.UserName; 
             btnExit.Tag = LanguageKeys.Exit;
             btnLogin.Tag = LanguageKeys.Login;
         }
@@ -60,8 +57,7 @@ namespace SmartPOS_UILayer.Login
         {
             if (Preferences == null)
                 return;
-
-            chkShowPassword.ForeColor = Preferences.Theme.Current.PrimaryText; 
+             
             lblVersion.Text = GetApplicationVersion();
             lblTitle.Text = GetApplicationName(); 
         }
@@ -70,13 +66,7 @@ namespace SmartPOS_UILayer.Login
         {
             Preferences.ApplyAllFromRegistry(this);
             CustomizeFormControls();
-        }
-
-        private void chkShowPassword_CheckedChanged(object sender, EventArgs e)
-        {
-            // null character
-            txtPassword.PasswordChar = chkShowPassword.Checked ? '\0' : '*';
-        }
+        } 
 
         private async void btnLogin_Click(object sender, EventArgs e)
         {
@@ -203,6 +193,7 @@ namespace SmartPOS_UILayer.Login
 
         private void ShowChangePasswordScreen()
         {
+            this.Hide();
             frmChangePassword frm = new frmChangePassword(this);
             frm.ShowDialog();
         }

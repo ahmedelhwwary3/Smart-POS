@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace RepositoryLayer.Repositories.Users.DTOs
 {
-    public class LoginUserDTO
+    public class LoginUserResponse
     {
         public int Id { get; init; }
 

@@ -322,4 +322,25 @@
   <data name="OpenShiftExistsText" xml:space="preserve">
     <value>توجد وردية مفتوحة بالفعل. يرجى إغلاق الوردية الحالية قبل فتح وردية جديدة.</value>
   </data>
+  <data name="ChangePasswordForm" xml:space="preserve">
+    <value>تغيير كلمة المرور</value>
+  </data>
+  <data name="CurrentPassword" xml:space="preserve">
+    <value>كلمة المرور الحالية</value>
+  </data>
+  <data name="NewPassword" xml:space="preserve">
+    <value>كلمة المرور الجديدة</value>
+  </data>
+  <data name="ConfirmPassword" xml:space="preserve">
+    <value>تأكيد كلمة المرور</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>حفظ</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="PasswordPattern" xml:space="preserve">
+    <value>يجب أن تحتوي كلمة المرور على حرف كبير واحد على الأقل، وحرف صغير واحد على الأقل، ورقم واحد على الأقل.</value>
+  </data>
 </root>

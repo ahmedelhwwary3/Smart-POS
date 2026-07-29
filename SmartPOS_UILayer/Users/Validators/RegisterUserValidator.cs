@@ -1,5 +1,6 @@
 ﻿using FluentValidation;
 using RepositoryLayer.Repositories.Users.DTOs;
+using SmartPOS_UILayer.Global;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,8 +14,10 @@ namespace SmartPOS_UILayer.Users.Validators
         public RegisterUserValidator()
         {
             RuleFor(u=>u.Password)
-           .Matches(@"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$")
-           .WithMessage("Password must contain at least one uppercase letter, one lowercase letter, and one number.");
+           .NotEmpty()
+           .Length(8,20)
+           .Matches(GlobalFormats.Password)
+           .WithMessage(LanguageKeys.PasswordPattern);
         }
     }
 }

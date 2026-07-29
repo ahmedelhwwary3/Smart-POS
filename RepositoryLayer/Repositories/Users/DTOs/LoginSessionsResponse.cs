@@ -7,9 +7,9 @@ using System.Threading.Tasks;
 
 namespace RepositoryLayer.Repositories.Users.DTOs
 {
-    public class LoginSessionsDTO
+    public class LoginSessionsResponse
     {
-        public CashSessionDTO? CashSession { get; set; }
-        public UserSessionDTO? UserSession { get; set; }
+        public CashSessionResponse? CashSession { get; set; }
+        public UserSessionResponse? UserSession { get; set; }
     }
 }

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace RepositoryLayer.Repositories.CashSessions.DTOs
 {
-    public class OpenNewShiftDTO
+    public class OpenNewShiftRequest
     {
         public int UserId { get; set; }
 

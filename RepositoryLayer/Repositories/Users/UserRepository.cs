@@ -19,7 +19,7 @@ namespace RepositoryLayer.Repositories.Users
 
         public UserRepository(SmartPOSDbContext context) : base(context) { }
 
-        public async Task<LoginSessionsDTO?> GetLoginSessionsByUserNameAsync(string userName)
+        public async Task<LoginSessionsResponse?> GetLoginSessionsByUserNameAsync(string userName)
         {
             var passwordExpirationQuery = Context.BusinessSettings
                     .Select(s => s.PasswordExpirationDays);
@@ -28,9 +28,9 @@ namespace RepositoryLayer.Repositories.Users
                 .AsNoTracking()
                 .Where(u => u.UserName == userName)
                 .Select(
-                (u => new LoginSessionsDTO()
+                (u => new LoginSessionsResponse()
                 {
-                    UserSession = new UserSessionDTO
+                    UserSession = new UserSessionResponse
                     {
                         UserName = u.UserName,
                         Id = u.Id,
@@ -47,7 +47,7 @@ namespace RepositoryLayer.Repositories.Users
                     CashSession = Context.CashSessions
                     .OrderByDescending(c => c.SessionId)
                     .Where(c => c.Status == enCashSessionStatus.Open)
-                    .Select(c => new CashSessionDTO
+                    .Select(c => new CashSessionResponse
                     {
                         ClosedAt = c.ClosedAt,
                         OpenedAt = c.OpenedAt,
@@ -66,6 +66,14 @@ namespace RepositoryLayer.Repositories.Users
             return await Context.CashSessions
                 .AnyAsync(c => c.UserId == Id &&
                 c.Status == enCashSessionStatus.Open);
+        }
+
+        public async Task<string?> GetPasswordAsync(int Id)
+        {
+            return await Context.Users
+                .Where(u=>u.Id==Id)
+                .Select(u => u.PasswordHash)
+                .SingleOrDefaultAsync();
         }
     }
 }
