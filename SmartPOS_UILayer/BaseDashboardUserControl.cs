@@ -51,7 +51,7 @@ namespace SmartPOS_UILayer
             pnlHeader.BackColor= Preferences?.Theme?.Current?.SurfaceBackground ??Color.White;
         }
 
-        public string Title
+        public string TitleTag
         {
             get => lblTitle.Text;
             set
@@ -60,7 +60,7 @@ namespace SmartPOS_UILayer
             }
         }
 
-        public string Subitle
+        public string SubitleTag
         {
             get => lblSubtitle.Text;
             set

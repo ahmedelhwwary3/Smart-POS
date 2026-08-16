@@ -9,14 +9,19 @@ namespace RepositoryLayer.Repositories.Invoices.DTOs
     public class DashboardTodayStatistics
     { 
 
-        public decimal TakeawayInvoices { get; set; }
+        public decimal Returns { get; set; }
+        public decimal ReturnsChangePercentage { get; set; }
 
-        public decimal TakeawaySales { get; set; }
+        public decimal Sales { get; set; }
+        public decimal SalesChangePercentage { get; set; }
 
-        public decimal DeliveryInvoices { get; set; }
+        public decimal Invoices { get; set; }
+        public decimal InvoicesChangePercentage { get; set; }
 
-        public decimal DeliverySales { get; set; }
+        public decimal Profits { get; set; }
+        public decimal ProfitsChangePercentage { get; set; }
 
-        public decimal NewCustomers { get; set; } 
+        public decimal Customers { get; set; }
+        public decimal CustomersChangePercentage { get; set; }
     }
 }

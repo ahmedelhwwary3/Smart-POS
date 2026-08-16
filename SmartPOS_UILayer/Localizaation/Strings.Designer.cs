@@ -70,6 +70,15 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Cash Session.
+        /// </summary>
+        internal static string CashSession {
+            get {
+                return ResourceManager.GetString("CashSession", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Categories.
         /// </summary>
         internal static string Categories {

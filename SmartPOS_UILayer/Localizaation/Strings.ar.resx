@@ -397,4 +397,7 @@
   <data name="UserNameRequired" xml:space="preserve">
     <value>اسم المستخدم مطلوب.</value>
   </data>
+  <data name="CashSession" xml:space="preserve">
+    <value>جلسة الكاشير</value>
+  </data>
 </root>

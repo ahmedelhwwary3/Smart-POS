@@ -25,6 +25,9 @@ public partial class ProductVariant
     [Column(TypeName = "decimal(18, 2)")]
     public decimal SellingPrice { get; set; }
 
+    [NotMapped]
+    public decimal Profit => SellingPrice - CostPrice;
+
     [Column(TypeName = "decimal(18, 2)")]
     public decimal CostPrice { get; set; }
 

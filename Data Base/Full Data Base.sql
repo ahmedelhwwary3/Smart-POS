@@ -731,6 +731,8 @@ CREATE TABLE InvoiceItems
 
     UnitPriceSnapshot DECIMAL(18,2) NOT NULL,
 
+    UnitCostSnapshot DECIMAL(18,2) NOT NULL,
+
     Quantity DECIMAL(18,2) NOT NULL,
 
     LineTotal DECIMAL(18,2) NOT NULL,
@@ -913,6 +915,72 @@ ON SuspendedInvoiceItems(VariantId);
 GO
 
 
+ 
+CREATE TABLE ReturnedInvoices
+(
+    ReturnedInvoiceId BIGINT IDENTITY(1,1) NOT NULL
+        CONSTRAINT PK_Returns PRIMARY KEY,
+
+    InvoiceId BIGINT NOT NULL,
+
+    UserId Int NOT NULL,
+
+    ReturnDate DATETIME2 NOT NULL
+        CONSTRAINT DF_Returns_ReturnDate DEFAULT SYSUTCDATETIME(),
+
+    Reason NVARCHAR(500) NULL,
+
+    TotalAmount DECIMAL(18,2) NOT NULL,
+
+    Status TINYINT NOT NULL
+        CONSTRAINT DF_Returns_Status DEFAULT 1,
+
+    CONSTRAINT FK_Returns_Invoices
+        FOREIGN KEY (InvoiceId)
+        REFERENCES Invoices(InvoiceId),
+
+    CONSTRAINT FK_Returns_Users
+        FOREIGN KEY (UserId)
+        REFERENCES Users(Id),
+
+    CONSTRAINT CK_Returns_TotalAmount
+        CHECK (TotalAmount >= 0)
+);
+
+
+
+CREATE TABLE ReturnedInvoiceItems
+(
+    ItemId BIGINT IDENTITY(1,1) NOT NULL
+        CONSTRAINT PK_ReturnItems PRIMARY KEY,
+
+    ReturnedInvoiceId BIGINT NOT NULL,
+
+    InvoiceItemId BIGINT NOT NULL,
+
+    Quantity DECIMAL(18,2) NOT NULL,
+
+    UnitPriceSnapshot DECIMAL(18,2) NOT NULL,
+
+    LineTotal DECIMAL(18,2) NOT NULL,
+
+    CONSTRAINT FK_ReturnItems_Returns
+        FOREIGN KEY (ReturnedInvoiceId)
+        REFERENCES ReturnedInvoices(ReturnedInvoiceId),
+
+    CONSTRAINT FK_ReturnItems_InvoiceItems
+        FOREIGN KEY (InvoiceItemId)
+        REFERENCES InvoiceItems(ItemId),
+
+    CONSTRAINT CK_ReturnItems_Quantity
+        CHECK (Quantity > 0),
+
+    CONSTRAINT CK_ReturnItems_UnitPrice
+        CHECK (UnitPriceSnapshot >= 0),
+
+    CONSTRAINT CK_ReturnItems_LineTotal
+        CHECK (LineTotal >= 0)
+);
 
 
  /*==============================================================================

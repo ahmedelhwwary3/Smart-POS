@@ -47,146 +47,40 @@ namespace SmartPOS_UILayer.SystemMangement
 
             var dashboard = await _invoiceService
                 .GetDashboardAsync(1 /*Session.CashSession.SessionId*/);
-
-            dashboard.LicenseAlert = LicenseHelper.Test01;
-             
-            Title = "DashboardStatistics";
-            Subitle = "SystemOverview";
-
-            ctrlTakeawayInvoices.Title = "TakeawayInvoices";
-            ctrlTakeawayInvoices.Description = "TakeawayInvoicesDescription";
-            ctrlTakeawayInvoices.Value = (dashboard.Statistics.TakeawayInvoices).ToString();
-            ctrlTakeawayInvoices.Icon = Icons.invoice128; 
-
-            ctrlTakeawaySales.Title = "TakeawaySales";
-            ctrlTakeawaySales.Description = "TakeawaySalesDescription";
-            ctrlTakeawaySales.Value = (dashboard.Statistics.TakeawaySales).ToString("F2");
-            ctrlTakeawaySales.Icon = Icons.sales128; 
-
-            ctrlDeliveryInvoices.Title = "DeliveryInvoices";
-            ctrlDeliveryInvoices.Description = "DeliveryInvoicesDescription";
-            ctrlDeliveryInvoices.Value = (dashboard.Statistics.DeliveryInvoices).ToString();
-            ctrlDeliveryInvoices.Icon = Icons.invoice128; 
-
-            ctrlDeliverySales.Title = "DeliverySales";
-            ctrlDeliverySales.Description = "DeliverySalesDescription";
-            ctrlDeliverySales.Value = (dashboard.Statistics.DeliverySales).ToString("F2");
-            ctrlDeliverySales.Icon = Icons.sales128; 
-
-            ctrlNewCustomers.Title = "NewCustomers";
-            ctrlNewCustomers.Description = "NewCustomersDescription";
-            ctrlNewCustomers.Value = (dashboard.Statistics.NewCustomers).ToString();
-            ctrlNewCustomers.Icon = Icons.customers128;
-
-            lblFailedLoginAlerts.Font = SmartFonts.ScreenTitle;
-            lblLicenseAlerts.Font = SmartFonts.ScreenTitle;
-            lblLowStockAlerts.Font = SmartFonts.ScreenTitle;
-
-            FillAlertsInFlowLayoutPanels(dashboard);
-            Preferences.ApplyLanguageFromCurrent(this); 
-            
+              
+            this.TitleTag = "DashboardStatistics";
+            this.SubitleTag = "SystemOverview";
             this.BackColor = Preferences.Theme.Current.WindowBackground;
 
-            lblFailedLoginAlerts.BackColor = pnlFailedLoginAlerts.FillColor; 
-            lblLicenseAlerts.BackColor = pnlFailedLoginAlerts.FillColor;
-            lblLowStockAlerts.BackColor = pnlFailedLoginAlerts.FillColor;
+            ctrlTakeawayInvoices.TitleTag = "TakeawayInvoices";
+            ctrlTakeawayInvoices.DescriptionTag = "TakeawayInvoicesDescription";
+            ctrlTakeawayInvoices.Value = (dashboard.Statistics.Returns).ToString();
+            ctrlTakeawayInvoices.Icon = Icons.shopping_64; 
 
-            pnlLoginAlertsHeader.CustomBorderColor = Preferences.Theme.Current.BorderColor;
-            pnlLicenseAlertHeader.CustomBorderColor = Preferences.Theme.Current.BorderColor;
-            pnlLowStockAlertsHeader.CustomBorderColor = Preferences.Theme.Current.BorderColor;
+            ctrlTakeawaySales.TitleTag = "TakeawaySales";
+            ctrlTakeawaySales.DescriptionTag = "TakeawaySalesDescription";
+            ctrlTakeawaySales.Value = (dashboard.Statistics.Sales).ToString("F2");
+            ctrlTakeawaySales.Icon = Icons.shopping_64; 
+
+            ctrlDeliveryInvoices.TitleTag = "DeliveryInvoices";
+            ctrlDeliveryInvoices.DescriptionTag = "DeliveryInvoicesDescription";
+            ctrlDeliveryInvoices.Value = (dashboard.Statistics.Invoices).ToString();
+            ctrlDeliveryInvoices.Icon = Icons.shopping_64; 
+
+            ctrlDeliverySales.TitleTag = "DeliverySales";
+            ctrlDeliverySales.DescriptionTag = "DeliverySalesDescription";
+            ctrlDeliverySales.Value = (dashboard.Statistics.Profits).ToString("F2");
+            ctrlDeliverySales.Icon = Icons.shopping_64; 
+
+            ctrlNewCustomers.TitleTag = "NewCustomers";
+            ctrlNewCustomers.DescriptionTag = "NewCustomersDescription";
+            ctrlNewCustomers.Value = (dashboard.Statistics.Customers).ToString();
+            ctrlNewCustomers.Icon = Icons.shopping_64; 
+             
+            Preferences.ApplyLanguageFromCurrent(this);   
+        }
+         
           
-            lblFailedLoginAlerts.ForeColor = Preferences.Theme.Current.DangerColor;
-            lblLicenseAlerts.ForeColor = Preferences.Theme.Current.DangerColor;
-            lblLowStockAlerts.ForeColor = Preferences.Theme.Current.DangerColor;
-        }
-
-        private void FillAlertsInFlowLayoutPanels(GetDashboardResponse dashboard)
-        {
-            FillFailedLoginAlertsInFlowLayoutPanel(dashboard.FailedLoginAlerts);
-            FillLowStockAlertsInFlowLayoutPanel(dashboard.LowStockAlerts);
-            FillLicenseAlertsInFlowLayoutPanel(dashboard.LicenseAlert);
-        } 
-
-        private void FillLowStockAlertsInFlowLayoutPanel(List<DashboardLowStockAlertItem>alerts)
-        { 
-            if (alerts.Count == 0)
-            {
-                var emptyRow = new ctrlLowStockAlertCard()
-                {
-                    BackColor = Preferences?.Theme.Current.WindowBackground ?? Color.Red,
-                    Dock = DockStyle.Top,
-                    EmptyCard = true
-                };
-                flwLowStockAlerts.Controls.Add(emptyRow);
-            }
-            else
-            {
-
-                foreach (var alert in alerts)
-                {
-                    var alertRow = new ctrlLowStockAlertCard()
-                    {
-                        BackColor = Preferences?.Theme.Current.WindowBackground ?? Color.Red,
-                        Cursor = Cursors.Hand,  
-                        Quantities=(min:alert.MinimumQuantity,quantity:alert.Quantity),
-                        Product=alert.ProductName,
-                        VariantId=alert.VariantId,
-                        Variant=alert.VariantName ,
-                        EmptyCard = false
-                    };
-                    flwLowStockAlerts.Controls.Add(alertRow);
-                    alertRow.Click += OpenProductVariantScreen;
-                }
-            }
-        }
-
-        private void FillFailedLoginAlertsInFlowLayoutPanel(List<DashboardFailedLoginAlertItem> alerts)
-        {
-            if (alerts.Count == 0)
-            {
-                var emptyRow = new ctrlFailedLoginAlertCard()
-                {
-                    BackColor = Preferences?.Theme.Current.WindowBackground ?? Color.Red,
-                    Dock = DockStyle.Top,
-                    EmptyCard = true
-                };
-                flwFailedLoginAlerts.Controls.Add(emptyRow);
-            }
-            else
-            {
-
-                foreach (var alert in alerts)
-                {
-                    var alertRow = new ctrlFailedLoginAlertCard()
-                    {
-                        BackColor = Preferences?.Theme.Current.WindowBackground ?? Color.Red,
-                        Cursor = Cursors.Hand, 
-                        UserId= alert.UserId,
-                        UserName= alert.UserName,
-                        AttemptsCount=alert.FailedAttemptsCount, 
-                        EmptyCard =false
-                    };
-                    flwFailedLoginAlerts.Controls.Add(alertRow);
-                    alertRow.Click += OpenFailedLoginScreen;
-                }
-            }
-        } 
-
-        private void FillLicenseAlertsInFlowLayoutPanel(DashboardLicenseAlert alert)
-        {
-            var alertRow = new ctrlLicenseAlertCard()
-            {
-                BackColor = Preferences?.Theme.Current.WindowBackground ?? Color.Red,
-                IsExpired=alert.IsExpired, 
-                DaysRemaining=alert.DaysRemaining,
-                DaysRemainingText= "DaysRemaining",
-                ExpirationDate= alert.ExpirationDate,
-                ExpirationDateText= "ExpirationDate"
-
-            };
-            flwLicenseALert.Controls.Add(alertRow); 
-        } 
-
         private void OpenFailedLoginScreen(object sender,EventArgs e)
         {
             if (sender is not ctrlFailedLoginAlertCard card)

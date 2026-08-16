@@ -67,6 +67,21 @@ namespace SmartPOS_UILayer.Global
         public const string LoginSubtitle = nameof(LoginSubtitle);
         #endregion
 
+        #region frmDashboard
+
+        public const string Dashboard = nameof(Dashboard);
+        public const string CashSession = nameof(CashSession);
+        public const string Products = nameof(Products);
+        public const string Inventory = nameof(Inventory);
+        public const string Categories = nameof(Categories);
+        public const string Suppliers = nameof(Suppliers);
+        public const string Customers = nameof(Customers);
+        public const string Reports = nameof(Reports);
+        public const string Users = nameof(Users);
+        public const string Settings = nameof(Settings);
+        public const string AuditLogs = nameof(AuditLogs);
+
+        #endregion
 
         #region frmLauncher
         public const string Logout = nameof(Logout);

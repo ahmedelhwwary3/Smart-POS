@@ -396,4 +396,7 @@
   <data name="UserNameRequired" xml:space="preserve">
     <value>Username is required.</value>
   </data>
+  <data name="CashSession" xml:space="preserve">
+    <value>Cash Session</value>
+  </data>
 </root>

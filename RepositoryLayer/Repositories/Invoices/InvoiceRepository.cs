@@ -25,26 +25,21 @@ namespace RepositoryLayer.Repositories.Invoices
                     UserName = g.Key.UserName,
                 }).ToListAsync();
 
-            var sessionTakeawayInvoicesQuery = Context.Invoices
-                .Where(i => i.SessionId == cashSessionId &&
-                i.CustomerId == null);
-
-            var sessionDeliveryInvoicesQuery = Context.Invoices
-                .Where(i => i.SessionId == cashSessionId &&
-                i.CustomerId != null);
-
-            decimal sessionTakeawayinvoicesSales =
-                await sessionTakeawayInvoicesQuery.SumAsync(i => i.Total);
-            decimal sessionDeliveryInvoicesSales =
-                await sessionDeliveryInvoicesQuery.SumAsync(i => i.Total);
-
-            int sessionTakeawayinvoicesCount =
-                await sessionTakeawayInvoicesQuery.CountAsync();
-            int sessionDeliveryinvoicesCount =
-                await sessionDeliveryInvoicesQuery.CountAsync();
+            var sessionInvoicesQuery = Context.Invoices
+                .Where(i => i.SessionId == cashSessionId); 
+            int sessionInvoices = await sessionInvoicesQuery
+                .CountAsync(); 
+            decimal sessionSales = await sessionInvoicesQuery
+                .SumAsync(i => i.Total);
+              
+            var sessionInvoiceItemsQuery = Context.InvoiceItems
+                .Where(i => i.Invoice.SessionId == cashSessionId); 
+            decimal sessionProfits = await sessionInvoiceItemsQuery
+                .Where(i => i.Invoice.SessionId == cashSessionId)
+                .SumAsync(i => i.UnitProfitSnapshot);
 
             // Who is the new customer ? 1.Not in the previous shifts  & 2.exists in current shift
-            var sessionCustomerIds = sessionDeliveryInvoicesQuery
+            var sessionCustomerIds = sessionInvoicesQuery
                 .Select(i => i.CustomerId);
 
             var prevSessionCustomerIds = Context.CashSessions
@@ -72,16 +67,15 @@ namespace RepositoryLayer.Repositories.Invoices
 
             return new GetDashboardResponse()
             {
-                Statistics = new DashboardTodayStatistics()
-                {
-                    DeliveryInvoices = sessionDeliveryinvoicesCount,
-                    DeliverySales = sessionDeliveryInvoicesSales,
-                    TakeawayInvoices = sessionTakeawayinvoicesCount,
-                    TakeawaySales = sessionTakeawayinvoicesSales,
-                    NewCustomers = newCustomersCount
-                },
-                FailedLoginAlerts = failedLoginAlert,
-                LowStockAlerts = lowStockAlerts
+                //Statistics = new DashboardTodayStatistics()
+                //{
+                //    Invoices = sessionInvoices,
+                //    Sales = sessionSales,
+                //    Profits = sessionProfits,
+                //    Returns = sessionTakeawayinvoicesCount, 
+                //    Customers = newCustomersCount
+                //}, CashSession =,
+                //SystemAlerts=
             };
         }
     }

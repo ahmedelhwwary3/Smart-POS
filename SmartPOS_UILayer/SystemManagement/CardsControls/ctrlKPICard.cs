@@ -46,7 +46,7 @@ namespace SmartPOS_UILayer.SystemManagement.CardControls
             pnlCard.Radius = Preferences.Theme.Current.BorderRadius;
         }
 
-        public string Title
+        public string TitleTag
         {
             get => lblTitle.Text;
             set
@@ -64,7 +64,7 @@ namespace SmartPOS_UILayer.SystemManagement.CardControls
             }
         }
 
-        public string Description
+        public string DescriptionTag
         {
             get => lblDescription.Text;
             set
@@ -76,7 +76,7 @@ namespace SmartPOS_UILayer.SystemManagement.CardControls
 
         public Image Icon
         {
-            get => pbIcon.Image;
+            get => pbIcon.BackgroundImage;
             set
             {
                 pbIcon.Image = value; 

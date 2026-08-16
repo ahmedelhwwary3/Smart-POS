@@ -25,6 +25,12 @@
     <Folder Include="Repositories\Categories\DTOs\" />
     <Folder Include="Repositories\Categories\Enums\" />
     <Folder Include="Repositories\Categories\Results\" />
+    <Folder Include="Repositories\ReturnedInvoiceItems\DTOs\" />
+    <Folder Include="Repositories\ReturnedInvoiceItems\Enums\" />
+    <Folder Include="Repositories\ReturnedInvoiceItems\Results\" />
+    <Folder Include="Repositories\ReturnedInvoices\DTOs\" />
+    <Folder Include="Repositories\ReturnedInvoices\Enums\" />
+    <Folder Include="Repositories\ReturnedInvoices\Results\" />
     <Folder Include="Repositories\Suppliers\DTOs\" />
     <Folder Include="Repositories\Suppliers\Enums\" />
     <Folder Include="Repositories\Suppliers\Results\" />

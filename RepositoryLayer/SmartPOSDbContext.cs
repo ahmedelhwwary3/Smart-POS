@@ -48,7 +48,11 @@ public partial class SmartPOSDbContext : DbContext
 
     public virtual DbSet<User> Users { get; set; }
 
-    public virtual DbSet<UserPreferences> UserPreferences { get; set; } 
+    public virtual DbSet<UserPreferences> UserPreferences { get; set; }
+
+    public virtual DbSet<ReturnedInvoice> ReturnedInvoices { get; set; }
+
+    public virtual DbSet<ReturnedInvoiceItem> ReturnedInvoiceItems { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
