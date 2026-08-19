@@ -10,7 +10,7 @@ namespace RepositoryLayer.Repositories.Invoices.DTOs
     {
         public string CashierName { get; set; }
         public decimal OpeningCash { get; set; }
-        public TimeOnly StartedAt { get; set; }
-        public TimeSpan Duration => (TimeOnly.FromDateTime(DateTime.UtcNow) - StartedAt);
+        public TimeOnly OpenedAt { get; set; }
+        public TimeSpan Duration => (TimeOnly.FromDateTime(DateTime.UtcNow) - OpenedAt);
     }
 }

@@ -9,6 +9,11 @@ namespace SmartPOS_UILayer.Global.Helpers
 {
     public static class LicenseHelper
     { 
-
+        public static int GetRemainingDays()
+        {
+            DateTime licenseExpiryDate= DateTime.UtcNow.AddDays(5);// Replace this with the actual license expiry date retrieval logic
+            var remainingDays = (licenseExpiryDate - DateTime.UtcNow).Days;
+            return remainingDays;
+        }
     }
 }

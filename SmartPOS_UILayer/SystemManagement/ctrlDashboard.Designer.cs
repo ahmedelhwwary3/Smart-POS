@@ -28,101 +28,95 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ctrlDashboard));
-            ctrlDeliveryInvoices = new SmartPOS_UILayer.SystemManagement.CardControls.ctrlKPICard();
-            ctrlTakeawayInvoices = new SmartPOS_UILayer.SystemManagement.CardControls.ctrlKPICard();
-            ctrlDeliverySales = new SmartPOS_UILayer.SystemManagement.CardControls.ctrlKPICard();
-            ctrlTakeawaySales = new SmartPOS_UILayer.SystemManagement.CardControls.ctrlKPICard();
-            ctrlNewCustomers = new SmartPOS_UILayer.SystemManagement.CardControls.ctrlKPICard();
+            ctrlInvoices = new SmartPOS_UILayer.SystemManagement.CardControls.ctrlDashboardKPICard();
+            ctrlReturns = new SmartPOS_UILayer.SystemManagement.CardControls.ctrlDashboardKPICard();
+            ctrlProfits = new SmartPOS_UILayer.SystemManagement.CardControls.ctrlDashboardKPICard();
+            ctrlSales = new SmartPOS_UILayer.SystemManagement.CardControls.ctrlDashboardKPICard();
+            ctrlCustomers = new SmartPOS_UILayer.SystemManagement.CardControls.ctrlDashboardKPICard();
             SuspendLayout();
             // 
-            // ctrlDeliveryInvoices
+            // ctrlInvoices
             // 
-            ctrlDeliveryInvoices.BackColor = Color.Transparent;
-            ctrlDeliveryInvoices.DescriptionTag = "Description";
-            ctrlDeliveryInvoices.Icon = (Image)resources.GetObject("ctrlDeliveryInvoices.Icon");
-            ctrlDeliveryInvoices.Location = new Point(1259, 131);
-            ctrlDeliveryInvoices.Name = "ctrlDeliveryInvoices";
-            ctrlDeliveryInvoices.Size = new Size(247, 183);
-            ctrlDeliveryInvoices.TabIndex = 2;
-            ctrlDeliveryInvoices.TitleTag = "Title";
-            ctrlDeliveryInvoices.Value = "Value";
+            ctrlInvoices.BackColor = Color.Transparent;
+            ctrlInvoices.Icon = null;
+            ctrlInvoices.Location = new Point(711, 131);
+            ctrlInvoices.Name = "ctrlInvoices";
+            ctrlInvoices.Size = new Size(247, 183);
+            ctrlInvoices.TabIndex = 2;
+            ctrlInvoices.TitleTag = "Title";
+            ctrlInvoices.Value = "Value";
             // 
-            // ctrlTakeawayInvoices
+            // ctrlReturns
             // 
-            ctrlTakeawayInvoices.BackColor = Color.Transparent;
-            ctrlTakeawayInvoices.DescriptionTag = "Description";
-            ctrlTakeawayInvoices.Icon = (Image)resources.GetObject("ctrlTakeawayInvoices.Icon");
-            ctrlTakeawayInvoices.Location = new Point(987, 131);
-            ctrlTakeawayInvoices.Name = "ctrlTakeawayInvoices";
-            ctrlTakeawayInvoices.Size = new Size(247, 183);
-            ctrlTakeawayInvoices.TabIndex = 3;
-            ctrlTakeawayInvoices.TitleTag = "Title";
-            ctrlTakeawayInvoices.Value = "Value";
+            ctrlReturns.BackColor = Color.Transparent;
+            ctrlReturns.Icon = null;
+            ctrlReturns.Location = new Point(981, 131);
+            ctrlReturns.Name = "ctrlReturns";
+            ctrlReturns.Size = new Size(247, 183);
+            ctrlReturns.TabIndex = 3;
+            ctrlReturns.TitleTag = "Title";
+            ctrlReturns.Value = "Value";
             // 
-            // ctrlDeliverySales
+            // ctrlProfits
             // 
-            ctrlDeliverySales.BackColor = Color.Transparent;
-            ctrlDeliverySales.DescriptionTag = "Description";
-            ctrlDeliverySales.Icon = (Image)resources.GetObject("ctrlDeliverySales.Icon");
-            ctrlDeliverySales.Location = new Point(171, 131);
-            ctrlDeliverySales.Name = "ctrlDeliverySales";
-            ctrlDeliverySales.Size = new Size(247, 183);
-            ctrlDeliverySales.TabIndex = 4;
-            ctrlDeliverySales.TitleTag = "Title";
-            ctrlDeliverySales.Value = "Value";
+            ctrlProfits.BackColor = Color.Transparent;
+            ctrlProfits.Icon = null;
+            ctrlProfits.Location = new Point(441, 131);
+            ctrlProfits.Name = "ctrlProfits";
+            ctrlProfits.Size = new Size(247, 183);
+            ctrlProfits.TabIndex = 4;
+            ctrlProfits.TitleTag = "Title";
+            ctrlProfits.Value = "Value";
             // 
-            // ctrlTakeawaySales
+            // ctrlSales
             // 
-            ctrlTakeawaySales.BackColor = Color.Transparent;
-            ctrlTakeawaySales.DescriptionTag = "Description";
-            ctrlTakeawaySales.Icon = (Image)resources.GetObject("ctrlTakeawaySales.Icon");
-            ctrlTakeawaySales.Location = new Point(443, 131);
-            ctrlTakeawaySales.Name = "ctrlTakeawaySales";
-            ctrlTakeawaySales.Size = new Size(247, 183);
-            ctrlTakeawaySales.TabIndex = 5;
-            ctrlTakeawaySales.TitleTag = "Title";
-            ctrlTakeawaySales.Value = "Value";
+            ctrlSales.BackColor = Color.Transparent;
+            ctrlSales.Icon = null;
+            ctrlSales.Location = new Point(171, 131);
+            ctrlSales.Name = "ctrlSales";
+            ctrlSales.Size = new Size(247, 183);
+            ctrlSales.TabIndex = 5;
+            ctrlSales.TitleTag = "Title";
+            ctrlSales.Value = "Value";
             // 
-            // ctrlNewCustomers
+            // ctrlCustomers
             // 
-            ctrlNewCustomers.BackColor = Color.Transparent;
-            ctrlNewCustomers.DescriptionTag = "Description";
-            ctrlNewCustomers.Icon = (Image)resources.GetObject("ctrlNewCustomers.Icon");
-            ctrlNewCustomers.Location = new Point(715, 131);
-            ctrlNewCustomers.Name = "ctrlNewCustomers";
-            ctrlNewCustomers.Size = new Size(247, 183);
-            ctrlNewCustomers.TabIndex = 33;
-            ctrlNewCustomers.Tag = "";
-            ctrlNewCustomers.TitleTag = "Title";
-            ctrlNewCustomers.Value = "Value";
+            ctrlCustomers.BackColor = Color.Transparent;
+            ctrlCustomers.Icon = null;
+            ctrlCustomers.Location = new Point(1251, 131);
+            ctrlCustomers.Name = "ctrlCustomers";
+            ctrlCustomers.Size = new Size(247, 183);
+            ctrlCustomers.TabIndex = 33;
+            ctrlCustomers.Tag = "";
+            ctrlCustomers.TitleTag = "Title";
+            ctrlCustomers.Value = "Value";
             // 
             // ctrlDashboard
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Gray;
-            Controls.Add(ctrlNewCustomers);
-            Controls.Add(ctrlTakeawaySales);
-            Controls.Add(ctrlDeliverySales);
-            Controls.Add(ctrlTakeawayInvoices);
-            Controls.Add(ctrlDeliveryInvoices);
+            Controls.Add(ctrlCustomers);
+            Controls.Add(ctrlSales);
+            Controls.Add(ctrlProfits);
+            Controls.Add(ctrlReturns);
+            Controls.Add(ctrlInvoices);
             Name = "ctrlDashboard";
             Size = new Size(1609, 856);
-            Controls.SetChildIndex(ctrlDeliveryInvoices, 0);
-            Controls.SetChildIndex(ctrlTakeawayInvoices, 0);
-            Controls.SetChildIndex(ctrlDeliverySales, 0);
-            Controls.SetChildIndex(ctrlTakeawaySales, 0);
-            Controls.SetChildIndex(ctrlNewCustomers, 0);
+            Controls.SetChildIndex(ctrlInvoices, 0);
+            Controls.SetChildIndex(ctrlReturns, 0);
+            Controls.SetChildIndex(ctrlProfits, 0);
+            Controls.SetChildIndex(ctrlSales, 0);
+            Controls.SetChildIndex(ctrlCustomers, 0);
             ResumeLayout(false);
         }
 
         #endregion
 
-        private SystemManagement.CardControls.ctrlKPICard ctrlDeliveryInvoices;
-        private SystemManagement.CardControls.ctrlKPICard ctrlTakeawayInvoices;
-        private SystemManagement.CardControls.ctrlKPICard ctrlDeliverySales;
-        private SystemManagement.CardControls.ctrlKPICard ctrlTakeawaySales;
-        private SystemManagement.CardControls.ctrlKPICard ctrlNewCustomers;
+        private SystemManagement.CardControls.ctrlDashboardKPICard ctrlInvoices;
+        private SystemManagement.CardControls.ctrlDashboardKPICard ctrlReturns;
+        private SystemManagement.CardControls.ctrlDashboardKPICard ctrlProfits;
+        private SystemManagement.CardControls.ctrlDashboardKPICard ctrlSales;
+        private SystemManagement.CardControls.ctrlDashboardKPICard ctrlCustomers;
     }
 }

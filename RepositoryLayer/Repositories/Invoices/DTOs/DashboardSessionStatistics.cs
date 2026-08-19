@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace RepositoryLayer.Repositories.Invoices.DTOs
 {
-    public class DashboardTodayStatistics
+    public class DashboardSessionStatistics
     { 
 
         public decimal Returns { get; set; }

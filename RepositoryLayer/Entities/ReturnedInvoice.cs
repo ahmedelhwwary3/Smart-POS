@@ -8,8 +8,10 @@ public partial class ReturnedInvoice
     public long ReturnedInvoiceId { get; set; }
 
     public long InvoiceId { get; set; }
+    public Invoice Invoice { get; set; } = null!;
 
     public int UserId { get; set; }
+    public User User { get; set; }= null!;
 
     public DateTime ReturnDate { get; set; }
 

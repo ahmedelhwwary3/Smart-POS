@@ -709,6 +709,15 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Profits.
+        /// </summary>
+        internal static string Profits {
+            get {
+                return ResourceManager.GetString("Profits", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Quick actions.
         /// </summary>
         internal static string QuickActions {

@@ -402,4 +402,7 @@ Press Cancel to return to the Login screen.</value>
   <data name="CashSession" xml:space="preserve">
     <value>Cash Session</value>
   </data>
+  <data name="Profits" xml:space="preserve">
+    <value>Profits</value>
+  </data>
 </root>

@@ -3,6 +3,7 @@ using Guna.UI2.WinForms;
 using Guna.UI2.WinForms.Suite;
 using Microsoft.Extensions.DependencyInjection;
 using SmartPOS_UILayer.Global;
+using SmartPOS_UILayer.Global.Helpers;
 using SmartPOS_UILayer.Preferences;
 using SmartPOS_UILayer.Preferences.Preference.Theme;
 using System;
@@ -17,11 +18,11 @@ using System.Windows.Forms;
 
 namespace SmartPOS_UILayer.SystemManagement.CardControls
 {
-    public partial class ctrlKPICard : UserControl
+    public partial class ctrlDashboardKPICard : UserControl
     {
         protected IPreferencesManager Preferences;
         protected IServiceProvider ServiceProvider;
-        public ctrlKPICard()
+        public ctrlDashboardKPICard()
         {
             InitializeComponent(); 
 
@@ -32,17 +33,17 @@ namespace SmartPOS_UILayer.SystemManagement.CardControls
             Preferences = ServiceProvider
                 .GetRequiredService<IPreferencesManager>();
 
-            lblDescription.BackColor = pnlCard.FillColor;
+            lblChangePercentage.BackColor = pnlCard.FillColor;
             lblTitle.BackColor = pnlCard.FillColor;
-            lblDescription.BackColor = pnlCard.FillColor;
+            lblChangePercentage.BackColor = pnlCard.FillColor;
 
-            lblDescription.ForeColor = Preferences.Theme.Current.SecondaryText;
+            lblChangePercentage.ForeColor = Preferences.Theme.Current.SecondaryText;
             lblTitle.ForeColor = Preferences.Theme.Current.PrimaryText;
             lblValue.ForeColor = Preferences.Theme.Current.PrimaryText;
 
             lblTitle.Font = SmartFonts.SectionTitle;
             lblValue.Font= SmartFonts.ScreenTitle;
-            lblDescription.Font = SmartFonts.BodyText;
+            lblChangePercentage.Font = SmartFonts.BodyText;
             pnlCard.Radius = Preferences.Theme.Current.BorderRadius;
         }
 
@@ -64,12 +65,12 @@ namespace SmartPOS_UILayer.SystemManagement.CardControls
             }
         }
 
-        public string DescriptionTag
+        public decimal ChangePercentage
         {
-            get => lblDescription.Text;
+            get => StringHelper.GetChangePercentage(lblChangePercentage.Text.Trim());
             set
-            { 
-                lblDescription.Tag = value;
+            {
+                lblChangePercentage.Text = $"{(int)value*100} %";
             }
         }
 

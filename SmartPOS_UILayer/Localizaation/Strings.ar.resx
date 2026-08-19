@@ -400,4 +400,7 @@
   <data name="CashSession" xml:space="preserve">
     <value>جلسة الكاشير</value>
   </data>
+  <data name="Profits" xml:space="preserve">
+    <value>صافي الأرباح</value>
+  </data>
 </root>

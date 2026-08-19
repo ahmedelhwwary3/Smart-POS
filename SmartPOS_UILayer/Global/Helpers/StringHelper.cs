@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace SmartPOS_UILayer.Global.Helpers
 {
-    public static class GlobalMethods
+    public static class StringHelper
     {
         public static string GetSeperatedString(string input)
         {
@@ -33,6 +33,19 @@ namespace SmartPOS_UILayer.Global.Helpers
             words.Add(word); // Add the last word
 
             return string.Join(' ',words); // Add the last word
+        }
+
+        public static decimal GetChangePercentage(string input)
+        {
+            string percentage = string.Empty;
+            foreach (var c in input)
+            {
+                if (char.IsDigit(c)) 
+                {
+                    percentage += c;
+                }
+            }
+            return decimal.Parse(percentage.Reverse().ToArray()) /100m;
         }
     }
 }

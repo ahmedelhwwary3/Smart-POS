@@ -8,8 +8,10 @@ public partial class ReturnedInvoiceItem
     public long ItemId { get; set; }
 
     public long ReturnedInvoiceId { get; set; }
+    public ReturnedInvoice ReturnedInvoice { get; set; } = null!;
 
     public long InvoiceItemId { get; set; }
+    public InvoiceItem InvoiceItem { get; set; } = null!;
 
     public decimal Quantity { get; set; }
 

@@ -1,4 +1,4 @@
-﻿ 
+﻿
 using Microsoft.EntityFrameworkCore;
 using RepositoryLayer.Repositories.Invoices.DTOs;
 using RepositoryLayer.Repositories.AuditLogs.Enums;
@@ -14,68 +14,79 @@ namespace RepositoryLayer.Repositories.Invoices
 
         public async Task<GetDashboardResponse> GetDashboardAsync(int cashSessionId)
         {
-            // 1- failedLoginAlert
-            var failedLoginAlert = await Context.AuditLogs
-                .Where(a => a.Action == enAuditLogAction.LoginFailed && a.ReviewedAt == null)
-                .GroupBy(a => new { a.CreatedByUserId, a.CreatedByUser.UserName })
-                .Select(g => new DashboardFailedLoginAlertItem
-                {
-                    FailedAttemptsCount = g.Count(),
-                    UserId = g.Key.CreatedByUserId,
-                    UserName = g.Key.UserName,
-                }).ToListAsync();
-
             var sessionInvoicesQuery = Context.Invoices
-                .Where(i => i.SessionId == cashSessionId); 
+                .Where(i => i.SessionId == cashSessionId);
             int sessionInvoices = await sessionInvoicesQuery
-                .CountAsync(); 
+                .CountAsync();
             decimal sessionSales = await sessionInvoicesQuery
                 .SumAsync(i => i.Total);
-              
+
             var sessionInvoiceItemsQuery = Context.InvoiceItems
-                .Where(i => i.Invoice.SessionId == cashSessionId); 
+                .Where(i => i.Invoice.SessionId == cashSessionId);
             decimal sessionProfits = await sessionInvoiceItemsQuery
                 .Where(i => i.Invoice.SessionId == cashSessionId)
-                .SumAsync(i => i.UnitProfitSnapshot);
+                .SumAsync(i => (i.UnitPriceSnapshot - i.UnitCostSnapshot)*i.Quantity);
+
+            var sessionReturnsQuery = Context.ReturnedInvoices
+                .Where(r => r.Invoice.SessionId == cashSessionId);
+            decimal sessionReturns = await sessionReturnsQuery
+                .SumAsync(r => r.TotalAmount);
 
             // Who is the new customer ? 1.Not in the previous shifts  & 2.exists in current shift
             var sessionCustomerIds = sessionInvoicesQuery
                 .Select(i => i.CustomerId);
-
             var prevSessionCustomerIds = Context.CashSessions
                 .Where(s => s.SessionId != cashSessionId)
                 .SelectMany(s => s.Invoices)
                 .Select(i => i.CustomerId);
 
             var sessionNewCustomersIds = sessionCustomerIds.Except(prevSessionCustomerIds);
-            // 2-newCustomersCount
-            int newCustomersCount = await sessionNewCustomersIds.CountAsync();
 
-            // 3-LowStockAlerts
-            var lowStockAlerts = await Context.ProductVariants
-                .Where(v => v.Quantity <= v.MinimumQuantity)
-                .Select(v =>
-            new DashboardLowStockAlertItem
-            {
-                Barcode = v.Barcode,
-                Quantity = v.Quantity,
-                MinimumQuantity = v.MinimumQuantity,
-                VariantId = v.VariantId,
-                ProductName = v.Product.Name,
-                VariantName = v.Name
-            }).ToListAsync();
+            int sessionCustomers = await sessionNewCustomersIds.CountAsync();
+
+            var cashSession = await Context.CashSessions
+                .Where(s => s.SessionId == cashSessionId)
+                .Select(s => new DashboardCashSession
+                {
+                    OpenedAt = TimeOnly.FromDateTime(s.OpenedAt),
+                    CashierName = s.User.FullName,
+                    OpeningCash = s.OpeningCash
+                }).SingleOrDefaultAsync();
+
+            var systemAlerts = Context.AuditLogs
+                .Where(a => a.CreatedByUser.CashSessions
+                .Contains(Context.CashSessions.SingleOrDefault(s => s.SessionId == cashSessionId)));
+
+            int failedLoginAttempts = await systemAlerts
+             .Where(a => a.Action == enAuditLogAction.LoginFailed)
+             .CountAsync();
+
+            int lowStockProducts = await systemAlerts
+             .Where(a => a.Action == enAuditLogAction.LowStockDetected)
+             .CountAsync();
+
+            int inventoryDifferences = await systemAlerts
+             .Where(a => a.Action == enAuditLogAction.InventoryDifference)
+             .CountAsync();
 
             return new GetDashboardResponse()
             {
-                //Statistics = new DashboardTodayStatistics()
-                //{
-                //    Invoices = sessionInvoices,
-                //    Sales = sessionSales,
-                //    Profits = sessionProfits,
-                //    Returns = sessionTakeawayinvoicesCount, 
-                //    Customers = newCustomersCount
-                //}, CashSession =,
-                //SystemAlerts=
+                Statistics = new DashboardSessionStatistics()
+                {
+                    Invoices = sessionInvoices,
+                    Sales = sessionSales,
+                    Profits = sessionProfits,
+                    Returns = sessionReturns,
+                    Customers = sessionCustomers
+                },
+
+                CashSession = cashSession,
+                SystemAlerts = new DashboardSystemAlerts()
+                {
+                    FailedLoginAttempts = failedLoginAttempts,
+                    LowStockProducts = lowStockProducts,
+                    InventoryDifferences = inventoryDifferences,
+                }
             };
         }
     }

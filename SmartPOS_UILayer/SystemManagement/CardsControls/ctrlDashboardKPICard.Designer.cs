@@ -1,6 +1,6 @@
 ﻿namespace SmartPOS_UILayer.SystemManagement.CardControls
 {
-    partial class ctrlKPICard
+    partial class ctrlDashboardKPICard
     {
         /// <summary> 
         /// Required designer variable.
@@ -28,11 +28,11 @@
         /// </summary>
         private void InitializeComponent()
         {
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges1 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges2 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges3 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges4 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             lblTitle = new Label();
             lblValue = new Label();
-            lblDescription = new Label();
+            lblChangePercentage = new Label();
             pnlCard = new Guna.UI2.WinForms.Guna2ShadowPanel();
             pbIcon = new Guna.UI2.WinForms.Guna2PictureBox();
             pnlCard.SuspendLayout();
@@ -59,22 +59,22 @@
             lblValue.TabIndex = 20;
             lblValue.Text = "Value";
             // 
-            // lblDescription
+            // lblChange
             // 
-            lblDescription.AutoSize = true;
-            lblDescription.BackColor = Color.Transparent;
-            lblDescription.ForeColor = SystemColors.ControlText;
-            lblDescription.Location = new Point(29, 136);
-            lblDescription.Name = "lblDescription";
-            lblDescription.Size = new Size(67, 15);
-            lblDescription.TabIndex = 21;
-            lblDescription.Text = "Description";
+            lblChangePercentage.AutoSize = true;
+            lblChangePercentage.BackColor = Color.Transparent;
+            lblChangePercentage.ForeColor = SystemColors.ControlText;
+            lblChangePercentage.Location = new Point(29, 136);
+            lblChangePercentage.Name = "lblChange";
+            lblChangePercentage.Size = new Size(48, 15);
+            lblChangePercentage.TabIndex = 21;
+            lblChangePercentage.Text = "Change";
             // 
             // pnlCard
             // 
             pnlCard.BackColor = Color.Transparent;
             pnlCard.Controls.Add(pbIcon);
-            pnlCard.Controls.Add(lblDescription);
+            pnlCard.Controls.Add(lblChangePercentage);
             pnlCard.Controls.Add(lblValue);
             pnlCard.Controls.Add(lblTitle);
             pnlCard.Dock = DockStyle.Fill;
@@ -90,21 +90,21 @@
             // 
             // pbIcon
             // 
-            pbIcon.CustomizableEdges = customizableEdges1;
+            pbIcon.CustomizableEdges = customizableEdges3;
             pbIcon.Image = Resources.Icons.invoice_64;
             pbIcon.ImageRotate = 0F;
             pbIcon.Location = new Point(16, 21);
             pbIcon.Name = "pbIcon";
-            pbIcon.ShadowDecoration.CustomizableEdges = customizableEdges2;
+            pbIcon.ShadowDecoration.CustomizableEdges = customizableEdges4;
             pbIcon.Size = new Size(64, 64);
             pbIcon.TabIndex = 23;
             pbIcon.TabStop = false;
             // 
-            // ctrlKPICard
+            // ctrlDashboardKPICard
             // 
             BackColor = Color.Transparent;
             Controls.Add(pnlCard);
-            Name = "ctrlKPICard";
+            Name = "ctrlDashboardKPICard";
             Size = new Size(332, 186);
             pnlCard.ResumeLayout(false);
             pnlCard.PerformLayout();
@@ -115,7 +115,7 @@
         #endregion
         private Label lblTitle;
         private Label lblValue;
-        private Label lblDescription;
+        private Label lblChangePercentage;
         private Guna.UI2.WinForms.Guna2ShadowPanel pnlCard;
         private Guna.UI2.WinForms.Guna2PictureBox pbIcon;
     }

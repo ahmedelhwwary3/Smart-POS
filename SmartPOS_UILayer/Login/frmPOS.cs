@@ -27,14 +27,14 @@ namespace SmartPOS_UILayer.Login
 
         private void btnLogout_Click(object sender, EventArgs e)
         {
-            OnLogout?.Invoke(this, EventArgs.Empty);
-            Session.User = null;
+            OnLogout?.Invoke(this, EventArgs.Empty); 
             if (_frmLauncher != null)
             {
                 _frmLauncher.Show();
             }
             else
             {
+                Session.User = null;
                 _frmLogin.Show();
             } 
             this.Close();

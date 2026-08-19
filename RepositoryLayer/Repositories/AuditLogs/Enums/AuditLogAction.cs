@@ -23,7 +23,8 @@ namespace RepositoryLayer.Repositories.AuditLogs.Enums
         ProductUpdated = 21,
         ProductDeleted = 22,
         StockAdjusted = 23,
-        LowStockDetected = 24,
+        LowStockDetected = 24, 
+        InventoryDifference=25,
 
         // Sales
         InvoiceCreated = 30,
@@ -40,5 +41,7 @@ namespace RepositoryLayer.Repositories.AuditLogs.Enums
         // Security
         PermissionDenied = 50,
         UnauthorizedAccess = 51,
+
+
     }
 }

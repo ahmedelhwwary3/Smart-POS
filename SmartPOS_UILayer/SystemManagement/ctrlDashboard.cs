@@ -46,41 +46,47 @@ namespace SmartPOS_UILayer.SystemMangement
             base.OnLoad(e);
 
             var dashboard = await _invoiceService
-                .GetDashboardAsync(1 /*Session.CashSession.SessionId*/);
-              
+                .GetDashboardAsync(1 /*Session.CashSession.SessionId*/); 
+            dashboard.SystemAlerts.LicenseRemainingDays = LicenseHelper.GetRemainingDays();
+
             this.TitleTag = "DashboardStatistics";
             this.SubitleTag = "SystemOverview";
             this.BackColor = Preferences.Theme.Current.WindowBackground;
 
-            ctrlTakeawayInvoices.TitleTag = "TakeawayInvoices";
-            ctrlTakeawayInvoices.DescriptionTag = "TakeawayInvoicesDescription";
-            ctrlTakeawayInvoices.Value = (dashboard.Statistics.Returns).ToString();
-            ctrlTakeawayInvoices.Icon = Icons.shopping_64; 
-
-            ctrlTakeawaySales.TitleTag = "TakeawaySales";
-            ctrlTakeawaySales.DescriptionTag = "TakeawaySalesDescription";
-            ctrlTakeawaySales.Value = (dashboard.Statistics.Sales).ToString("F2");
-            ctrlTakeawaySales.Icon = Icons.shopping_64; 
-
-            ctrlDeliveryInvoices.TitleTag = "DeliveryInvoices";
-            ctrlDeliveryInvoices.DescriptionTag = "DeliveryInvoicesDescription";
-            ctrlDeliveryInvoices.Value = (dashboard.Statistics.Invoices).ToString();
-            ctrlDeliveryInvoices.Icon = Icons.shopping_64; 
-
-            ctrlDeliverySales.TitleTag = "DeliverySales";
-            ctrlDeliverySales.DescriptionTag = "DeliverySalesDescription";
-            ctrlDeliverySales.Value = (dashboard.Statistics.Profits).ToString("F2");
-            ctrlDeliverySales.Icon = Icons.shopping_64; 
-
-            ctrlNewCustomers.TitleTag = "NewCustomers";
-            ctrlNewCustomers.DescriptionTag = "NewCustomersDescription";
-            ctrlNewCustomers.Value = (dashboard.Statistics.Customers).ToString();
-            ctrlNewCustomers.Icon = Icons.shopping_64; 
-             
+            SetUserControlProberties(dashboard.Statistics); 
             Preferences.ApplyLanguageFromCurrent(this);   
         }
-         
-          
+
+        private void SetUserControlProberties(DashboardSessionStatistics statistics)
+        { 
+
+            ctrlProfits.TitleTag = "Profits";
+            ctrlProfits.ChangePercentage = statistics.ProfitsChangePercentage;
+            ctrlProfits.Value = (statistics.Profits).ToString("F2");
+            ctrlProfits.Icon = Icons.profits;
+
+            ctrlReturns.TitleTag = "Returns";
+            ctrlReturns.ChangePercentage = statistics.ReturnsChangePercentage;  
+            ctrlReturns.Value = (statistics.Returns).ToString("F2");
+            ctrlReturns.Icon = Icons.returns64;
+
+            ctrlSales.TitleTag = "Sales";
+            ctrlSales.ChangePercentage = statistics.SalesChangePercentage;
+            ctrlSales.Value = (statistics.Sales).ToString("F2");
+            ctrlSales.Icon = Icons.sales64;
+
+            ctrlInvoices.TitleTag = "Invoices";
+            ctrlInvoices.ChangePercentage = statistics.InvoicesChangePercentage;
+            ctrlInvoices.Value = (statistics.Invoices).ToString();
+            ctrlInvoices.Icon = Icons.invoice_64;
+
+            ctrlCustomers.TitleTag = "Customers";
+            ctrlCustomers.ChangePercentage = statistics.CustomersChangePercentage;
+            ctrlCustomers.Value = (statistics.Customers).ToString();
+            ctrlCustomers.Icon = Icons.customer64; 
+
+        }
+
         private void OpenFailedLoginScreen(object sender,EventArgs e)
         {
             if (sender is not ctrlFailedLoginAlertCard card)

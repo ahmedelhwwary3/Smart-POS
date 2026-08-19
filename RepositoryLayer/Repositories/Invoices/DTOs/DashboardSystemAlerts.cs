@@ -10,7 +10,7 @@ namespace RepositoryLayer.Repositories.Invoices.DTOs
     {
         public int LowStockProducts { get; set; }
         public int FailedLoginAttempts { get; set; }
-        public bool LicenseRemainingDays { get; set; }
+        public int LicenseRemainingDays { get; set; }
         public int InventoryDifferences { get; set; }
 
     }

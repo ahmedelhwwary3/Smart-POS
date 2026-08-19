@@ -8,7 +8,7 @@ namespace RepositoryLayer.Repositories.Invoices.DTOs
 {
     public class GetDashboardResponse
     {
-        public DashboardTodayStatistics? Statistics { get; set; } 
+        public DashboardSessionStatistics? Statistics { get; set; } 
         public DashboardCashSession? CashSession { get; set; }
         public DashboardSystemAlerts? SystemAlerts { get; set; }
     }
