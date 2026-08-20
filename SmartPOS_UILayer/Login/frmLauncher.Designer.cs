@@ -1,4 +1,5 @@
-﻿namespace SmartPOS_UILayer.Login
+﻿ 
+namespace SmartPOS_UILayer.Login
 {
     partial class frmLauncher
     {
@@ -203,12 +204,13 @@
             guna2PictureBox2.BackColor = Color.Transparent;
             guna2PictureBox2.CustomizableEdges = customizableEdges8;
             guna2PictureBox2.FillColor = Color.Transparent;
-            guna2PictureBox2.Image = Resources.Icons.shopping_64;
+            guna2PictureBox2.Image = Resources.Icons.pos128;
             guna2PictureBox2.ImageRotate = 0F;
             guna2PictureBox2.Location = new Point(88, 51);
             guna2PictureBox2.Name = "guna2PictureBox2";
             guna2PictureBox2.ShadowDecoration.CustomizableEdges = customizableEdges9;
             guna2PictureBox2.Size = new Size(66, 70);
+            guna2PictureBox2.SizeMode = PictureBoxSizeMode.StretchImage;
             guna2PictureBox2.TabIndex = 17;
             guna2PictureBox2.TabStop = false;
             // 
@@ -335,7 +337,6 @@
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "frmLauncher";
-            StartPosition = FormStartPosition.CenterScreen;
             Tag = "";
             Text = "";
             tblLauncher.ResumeLayout(false);

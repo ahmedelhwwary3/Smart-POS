@@ -70,6 +70,15 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Cashier.
+        /// </summary>
+        internal static string Cashier {
+            get {
+                return ResourceManager.GetString("Cashier", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Cash Session.
         /// </summary>
         internal static string CashSession {
@@ -232,6 +241,15 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Duration.
+        /// </summary>
+        internal static string Duration {
+            get {
+                return ResourceManager.GetString("Duration", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Exit.
         /// </summary>
         internal static string Exit {
@@ -273,6 +291,15 @@ namespace SmartPOS_UILayer.Localizaation {
         internal static string FailedLoginAlerts {
             get {
                 return ResourceManager.GetString("FailedLoginAlerts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed login attempts.
+        /// </summary>
+        internal static string FailedLoginAttempts {
+            get {
+                return ResourceManager.GetString("FailedLoginAttempts", resourceCulture);
             }
         }
         
@@ -367,6 +394,15 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Inventory difference.
+        /// </summary>
+        internal static string InventoryDifference {
+            get {
+                return ResourceManager.GetString("InventoryDifference", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Invoices.
         /// </summary>
         internal static string Invoices {
@@ -399,6 +435,15 @@ namespace SmartPOS_UILayer.Localizaation {
         internal static string LicenseAlerts {
             get {
                 return ResourceManager.GetString("LicenseAlerts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to License remaining days.
+        /// </summary>
+        internal static string LicenseRemainingDays {
+            get {
+                return ResourceManager.GetString("LicenseRemainingDays", resourceCulture);
             }
         }
         
@@ -444,6 +489,15 @@ namespace SmartPOS_UILayer.Localizaation {
         internal static string LowStockAlerts {
             get {
                 return ResourceManager.GetString("LowStockAlerts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Low stock products.
+        /// </summary>
+        internal static string LowStockProducts {
+            get {
+                return ResourceManager.GetString("LowStockProducts", resourceCulture);
             }
         }
         
@@ -543,6 +597,15 @@ namespace SmartPOS_UILayer.Localizaation {
         internal static string OpenCashShiftForm {
             get {
                 return ResourceManager.GetString("OpenCashShiftForm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Opening Cash.
+        /// </summary>
+        internal static string OpeningCash {
+            get {
+                return ResourceManager.GetString("OpeningCash", resourceCulture);
             }
         }
         
@@ -790,6 +853,15 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Session started at.
+        /// </summary>
+        internal static string SessionStartedAt {
+            get {
+                return ResourceManager.GetString("SessionStartedAt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Settings.
         /// </summary>
         internal static string Settings {
@@ -813,6 +885,15 @@ namespace SmartPOS_UILayer.Localizaation {
         internal static string Suppliers {
             get {
                 return ResourceManager.GetString("Suppliers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to System alerts.
+        /// </summary>
+        internal static string SystemAlerts {
+            get {
+                return ResourceManager.GetString("SystemAlerts", resourceCulture);
             }
         }
         

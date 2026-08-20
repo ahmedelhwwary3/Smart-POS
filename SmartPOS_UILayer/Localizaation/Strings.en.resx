@@ -405,4 +405,31 @@ Press Cancel to return to the Login screen.</value>
   <data name="Profits" xml:space="preserve">
     <value>Profits</value>
   </data>
+  <data name="Cashier" xml:space="preserve">
+    <value>Cashier</value>
+  </data>
+  <data name="OpeningCash" xml:space="preserve">
+    <value>OpeningCash</value>
+  </data>
+  <data name="SessionStartedAt" xml:space="preserve">
+    <value>Session started at</value>
+  </data>
+  <data name="Duration" xml:space="preserve">
+    <value>Duration</value>
+  </data>
+  <data name="SystemAlerts" xml:space="preserve">
+    <value>System Alerts</value>
+  </data>
+  <data name="LowStockProducts" xml:space="preserve">
+    <value>Low stock products</value>
+  </data>
+  <data name="FailedLoginAttempts" xml:space="preserve">
+    <value>Failed login attempts</value>
+  </data>
+  <data name="LicenseRemainingDays" xml:space="preserve">
+    <value>License remaining days</value>
+  </data>
+  <data name="InventoryDifference" xml:space="preserve">
+    <value>InventoryDifference</value>
+  </data>
 </root>

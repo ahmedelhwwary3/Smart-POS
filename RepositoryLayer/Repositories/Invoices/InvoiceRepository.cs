@@ -14,36 +14,98 @@ namespace RepositoryLayer.Repositories.Invoices
 
         public async Task<GetDashboardResponse> GetDashboardAsync(int cashSessionId)
         {
+            //1.Invoices Count & Change Percentage
             var sessionInvoicesQuery = Context.Invoices
                 .Where(i => i.SessionId == cashSessionId);
-            int sessionInvoices = await sessionInvoicesQuery
+            int sessionInvoicesCount = await sessionInvoicesQuery
                 .CountAsync();
+            int prevSessionInvoicesCount = await Context.CashSessions
+             .Where(s => s.SessionId != cashSessionId)
+             .OrderByDescending(s => s.SessionId)
+             .Select(s => s.Invoices.Count())
+             .FirstOrDefaultAsync();
+            decimal sessionInvoicesChangePercent = prevSessionInvoicesCount > 0 ?
+                (decimal)(sessionInvoicesCount - prevSessionInvoicesCount) / prevSessionInvoicesCount : 0;
+
+            //2.Sales Count & Change Percentage
             decimal sessionSales = await sessionInvoicesQuery
                 .SumAsync(i => i.Total);
+            decimal prevSessionSalesCount = await Context.CashSessions
+              .Where(s => s.SessionId < cashSessionId)
+              .OrderByDescending(s => s.SessionId)
+                   .Select(s => s.Invoices.Sum(i => i.Total))
+              .FirstOrDefaultAsync();
+            decimal sessionSalesChangePercent = prevSessionSalesCount > 0 ?
+                (decimal)(sessionSales - prevSessionSalesCount) / prevSessionSalesCount : 0;
 
+            //3.Profits Count & Change Percentage
             var sessionInvoiceItemsQuery = Context.InvoiceItems
                 .Where(i => i.Invoice.SessionId == cashSessionId);
             decimal sessionProfits = await sessionInvoiceItemsQuery
-                .Where(i => i.Invoice.SessionId == cashSessionId)
-                .SumAsync(i => (i.UnitPriceSnapshot - i.UnitCostSnapshot)*i.Quantity);
+                .SumAsync(i => (i.UnitPriceSnapshot - i.UnitCostSnapshot) * i.Quantity);
+            decimal prevSessionProfitsCount = await Context.CashSessions
+                .Where(s => s.SessionId < cashSessionId)
+                .OrderByDescending(s => s.SessionId)
+                .Select(s => s.Invoices
+                    .SelectMany(i => i.InvoiceItems)
+                    .Sum(i => (i.UnitPriceSnapshot - i.UnitCostSnapshot) * i.Quantity))
+                .FirstOrDefaultAsync();
+            decimal sessionProfitsChangePercent = prevSessionProfitsCount > 0 ?
+                (decimal)(sessionProfits - prevSessionProfitsCount) / prevSessionProfitsCount : 0;
 
+            //4.Returns Count & Change Percentage
             var sessionReturnsQuery = Context.ReturnedInvoices
                 .Where(r => r.Invoice.SessionId == cashSessionId);
             decimal sessionReturns = await sessionReturnsQuery
                 .SumAsync(r => r.TotalAmount);
+            decimal prevSessionReturnsCount = await Context.ReturnedInvoices
+                .Where(s => s.Invoice.SessionId < cashSessionId)
+                .GroupBy(s => s.Invoice.SessionId)
+                .OrderByDescending(s => s.Key)
+                .Select(s => s.Sum(r => r.TotalAmount))
+                .FirstOrDefaultAsync();
+            decimal returnsChangePercentage = prevSessionReturnsCount > 0 ?
+                (decimal)(sessionReturns - prevSessionReturnsCount) / prevSessionReturnsCount : 0;
 
+            //5.Customers Count & Change Percentage
             // Who is the new customer ? 1.Not in the previous shifts  & 2.exists in current shift
+            int prevSessionId = await Context.CashSessions
+               .Where(s => s.SessionId < cashSessionId)
+               .OrderByDescending(s => s.SessionId)
+               .Select(s => s.SessionId)
+               .FirstOrDefaultAsync();
+
             var sessionCustomerIds = sessionInvoicesQuery
-                .Select(i => i.CustomerId);
-            var prevSessionCustomerIds = Context.CashSessions
-                .Where(s => s.SessionId != cashSessionId)
+                .Select(i => i.CustomerId)
+                .Distinct();
+            var prevSessionAllCustomerIds = Context.CashSessions
+                .Where(s => s.SessionId < cashSessionId)
                 .SelectMany(s => s.Invoices)
-                .Select(i => i.CustomerId);
+                .Select(i => i.CustomerId)
+                .Distinct();
+            var twoSessionsAgoAllCustomerIds = Context.CashSessions
+                .Where(s => s.SessionId < cashSessionId && s.SessionId < prevSessionId)
+                .SelectMany(s => s.Invoices)
+                .Select(i => i.CustomerId)
+                .Distinct();
 
-            var sessionNewCustomersIds = sessionCustomerIds.Except(prevSessionCustomerIds);
+            var sessionNewCustomersIds = sessionCustomerIds
+                .Except(prevSessionAllCustomerIds);
+            int sessionNewCustomersCount = await sessionNewCustomersIds
+                .CountAsync();
+            int prevSessionNewCustomersCount = await Context.CashSessions
+                .Where(s => s.SessionId < cashSessionId)
+                .OrderByDescending(s => s.SessionId)// previous session
+                .Select(s => (s.Invoices
+                    .Select(i => i.CustomerId)
+                    .Distinct()// previous session customers
+                    .Except(twoSessionsAgoAllCustomerIds)) // previous session new customers
+                    .Count())// new prev session customers count
+                .FirstOrDefaultAsync();// only last one
+            decimal sessionCustomersChangePercent = prevSessionNewCustomersCount > 0 ?
+                (decimal)(sessionNewCustomersCount - prevSessionNewCustomersCount) / prevSessionNewCustomersCount : 0;
 
-            int sessionCustomers = await sessionNewCustomersIds.CountAsync();
-
+            //6.Cash Session Details
             var cashSession = await Context.CashSessions
                 .Where(s => s.SessionId == cashSessionId)
                 .Select(s => new DashboardCashSession
@@ -54,17 +116,17 @@ namespace RepositoryLayer.Repositories.Invoices
                 }).SingleOrDefaultAsync();
 
             var systemAlerts = Context.AuditLogs
-                .Where(a => a.CreatedByUser.CashSessions
-                .Contains(Context.CashSessions.SingleOrDefault(s => s.SessionId == cashSessionId)));
+                .Where(a =>
+                a.CreatedByUser.CashSessions
+                .Any(s => s.SessionId == cashSessionId));
 
+            //7.System Alerts
             int failedLoginAttempts = await systemAlerts
              .Where(a => a.Action == enAuditLogAction.LoginFailed)
              .CountAsync();
-
             int lowStockProducts = await systemAlerts
              .Where(a => a.Action == enAuditLogAction.LowStockDetected)
              .CountAsync();
-
             int inventoryDifferences = await systemAlerts
              .Where(a => a.Action == enAuditLogAction.InventoryDifference)
              .CountAsync();
@@ -73,11 +135,20 @@ namespace RepositoryLayer.Repositories.Invoices
             {
                 Statistics = new DashboardSessionStatistics()
                 {
-                    Invoices = sessionInvoices,
+                    Invoices = sessionInvoicesCount,
+                    InvoicesChangePercentage = sessionInvoicesChangePercent,
+
                     Sales = sessionSales,
+                    SalesChangePercentage = sessionSalesChangePercent,
+
                     Profits = sessionProfits,
+                    ProfitsChangePercentage = sessionProfitsChangePercent,
+
                     Returns = sessionReturns,
-                    Customers = sessionCustomers
+                    ReturnsChangePercentage = returnsChangePercentage,
+
+                    Customers = sessionNewCustomersCount,
+                    CustomersChangePercentage = sessionCustomersChangePercent
                 },
 
                 CashSession = cashSession,

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using RepositoryLayer.Entities;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -66,7 +67,7 @@ namespace SmartPOS_UILayer.Global
         public const string Exit = nameof(Exit);
         public const string LoginSubtitle = nameof(LoginSubtitle);
         #endregion
-
+        
         #region frmDashboard
 
         public const string Dashboard = nameof(Dashboard);
@@ -110,6 +111,24 @@ namespace SmartPOS_UILayer.Global
         public const string Close = nameof(Close);
 
         public const string Save = nameof(Save);
+        #endregion
+
+        #region DashboardAlerts
+
+        public const string Cashier = nameof(Cashier);
+        public const string Profits = nameof(Profits); 
+        public const string Returns = nameof(Returns); 
+        public const string Sales = nameof(Sales); 
+        public const string Invoices = nameof(Invoices); 
+        public const string OpeningCash = nameof(OpeningCash);
+        public const string SessionStartedAt = nameof(SessionStartedAt);
+        public const string Duration = nameof(Duration); 
+        public const string SystemAlerts = nameof(SystemAlerts);
+        public const string LowStockProducts = nameof(LowStockProducts);
+        public const string FailedLoginAttempts = nameof(FailedLoginAttempts);
+        public const string LicenseRemainingDays = nameof(LicenseRemainingDays);
+        public const string InventoryDifference = nameof(InventoryDifference);
+
         #endregion
     }
 }

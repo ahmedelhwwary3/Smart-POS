@@ -23,22 +23,24 @@ using RepositoryLayer.Repositories.Invoices.DTOs;
 using SmartPOS_UILayer.Products;
 using SmartPOS_UILayer.SystemManagement.CardControls;
 using SmartPOS_UILayer.Global.Helpers;
+using System.Security.AccessControl;
+using SmartPOS_UILayer.Shift;
 
 namespace SmartPOS_UILayer.SystemMangement
 {
     public partial class ctrlDashboard : BaseDashboardUserControl
     {
-        private IInvoiceService _invoiceService; 
+        private IInvoiceService _invoiceService;
 
         public ctrlDashboard()
-        { 
+        {
             InitializeComponent();
 
             if (ServiceProvider == null)
                 return;
 
             _invoiceService = ServiceProvider
-             .GetRequiredService<IInvoiceService>(); 
+             .GetRequiredService<IInvoiceService>();
         }
 
         protected override async void OnLoad(EventArgs e)
@@ -46,62 +48,138 @@ namespace SmartPOS_UILayer.SystemMangement
             base.OnLoad(e);
 
             var dashboard = await _invoiceService
-                .GetDashboardAsync(1 /*Session.CashSession.SessionId*/); 
-            dashboard.SystemAlerts.LicenseRemainingDays = LicenseHelper.GetRemainingDays();
+                .GetDashboardAsync(Session.Cash.SessionId);
+            dashboard.SystemAlerts.LicenseRemainingDays =
+                LicenseHelper.GetRemainingDays();
 
             this.TitleTag = "DashboardStatistics";
             this.SubitleTag = "SystemOverview";
             this.BackColor = Preferences.Theme.Current.WindowBackground;
+             
+            SetUserControlProberties(dashboard.Statistics);
+            Preferences.ApplyLanguageFromCurrent(this);
 
-            SetUserControlProberties(dashboard.Statistics); 
-            Preferences.ApplyLanguageFromCurrent(this);   
+            SetCashSessionValues(dashboard.CashSession);
+            SetSystemAlertsValues(dashboard);
         }
 
-        private void SetUserControlProberties(DashboardSessionStatistics statistics)
-        { 
+        
+        private void SetCashSessionValues(DashboardCashSession session)
+        {
+            lblCashierValue.Text = session.CashierName.ToString();
+            lblDurationValue.Text = session.Duration.ToString();
+            lblSessionStartedAtValue.Text = session.OpenedAt.ToString();
+            lblOpeningCashValue.Text = session.OpeningCash.ToString();
+        }
+        private void SetSystemAlertsValues(GetDashboardResponse dashboard)
+        {
+            lblLicenseRemainingDaysValue.Text = dashboard.SystemAlerts.LicenseRemainingDays.ToString();
+            lblLowStockProductsValue.Text = dashboard.SystemAlerts.LowStockProducts.ToString();
+            lblInventoryDifferencesValue.Text = dashboard.SystemAlerts.InventoryDifferences.ToString();
+            lblFailedLoginAttemptsValue.Text = dashboard.SystemAlerts.FailedLoginAttempts.ToString();
+        }
 
-            ctrlProfits.TitleTag = "Profits";
+        protected override void SetLanguageKeys()
+        {
+            lblCashSessionHeader.Tag = LanguageKeys.CashSession;
+            lblCashierTitle.Tag = LanguageKeys.Cashier;
+            lblOpeningCashTitle.Tag = LanguageKeys.OpeningCash;
+            lblSessionStartedAtTitle.Tag = LanguageKeys.SessionStartedAt;
+            lblDurationTitle.Tag = LanguageKeys.Duration;
+
+            lblSystemAlertsHeader.Tag = LanguageKeys.SystemAlerts;
+            lblLowStockProductsTitle.Tag = LanguageKeys.LowStockProducts;
+            lblFailedLoginAttemptsTitle.Tag = LanguageKeys.FailedLoginAttempts;
+            lblLicenseRemainingDaysTitle.Tag = LanguageKeys.LicenseRemainingDays;
+            lblInventoryDifferenceTitle.Tag = LanguageKeys.InventoryDifference;
+
+            ctrlCustomers.TitleTag = LanguageKeys.Customers;
+            ctrlProfits.TitleTag = LanguageKeys.Profits;
+            ctrlReturns.TitleTag = LanguageKeys.Returns;
+            ctrlSales.TitleTag = LanguageKeys.Sales;
+            ctrlInvoices.TitleTag = LanguageKeys.Invoices;
+        }
+        private void SetUserControlProberties(DashboardSessionStatistics statistics)
+        {
+            SetLanguageKeys();
             ctrlProfits.ChangePercentage = statistics.ProfitsChangePercentage;
             ctrlProfits.Value = (statistics.Profits).ToString("F2");
             ctrlProfits.Icon = Icons.profits;
-
-            ctrlReturns.TitleTag = "Returns";
-            ctrlReturns.ChangePercentage = statistics.ReturnsChangePercentage;  
+      
+            ctrlReturns.ChangePercentage = statistics.ReturnsChangePercentage;
             ctrlReturns.Value = (statistics.Returns).ToString("F2");
             ctrlReturns.Icon = Icons.returns64;
-
-            ctrlSales.TitleTag = "Sales";
+          
             ctrlSales.ChangePercentage = statistics.SalesChangePercentage;
             ctrlSales.Value = (statistics.Sales).ToString("F2");
             ctrlSales.Icon = Icons.sales64;
-
-            ctrlInvoices.TitleTag = "Invoices";
+          
             ctrlInvoices.ChangePercentage = statistics.InvoicesChangePercentage;
             ctrlInvoices.Value = (statistics.Invoices).ToString();
             ctrlInvoices.Icon = Icons.invoice_64;
-
-            ctrlCustomers.TitleTag = "Customers";
+             
             ctrlCustomers.ChangePercentage = statistics.CustomersChangePercentage;
             ctrlCustomers.Value = (statistics.Customers).ToString();
-            ctrlCustomers.Icon = Icons.customer64; 
+            ctrlCustomers.Icon = Icons.customer64;
 
+
+            pnlSystemAlertsCard.BackColor = pnlCashSessionCard.FillColor;
+            pnlSystemAlertsCard.Radius = Preferences.Theme.Current.BorderRadius;
+             
+            lblSystemAlertsHeader.Font = SmartFonts.SectionTitle; 
+
+            lblLowStockProductsValue.Font = SmartFonts.BodyText;
+            lblLicenseRemainingDaysValue.Font = SmartFonts.BodyText;
+            lblInventoryDifferencesValue.Font = SmartFonts.BodyText;
+            lblFailedLoginAttemptsValue.Font = SmartFonts.BodyText;
+            lblLowStockProductsTitle.Font = SmartFonts.BodyText;
+            lblLicenseRemainingDaysTitle.Font = SmartFonts.BodyText;
+            lblInventoryDifferenceTitle.Font = SmartFonts.BodyText;
+            lblFailedLoginAttemptsTitle.Font = SmartFonts.BodyText;
+
+
+            pnlCashSessionCard.Radius = Preferences.Theme.Current.BorderRadius;
+            pnlCashSessionCard.BackColor = pnlCashSessionCard.FillColor;
+             
+            lblCashSessionHeader.Font = SmartFonts.SectionTitle; 
+
+            lblCashierValue.Font = SmartFonts.BodyText;
+            lblDurationValue.Font = SmartFonts.BodyText;
+            lblOpeningCashValue.Font = SmartFonts.BodyText;
+            lblSessionStartedAtValue.Font = SmartFonts.BodyText;
+            lblCashierTitle.Font = SmartFonts.BodyText;
+            lblDurationTitle.Font = SmartFonts.BodyText;
+            lblOpeningCashTitle.Font = SmartFonts.BodyText;
+            lblSessionStartedAtTitle.Font = SmartFonts.BodyText;
         }
 
-        private void OpenFailedLoginScreen(object sender,EventArgs e)
+        private void btnLowStockProducts_Click(object sender, EventArgs e)
         {
-            if (sender is not ctrlFailedLoginAlertCard card)
-                throw new Exception("Failed to cast ctrlFailedLoginAlertCard");
+            frmLicenseExpiring frm = new frmLicenseExpiring();
+            frm.ShowDialog();
+        }
 
-            frmFailedLoginAlerts frm = new frmFailedLoginAlerts();
-            frm.ShowDialog(); 
-        } 
-
-        private void OpenProductVariantScreen(object sender, EventArgs e)
+        private void btnFailedLoginAttempts_Click(object sender, EventArgs e)
         {
-            if (sender is not ctrlLowStockAlertCard card)
-                throw new Exception("Failed to cast ctrlLowStockAlertCard");
+            frmLicenseExpiring frm = new frmLicenseExpiring();
+            frm.ShowDialog();
+        }
 
-            frmProducts frm = new frmProducts(card.VariantId);
+        private void btnLicenseRemainingDays_Click(object sender, EventArgs e)
+        {
+            frmLicenseExpiring frm = new frmLicenseExpiring();
+            frm.ShowDialog();
+        }
+
+        private void btnInventoryDifference_Click(object sender, EventArgs e)
+        {
+            frmLicenseExpiring frm = new frmLicenseExpiring();
+            frm.ShowDialog();
+        }
+
+        private void btnCashier_Click(object sender, EventArgs e)
+        {
+            frmShiftReview frm= new frmShiftReview();
             frm.ShowDialog();
         }
     }

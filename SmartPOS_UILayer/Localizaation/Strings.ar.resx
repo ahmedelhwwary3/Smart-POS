@@ -403,4 +403,31 @@
   <data name="Profits" xml:space="preserve">
     <value>صافي الأرباح</value>
   </data>
+  <data name="Cashier" xml:space="preserve">
+    <value>الكاشير</value>
+  </data>
+  <data name="OpeningCash" xml:space="preserve">
+    <value>الرصيد الافتتاحي</value>
+  </data>
+  <data name="SessionStartedAt" xml:space="preserve">
+    <value>بدأت الجلسة في</value>
+  </data>
+  <data name="Duration" xml:space="preserve">
+    <value>المدة</value>
+  </data>
+  <data name="SystemAlerts" xml:space="preserve">
+    <value>تنبيهات النظام</value>
+  </data>
+  <data name="LowStockProducts" xml:space="preserve">
+    <value>منتجات منخفضة المخزون</value>
+  </data>
+  <data name="FailedLoginAttempts" xml:space="preserve">
+    <value>محاولات تسجيل الدخول الفاشلة</value>
+  </data>
+  <data name="LicenseRemainingDays" xml:space="preserve">
+    <value>الأيام المتبقية للترخيص</value>
+  </data>
+  <data name="InventoryDifference" xml:space="preserve">
+    <value>فرق المخزون</value>
+  </data>
 </root>

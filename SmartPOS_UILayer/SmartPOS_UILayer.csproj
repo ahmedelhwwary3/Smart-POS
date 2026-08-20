@@ -40,16 +40,6 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Strings.resx</DependentUpon>
     </Compile>
-    <Compile Update="Resources\Icons.Designer.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Icons.resx</DependentUpon>
-    </Compile>
-    <Compile Update="Resources\Images.Designer.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Images.resx</DependentUpon>
-    </Compile>
     <Compile Update="SystemManagement\CardsControls\ctrlLicenseAlertCard.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -66,15 +56,34 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Strings.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Update="Resources\Icons.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Icons.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
-    <EmbeddedResource Update="Resources\Images.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Images.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
   </ItemGroup>
+
+	<ItemGroup>
+		<EmbeddedResource Update="Resources\Icons.resx">
+			<Generator>ResXFileCodeGenerator</Generator>
+			<LastGenOutput>Icons.Designer.cs</LastGenOutput>
+		</EmbeddedResource>
+
+		<Compile Update="Resources\Icons.Designer.cs">
+			<DesignTime>True</DesignTime>
+			<AutoGen>True</AutoGen>
+			<DependentUpon>Icons.resx</DependentUpon>
+		</Compile>
+	</ItemGroup>
+	
+	
+	<ItemGroup>
+		<EmbeddedResource Update="Resources\Images.resx">
+			<Generator>ResXFileCodeGenerator</Generator>
+			<LastGenOutput>Images.Designer.cs</LastGenOutput>
+		</EmbeddedResource>
+
+		<Compile Update="Resources\Images.Designer.cs">
+			<DesignTime>True</DesignTime>
+			<AutoGen>True</AutoGen>
+			<DependentUpon>Images.resx</DependentUpon>
+		</Compile>
+	</ItemGroup>
 
   <ItemGroup>
     <Folder Include="CashSessions\Validators\" />

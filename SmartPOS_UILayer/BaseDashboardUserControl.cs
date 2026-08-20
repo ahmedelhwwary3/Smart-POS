@@ -28,7 +28,9 @@ namespace SmartPOS_UILayer
             Preferences = ServiceProvider
                 .GetRequiredService<IPreferencesManager>();
         }
-         
+
+        protected virtual void SetLanguageKeys() { }
+
         protected override void OnLoad(EventArgs e)
         {
             if (ServiceProvider == null)
