@@ -12,6 +12,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using RepositoryLayer.Repositories.Users.Enums;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -102,8 +103,12 @@ namespace SmartPOS_UILayer.SystemMangement
         private void SetUserControlProberties(DashboardSessionStatistics statistics)
         {
             SetLanguageKeys();
-            ctrlProfits.ChangePercentage = statistics.ProfitsChangePercentage;
-            ctrlProfits.Value = (statistics.Profits).ToString("F2");
+            ctrlProfits.Enabled = Session.User
+                .HasPermission(enPermissions.ViewProfits);
+            ctrlProfits.ChangePercentage = Session.User
+                .HasPermission(enPermissions.ViewProfits)? statistics.ReturnsChangePercentage: 0;
+            ctrlProfits.Value = Session.User
+                .HasPermission(enPermissions.ViewProfits) ? (statistics.Profits).ToString("F2") : "N/A";
             ctrlProfits.Icon = Icons.profits;
       
             ctrlReturns.ChangePercentage = statistics.ReturnsChangePercentage;

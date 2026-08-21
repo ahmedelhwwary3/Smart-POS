@@ -14,120 +14,120 @@ namespace RepositoryLayer.Repositories.Users.Enums
         #region Dashboard
 
         ViewDashboard = 1L << 0, // 1
+        ViewProfits = 1L << 1, // 2
 
         #endregion
 
         #region POS
 
-        UsePOS = 1L << 1, // 2
+        UsePOS = 1L << 2, // 4
+        ApplyDiscount = 1L << 3, // 8
+        ApplyAdditionalCharge = 1L << 4, // 16
 
-        ApplyDiscount = 1L << 2,
-        ApplyAdditionalCharge = 1L << 3,
+        SuspendInvoice = 1L << 5, // 32
+        CancelInvoice = 1L << 6, // 64
+        RefundInvoice = 1L << 7, // 128
 
-        SuspendInvoice = 1L << 4,
-        CancelInvoice = 1L << 5,
-        RefundInvoice = 1L << 6,
-
-        OpenCashDrawer = 1L << 7,
+        OpenCashDrawer = 1L << 8, // 256
 
         #endregion
 
         #region Cash Session
 
-        ViewCashSession = 1L << 8,
-        OpenShift = 1L << 9,
-        CloseShift = 1L << 10,
-        ReviewShifts = 1L << 11,
+        ViewCashSession = 1L << 9,
+        OpenShift = 1L << 10,
+        CloseShift = 1L << 11,
+        ReviewShifts = 1L << 12,
 
         #endregion
 
         #region Categories
 
-        ViewCategories = 1L << 12,
-        CreateCategory = 1L << 13,
-        EditCategory = 1L << 14,
-        DeleteCategory = 1L << 15,
+        ViewCategories = 1L << 13,
+        CreateCategory = 1L << 14,
+        EditCategory = 1L << 15,
+        DeleteCategory = 1L << 16,
 
         #endregion
 
         #region Products
 
-        ViewProducts = 1L << 16,
-        CreateProduct = 1L << 17,
-        EditProduct = 1L << 18,
-        DeleteProduct = 1L << 19,
+        ViewProducts = 1L << 17,
+        CreateProduct = 1L << 18,
+        EditProduct = 1L << 19,
+        DeleteProduct = 1L << 20,
 
         #endregion
 
         #region Variants
 
-        ViewVariants = 1L << 20,
-        CreateVariant = 1L << 21,
-        EditVariant = 1L << 22,
-        DeleteVariant = 1L << 23,
+        ViewVariants = 1L << 21,
+        CreateVariant = 1L << 22,
+        EditVariant = 1L << 23,
+        DeleteVariant = 1L << 24,
 
         #endregion
 
         #region Customers
 
-        ViewCustomers = 1L << 24,
-        CreateCustomer = 1L << 25,
-        EditCustomer = 1L << 26,
-        DeleteCustomer = 1L << 27,
+        ViewCustomers = 1L << 25,
+        CreateCustomer = 1L << 26,
+        EditCustomer = 1L << 27,
+        DeleteCustomer = 1L << 28,
 
         #endregion
 
         #region Users
 
-        ViewUsers = 1L << 28,
-        CreateUser = 1L << 29,
-        EditUser = 1L << 30,
-        DeleteUser = 1L << 31,
+        ViewUsers = 1L << 29,
+        CreateUser = 1L << 30,
+        EditUser = 1L << 31,
+        DeleteUser = 1L << 32,
 
         #endregion
 
         #region Inventory
 
-        ViewInventory = 1L << 32,
-        PerformInventory = 1L << 33,
-        ReviewInventory = 1L << 34,
+        ViewInventory = 1L << 33,
+        PerformInventory = 1L << 34,
+        ReviewInventory = 1L << 35,
 
         #endregion
 
         #region Reports
 
-        ViewReports = 1L << 35,
-        ExportReports = 1L << 36,
-        PrintReports = 1L << 37,
+        ViewReports = 1L << 36,
+        ExportReports = 1L << 37,
+        PrintReports = 1L << 38,
 
         #endregion
 
         #region Settings
 
-        ViewSettings = 1L << 38,
-        EditSettings = 1L << 39,
+        ViewSettings = 1L << 39,
+        EditSettings = 1L << 40,
 
         #endregion
 
         #region System
 
-        ViewAuditLogs = 1L << 40,
-        ViewSystemMonitor = 1L << 41,
-        ManageLicense = 1L << 42,
+        ViewAuditLogs = 1L << 41,
+        ViewSystemMonitor = 1L << 42,
+        ManageLicense = 1L << 43,
 
         #endregion
 
         #region Suppliers
 
-        ViewSuppliers = 1L << 43,
-        ManageSuppliers = 1L << 44,
+        ViewSuppliers = 1L << 44,
+        ManageSuppliers = 1L << 45,
 
         #endregion
 
         #region Purchases
 
-        ViewPurchases = 1L << 45,
-        ManagePurchases = 1L << 46,
+        ViewPurchases = 1L << 46,
+        ManagePurchases = 1L << 47,
 
         #endregion
 
