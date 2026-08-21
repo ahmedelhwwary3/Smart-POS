@@ -50,5 +50,41 @@ namespace RepositoryLayer.Repositories.CashSessions
 
             return currentCashSession;
         }
+
+        public async Task<GetTransferCashSessionDetailsResponse?> GetTransferCashSessionDetailsAsync()
+        {
+            string? sessionCashierName= await Context.CashSessions
+                .Where(s=>s.Status==enCashSessionStatus.Open)
+                .OrderByDescending(s=>s.SessionId)
+                .Select(s=>$"{s.User.FullName} ({s.User.UserName})")
+                .SingleOrDefaultAsync();
+
+            if(sessionCashierName is null)
+                return null;
+
+            var cashiers = await Context.Users
+                .OrderBy(u=>u.FullName)
+                .ThenBy(u=>u.UserName)
+                .Select(u => new CashierLookUpResponse
+                {
+                    CashierId = u.Id,
+                    FullName = $"{u.FullName} ({u.UserName})",
+                }).ToListAsync();
+            if(cashiers.Count<=0) return null;
+
+            return new GetTransferCashSessionDetailsResponse
+            {
+                CashierFullName = sessionCashierName,
+                Cashiers = cashiers
+            };
+        }
+
+        public async Task<CashSession?> GetOpenCashSessionAsync()
+        {
+            return await Context.CashSessions
+                .OrderByDescending(s => s.SessionId)
+                .Where(s => s.Status == enCashSessionStatus.Open)
+                .SingleOrDefaultAsync();
+        }
     }
 }

@@ -25,14 +25,14 @@ public class CashSessionService : ICashSessionService
         return await _repo.GetLastCashSessionOpenningBalanceAsync();
     }
 
-    public async Task<OpenNewShiftResult> OpenNewShiftAsync(OpenNewShiftRequest request)
+    public async Task<OpenNewShiftResult> OpenNewShiftAsync(OpenCashSessionRequest request)
     {
         if (request.OpeningCash < 0)
-            return new OpenNewShiftResult(enOpenNewShiftStatus.NegativeCashBalance);
+            return new OpenNewShiftResult(enOpenCashSessionStatus.NegativeCashBalance);
 
         bool openShiftExists = await _repo.ExistsOpenShiftAsync();
         if (openShiftExists)
-            return new OpenNewShiftResult(enOpenNewShiftStatus.OpenShiftExists);
+            return new OpenNewShiftResult(enOpenCashSessionStatus.OpenShiftExists);
 
         var cashSession = new CashSession
         {
@@ -54,7 +54,7 @@ public class CashSessionService : ICashSessionService
             UserId = cashSession.UserId
         };
 
-        return new OpenNewShiftResult(enOpenNewShiftStatus.Succeeded, cashSessionResponse);
+        return new OpenNewShiftResult(enOpenCashSessionStatus.Succeeded, cashSessionResponse);
     }
 
     public async Task<DateOnly> GetBusinessDate()
@@ -74,5 +74,26 @@ public class CashSessionService : ICashSessionService
     public async Task<GetCurrentCashSessionResponse?> GetCurrentCashSessionAsync()
     {
        return await _repo.GetCurrentCashSessionAsync(); 
+    }
+
+    public async Task<GetTransferCashSessionDetailsResponse?> GetTransferCashSessionDetailsAsync()
+    {
+        return await _repo.GetTransferCashSessionDetailsAsync();
+    }
+
+    public async Task<enTransferCashSessionStatus> TransferCashSessionCashierAsync(int cashieId)
+    {
+        if (cashieId <= 0)
+            return enTransferCashSessionStatus.InvalidCashierId;
+
+        var currentCashSession = await _repo.GetOpenCashSessionAsync();
+        if(currentCashSession== null) 
+            return enTransferCashSessionStatus.OpenSessionNotFound;
+
+        if(currentCashSession.UserId==cashieId)
+            return enTransferCashSessionStatus.CashierIdNotChanged;
+        currentCashSession.UserId=cashieId;
+        int affectedRows= await _repo.SaveChangesAsync();
+        return enTransferCashSessionStatus.Succeeded;
     }
 }

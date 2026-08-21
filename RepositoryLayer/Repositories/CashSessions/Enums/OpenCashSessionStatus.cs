@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace RepositoryLayer.Repositories.CashSessions.Enums
 {
-    public enum enOpenNewShiftStatus
+    public enum enOpenCashSessionStatus
     {
         NegativeCashBalance=1,
         OpenShiftExists=2,

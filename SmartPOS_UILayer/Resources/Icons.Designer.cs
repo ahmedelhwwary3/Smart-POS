@@ -583,6 +583,16 @@ namespace SmartPOS_UILayer.Resources {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap transfer256 {
+            get {
+                object obj = ResourceManager.GetObject("transfer256", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap transfer32 {
             get {
                 object obj = ResourceManager.GetObject("transfer32", resourceCulture);

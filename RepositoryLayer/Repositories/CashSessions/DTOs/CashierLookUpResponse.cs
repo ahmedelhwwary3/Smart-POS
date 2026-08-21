@@ -6,10 +6,9 @@ using System.Threading.Tasks;
 
 namespace RepositoryLayer.Repositories.CashSessions.DTOs
 {
-    public class OpenNewShiftRequest
+    public class CashierLookUpResponse
     {
-        public int UserId { get; set; }
-
-        public decimal OpeningCash {  get; set; }
+        public string FullName { get; set; }
+        public int CashierId { get; set; }
     }
 }

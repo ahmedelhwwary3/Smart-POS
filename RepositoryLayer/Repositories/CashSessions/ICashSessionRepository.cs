@@ -1,4 +1,4 @@
-﻿ 
+﻿
 using RepositoryLayer.Entities;
 using RepositoryLayer.Repositories.CashSessions.DTOs;
 using System;
@@ -14,6 +14,7 @@ namespace RepositoryLayer.Repositories.CashSessions
         Task<decimal?> GetLastCashSessionOpenningBalanceAsync();
         Task<bool> ExistsOpenShiftAsync();
         Task<GetCurrentCashSessionResponse?> GetCurrentCashSessionAsync();
-
+        Task<GetTransferCashSessionDetailsResponse?> GetTransferCashSessionDetailsAsync();
+        Task<CashSession> GetOpenCashSessionAsync();
     }
 }

@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography.Xml;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -53,6 +54,15 @@ namespace SmartPOS_UILayer.Global
         public const string PasswordLength = nameof(PasswordLength); 
         public const string UserNameRequired = nameof(UserNameRequired);
         public const string PasswordRequired = nameof(PasswordRequired);
+
+        public const string TransferCashSessionSuccessText =  nameof(TransferCashSessionSuccessText); 
+        public const string OpenSessionNotFoundText =  nameof(OpenSessionNotFoundText); 
+        public const string TransferCashSessionFailedText =  nameof(TransferCashSessionFailedText); 
+        public const string TransferCashSessionTitle = nameof(TransferCashSessionTitle); 
+        public const string OpenSessionNotFoundTitle = nameof(OpenSessionNotFoundTitle); 
+        public const string TransferCashSessionFailedTitle = nameof(TransferCashSessionFailedTitle);
+        public const string CashierIdNotChangedText = nameof(CashierIdNotChangedText);
+        public const string CashierIdNotChangedTitle = nameof(CashierIdNotChangedTitle);
         #endregion
 
         #region Validation
@@ -113,7 +123,7 @@ namespace SmartPOS_UILayer.Global
         public const string Save = nameof(Save);
         #endregion
 
-        #region ctrlDashboard
+        #region navDashboard
 
         public const string Cashier = nameof(Cashier);
         public const string Profits = nameof(Profits); 
@@ -131,12 +141,21 @@ namespace SmartPOS_UILayer.Global
 
         #endregion
 
-        #region ctrlCashSession 
+        #region navCashSession 
 
         public const string Status = nameof(Status);
         public const string Actions = nameof(Actions); 
         public const string Open = nameof(Open); 
-        public const string Closed = nameof(Closed);
+        public const string Closed = nameof(Closed); 
+
+        #endregion
+
+        #region frmTransferCashSession 
+
+        public const string SelectCashier = nameof(SelectCashier);
+        public const string Transfer = nameof(Transfer);
+        public const string NewCashier = nameof(NewCashier);
+        public const string CurrentCashier = nameof(CurrentCashier);
 
         #endregion
     }

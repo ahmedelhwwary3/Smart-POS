@@ -7,6 +7,8 @@ namespace ServiceLayer.CashSessions;
 public interface ICashSessionService
 {
     Task<decimal?> GetLastCashSessionOpenningBalanceAsync();
-    Task<OpenNewShiftResult> OpenNewShiftAsync(OpenNewShiftRequest dto);
+    Task<OpenNewShiftResult> OpenNewShiftAsync(OpenCashSessionRequest dto);
     Task<GetCurrentCashSessionResponse?> GetCurrentCashSessionAsync();
+    Task<GetTransferCashSessionDetailsResponse?> GetTransferCashSessionDetailsAsync();
+    Task<enTransferCashSessionStatus> TransferCashSessionCashierAsync(int cashierId);
 }

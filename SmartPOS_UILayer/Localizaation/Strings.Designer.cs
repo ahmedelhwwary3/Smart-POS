@@ -88,6 +88,24 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Please select a different cashier to transfer the cash session to..
+        /// </summary>
+        internal static string CashierIdNotChangedText {
+            get {
+                return ResourceManager.GetString("CashierIdNotChangedText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid Cashier Selection.
+        /// </summary>
+        internal static string CashierIdNotChangedTitle {
+            get {
+                return ResourceManager.GetString("CashierIdNotChangedTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Cash Session.
         /// </summary>
         internal static string CashSession {
@@ -165,6 +183,15 @@ namespace SmartPOS_UILayer.Localizaation {
         internal static string Count {
             get {
                 return ResourceManager.GetString("Count", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Current Cashier.
+        /// </summary>
+        internal static string CurrentCashier {
+            get {
+                return ResourceManager.GetString("CurrentCashier", resourceCulture);
             }
         }
         
@@ -547,6 +574,15 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to New Cashier.
+        /// </summary>
+        internal static string NewCashier {
+            get {
+                return ResourceManager.GetString("NewCashier", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to New customers.
         /// </summary>
         internal static string NewCustomers {
@@ -660,6 +696,15 @@ namespace SmartPOS_UILayer.Localizaation {
         internal static string OpenningBalance {
             get {
                 return ResourceManager.GetString("OpenningBalance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No open cash session was found..
+        /// </summary>
+        internal static string OpenSessionNotFoundText {
+            get {
+                return ResourceManager.GetString("OpenSessionNotFoundText", resourceCulture);
             }
         }
         
@@ -889,6 +934,15 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Select a cashier.
+        /// </summary>
+        internal static string SelectCashier {
+            get {
+                return ResourceManager.GetString("SelectCashier", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Session started at.
         /// </summary>
         internal static string SessionStartedAt {
@@ -984,6 +1038,42 @@ namespace SmartPOS_UILayer.Localizaation {
         internal static string TakeawaySalesDescription {
             get {
                 return ResourceManager.GetString("TakeawaySalesDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Transfer.
+        /// </summary>
+        internal static string Transfer {
+            get {
+                return ResourceManager.GetString("Transfer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to transfer the cash session..
+        /// </summary>
+        internal static string TransferCashSessionFailedText {
+            get {
+                return ResourceManager.GetString("TransferCashSessionFailedText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cash session transferred successfully..
+        /// </summary>
+        internal static string TransferCashSessionSuccessText {
+            get {
+                return ResourceManager.GetString("TransferCashSessionSuccessText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Transfer Cash Session.
+        /// </summary>
+        internal static string TransferCashSessionTitle {
+            get {
+                return ResourceManager.GetString("TransferCashSessionTitle", resourceCulture);
             }
         }
         

@@ -90,7 +90,8 @@ namespace SmartPOS_UILayer.CashSessions
 
         private void btnTransfer_Click(object sender, EventArgs e)
         {
-
+            frmTransferCashSession frm=new frmTransferCashSession();
+            frm.ShowDialog();
         }
     }
 }

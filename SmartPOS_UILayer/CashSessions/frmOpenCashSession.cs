@@ -71,7 +71,7 @@ namespace SmartPOS_UILayer.CashSessions
 
         private async void btnOpenShift_Click(object sender, EventArgs e)
         {
-            var request = new OpenNewShiftRequest
+            var request = new OpenCashSessionRequest
             {
                 OpeningCash = numOpenningBalance.Value,
                 UserId = Session.User.Id
@@ -84,7 +84,7 @@ namespace SmartPOS_UILayer.CashSessions
         {
             switch (result.Status)
             {
-                case enOpenNewShiftStatus.NegativeCashBalance:
+                case enOpenCashSessionStatus.NegativeCashBalance:
                     {
                         MessageBox.Show(
                             LanguageApplier.Get(LanguageKeys.NegativeCashBalanceText),
@@ -94,7 +94,7 @@ namespace SmartPOS_UILayer.CashSessions
                         break;
                     }
 
-                case enOpenNewShiftStatus.OpenShiftExists:
+                case enOpenCashSessionStatus.OpenShiftExists:
                     {
                         MessageBox.Show(
                           LanguageApplier.Get(LanguageKeys.OpenShiftExistsText),

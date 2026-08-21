@@ -447,4 +447,34 @@ Press Cancel to return to the Login screen.</value>
   <data name="CashSessionDescription" xml:space="preserve">
     <value>Manage Cash Session And Show Details</value>
   </data>
+  <data name="SelectCashier" xml:space="preserve">
+    <value>Select a cashier</value>
+  </data>
+  <data name="TransferCashSessionTitle" xml:space="preserve">
+    <value>Transfer Cash Session</value>
+  </data>
+  <data name="TransferCashSessionSuccessText" xml:space="preserve">
+    <value>Cash session transferred successfully.</value>
+  </data>
+  <data name="OpenSessionNotFoundText" xml:space="preserve">
+    <value>No open cash session was found.</value>
+  </data>
+  <data name="TransferCashSessionFailedText" xml:space="preserve">
+    <value>Failed to transfer the cash session.</value>
+  </data>
+  <data name="Transfer" xml:space="preserve">
+    <value>Transfer</value>
+  </data>
+  <data name="NewCashier" xml:space="preserve">
+    <value>New Cashier</value>
+  </data>
+  <data name="CurrentCashier" xml:space="preserve">
+    <value>CurrentCashier</value>
+  </data>
+  <data name="CashierIdNotChangedText" xml:space="preserve">
+    <value>Please select a different cashier to transfer the cash session to.</value>
+  </data>
+  <data name="CashierIdNotChangedTitle" xml:space="preserve">
+    <value>Invalid Cashier Selection</value>
+  </data>
 </root>

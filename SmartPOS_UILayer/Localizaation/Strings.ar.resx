@@ -445,4 +445,34 @@
   <data name="CashSessionDescription" xml:space="preserve">
     <value>إدارة الشيفت و عرض التفاصيل</value>
   </data>
+  <data name="SelectCashier" xml:space="preserve">
+    <value>اختر كاشير</value>
+  </data>
+  <data name="TransferCashSessionTitle" xml:space="preserve">
+    <value>تحويل جلسة الكاشير</value>
+  </data>
+  <data name="TransferCashSessionSuccessText" xml:space="preserve">
+    <value>تم تحويل جلسة الكاشير بنجاح.</value>
+  </data>
+  <data name="OpenSessionNotFoundText" xml:space="preserve">
+    <value>لم يتم العثور على جلسة كاشير مفتوحة.</value>
+  </data>
+  <data name="TransferCashSessionFailedText" xml:space="preserve">
+    <value>فشل تحويل جلسة الكاشير.</value>
+  </data>
+  <data name="Transfer" xml:space="preserve">
+    <value>تحويل</value>
+  </data>
+  <data name="NewCashier" xml:space="preserve">
+    <value>الكاشير الجديد</value>
+  </data>
+  <data name="CurrentCashier" xml:space="preserve">
+    <value>الكاشير الحالي</value>
+  </data>
+  <data name="CashierIdNotChangedText" xml:space="preserve">
+    <value>يرجى اختيار كاشير آخر لتحويل جلسة الكاشير إليه.</value>
+  </data>
+  <data name="CashierIdNotChangedTitle" xml:space="preserve">
+    <value>اختيار الكاشير غير صحيح</value>
+  </data>
 </root>

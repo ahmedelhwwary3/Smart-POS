@@ -218,8 +218,8 @@ namespace SmartPOS_UILayer.Dashboard
         {
             OnLogout?.Invoke(this, EventArgs.Empty); 
             if (_frmLauncher != null)
-            {
-                _frmLauncher.Show();
+            {  
+                _frmLauncher.Show(); 
             }
             else
             {
