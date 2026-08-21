@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace SmartPOS_UILayer.SystemManagement
 {
-    public partial class ctrlAuditLogs : BaseDashboardUserControl
+    public partial class ctrlAuditLogs : ctrlBaseDashboard
     {
         public ctrlAuditLogs()
         {

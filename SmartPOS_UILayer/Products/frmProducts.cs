@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace SmartPOS_UILayer.Products
 {
-    public partial class frmProducts : BaseForm
+    public partial class frmProducts : frmBase
     {
         public frmProducts(int? variantId=null)
         {

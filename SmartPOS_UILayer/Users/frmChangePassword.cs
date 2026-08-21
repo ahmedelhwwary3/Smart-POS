@@ -21,7 +21,7 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace SmartPOS_UILayer.Users
 {
-    public partial class frmChangePassword : BaseForm
+    public partial class frmChangePassword : frmBase
     {
         private readonly frmLogin _frmLogin;
         private readonly IValidator<ChangePasswordRequest> _validator;

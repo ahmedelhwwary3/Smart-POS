@@ -30,7 +30,7 @@ using SmartPOS_UILayer.Preferences.Preference.Theme;
 
 namespace SmartPOS_UILayer.Login
 {
-    public partial class frmDashboard : BaseForm
+    public partial class frmDashboard : frmBase
     {
         public event EventHandler OnLogout;
         private readonly frmLauncher _frmLauncher;

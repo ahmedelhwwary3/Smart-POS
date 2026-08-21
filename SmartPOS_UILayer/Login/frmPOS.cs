@@ -12,7 +12,7 @@ using System.Windows.Forms;
 
 namespace SmartPOS_UILayer.Login
 {
-    public partial class frmPOS : BaseForm
+    public partial class frmPOS : frmBase
     {
         public event EventHandler OnLogout;
         private readonly frmLauncher _frmLauncher;

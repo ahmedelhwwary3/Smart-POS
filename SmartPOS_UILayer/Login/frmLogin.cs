@@ -15,7 +15,7 @@ using SmartPOS_UILayer.Global.Helpers;
 
 namespace SmartPOS_UILayer.Login
 {
-    public partial class frmLogin : BaseForm
+    public partial class frmLogin : frmBase
     {
         private IUserService _userService;
         private IValidator<LoginRequest> _validator;

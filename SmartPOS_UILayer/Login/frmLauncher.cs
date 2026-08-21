@@ -19,7 +19,7 @@ using SmartPOS_UILayer.CashSessions;
 
 namespace SmartPOS_UILayer.Login
 {
-    public partial class frmLauncher : BaseForm
+    public partial class frmLauncher : frmBase
     {
         private frmLogin _frmLogin;
         private bool _userHasOpenShift;

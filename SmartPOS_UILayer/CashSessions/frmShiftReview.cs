@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace SmartPOS_UILayer.Shift
 {
-    public partial class frmShiftReview : BaseForm
+    public partial class frmShiftReview : frmBase
     {
         public frmShiftReview()
         {

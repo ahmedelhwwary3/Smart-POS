@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace SmartPOS_UILayer.CashSessions
 {
-    public partial class ctrlReturns : BaseDashboardUserControl
+    public partial class ctrlReturns : ctrlBaseDashboard
     {
         public ctrlReturns()
         {

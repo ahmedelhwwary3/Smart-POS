@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers
 {
-    public class BaseFormThemeHandler : IControlThemeHandler<BaseForm>
+    public class BaseFormThemeHandler : IControlThemeHandler<frmBase>
     {
         private readonly IThemeManager _themeManager;
         public BaseFormThemeHandler(IThemeManager themeManager)
@@ -17,10 +17,10 @@ namespace SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers
         }
         public bool CanHandle(Control control)
         {
-            return control is BaseForm;
+            return control is frmBase;
         }
 
-        public void Apply(BaseForm form)
+        public void Apply(frmBase form)
         {
             var theme = _themeManager.Current; 
             form.BackColor = theme.SurfaceBackground;
@@ -29,7 +29,7 @@ namespace SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers
 
         public void Apply(Control control)
         {
-            Apply((BaseForm)control);
+            Apply((frmBase)control);
         }
     }
 }

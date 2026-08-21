@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace SmartPOS_UILayer.License
 {
-    public partial class frmLicense : BaseForm
+    public partial class frmLicense : frmBase
     {
         public frmLicense()
         {

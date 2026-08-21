@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace SmartPOS_UILayer.Inventory
 {
-    public partial class ctrlInventory : BaseDashboardUserControl
+    public partial class ctrlInventory : ctrlBaseDashboard
     {
         public ctrlInventory()
         {

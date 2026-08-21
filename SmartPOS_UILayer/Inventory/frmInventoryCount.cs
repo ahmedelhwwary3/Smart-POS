@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace SmartPOS_UILayer.Inventory
 {
-    public partial class frmInventoryCount : BaseForm
+    public partial class frmInventoryCount : frmBase
     {
         public frmInventoryCount()
         {

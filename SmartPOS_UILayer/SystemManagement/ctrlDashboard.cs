@@ -29,7 +29,7 @@ using SmartPOS_UILayer.Shift;
 
 namespace SmartPOS_UILayer.SystemMangement
 {
-    public partial class ctrlDashboard : BaseDashboardUserControl
+    public partial class ctrlDashboard : ctrlBaseDashboard
     {
         private IInvoiceService _invoiceService;
 
@@ -131,31 +131,12 @@ namespace SmartPOS_UILayer.SystemMangement
             pnlSystemAlertsCard.BackColor = pnlCashSessionCard.FillColor;
             pnlSystemAlertsCard.Radius = Preferences.Theme.Current.BorderRadius;
              
-            lblSystemAlertsHeader.Font = SmartFonts.SectionTitle; 
-
-            lblLowStockProductsValue.Font = SmartFonts.BodyText;
-            lblLicenseRemainingDaysValue.Font = SmartFonts.BodyText;
-            lblInventoryDifferencesValue.Font = SmartFonts.BodyText;
-            lblFailedLoginAttemptsValue.Font = SmartFonts.BodyText;
-            lblLowStockProductsTitle.Font = SmartFonts.BodyText;
-            lblLicenseRemainingDaysTitle.Font = SmartFonts.BodyText;
-            lblInventoryDifferenceTitle.Font = SmartFonts.BodyText;
-            lblFailedLoginAttemptsTitle.Font = SmartFonts.BodyText;
-
-
+            lblSystemAlertsHeader.Font = SmartFonts.SectionTitle;  
+             
             pnlCashSessionCard.Radius = Preferences.Theme.Current.BorderRadius;
             pnlCashSessionCard.BackColor = pnlCashSessionCard.FillColor;
              
-            lblCashSessionHeader.Font = SmartFonts.SectionTitle; 
-
-            lblCashierValue.Font = SmartFonts.BodyText;
-            lblDurationValue.Font = SmartFonts.BodyText;
-            lblOpeningCashValue.Font = SmartFonts.BodyText;
-            lblSessionStartedAtValue.Font = SmartFonts.BodyText;
-            lblCashierTitle.Font = SmartFonts.BodyText;
-            lblDurationTitle.Font = SmartFonts.BodyText;
-            lblOpeningCashTitle.Font = SmartFonts.BodyText;
-            lblSessionStartedAtTitle.Font = SmartFonts.BodyText;
+            lblCashSessionHeader.Font = SmartFonts.SectionTitle;  
         }
 
         private void btnLowStockProducts_Click(object sender, EventArgs e)

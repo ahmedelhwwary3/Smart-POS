@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace SmartPOS_UILayer.CashSessions
 {
-    public partial class frmCategories : BaseForm
+    public partial class frmCategories : frmBase
     {
         public frmCategories()
         {

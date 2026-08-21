@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace SmartPOS_UILayer.Users
 {
-    public partial class ctrlUsers : BaseDashboardUserControl
+    public partial class ctrlUsers : ctrlBaseDashboard
     {
         public ctrlUsers()
         {

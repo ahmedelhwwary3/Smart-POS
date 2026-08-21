@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace SmartPOS_UILayer.SystemManagement
 {
-    public partial class ctrlSecurityAlerts : BaseDashboardUserControl
+    public partial class ctrlSecurityAlerts : ctrlBaseDashboard
     {
         public ctrlSecurityAlerts()
         {

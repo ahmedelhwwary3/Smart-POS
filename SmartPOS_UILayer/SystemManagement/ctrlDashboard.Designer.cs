@@ -28,27 +28,27 @@
         /// </summary>
         private void InitializeComponent()
         {
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges1 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges2 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges3 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges4 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges5 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges6 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges7 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges8 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges9 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges10 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges11 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges12 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges13 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges14 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges15 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges16 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges17 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges18 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges19 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges20 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges21 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges22 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges23 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges24 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges25 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges26 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges27 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges28 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges29 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges30 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges31 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges32 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges33 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges34 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges35 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges36 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges37 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges38 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges39 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges40 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges41 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges42 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             ctrlInvoices = new SmartPOS_UILayer.SystemManagement.CardControls.ctrlDashboardKPICard();
             ctrlReturns = new SmartPOS_UILayer.SystemManagement.CardControls.ctrlDashboardKPICard();
             ctrlProfits = new SmartPOS_UILayer.SystemManagement.CardControls.ctrlDashboardKPICard();
@@ -60,24 +60,16 @@
             pbStartIcon = new Guna.UI2.WinForms.Guna2PictureBox();
             pbOpeningCashIcon = new Guna.UI2.WinForms.Guna2PictureBox();
             pbCashierIcon = new Guna.UI2.WinForms.Guna2PictureBox();
-            lblSessionStartedAtTitle = new Label();
-            lblSessionStartedAtValue = new Label();
-            lblDurationTitle = new Label();
-            lblDurationValue = new Label();
-            lblOpeningCashValue = new Label();
-            lblOpeningCashTitle = new Label();
-            lblCashierValue = new Label();
-            lblCashierTitle = new Label();
             lblCashSessionHeader = new Label();
+            lblCashierTitle = new SmartPOS_UILayer.Controls.ctrlSmartLabel();
+            lblCashierValue = new SmartPOS_UILayer.Controls.ctrlSmartLabel();
+            lblOpeningCashTitle = new SmartPOS_UILayer.Controls.ctrlSmartLabel();
+            lblOpeningCashValue = new SmartPOS_UILayer.Controls.ctrlSmartLabel();
+            lblSessionStartedAtTitle = new SmartPOS_UILayer.Controls.ctrlSmartLabel();
+            lblSessionStartedAtValue = new SmartPOS_UILayer.Controls.ctrlSmartLabel();
+            lblDurationTitle = new SmartPOS_UILayer.Controls.ctrlSmartLabel();
+            lblDurationValue = new SmartPOS_UILayer.Controls.ctrlSmartLabel();
             lblSystemAlertsHeader = new Label();
-            lblLowStockProductsTitle = new Label();
-            lblLowStockProductsValue = new Label();
-            lblFailedLoginAttemptsTitle = new Label();
-            lblFailedLoginAttemptsValue = new Label();
-            lblInventoryDifferencesValue = new Label();
-            lblInventoryDifferenceTitle = new Label();
-            lblLicenseRemainingDaysValue = new Label();
-            lblLicenseRemainingDaysTitle = new Label();
             guna2PictureBox4 = new Guna.UI2.WinForms.Guna2PictureBox();
             guna2PictureBox3 = new Guna.UI2.WinForms.Guna2PictureBox();
             guna2PictureBox2 = new Guna.UI2.WinForms.Guna2PictureBox();
@@ -87,6 +79,14 @@
             btnLicenseRemainingDays = new Guna.UI2.WinForms.Guna2CircleButton();
             btnInventoryDifference = new Guna.UI2.WinForms.Guna2CircleButton();
             pnlSystemAlertsCard = new Guna.UI2.WinForms.Guna2ShadowPanel();
+            lblLowStockProductsTitle = new SmartPOS_UILayer.Controls.ctrlSmartLabel();
+            lblLowStockProductsValue = new SmartPOS_UILayer.Controls.ctrlSmartLabel();
+            lblFailedLoginAttemptsTitle = new SmartPOS_UILayer.Controls.ctrlSmartLabel();
+            lblFailedLoginAttemptsValue = new SmartPOS_UILayer.Controls.ctrlSmartLabel();
+            lblLicenseRemainingDaysTitle = new SmartPOS_UILayer.Controls.ctrlSmartLabel();
+            lblLicenseRemainingDaysValue = new SmartPOS_UILayer.Controls.ctrlSmartLabel();
+            lblInventoryDifferenceTitle = new SmartPOS_UILayer.Controls.ctrlSmartLabel();
+            lblInventoryDifferencesValue = new SmartPOS_UILayer.Controls.ctrlSmartLabel();
             pnlCashSessionCard.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pbDurationIcon).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pbStartIcon).BeginInit();
@@ -163,15 +163,15 @@
             pnlCashSessionCard.Controls.Add(pbStartIcon);
             pnlCashSessionCard.Controls.Add(pbOpeningCashIcon);
             pnlCashSessionCard.Controls.Add(pbCashierIcon);
+            pnlCashSessionCard.Controls.Add(lblCashSessionHeader);
+            pnlCashSessionCard.Controls.Add(lblCashierTitle);
+            pnlCashSessionCard.Controls.Add(lblCashierValue);
+            pnlCashSessionCard.Controls.Add(lblOpeningCashTitle);
+            pnlCashSessionCard.Controls.Add(lblOpeningCashValue);
             pnlCashSessionCard.Controls.Add(lblSessionStartedAtTitle);
             pnlCashSessionCard.Controls.Add(lblSessionStartedAtValue);
             pnlCashSessionCard.Controls.Add(lblDurationTitle);
             pnlCashSessionCard.Controls.Add(lblDurationValue);
-            pnlCashSessionCard.Controls.Add(lblOpeningCashValue);
-            pnlCashSessionCard.Controls.Add(lblOpeningCashTitle);
-            pnlCashSessionCard.Controls.Add(lblCashierValue);
-            pnlCashSessionCard.Controls.Add(lblCashierTitle);
-            pnlCashSessionCard.Controls.Add(lblCashSessionHeader);
             pnlCashSessionCard.FillColor = Color.White;
             pnlCashSessionCard.Location = new Point(171, 438);
             pnlCashSessionCard.Name = "pnlCashSessionCard";
@@ -196,7 +196,7 @@
             btnCashier.ImageSize = new Size(32, 32);
             btnCashier.Location = new Point(334, 135);
             btnCashier.Name = "btnCashier";
-            btnCashier.ShadowDecoration.CustomizableEdges = customizableEdges1;
+            btnCashier.ShadowDecoration.CustomizableEdges = customizableEdges22;
             btnCashier.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
             btnCashier.Size = new Size(32, 32);
             btnCashier.TabIndex = 45;
@@ -204,12 +204,12 @@
             // 
             // pbDurationIcon
             // 
-            pbDurationIcon.CustomizableEdges = customizableEdges2;
+            pbDurationIcon.CustomizableEdges = customizableEdges23;
             pbDurationIcon.Image = Resources.Icons.duration;
             pbDurationIcon.ImageRotate = 0F;
             pbDurationIcon.Location = new Point(35, 328);
             pbDurationIcon.Name = "pbDurationIcon";
-            pbDurationIcon.ShadowDecoration.CustomizableEdges = customizableEdges3;
+            pbDurationIcon.ShadowDecoration.CustomizableEdges = customizableEdges24;
             pbDurationIcon.Size = new Size(32, 32);
             pbDurationIcon.SizeMode = PictureBoxSizeMode.StretchImage;
             pbDurationIcon.TabIndex = 31;
@@ -217,12 +217,12 @@
             // 
             // pbStartIcon
             // 
-            pbStartIcon.CustomizableEdges = customizableEdges4;
+            pbStartIcon.CustomizableEdges = customizableEdges25;
             pbStartIcon.Image = Resources.Icons.start;
             pbStartIcon.ImageRotate = 0F;
             pbStartIcon.Location = new Point(35, 257);
             pbStartIcon.Name = "pbStartIcon";
-            pbStartIcon.ShadowDecoration.CustomizableEdges = customizableEdges5;
+            pbStartIcon.ShadowDecoration.CustomizableEdges = customizableEdges26;
             pbStartIcon.Size = new Size(32, 32);
             pbStartIcon.SizeMode = PictureBoxSizeMode.StretchImage;
             pbStartIcon.TabIndex = 30;
@@ -230,12 +230,12 @@
             // 
             // pbOpeningCashIcon
             // 
-            pbOpeningCashIcon.CustomizableEdges = customizableEdges6;
+            pbOpeningCashIcon.CustomizableEdges = customizableEdges27;
             pbOpeningCashIcon.Image = Resources.Icons.cash_drawer;
             pbOpeningCashIcon.ImageRotate = 0F;
             pbOpeningCashIcon.Location = new Point(35, 189);
             pbOpeningCashIcon.Name = "pbOpeningCashIcon";
-            pbOpeningCashIcon.ShadowDecoration.CustomizableEdges = customizableEdges7;
+            pbOpeningCashIcon.ShadowDecoration.CustomizableEdges = customizableEdges28;
             pbOpeningCashIcon.Size = new Size(32, 32);
             pbOpeningCashIcon.SizeMode = PictureBoxSizeMode.StretchImage;
             pbOpeningCashIcon.TabIndex = 29;
@@ -243,96 +243,16 @@
             // 
             // pbCashierIcon
             // 
-            pbCashierIcon.CustomizableEdges = customizableEdges8;
+            pbCashierIcon.CustomizableEdges = customizableEdges29;
             pbCashierIcon.Image = Resources.Icons.cashier24;
             pbCashierIcon.ImageRotate = 0F;
             pbCashierIcon.Location = new Point(35, 123);
             pbCashierIcon.Name = "pbCashierIcon";
-            pbCashierIcon.ShadowDecoration.CustomizableEdges = customizableEdges9;
+            pbCashierIcon.ShadowDecoration.CustomizableEdges = customizableEdges30;
             pbCashierIcon.Size = new Size(32, 32);
             pbCashierIcon.SizeMode = PictureBoxSizeMode.StretchImage;
             pbCashierIcon.TabIndex = 28;
             pbCashierIcon.TabStop = false;
-            // 
-            // lblSessionStartedAtTitle
-            // 
-            lblSessionStartedAtTitle.AutoSize = true;
-            lblSessionStartedAtTitle.BackColor = Color.Transparent;
-            lblSessionStartedAtTitle.Location = new Point(73, 270);
-            lblSessionStartedAtTitle.Name = "lblSessionStartedAtTitle";
-            lblSessionStartedAtTitle.Size = new Size(101, 15);
-            lblSessionStartedAtTitle.TabIndex = 27;
-            lblSessionStartedAtTitle.Text = "Session Started At";
-            // 
-            // lblSessionStartedAtValue
-            // 
-            lblSessionStartedAtValue.AutoSize = true;
-            lblSessionStartedAtValue.BackColor = Color.Transparent;
-            lblSessionStartedAtValue.Location = new Point(73, 293);
-            lblSessionStartedAtValue.Name = "lblSessionStartedAtValue";
-            lblSessionStartedAtValue.Size = new Size(35, 15);
-            lblSessionStartedAtValue.TabIndex = 26;
-            lblSessionStartedAtValue.Text = "Value";
-            // 
-            // lblDurationTitle
-            // 
-            lblDurationTitle.AutoSize = true;
-            lblDurationTitle.BackColor = Color.Transparent;
-            lblDurationTitle.Location = new Point(73, 341);
-            lblDurationTitle.Name = "lblDurationTitle";
-            lblDurationTitle.Size = new Size(53, 15);
-            lblDurationTitle.TabIndex = 25;
-            lblDurationTitle.Text = "Duration";
-            // 
-            // lblDurationValue
-            // 
-            lblDurationValue.AutoSize = true;
-            lblDurationValue.BackColor = Color.Transparent;
-            lblDurationValue.Location = new Point(55, 364);
-            lblDurationValue.Name = "lblDurationValue";
-            lblDurationValue.Size = new Size(35, 15);
-            lblDurationValue.TabIndex = 24;
-            lblDurationValue.Text = "Value";
-            // 
-            // lblOpeningCashValue
-            // 
-            lblOpeningCashValue.AutoSize = true;
-            lblOpeningCashValue.BackColor = Color.Transparent;
-            lblOpeningCashValue.Location = new Point(73, 225);
-            lblOpeningCashValue.Name = "lblOpeningCashValue";
-            lblOpeningCashValue.Size = new Size(35, 15);
-            lblOpeningCashValue.TabIndex = 23;
-            lblOpeningCashValue.Text = "Value";
-            // 
-            // lblOpeningCashTitle
-            // 
-            lblOpeningCashTitle.AutoSize = true;
-            lblOpeningCashTitle.BackColor = Color.Transparent;
-            lblOpeningCashTitle.Location = new Point(73, 202);
-            lblOpeningCashTitle.Name = "lblOpeningCashTitle";
-            lblOpeningCashTitle.Size = new Size(79, 15);
-            lblOpeningCashTitle.TabIndex = 22;
-            lblOpeningCashTitle.Text = "OpeningCash";
-            // 
-            // lblCashierValue
-            // 
-            lblCashierValue.AutoSize = true;
-            lblCashierValue.BackColor = Color.Transparent;
-            lblCashierValue.Location = new Point(73, 158);
-            lblCashierValue.Name = "lblCashierValue";
-            lblCashierValue.Size = new Size(35, 15);
-            lblCashierValue.TabIndex = 21;
-            lblCashierValue.Text = "Value";
-            // 
-            // lblCashierTitle
-            // 
-            lblCashierTitle.AutoSize = true;
-            lblCashierTitle.BackColor = Color.Transparent;
-            lblCashierTitle.Location = new Point(73, 135);
-            lblCashierTitle.Name = "lblCashierTitle";
-            lblCashierTitle.Size = new Size(46, 15);
-            lblCashierTitle.TabIndex = 20;
-            lblCashierTitle.Text = "Cashier";
             // 
             // lblCashSessionHeader
             // 
@@ -344,6 +264,78 @@
             lblCashSessionHeader.TabIndex = 19;
             lblCashSessionHeader.Text = "Cash Session";
             // 
+            // lblCashierTitle
+            // 
+            lblCashierTitle.AutoSize = true;
+            lblCashierTitle.Location = new Point(73, 135);
+            lblCashierTitle.Name = "lblCashierTitle";
+            lblCashierTitle.Size = new Size(46, 15);
+            lblCashierTitle.TabIndex = 46;
+            lblCashierTitle.Text = "Cashier";
+            // 
+            // lblCashierValue
+            // 
+            lblCashierValue.AutoSize = true;
+            lblCashierValue.Location = new Point(73, 158);
+            lblCashierValue.Name = "lblCashierValue";
+            lblCashierValue.Size = new Size(35, 15);
+            lblCashierValue.TabIndex = 47;
+            lblCashierValue.Text = "Value";
+            // 
+            // lblOpeningCashTitle
+            // 
+            lblOpeningCashTitle.AutoSize = true;
+            lblOpeningCashTitle.Location = new Point(73, 202);
+            lblOpeningCashTitle.Name = "lblOpeningCashTitle";
+            lblOpeningCashTitle.Size = new Size(79, 15);
+            lblOpeningCashTitle.TabIndex = 48;
+            lblOpeningCashTitle.Text = "OpeningCash";
+            // 
+            // lblOpeningCashValue
+            // 
+            lblOpeningCashValue.AutoSize = true;
+            lblOpeningCashValue.Location = new Point(73, 225);
+            lblOpeningCashValue.Name = "lblOpeningCashValue";
+            lblOpeningCashValue.Size = new Size(35, 15);
+            lblOpeningCashValue.TabIndex = 49;
+            lblOpeningCashValue.Text = "Value";
+            // 
+            // lblSessionStartedAtTitle
+            // 
+            lblSessionStartedAtTitle.AutoSize = true;
+            lblSessionStartedAtTitle.Location = new Point(73, 270);
+            lblSessionStartedAtTitle.Name = "lblSessionStartedAtTitle";
+            lblSessionStartedAtTitle.Size = new Size(79, 15);
+            lblSessionStartedAtTitle.TabIndex = 50;
+            lblSessionStartedAtTitle.Text = "OpeningCash";
+            // 
+            // lblSessionStartedAtValue
+            // 
+            lblSessionStartedAtValue.AutoSize = true;
+            lblSessionStartedAtValue.Location = new Point(73, 293);
+            lblSessionStartedAtValue.Name = "lblSessionStartedAtValue";
+            lblSessionStartedAtValue.Size = new Size(35, 15);
+            lblSessionStartedAtValue.TabIndex = 51;
+            lblSessionStartedAtValue.Text = "Value";
+            // 
+            // lblDurationTitle
+            // 
+            lblDurationTitle.AutoSize = true;
+            lblDurationTitle.Location = new Point(73, 345);
+            lblDurationTitle.Name = "lblDurationTitle";
+            lblDurationTitle.Size = new Size(79, 15);
+            lblDurationTitle.TabIndex = 52;
+            lblDurationTitle.Text = "OpeningCash";
+            // 
+            // lblDurationValue
+            // 
+            lblDurationValue.AutoSize = true;
+            lblDurationValue.Location = new Point(73, 368);
+            lblDurationValue.Name = "lblDurationValue";
+            lblDurationValue.Size = new Size(35, 15);
+            lblDurationValue.TabIndex = 53;
+            lblDurationValue.Text = "Value";
+            // 
             // lblSystemAlertsHeader
             // 
             lblSystemAlertsHeader.AutoSize = true;
@@ -354,94 +346,14 @@
             lblSystemAlertsHeader.TabIndex = 19;
             lblSystemAlertsHeader.Text = "System Alerts";
             // 
-            // lblLowStockProductsTitle
-            // 
-            lblLowStockProductsTitle.AutoSize = true;
-            lblLowStockProductsTitle.BackColor = Color.Transparent;
-            lblLowStockProductsTitle.Location = new Point(75, 135);
-            lblLowStockProductsTitle.Name = "lblLowStockProductsTitle";
-            lblLowStockProductsTitle.Size = new Size(111, 15);
-            lblLowStockProductsTitle.TabIndex = 32;
-            lblLowStockProductsTitle.Text = "Low Stock Products";
-            // 
-            // lblLowStockProductsValue
-            // 
-            lblLowStockProductsValue.AutoSize = true;
-            lblLowStockProductsValue.BackColor = Color.Transparent;
-            lblLowStockProductsValue.Location = new Point(75, 158);
-            lblLowStockProductsValue.Name = "lblLowStockProductsValue";
-            lblLowStockProductsValue.Size = new Size(35, 15);
-            lblLowStockProductsValue.TabIndex = 33;
-            lblLowStockProductsValue.Text = "Value";
-            // 
-            // lblFailedLoginAttemptsTitle
-            // 
-            lblFailedLoginAttemptsTitle.AutoSize = true;
-            lblFailedLoginAttemptsTitle.BackColor = Color.Transparent;
-            lblFailedLoginAttemptsTitle.Location = new Point(75, 202);
-            lblFailedLoginAttemptsTitle.Name = "lblFailedLoginAttemptsTitle";
-            lblFailedLoginAttemptsTitle.Size = new Size(123, 15);
-            lblFailedLoginAttemptsTitle.TabIndex = 34;
-            lblFailedLoginAttemptsTitle.Text = "Failed Login Attempts";
-            // 
-            // lblFailedLoginAttemptsValue
-            // 
-            lblFailedLoginAttemptsValue.AutoSize = true;
-            lblFailedLoginAttemptsValue.BackColor = Color.Transparent;
-            lblFailedLoginAttemptsValue.Location = new Point(75, 225);
-            lblFailedLoginAttemptsValue.Name = "lblFailedLoginAttemptsValue";
-            lblFailedLoginAttemptsValue.Size = new Size(35, 15);
-            lblFailedLoginAttemptsValue.TabIndex = 35;
-            lblFailedLoginAttemptsValue.Text = "Value";
-            // 
-            // lblInventoryDifferencesValue
-            // 
-            lblInventoryDifferencesValue.AutoSize = true;
-            lblInventoryDifferencesValue.BackColor = Color.Transparent;
-            lblInventoryDifferencesValue.Location = new Point(57, 364);
-            lblInventoryDifferencesValue.Name = "lblInventoryDifferencesValue";
-            lblInventoryDifferencesValue.Size = new Size(35, 15);
-            lblInventoryDifferencesValue.TabIndex = 36;
-            lblInventoryDifferencesValue.Text = "Value";
-            // 
-            // lblInventoryDifferenceTitle
-            // 
-            lblInventoryDifferenceTitle.AutoSize = true;
-            lblInventoryDifferenceTitle.BackColor = Color.Transparent;
-            lblInventoryDifferenceTitle.Location = new Point(75, 341);
-            lblInventoryDifferenceTitle.Name = "lblInventoryDifferenceTitle";
-            lblInventoryDifferenceTitle.Size = new Size(117, 15);
-            lblInventoryDifferenceTitle.TabIndex = 37;
-            lblInventoryDifferenceTitle.Text = "Inventory Difference ";
-            // 
-            // lblLicenseRemainingDaysValue
-            // 
-            lblLicenseRemainingDaysValue.AutoSize = true;
-            lblLicenseRemainingDaysValue.BackColor = Color.Transparent;
-            lblLicenseRemainingDaysValue.Location = new Point(75, 293);
-            lblLicenseRemainingDaysValue.Name = "lblLicenseRemainingDaysValue";
-            lblLicenseRemainingDaysValue.Size = new Size(35, 15);
-            lblLicenseRemainingDaysValue.TabIndex = 38;
-            lblLicenseRemainingDaysValue.Text = "Value";
-            // 
-            // lblLicenseRemainingDaysTitle
-            // 
-            lblLicenseRemainingDaysTitle.AutoSize = true;
-            lblLicenseRemainingDaysTitle.BackColor = Color.Transparent;
-            lblLicenseRemainingDaysTitle.Location = new Point(75, 270);
-            lblLicenseRemainingDaysTitle.Name = "lblLicenseRemainingDaysTitle";
-            lblLicenseRemainingDaysTitle.Size = new Size(134, 15);
-            lblLicenseRemainingDaysTitle.TabIndex = 39;
-            lblLicenseRemainingDaysTitle.Text = "License Remaining Days";
-            // 
             // guna2PictureBox4
             // 
-            guna2PictureBox4.CustomizableEdges = customizableEdges10;
+            guna2PictureBox4.CustomizableEdges = customizableEdges31;
             guna2PictureBox4.Image = Resources.Icons.low_stock64;
             guna2PictureBox4.ImageRotate = 0F;
             guna2PictureBox4.Location = new Point(37, 123);
             guna2PictureBox4.Name = "guna2PictureBox4";
-            guna2PictureBox4.ShadowDecoration.CustomizableEdges = customizableEdges11;
+            guna2PictureBox4.ShadowDecoration.CustomizableEdges = customizableEdges32;
             guna2PictureBox4.Size = new Size(32, 32);
             guna2PictureBox4.SizeMode = PictureBoxSizeMode.StretchImage;
             guna2PictureBox4.TabIndex = 40;
@@ -449,12 +361,12 @@
             // 
             // guna2PictureBox3
             // 
-            guna2PictureBox3.CustomizableEdges = customizableEdges12;
+            guna2PictureBox3.CustomizableEdges = customizableEdges33;
             guna2PictureBox3.Image = Resources.Icons.login_fail64;
             guna2PictureBox3.ImageRotate = 0F;
             guna2PictureBox3.Location = new Point(37, 189);
             guna2PictureBox3.Name = "guna2PictureBox3";
-            guna2PictureBox3.ShadowDecoration.CustomizableEdges = customizableEdges13;
+            guna2PictureBox3.ShadowDecoration.CustomizableEdges = customizableEdges34;
             guna2PictureBox3.Size = new Size(32, 32);
             guna2PictureBox3.SizeMode = PictureBoxSizeMode.StretchImage;
             guna2PictureBox3.TabIndex = 41;
@@ -462,12 +374,12 @@
             // 
             // guna2PictureBox2
             // 
-            guna2PictureBox2.CustomizableEdges = customizableEdges14;
+            guna2PictureBox2.CustomizableEdges = customizableEdges35;
             guna2PictureBox2.Image = Resources.Icons.license_expire;
             guna2PictureBox2.ImageRotate = 0F;
             guna2PictureBox2.Location = new Point(37, 257);
             guna2PictureBox2.Name = "guna2PictureBox2";
-            guna2PictureBox2.ShadowDecoration.CustomizableEdges = customizableEdges15;
+            guna2PictureBox2.ShadowDecoration.CustomizableEdges = customizableEdges36;
             guna2PictureBox2.Size = new Size(32, 32);
             guna2PictureBox2.SizeMode = PictureBoxSizeMode.StretchImage;
             guna2PictureBox2.TabIndex = 42;
@@ -475,12 +387,12 @@
             // 
             // guna2PictureBox1
             // 
-            guna2PictureBox1.CustomizableEdges = customizableEdges16;
+            guna2PictureBox1.CustomizableEdges = customizableEdges37;
             guna2PictureBox1.Image = Resources.Icons.inventory_diff64;
             guna2PictureBox1.ImageRotate = 0F;
             guna2PictureBox1.Location = new Point(37, 328);
             guna2PictureBox1.Name = "guna2PictureBox1";
-            guna2PictureBox1.ShadowDecoration.CustomizableEdges = customizableEdges17;
+            guna2PictureBox1.ShadowDecoration.CustomizableEdges = customizableEdges38;
             guna2PictureBox1.Size = new Size(32, 32);
             guna2PictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
             guna2PictureBox1.TabIndex = 43;
@@ -500,7 +412,7 @@
             btnLowStockProducts.ImageSize = new Size(32, 32);
             btnLowStockProducts.Location = new Point(334, 123);
             btnLowStockProducts.Name = "btnLowStockProducts";
-            btnLowStockProducts.ShadowDecoration.CustomizableEdges = customizableEdges18;
+            btnLowStockProducts.ShadowDecoration.CustomizableEdges = customizableEdges39;
             btnLowStockProducts.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
             btnLowStockProducts.Size = new Size(32, 32);
             btnLowStockProducts.TabIndex = 44;
@@ -520,7 +432,7 @@
             btnFailedLoginAttempts.ImageSize = new Size(32, 32);
             btnFailedLoginAttempts.Location = new Point(334, 189);
             btnFailedLoginAttempts.Name = "btnFailedLoginAttempts";
-            btnFailedLoginAttempts.ShadowDecoration.CustomizableEdges = customizableEdges19;
+            btnFailedLoginAttempts.ShadowDecoration.CustomizableEdges = customizableEdges40;
             btnFailedLoginAttempts.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
             btnFailedLoginAttempts.Size = new Size(32, 32);
             btnFailedLoginAttempts.TabIndex = 45;
@@ -540,7 +452,7 @@
             btnLicenseRemainingDays.ImageSize = new Size(32, 32);
             btnLicenseRemainingDays.Location = new Point(334, 257);
             btnLicenseRemainingDays.Name = "btnLicenseRemainingDays";
-            btnLicenseRemainingDays.ShadowDecoration.CustomizableEdges = customizableEdges20;
+            btnLicenseRemainingDays.ShadowDecoration.CustomizableEdges = customizableEdges41;
             btnLicenseRemainingDays.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
             btnLicenseRemainingDays.Size = new Size(32, 32);
             btnLicenseRemainingDays.TabIndex = 46;
@@ -560,7 +472,7 @@
             btnInventoryDifference.ImageSize = new Size(32, 32);
             btnInventoryDifference.Location = new Point(334, 328);
             btnInventoryDifference.Name = "btnInventoryDifference";
-            btnInventoryDifference.ShadowDecoration.CustomizableEdges = customizableEdges21;
+            btnInventoryDifference.ShadowDecoration.CustomizableEdges = customizableEdges42;
             btnInventoryDifference.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
             btnInventoryDifference.Size = new Size(32, 32);
             btnInventoryDifference.TabIndex = 47;
@@ -569,6 +481,11 @@
             // pnlSystemAlertsCard
             // 
             pnlSystemAlertsCard.BackColor = Color.Transparent;
+            pnlSystemAlertsCard.Controls.Add(lblLowStockProductsTitle);
+            pnlSystemAlertsCard.Controls.Add(lblFailedLoginAttemptsTitle);
+            pnlSystemAlertsCard.Controls.Add(lblLicenseRemainingDaysTitle);
+            pnlSystemAlertsCard.Controls.Add(lblInventoryDifferenceTitle);
+            pnlSystemAlertsCard.Controls.Add(lblInventoryDifferencesValue);
             pnlSystemAlertsCard.Controls.Add(btnInventoryDifference);
             pnlSystemAlertsCard.Controls.Add(btnLicenseRemainingDays);
             pnlSystemAlertsCard.Controls.Add(btnFailedLoginAttempts);
@@ -577,15 +494,10 @@
             pnlSystemAlertsCard.Controls.Add(guna2PictureBox2);
             pnlSystemAlertsCard.Controls.Add(guna2PictureBox3);
             pnlSystemAlertsCard.Controls.Add(guna2PictureBox4);
-            pnlSystemAlertsCard.Controls.Add(lblLicenseRemainingDaysTitle);
-            pnlSystemAlertsCard.Controls.Add(lblLicenseRemainingDaysValue);
-            pnlSystemAlertsCard.Controls.Add(lblInventoryDifferenceTitle);
-            pnlSystemAlertsCard.Controls.Add(lblInventoryDifferencesValue);
-            pnlSystemAlertsCard.Controls.Add(lblFailedLoginAttemptsValue);
-            pnlSystemAlertsCard.Controls.Add(lblFailedLoginAttemptsTitle);
-            pnlSystemAlertsCard.Controls.Add(lblLowStockProductsValue);
-            pnlSystemAlertsCard.Controls.Add(lblLowStockProductsTitle);
             pnlSystemAlertsCard.Controls.Add(lblSystemAlertsHeader);
+            pnlSystemAlertsCard.Controls.Add(lblLowStockProductsValue);
+            pnlSystemAlertsCard.Controls.Add(lblFailedLoginAttemptsValue);
+            pnlSystemAlertsCard.Controls.Add(lblLicenseRemainingDaysValue);
             pnlSystemAlertsCard.FillColor = Color.White;
             pnlSystemAlertsCard.Location = new Point(1100, 438);
             pnlSystemAlertsCard.Name = "pnlSystemAlertsCard";
@@ -595,6 +507,78 @@
             pnlSystemAlertsCard.ShadowShift = 2;
             pnlSystemAlertsCard.Size = new Size(398, 441);
             pnlSystemAlertsCard.TabIndex = 37;
+            // 
+            // lblLowStockProductsTitle
+            // 
+            lblLowStockProductsTitle.AutoSize = true;
+            lblLowStockProductsTitle.Location = new Point(75, 135);
+            lblLowStockProductsTitle.Name = "lblLowStockProductsTitle";
+            lblLowStockProductsTitle.Size = new Size(111, 15);
+            lblLowStockProductsTitle.TabIndex = 54;
+            lblLowStockProductsTitle.Text = "Low Stock Products";
+            // 
+            // lblLowStockProductsValue
+            // 
+            lblLowStockProductsValue.AutoSize = true;
+            lblLowStockProductsValue.Location = new Point(75, 158);
+            lblLowStockProductsValue.Name = "lblLowStockProductsValue";
+            lblLowStockProductsValue.Size = new Size(35, 15);
+            lblLowStockProductsValue.TabIndex = 55;
+            lblLowStockProductsValue.Text = "Value";
+            // 
+            // lblFailedLoginAttemptsTitle
+            // 
+            lblFailedLoginAttemptsTitle.AutoSize = true;
+            lblFailedLoginAttemptsTitle.Location = new Point(75, 202);
+            lblFailedLoginAttemptsTitle.Name = "lblFailedLoginAttemptsTitle";
+            lblFailedLoginAttemptsTitle.Size = new Size(123, 15);
+            lblFailedLoginAttemptsTitle.TabIndex = 56;
+            lblFailedLoginAttemptsTitle.Text = "Failed Login Attempts";
+            // 
+            // lblFailedLoginAttemptsValue
+            // 
+            lblFailedLoginAttemptsValue.AutoSize = true;
+            lblFailedLoginAttemptsValue.Location = new Point(75, 225);
+            lblFailedLoginAttemptsValue.Name = "lblFailedLoginAttemptsValue";
+            lblFailedLoginAttemptsValue.Size = new Size(35, 15);
+            lblFailedLoginAttemptsValue.TabIndex = 57;
+            lblFailedLoginAttemptsValue.Text = "Value";
+            // 
+            // lblLicenseRemainingDaysTitle
+            // 
+            lblLicenseRemainingDaysTitle.AutoSize = true;
+            lblLicenseRemainingDaysTitle.Location = new Point(75, 270);
+            lblLicenseRemainingDaysTitle.Name = "lblLicenseRemainingDaysTitle";
+            lblLicenseRemainingDaysTitle.Size = new Size(134, 15);
+            lblLicenseRemainingDaysTitle.TabIndex = 58;
+            lblLicenseRemainingDaysTitle.Text = "License Remaining Days";
+            // 
+            // lblLicenseRemainingDaysValue
+            // 
+            lblLicenseRemainingDaysValue.AutoSize = true;
+            lblLicenseRemainingDaysValue.Location = new Point(75, 293);
+            lblLicenseRemainingDaysValue.Name = "lblLicenseRemainingDaysValue";
+            lblLicenseRemainingDaysValue.Size = new Size(35, 15);
+            lblLicenseRemainingDaysValue.TabIndex = 59;
+            lblLicenseRemainingDaysValue.Text = "Value";
+            // 
+            // lblInventoryDifferenceTitle
+            // 
+            lblInventoryDifferenceTitle.AutoSize = true;
+            lblInventoryDifferenceTitle.Location = new Point(75, 345);
+            lblInventoryDifferenceTitle.Name = "lblInventoryDifferenceTitle";
+            lblInventoryDifferenceTitle.Size = new Size(117, 15);
+            lblInventoryDifferenceTitle.TabIndex = 60;
+            lblInventoryDifferenceTitle.Text = "Inventory Difference ";
+            // 
+            // lblInventoryDifferencesValue
+            // 
+            lblInventoryDifferencesValue.AutoSize = true;
+            lblInventoryDifferencesValue.Location = new Point(75, 368);
+            lblInventoryDifferencesValue.Name = "lblInventoryDifferencesValue";
+            lblInventoryDifferencesValue.Size = new Size(35, 15);
+            lblInventoryDifferencesValue.TabIndex = 61;
+            lblInventoryDifferencesValue.Text = "Value";
             // 
             // ctrlDashboard
             // 
@@ -646,23 +630,7 @@
         private Guna.UI2.WinForms.Guna2PictureBox pbStartIcon;
         private Guna.UI2.WinForms.Guna2PictureBox pbOpeningCashIcon;
         private Guna.UI2.WinForms.Guna2PictureBox pbCashierIcon;
-        private Label lblSessionStartedAtTitle;
-        private Label lblSessionStartedAtValue;
-        private Label lblDurationTitle;
-        private Label lblDurationValue;
-        private Label lblOpeningCashValue;
-        private Label lblOpeningCashTitle;
-        private Label lblCashierValue;
-        private Label lblCashierTitle;
         private Label lblSystemAlertsHeader;
-        private Label lblLowStockProductsTitle;
-        private Label lblLowStockProductsValue;
-        private Label lblFailedLoginAttemptsTitle;
-        private Label lblFailedLoginAttemptsValue;
-        private Label lblInventoryDifferencesValue;
-        private Label lblInventoryDifferenceTitle;
-        private Label lblLicenseRemainingDaysValue;
-        private Label lblLicenseRemainingDaysTitle;
         private Guna.UI2.WinForms.Guna2PictureBox guna2PictureBox4;
         private Guna.UI2.WinForms.Guna2PictureBox guna2PictureBox3;
         private Guna.UI2.WinForms.Guna2PictureBox guna2PictureBox2;
@@ -672,5 +640,21 @@
         private Guna.UI2.WinForms.Guna2CircleButton btnLicenseRemainingDays;
         private Guna.UI2.WinForms.Guna2CircleButton btnInventoryDifference;
         private Guna.UI2.WinForms.Guna2ShadowPanel pnlSystemAlertsCard;
+        private Controls.ctrlSmartLabel lblCashierTitle;
+        private Controls.ctrlSmartLabel lblCashierValue;
+        private Controls.ctrlSmartLabel lblOpeningCashTitle;
+        private Controls.ctrlSmartLabel lblOpeningCashValue;
+        private Controls.ctrlSmartLabel lblSessionStartedAtTitle;
+        private Controls.ctrlSmartLabel lblSessionStartedAtValue;
+        private Controls.ctrlSmartLabel lblDurationTitle;
+        private Controls.ctrlSmartLabel lblDurationValue;
+        private Controls.ctrlSmartLabel lblLowStockProductsTitle;
+        private Controls.ctrlSmartLabel lblFailedLoginAttemptsTitle;
+        private Controls.ctrlSmartLabel lblLicenseRemainingDaysTitle;
+        private Controls.ctrlSmartLabel lblInventoryDifferenceTitle;
+        private Controls.ctrlSmartLabel lblInventoryDifferencesValue;
+        private Controls.ctrlSmartLabel lblLowStockProductsValue;
+        private Controls.ctrlSmartLabel lblFailedLoginAttemptsValue;
+        private Controls.ctrlSmartLabel lblLicenseRemainingDaysValue;
     }
 }

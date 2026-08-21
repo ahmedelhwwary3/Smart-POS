@@ -18,7 +18,7 @@ using RepositoryLayer.Repositories.CashSessions.Results;
 
 namespace SmartPOS_UILayer.CashSessions
 {
-    public partial class frmOpenNewShift : BaseForm
+    public partial class frmOpenNewShift : frmBase
     {
         public event EventHandler OnLogout;
         private readonly frmLogin _frmLogin;

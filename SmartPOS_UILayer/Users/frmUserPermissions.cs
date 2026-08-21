@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace SmartPOS_UILayer.Users
 {
-    public partial class frmUserPermissions : BaseForm
+    public partial class frmUserPermissions : frmBase
     {
         public frmUserPermissions()
         {
