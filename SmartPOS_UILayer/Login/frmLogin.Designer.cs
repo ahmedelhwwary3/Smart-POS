@@ -1,4 +1,7 @@
-﻿namespace SmartPOS_UILayer.Login
+﻿using SmartPOS_UILayer.Global.Controls; 
+using SmartPOS_UILayer.Global.Controls.Enums;
+
+namespace SmartPOS_UILayer.Login
 {
     partial class frmLogin
     {
@@ -39,11 +42,11 @@
             btnExit = new Guna.UI2.WinForms.Guna2Button();
             btnLogin = new Guna.UI2.WinForms.Guna2Button();
             errorProvider1 = new ErrorProvider(components);
-            lblTitle = new SmartPOS_UILayer.Controls.ctrlSmartLabel();
-            lblSubTitle = new SmartPOS_UILayer.Controls.ctrlSmartLabel();
-            lblUserName = new SmartPOS_UILayer.Controls.ctrlSmartLabel();
-            lblPassword = new SmartPOS_UILayer.Controls.ctrlSmartLabel();
-            lblVersion = new SmartPOS_UILayer.Controls.ctrlSmartLabel();
+            lblTitle = new ctrlSmartLabel();
+            lblSubTitle = new ctrlSmartLabel();
+            lblUserName = new ctrlSmartLabel();
+            lblPassword = new ctrlSmartLabel();
+            lblVersion = new ctrlSmartLabel();
             txtPassword = new SmartPOS_UILayer.Controls.ctrlPasswordTextBox();
             ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
             SuspendLayout();
@@ -115,7 +118,7 @@
             lblTitle.Location = new Point(75, 42);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(101, 15);
-            lblTitle.SmartFont = SmartPOS_UILayer.Controls.Enums.enSmartLabelFont.ScreenTitle;
+            lblTitle.SmartFont = enSmartLabelFont.ScreenTitle;
             lblTitle.TabIndex = 22;
             lblTitle.Text = "Smart Secure POS";
             // 
@@ -125,8 +128,8 @@
             lblSubTitle.Location = new Point(107, 93);
             lblSubTitle.Name = "lblSubTitle";
             lblSubTitle.Size = new Size(148, 15);
-            lblSubTitle.SmartFont = SmartPOS_UILayer.Controls.Enums.enSmartLabelFont.SectionTitle;
-            lblSubTitle.SmartStyle = SmartPOS_UILayer.Controls.Enums.enSmartLabelStyle.Secondary;
+            lblSubTitle.SmartFont = enSmartLabelFont.SectionTitle;
+            lblSubTitle.SmartStyle = enSmartLabelStyle.Secondary;
             lblSubTitle.TabIndex = 23;
             lblSubTitle.Text = "Secure Retail Management";
             // 
@@ -154,8 +157,8 @@
             lblVersion.Location = new Point(157, 473);
             lblVersion.Name = "lblVersion";
             lblVersion.Size = new Size(38, 15);
-            lblVersion.SmartFont = SmartPOS_UILayer.Controls.Enums.enSmartLabelFont.Caption;
-            lblVersion.SmartStyle = SmartPOS_UILayer.Controls.Enums.enSmartLabelStyle.Muted;
+            lblVersion.SmartFont = enSmartLabelFont.Caption;
+            lblVersion.SmartStyle = enSmartLabelStyle.Muted;
             lblVersion.TabIndex = 26;
             lblVersion.Text = "V1.0.0";
             // 
@@ -202,11 +205,11 @@
         private Guna.UI2.WinForms.Guna2Button btnExit;
         private Guna.UI2.WinForms.Guna2Button btnLogin; 
         private ErrorProvider errorProvider1;
-        private Controls.ctrlSmartLabel lblSubTitle;
-        private Controls.ctrlSmartLabel lblTitle;
-        private Controls.ctrlSmartLabel lblPassword;
-        private Controls.ctrlSmartLabel lblUserName;
-        private Controls.ctrlSmartLabel lblVersion;
+        private ctrlSmartLabel lblSubTitle;
+        private ctrlSmartLabel lblTitle;
+        private ctrlSmartLabel lblPassword;
+        private ctrlSmartLabel lblUserName;
+        private ctrlSmartLabel lblVersion;
         private Controls.ctrlPasswordTextBox txtPassword;
     }
 }

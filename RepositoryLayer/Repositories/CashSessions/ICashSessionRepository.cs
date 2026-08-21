@@ -13,6 +13,7 @@ namespace RepositoryLayer.Repositories.CashSessions
     {
         Task<decimal?> GetLastCashSessionOpenningBalanceAsync();
         Task<bool> ExistsOpenShiftAsync();
+        Task<GetCurrentCashSessionResponse?> GetCurrentCashSessionAsync();
 
     }
 }

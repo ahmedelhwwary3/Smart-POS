@@ -4,14 +4,17 @@ using Microsoft.IdentityModel.Tokens;
 using RepositoryLayer.Repositories.Authentication.DTOs;
 using RepositoryLayer.Repositories.Authentication.Enums;
 using RepositoryLayer.Repositories.Authentication.Results;
+using RepositoryLayer.Repositories.CashSessions.Enums;
 using RepositoryLayer.Repositories.Users.Enums;
 using ServiceLayer.Users;
 using SmartPOS_UILayer.CashSessions;
-using RepositoryLayer.Repositories.CashSessions.Enums;
+using SmartPOS_UILayer.Dashboard;
 using SmartPOS_UILayer.Global;
-using System.ComponentModel;
-using SmartPOS_UILayer.Users;
+using SmartPOS_UILayer.Global.Forms;
 using SmartPOS_UILayer.Global.Helpers;
+using SmartPOS_UILayer.POS;
+using SmartPOS_UILayer.Users;
+using System.ComponentModel;
 
 namespace SmartPOS_UILayer.Login
 {
@@ -206,7 +209,7 @@ namespace SmartPOS_UILayer.Login
 
         private void ShowOpenNewShiftScreen()
         {
-            frmOpenNewShift frm = new frmOpenNewShift(this);
+            frmOpenCashSession frm = new frmOpenCashSession(this);
             frm.OnLogout += ApplyPreferencesFromRegistry;
             frm.ShowDialog();
         }

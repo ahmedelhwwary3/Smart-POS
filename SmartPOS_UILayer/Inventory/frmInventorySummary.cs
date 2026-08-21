@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SmartPOS_UILayer.Global.Forms;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;

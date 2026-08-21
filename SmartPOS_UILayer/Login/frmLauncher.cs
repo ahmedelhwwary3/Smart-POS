@@ -16,6 +16,9 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using SmartPOS_UILayer.CashSessions;
+using SmartPOS_UILayer.Global.Forms;
+using SmartPOS_UILayer.POS;
+using SmartPOS_UILayer.Dashboard;
 
 namespace SmartPOS_UILayer.Login
 {
@@ -100,7 +103,7 @@ namespace SmartPOS_UILayer.Login
             }
 
             this.Hide();
-            frmOpenNewShift frm = new frmOpenNewShift(frmLauncher:this);
+            frmOpenCashSession frm = new frmOpenCashSession(frmLauncher:this);
             frm.ShowDialog();
         }
 

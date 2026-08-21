@@ -8,6 +8,7 @@ namespace SmartPOS_UILayer.Global
 {
     public class GlobalFormats
     {
-        public const string DashboardDateTime = "dd MMMM yyyy • HH:mm";
+        public const string DashboardDateTime = "dd MMMM yyyy • HH:mm";  
+           public const string CashSessionDuration = @"hh\:mm\:ss";
     }
 }

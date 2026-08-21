@@ -135,19 +135,19 @@ namespace RepositoryLayer.Repositories.Invoices
             {
                 Statistics = new DashboardSessionStatistics()
                 {
-                    Invoices = sessionInvoicesCount,
+                    InvoicesCount = sessionInvoicesCount,
                     InvoicesChangePercentage = sessionInvoicesChangePercent,
 
-                    Sales = sessionSales,
+                    TotalSales = sessionSales,
                     SalesChangePercentage = sessionSalesChangePercent,
 
-                    Profits = sessionProfits,
+                    TotalProfits = sessionProfits,
                     ProfitsChangePercentage = sessionProfitsChangePercent,
 
-                    Returns = sessionReturns,
+                    TotalReturns = sessionReturns,
                     ReturnsChangePercentage = returnsChangePercentage,
 
-                    Customers = sessionNewCustomersCount,
+                    CustomersCount = sessionNewCustomersCount,
                     CustomersChangePercentage = sessionCustomersChangePercent
                 },
 

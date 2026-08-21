@@ -1,6 +1,4 @@
-﻿using SmartPOS_UILayer.Controls;
-using SmartPOS_UILayer.Controls.Enums;
-using SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Interfaces;
+﻿using SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Interfaces;
 using SmartPOS_UILayer.Preferences.Preferences.Theme.Manager;
 using System;
 using System.Collections.Generic;
@@ -8,6 +6,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using SmartPOS_UILayer.Global;
+using SmartPOS_UILayer.Global.Controls.Enums;
+using SmartPOS_UILayer.Global.Controls;
 
 namespace SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers
 {

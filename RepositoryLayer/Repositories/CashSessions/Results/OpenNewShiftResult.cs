@@ -13,10 +13,10 @@ namespace RepositoryLayer.Repositories.CashSessions.Results
     public class OpenNewShiftResult
     {
         public enOpenNewShiftStatus Status { get; set; } 
-        public CashSessionResponse? Cash { get; set; }
+        public LoginCashSessionResponse? Cash { get; set; }
         public OpenNewShiftResult(
             enOpenNewShiftStatus status, 
-            CashSessionResponse? cash = null)
+            LoginCashSessionResponse? cash = null)
         { 
             this.Status = status;
             this.Cash = cash;

@@ -9,7 +9,7 @@ namespace RepositoryLayer.Repositories.Users.DTOs
 {
     public class LoginSessionsResponse
     {
-        public CashSessionResponse? CashSession { get; set; }
+        public LoginCashSessionResponse? CashSession { get; set; }
         public UserSessionResponse? UserSession { get; set; }
     }
 }

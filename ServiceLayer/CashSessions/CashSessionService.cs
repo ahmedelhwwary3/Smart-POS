@@ -46,7 +46,7 @@ public class CashSessionService : ICashSessionService
         await _repo.AddAsync(cashSession);
         int affectedRows = await _repo.SaveChangesAsync();
 
-        var cashSessionResponse = new CashSessionResponse
+        var cashSessionResponse = new LoginCashSessionResponse
         {
             OpenedAt = cashSession.OpenedAt,
             SessionId = cashSession.SessionId,
@@ -69,5 +69,10 @@ public class CashSessionService : ICashSessionService
             return DateOnly.FromDateTime(dateTimeNow.AddDays(-1));
 
         return DateOnly.FromDateTime(dateTimeNow);
+    }
+
+    public async Task<GetCurrentCashSessionResponse?> GetCurrentCashSessionAsync()
+    {
+       return await _repo.GetCurrentCashSessionAsync(); 
     }
 }

@@ -1,4 +1,7 @@
-﻿namespace SmartPOS_UILayer.Users
+﻿using SmartPOS_UILayer.Global.Controls; 
+using SmartPOS_UILayer.Global.Controls.Enums;
+
+namespace SmartPOS_UILayer.Users
 {
     partial class frmChangePassword
     {
@@ -35,13 +38,13 @@
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges4 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges5 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges6 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            lblConfirmPassword = new SmartPOS_UILayer.Controls.ctrlSmartLabel();
-            lblCurrentPassword = new SmartPOS_UILayer.Controls.ctrlSmartLabel();
-            lblNewPassword = new SmartPOS_UILayer.Controls.ctrlSmartLabel();
+            lblConfirmPassword = new ctrlSmartLabel();
+            lblCurrentPassword = new ctrlSmartLabel();
+            lblNewPassword = new ctrlSmartLabel();
             txtCurrentPassword = new SmartPOS_UILayer.Controls.ctrlPasswordTextBox();
             txtNewPassword = new SmartPOS_UILayer.Controls.ctrlPasswordTextBox();
             txtConfirmPassword = new SmartPOS_UILayer.Controls.ctrlPasswordTextBox();
-            lblTitle = new SmartPOS_UILayer.Controls.ctrlSmartLabel();
+            lblTitle = new ctrlSmartLabel();
             guna2PictureBox1 = new Guna.UI2.WinForms.Guna2PictureBox();
             btnSave = new Guna.UI2.WinForms.Guna2Button();
             btnClose = new Guna.UI2.WinForms.Guna2Button();
@@ -110,7 +113,7 @@
             lblTitle.Location = new Point(71, 32);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(101, 15);
-            lblTitle.SmartFont = SmartPOS_UILayer.Controls.Enums.enSmartLabelFont.ScreenTitle;
+            lblTitle.SmartFont = enSmartLabelFont.ScreenTitle;
             lblTitle.TabIndex = 36;
             lblTitle.Text = "Change Password";
             // 
@@ -192,13 +195,13 @@
 
         #endregion
 
-        private Controls.ctrlSmartLabel lblConfirmPassword;
-        private Controls.ctrlSmartLabel lblCurrentPassword;
-        private Controls.ctrlSmartLabel lblNewPassword;
+        private ctrlSmartLabel lblConfirmPassword;
+        private ctrlSmartLabel lblCurrentPassword;
+        private ctrlSmartLabel lblNewPassword;
         private Controls.ctrlPasswordTextBox txtCurrentPassword;
         private Controls.ctrlPasswordTextBox txtNewPassword;
         private Controls.ctrlPasswordTextBox txtConfirmPassword;
-        private Controls.ctrlSmartLabel lblTitle;
+        private ctrlSmartLabel lblTitle;
         private Guna.UI2.WinForms.Guna2PictureBox guna2PictureBox1;
         private Guna.UI2.WinForms.Guna2Button btnSave;
         private Guna.UI2.WinForms.Guna2Button btnClose;

@@ -13,10 +13,10 @@ namespace RepositoryLayer.Repositories.Authentication.Results
     {
         public enLoginStatus Status { get; set; }
         public LoginUserResponse? User { get; set; } 
-        public CashSessionResponse? Cash { get; set; }
+        public LoginCashSessionResponse? Cash { get; set; }
         public LoginResult(enLoginStatus status, 
             LoginUserResponse? user = null,
-            CashSessionResponse? cash=null)
+            LoginCashSessionResponse? cash=null)
         {
             this.User = user;
             this.Status = status;

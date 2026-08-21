@@ -1,4 +1,5 @@
-﻿using SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Interfaces;
+﻿using SmartPOS_UILayer.Global.Forms;
+using SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Interfaces;
 using SmartPOS_UILayer.Preferences.Preferences.Theme.Manager;
 using System;
 using System.Collections.Generic;

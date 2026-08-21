@@ -163,6 +163,26 @@ namespace SmartPOS_UILayer.Resources {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap close32 {
+            get {
+                object obj = ResourceManager.GetObject("close32", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap close64 {
+            get {
+                object obj = ResourceManager.GetObject("close64", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap customer64 {
             get {
                 object obj = ResourceManager.GetObject("customer64", resourceCulture);
@@ -556,6 +576,26 @@ namespace SmartPOS_UILayer.Resources {
         internal static System.Drawing.Bitmap takeaway64 {
             get {
                 object obj = ResourceManager.GetObject("takeaway64", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap transfer32 {
+            get {
+                object obj = ResourceManager.GetObject("transfer32", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap transfer64 {
+            get {
+                object obj = ResourceManager.GetObject("transfer64", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

@@ -40,13 +40,13 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Strings.resx</DependentUpon>
     </Compile>
-    <Compile Update="SystemManagement\CardsControls\ctrlLicenseAlertCard.cs">
+    <Compile Update="Dashboard\CardControls\ctrlLicenseAlertCard.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Update="SystemManagement\CardsControls\ctrlFailedLoginAlertCard.cs">
+    <Compile Update="Dashboard\CardControls\ctrlFailedLoginAlertCard.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Update="SystemManagement\CardsControls\ctrlLowStockAlertCard.cs">
+    <Compile Update="Dashboard\CardControls\ctrlLowStockAlertCard.cs">
       <SubType>UserControl</SubType>
     </Compile>
   </ItemGroup>
@@ -87,12 +87,12 @@
 
   <ItemGroup>
     <Folder Include="CashSessions\Validators\" />
+    <Folder Include="Customers\Validators\" />
     <Folder Include="Inventory\Validators\" />
     <Folder Include="License\Validators\" />
-    <Folder Include="People\Validators\" />
     <Folder Include="Products\Validators\" />
     <Folder Include="SecurityAlerts\Validators\" />
-    <Folder Include="SystemManagement\Validators\" />
+    <Folder Include="Suppliers\Validators\" />
   </ItemGroup>
 
 </Project>

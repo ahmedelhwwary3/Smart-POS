@@ -1,4 +1,5 @@
-﻿using System;
+﻿using RepositoryLayer.Repositories.Users.Enums;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -7,9 +8,10 @@ using System.Threading.Tasks;
 namespace SmartPOS_UILayer.Global.Helpers
 {
     public static class StringHelper
-    {
+    {   
         public static string GetSeperatedString(string input)
         {
+             
             if(string.IsNullOrEmpty(input))
                 return input;
 

@@ -8,4 +8,5 @@ public interface ICashSessionService
 {
     Task<decimal?> GetLastCashSessionOpenningBalanceAsync();
     Task<OpenNewShiftResult> OpenNewShiftAsync(OpenNewShiftRequest dto);
+    Task<GetCurrentCashSessionResponse?> GetCurrentCashSessionAsync();
 }

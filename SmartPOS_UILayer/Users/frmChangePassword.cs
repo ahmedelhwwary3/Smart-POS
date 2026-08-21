@@ -5,6 +5,7 @@ using RepositoryLayer.Repositories.Users.DTOs;
 using RepositoryLayer.Repositories.Users.Enums;
 using ServiceLayer.Users;
 using SmartPOS_UILayer.Global;
+using SmartPOS_UILayer.Global.Forms;
 using SmartPOS_UILayer.Global.Helpers;
 using SmartPOS_UILayer.Login;
 using SmartPOS_UILayer.Users.Validators;

@@ -430,4 +430,19 @@
   <data name="InventoryDifference" xml:space="preserve">
     <value>فرق المخزون</value>
   </data>
+  <data name="Status" xml:space="preserve">
+    <value>الحالة</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>الأحداث</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>مفتوحة</value>
+  </data>
+  <data name="Closed" xml:space="preserve">
+    <value>مغلقة</value>
+  </data>
+  <data name="CashSessionDescription" xml:space="preserve">
+    <value>إدارة الشيفت و عرض التفاصيل</value>
+  </data>
 </root>

@@ -69,9 +69,9 @@ namespace SmartPOS_UILayer.Global
         #endregion
         
         #region frmDashboard
-
-        public const string Dashboard = nameof(Dashboard);
+         
         public const string CashSession = nameof(CashSession);
+        public const string CashSessionDescription = nameof(CashSessionDescription);
         public const string Products = nameof(Products);
         public const string Inventory = nameof(Inventory);
         public const string Categories = nameof(Categories);
@@ -113,7 +113,7 @@ namespace SmartPOS_UILayer.Global
         public const string Save = nameof(Save);
         #endregion
 
-        #region DashboardAlerts
+        #region ctrlDashboard
 
         public const string Cashier = nameof(Cashier);
         public const string Profits = nameof(Profits); 
@@ -128,6 +128,15 @@ namespace SmartPOS_UILayer.Global
         public const string FailedLoginAttempts = nameof(FailedLoginAttempts);
         public const string LicenseRemainingDays = nameof(LicenseRemainingDays);
         public const string InventoryDifference = nameof(InventoryDifference);
+
+        #endregion
+
+        #region ctrlCashSession 
+
+        public const string Status = nameof(Status);
+        public const string Actions = nameof(Actions); 
+        public const string Open = nameof(Open); 
+        public const string Closed = nameof(Closed);
 
         #endregion
     }

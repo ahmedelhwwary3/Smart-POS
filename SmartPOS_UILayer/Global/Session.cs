@@ -13,6 +13,6 @@ namespace SmartPOS_UILayer.Global
     { 
         public static LoginUserResponse? User {  get; set; }
 
-        public static CashSessionResponse? Cash { get; set; }
+        public static LoginCashSessionResponse? Cash { get; set; }
     }
 }

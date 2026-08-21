@@ -47,7 +47,7 @@ namespace RepositoryLayer.Repositories.Users
                     CashSession = Context.CashSessions
                     .OrderByDescending(c => c.SessionId)
                     .Where(c => c.Status == enCashSessionStatus.Open)
-                    .Select(c => new CashSessionResponse
+                    .Select(c => new LoginCashSessionResponse
                     {
                         ClosedAt = c.ClosedAt,
                         OpenedAt = c.OpenedAt,
