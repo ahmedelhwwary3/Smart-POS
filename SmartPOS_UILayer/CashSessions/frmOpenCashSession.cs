@@ -29,6 +29,7 @@ namespace SmartPOS_UILayer.CashSessions
         public frmOpenCashSession(frmLogin frmLogin=null,frmLauncher frmLauncher=null)
         {
             InitializeComponent();
+            this.FormClosed += btnLogout_Click;
             _frmLogin = frmLogin;
             _frmLauncher= frmLauncher;
             _cashSessionService = ServiceProvider
@@ -38,23 +39,25 @@ namespace SmartPOS_UILayer.CashSessions
         private void btnLogout_Click(object sender, EventArgs e)
         {
             OnLogout?.Invoke(this, EventArgs.Empty);
-            Session.User = null;
+             
             if (_frmLauncher != null)
             {
                 _frmLauncher.Show(); 
             }
             else
             {
-                _frmLogin.Show(); 
-            }
-            this.Close(); 
+                Session.User = null;
+                _frmLogin.Show();
+            } 
+            this.Close();
         }
 
         protected override async void OnLoad(EventArgs e)
         {  
-            decimal? openningCash = await _cashSessionService
-                .GetLastCashSessionOpenningBalanceAsync();
-            numOpenningBalance.Value = openningCash ?? 0m;
+            var openningCash = await _cashSessionService
+                .GetCashSessionOpenningDataAsync(); 
+            numOpenningBalance.Value = openningCash?.OpeningCash ?? 0m;
+            numOpenningBalance.Maximum= openningCash?.MaxCashSessionOpeningBalance ?? 100_000M;
             SetLanguageKeys();
             base.OnLoad(e);
         }
@@ -64,7 +67,7 @@ namespace SmartPOS_UILayer.CashSessions
             this.Tag = LanguageKeys.OpenCashShiftForm;
             lblOpenningBalance.Tag = LanguageKeys.OpenningBalance;
             lblTitle.Tag = LanguageKeys.OpenCashShift;
-            btnLogout.Tag = LanguageKeys.Logout;
+            btnLogout.Tag = LanguageKeys.Close;
             btnOpenShift.Tag = LanguageKeys.OpenShift;
         }
 
@@ -106,7 +109,7 @@ namespace SmartPOS_UILayer.CashSessions
                 default: // Succeeded
                     {
                         Session.Cash = result.Cash;
-                        frmPOS frm = new frmPOS(_frmLogin);
+                        frmPOS frm = new frmPOS(_frmLogin,_frmLauncher);
                         this.Hide();
                         frm.ShowDialog();
                         this.Close();

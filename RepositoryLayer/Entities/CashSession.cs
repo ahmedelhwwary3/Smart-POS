@@ -24,8 +24,7 @@ public partial class CashSession
     public decimal? CashierClosingCash { get; set; }
 
     [Column(TypeName = "decimal(18, 2)")]
-    public decimal? ManagerClosingCash { get; set; }
-
+    public decimal? ManagerClosingCash { get; set; } 
     public enCashSessionStatus Status { get; set; }
 
     public DateTime OpenedAt { get; set; }

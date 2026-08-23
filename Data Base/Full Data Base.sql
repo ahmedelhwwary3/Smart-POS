@@ -178,17 +178,6 @@ CREATE TABLE UserPreferences
         CHECK(Theme IN (1,2,3))
 );
 GO
-
-/*==============================================================================
-    TABLE: BusinessSettings
-
-    Description:
-    Global application settings.
-
-    Notes:
-        - Only one row is allowed.
-        - SettingsId must always equal 1.
-==============================================================================*/
 CREATE TABLE BusinessSettings
 (
     SettingsId TINYINT,
@@ -208,6 +197,8 @@ CREATE TABLE BusinessSettings
     InternalReceiptPrintMode TINYINT NOT NULL,
 
     MaxSuspendedInvoices TINYINT NOT NULL,
+
+    MaxCashSessionOpeningBalance DECIMAL(5,2) NOT NULL,
 
     FailedLoginAlertThreshold TINYINT NOT NULL,
 
@@ -235,6 +226,9 @@ CREATE TABLE BusinessSettings
     CONSTRAINT CK_BusinessSettings_MaxSuspended
         CHECK(MaxSuspendedInvoices IN (1,2,3)),
 
+    CONSTRAINT CK_BusinessSettings_MaxCashSessionOpeningBalance
+        CHECK(MaxCashSessionOpeningBalance >= 0),
+
     CONSTRAINT CK_BusinessSettings_FailedLoginAlertThreshold
         CHECK(FailedLoginAlertThreshold >= 1),
 
@@ -246,9 +240,6 @@ CREATE TABLE BusinessSettings
 );
 GO
 
-/*==============================================================================
-    Seed Data
-==============================================================================*/
 INSERT INTO BusinessSettings
 (
     SettingsId,
@@ -260,6 +251,7 @@ INSERT INTO BusinessSettings
     CustomerReceiptPrintMode,
     InternalReceiptPrintMode,
     MaxSuspendedInvoices,
+    MaxCashSessionOpeningBalance,
     FailedLoginAlertThreshold,
     MaximumReturnRate,
     PasswordExpirationDays,
@@ -279,6 +271,8 @@ VALUES
 
     2,          -- Max Suspended Invoices
 
+    999.99,     -- Max Cash Session Opening Balance
+
     5,          -- Failed Login Alert Threshold
 
     10.00,      -- Maximum Return Rate (%)
@@ -288,8 +282,6 @@ VALUES
     '00:00'     -- Business Day Starts
 );
 GO
-
-
 
 /*==============================================================================
     TABLE: Categories

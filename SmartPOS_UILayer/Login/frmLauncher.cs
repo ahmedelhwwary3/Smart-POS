@@ -31,30 +31,34 @@ namespace SmartPOS_UILayer.Login
 
         public frmLauncher(frmLogin frm)
         {
+            this.FormClosed += btnLogout_Click;
             InitializeComponent();
             _frmLogin = frm;
         }
 
         protected override async void OnLoad(EventArgs e)
-        { 
-           
-            lblDashboardDescription.ForeColor = Preferences.Theme.Current.SecondaryText;
-            lblDashboardTitle.ForeColor = Preferences.Theme.Current.PrimaryText;
-            lblPOSTitle.ForeColor = Preferences.Theme.Current.PrimaryText;
-            lblPOSDecsription.ForeColor = Preferences.Theme.Current.SecondaryText;
+        {     
+            SetLanguageKeys();
+            lblUser.Text = Session.User.UserName;
+            lblRole.Text = Session.User.Role.ToString();
+            base.OnLoad(e);
+            await HandleUserOptions();
+            CustomizeFormProberties();
+        }
 
+        private void CustomizeFormProberties()
+        {
             pnlHeader.CustomBorderColor = Preferences.Theme.Current.SeparatorColor;
             pnlHeader.CustomBorderThickness = new Padding(0, 0, 0, 2);
             pnlFooter.CustomBorderColor = Preferences.Theme.Current.SeparatorColor;
             pnlFooter.CustomBorderThickness = new Padding(0, 2, 0, 0);
 
+            pnlFooter.BorderRadius = 0;
+            pnlHeader.BorderRadius = 0;
+            pnlBody.BorderRadius = 0;
+
             btnDashboard.Cursor = Cursors.Hand;
             btnPOS.Cursor = Cursors.Hand;
-            await HandleUserOptions();
-            SetLanguageKeys();
-            lblUser.Text = Session.User.UserName;
-            lblRole.Text = Session.User.Role.ToString();
-            base.OnLoad(e);
         }
 
         protected override void SetLanguageKeys()
@@ -72,16 +76,16 @@ namespace SmartPOS_UILayer.Login
         {
             // User in this form already has (dashboard & pos) permissions 
             //1. user can use POS if he has open shift or no shift is opened
-            _userHasOpenShift = Session.Cash != null
+            _userHasOpenShift = (Session.Cash != null
                 && Session.User.Id == Session.Cash.UserId
-                && Session.Cash.Status == enCashSessionStatus.Open;
+                && Session.Cash.Status == enCashSessionStatus.Open);
 
-            pnlPOS.Enabled = _userHasOpenShift
+            pnlPOS.Enabled = (_userHasOpenShift
                 || Session.Cash == null
-                || Session.Cash.Status != enCashSessionStatus.Open;
+                || Session.Cash.Status != enCashSessionStatus.Open);
 
-            lblPOSDecsription.Tag = _userHasOpenShift ?
-                "ResumeShift" : "OpenNewShift";
+            lblPOSDecsription.Tag = (_userHasOpenShift ?
+                LanguageKeys.ResumeShift : LanguageKeys.OpenNewShift);
         }
 
         private void btnLogout_Click(object sender, EventArgs e)
@@ -122,7 +126,7 @@ namespace SmartPOS_UILayer.Login
         }
 
         public void RefreshData(object sender, EventArgs e)
-        {
+        { 
             OnLoad(null);
         }
 

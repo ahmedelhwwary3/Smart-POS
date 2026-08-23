@@ -11,7 +11,7 @@ using System.Windows.Forms;
 
 namespace SmartPOS_UILayer.Users
 {
-    public partial class navUsers : ctrlBaseDashboard
+    public partial class navUsers : navBaseDashboard
     {
         public navUsers()
         {

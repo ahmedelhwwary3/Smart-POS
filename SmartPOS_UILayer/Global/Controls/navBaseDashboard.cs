@@ -15,12 +15,12 @@ using System.Windows.Forms;
 
 namespace SmartPOS_UILayer.Global.Controls
 {
-    public partial class ctrlBaseDashboard : UserControl
+    public partial class navBaseDashboard : UserControl
     {
         protected IPreferencesManager Preferences;
         protected IServiceProvider ServiceProvider; 
         protected ILanguageApplier LanguageApplier;
-        public ctrlBaseDashboard()
+        public navBaseDashboard()
         {
             InitializeComponent();
             ServiceProvider = Program.ServiceProvider;

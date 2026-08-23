@@ -26,9 +26,10 @@ namespace SmartPOS_UILayer.CashSessions
         {
             InitializeComponent();
             if (ServiceProvider == null)
-                return;
+                return; 
 
-            _cashSessionService = ServiceProvider.GetRequiredService<ICashSessionService>();
+            _cashSessionService = ServiceProvider
+                .GetRequiredService<ICashSessionService>();
         }
 
         protected override void SetLanguageKeys()
@@ -98,8 +99,7 @@ namespace SmartPOS_UILayer.CashSessions
                          MessageBoxIcon.Information) == DialogResult.OK)
                         {
                             this.Close();
-                        }
-
+                        } 
                         break;
                     }
 
@@ -110,8 +110,7 @@ namespace SmartPOS_UILayer.CashSessions
                           LanguageApplier.Get(LanguageKeys.OpenSessionNotFoundText),
                           LanguageApplier.Get(LanguageKeys.OpenSessionNotFoundTitle),
                           MessageBoxButtons.OK,
-                          MessageBoxIcon.Warning);
-
+                          MessageBoxIcon.Warning); 
                         break;
                     }
 
@@ -122,8 +121,7 @@ namespace SmartPOS_UILayer.CashSessions
                          LanguageApplier.Get(LanguageKeys.CashierIdNotChangedText),
                          LanguageApplier.Get(LanguageKeys.CashierIdNotChangedTitle),
                          MessageBoxButtons.OK,
-                         MessageBoxIcon.Warning);
-
+                         MessageBoxIcon.Warning); 
                         break;
                     }
 
@@ -133,8 +131,7 @@ namespace SmartPOS_UILayer.CashSessions
                             LanguageApplier.Get(LanguageKeys.TransferCashSessionFailedText),
                             LanguageApplier.Get(LanguageKeys.TransferCashSessionTitle),
                             MessageBoxButtons.OK,
-                            MessageBoxIcon.Error);
-
+                            MessageBoxIcon.Error); 
                         break;
                     }
             }

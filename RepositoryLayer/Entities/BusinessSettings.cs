@@ -36,7 +36,10 @@ public partial class BusinessSettings
 
     public byte MaxSuspendedInvoices { get; set; }
 
-    public byte MaxLoginAttempts { get; set; }
+    public byte MaxLoginAttempts { get; set; } 
+
+    [Column(TypeName = "decimal(5, 2)")]
+    public decimal MaxCashSessionOpeningBalance { get; set; }
 
     public short? PasswordExpirationDays { get; set; }
 

@@ -11,7 +11,7 @@ using System.Windows.Forms;
 
 namespace SmartPOS_UILayer.Suppliers
 {
-    public partial class navSuppliers : ctrlBaseDashboard
+    public partial class navSuppliers : navBaseDashboard
     {
         public navSuppliers()
         {

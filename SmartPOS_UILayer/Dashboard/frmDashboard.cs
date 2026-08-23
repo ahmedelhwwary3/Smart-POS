@@ -45,6 +45,7 @@ namespace SmartPOS_UILayer.Dashboard
             frmLauncher frmLauncher = null)
         {
             InitializeComponent();
+            this.FormClosed += btnLogout_Click;
             _frmLogin = frmLogin;
             _frmLauncher = frmLauncher;
         }
@@ -65,14 +66,14 @@ namespace SmartPOS_UILayer.Dashboard
             btnUsers.Tag = LanguageKeys.Users; 
         }
         protected override void OnLoad(EventArgs e)
-        { 
-            btnDashboard.PerformClick();
-            ShowPermittedNavigations();
-            base.OnLoad(e);
+        {  
+            ShowPermittedNavigations(); 
             SetUserData();
             CustomizeFormControls();
             SetLanguageKeys();
             Preferences.ApplyLanguageFromCurrent(this);
+            btnDashboard.PerformClick();
+            base.OnLoad(e);
         }
 
         private void SetUserData()
@@ -147,7 +148,7 @@ namespace SmartPOS_UILayer.Dashboard
             {
                 var navCashSession = new navCashSession();
                 navCashSession.OnForceClose += OnCashSessionForceClosed;
-                navCashSession.OnTransfer += OnCashSessionTransfered;
+                navCashSession.OnTransfered += OnCashSessionTransfered;
                 navCashSession.Dock= DockStyle.Fill;
                 pnlContent.Controls.Add(navCashSession);
             } 

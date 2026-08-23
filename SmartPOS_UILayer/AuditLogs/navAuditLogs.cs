@@ -11,7 +11,7 @@ using System.Windows.Forms;
 
 namespace SmartPOS_UILayer.AuditLogs
 {
-    public partial class navAuditLogs : ctrlBaseDashboard
+    public partial class navAuditLogs : navBaseDashboard
     {
         public navAuditLogs()
         {

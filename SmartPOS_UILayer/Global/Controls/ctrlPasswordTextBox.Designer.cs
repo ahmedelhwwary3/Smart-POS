@@ -69,6 +69,7 @@
             pbIcon.ImageRotate = 0F;
             pbIcon.Location = new Point(332, 0);
             pbIcon.Name = "pbIcon";
+            pbIcon.Padding = new Padding(5);
             pbIcon.ShadowDecoration.CustomizableEdges = customizableEdges3;
             pbIcon.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
             pbIcon.Size = new Size(46, 54);

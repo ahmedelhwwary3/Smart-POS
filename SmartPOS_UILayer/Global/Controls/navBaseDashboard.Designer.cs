@@ -1,6 +1,6 @@
 ﻿namespace SmartPOS_UILayer.Global.Controls;
-    partial class ctrlBaseDashboard
-    {
+    partial class navBaseDashboard
+{
         /// <summary> 
         /// Required designer variable.
         /// </summary>
@@ -18,7 +18,7 @@
             }
             base.Dispose(disposing);
         }
-
+     
         #region Component Designer generated code
 
         /// <summary> 

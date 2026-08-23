@@ -178,6 +178,7 @@ namespace SmartPOS_UILayer.Login
             lblPOSDecsription.Location = new Point(39, 203);
             lblPOSDecsription.Name = "lblPOSDecsription";
             lblPOSDecsription.Size = new Size(89, 15);
+            lblPOSDecsription.SmartFont = enSmartLabelFont.SectionTitle;
             lblPOSDecsription.SmartStyle = enSmartLabelStyle.Secondary;
             lblPOSDecsription.TabIndex = 19;
             lblPOSDecsription.Text = "POSDecsription";
@@ -223,6 +224,7 @@ namespace SmartPOS_UILayer.Login
             lblPOSTitle.Name = "lblPOSTitle";
             lblPOSTitle.Size = new Size(51, 15);
             lblPOSTitle.SmartFont = enSmartLabelFont.SectionTitle;
+            lblPOSTitle.SmartStyle = enSmartLabelStyle.Secondary;
             lblPOSTitle.TabIndex = 18;
             lblPOSTitle.Text = "POSTitle";
             // 
@@ -248,6 +250,7 @@ namespace SmartPOS_UILayer.Login
             lblDashboardDescription.Location = new Point(37, 203);
             lblDashboardDescription.Name = "lblDashboardDescription";
             lblDashboardDescription.Size = new Size(51, 15);
+            lblDashboardDescription.SmartFont = enSmartLabelFont.SectionTitle;
             lblDashboardDescription.SmartStyle = enSmartLabelStyle.Secondary;
             lblDashboardDescription.TabIndex = 20;
             lblDashboardDescription.Text = "POSTitle";
@@ -259,6 +262,7 @@ namespace SmartPOS_UILayer.Login
             lblDashboardTitle.Name = "lblDashboardTitle";
             lblDashboardTitle.Size = new Size(86, 15);
             lblDashboardTitle.SmartFont = enSmartLabelFont.SectionTitle;
+            lblDashboardTitle.SmartStyle = enSmartLabelStyle.Secondary;
             lblDashboardTitle.TabIndex = 19;
             lblDashboardTitle.Text = "DashboardTitle";
             // 
@@ -315,7 +319,6 @@ namespace SmartPOS_UILayer.Login
             lblRole.Name = "lblRole";
             lblRole.Size = new Size(30, 15);
             lblRole.SmartFont = enSmartLabelFont.SectionTitle;
-            lblRole.SmartStyle = enSmartLabelStyle.Secondary;
             lblRole.TabIndex = 17;
             lblRole.Text = "Role";
             // 
@@ -341,7 +344,7 @@ namespace SmartPOS_UILayer.Login
             MinimizeBox = false;
             Name = "frmLauncher";
             Tag = "";
-            Text = ""; 
+            Text = "";
             tblLauncher.ResumeLayout(false);
             pnlFooter.ResumeLayout(false);
             pnlBody.ResumeLayout(false);

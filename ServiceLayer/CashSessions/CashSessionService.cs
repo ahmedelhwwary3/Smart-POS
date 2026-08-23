@@ -20,12 +20,13 @@ public class CashSessionService : ICashSessionService
         _settingsRepo= settingsRepo;
     }
 
-    public async Task<decimal?> GetLastCashSessionOpenningBalanceAsync()
+    public async Task<GetCashSessionOpeningResponse?> GetCashSessionOpenningDataAsync()
     {
-        return await _repo.GetLastCashSessionOpenningBalanceAsync();
+        return await _repo.GetCashSessionOpenningDataAsync();
     }
 
-    public async Task<OpenNewShiftResult> OpenNewShiftAsync(OpenCashSessionRequest request)
+    public async Task<OpenNewShiftResult> 
+        OpenNewShiftAsync(OpenCashSessionRequest request)
     {
         if (request.OpeningCash < 0)
             return new OpenNewShiftResult(enOpenCashSessionStatus.NegativeCashBalance);
@@ -54,7 +55,8 @@ public class CashSessionService : ICashSessionService
             UserId = cashSession.UserId
         };
 
-        return new OpenNewShiftResult(enOpenCashSessionStatus.Succeeded, cashSessionResponse);
+        return new OpenNewShiftResult(
+            enOpenCashSessionStatus.Succeeded, cashSessionResponse);
     }
 
     public async Task<DateOnly> GetBusinessDate()
@@ -71,17 +73,20 @@ public class CashSessionService : ICashSessionService
         return DateOnly.FromDateTime(dateTimeNow);
     }
 
-    public async Task<GetCurrentCashSessionResponse?> GetCurrentCashSessionAsync()
+    public async Task<GetCurrentCashSessionResponse?>
+        GetCurrentCashSessionAsync()
     {
        return await _repo.GetCurrentCashSessionAsync(); 
     }
 
-    public async Task<GetTransferCashSessionDetailsResponse?> GetTransferCashSessionDetailsAsync()
+    public async Task<GetTransferCashSessionDetailsResponse?>
+        GetTransferCashSessionDetailsAsync()
     {
         return await _repo.GetTransferCashSessionDetailsAsync();
     }
 
-    public async Task<enTransferCashSessionStatus> TransferCashSessionCashierAsync(int cashieId)
+    public async Task<enTransferCashSessionStatus> 
+        TransferCashSessionCashierAsync(int cashieId)
     {
         if (cashieId <= 0)
             return enTransferCashSessionStatus.InvalidCashierId;
@@ -97,7 +102,8 @@ public class CashSessionService : ICashSessionService
         return enTransferCashSessionStatus.Succeeded;
     }
 
-    public async Task<enForceCloseCashSessionStatus> ForceCloseCashSessionAsync()
+    public async Task<enForceCloseCashSessionStatus>
+        ForceCloseCashSessionAsync()
     {
         var currentCashSession = await _repo.GetOpenCashSessionAsync();
         if (currentCashSession == null)
@@ -107,5 +113,11 @@ public class CashSessionService : ICashSessionService
         currentCashSession.ClosedAt= DateTime.UtcNow;
         int affectedRows = await _repo.SaveChangesAsync();
         return enForceCloseCashSessionStatus.Succeeded;
+    }
+
+    public async Task<LoginCashSessionResponse?> 
+        GetLoginCashSessionByUserIdAsync(int userId)
+    {
+        return await _repo.GetLoginCashSessionByUserIdAsync(userId);
     }
 }

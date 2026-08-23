@@ -11,7 +11,7 @@ using System.Windows.Forms;
 
 namespace SmartPOS_UILayer.Categories
 {
-    public partial class navCategories : ctrlBaseDashboard
+    public partial class navCategories : navBaseDashboard
     {
         public navCategories()
         {

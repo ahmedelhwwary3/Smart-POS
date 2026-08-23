@@ -11,7 +11,7 @@ namespace SmartPOS_UILayer.Global
     public class LanguageKeys
     { 
 
-        public const string NotAvailable = nameof(NotAvailable);
+        public const string NotAvailable = nameof(NotAvailable); 
 
         #region MBOX
         public const string InvalidCredentialsTitle = nameof(InvalidCredentialsTitle);
@@ -87,9 +87,11 @@ namespace SmartPOS_UILayer.Global
         public const string Exit = nameof(Exit);
         public const string LoginSubtitle = nameof(LoginSubtitle);
         #endregion
-        
+
         #region frmDashboard
-         
+        
+        public const string SystemOverview = nameof(SystemOverview);
+        public const string DashboardStatistics = nameof(DashboardStatistics); 
         public const string CashSession = nameof(CashSession);
         public const string CashSessionDescription = nameof(CashSessionDescription);
         public const string Products = nameof(Products);
@@ -152,7 +154,8 @@ namespace SmartPOS_UILayer.Global
         #endregion
 
         #region navCashSession 
-
+        public const string ResumeShift = nameof(ResumeShift);
+        public const string OpenNewShift = nameof(OpenNewShift);
         public const string Status = nameof(Status);
         public const string Actions = nameof(Actions); 
         public const string Open = nameof(Open); 

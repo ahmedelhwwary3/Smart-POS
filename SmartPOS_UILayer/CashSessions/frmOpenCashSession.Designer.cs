@@ -72,6 +72,7 @@ namespace SmartPOS_UILayer.CashSessions
             numOpenningBalance.CustomizableEdges = customizableEdges3;
             numOpenningBalance.Font = new Font("Segoe UI", 9F);
             numOpenningBalance.Location = new Point(42, 392);
+            numOpenningBalance.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
             numOpenningBalance.Name = "numOpenningBalance";
             numOpenningBalance.ShadowDecoration.CustomizableEdges = customizableEdges4;
             numOpenningBalance.Size = new Size(279, 41);
@@ -125,7 +126,7 @@ namespace SmartPOS_UILayer.CashSessions
             lblOpenningBalance.TabIndex = 24;
             lblOpenningBalance.Text = "Openning balance";
             // 
-            // frmOpenNewShift
+            // frmOpenCashSession
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -136,8 +137,7 @@ namespace SmartPOS_UILayer.CashSessions
             Controls.Add(btnOpenShift);
             Controls.Add(numOpenningBalance);
             Controls.Add(btnLogout);
-            Name = "frmOpenNewShift";
-            StartPosition = FormStartPosition.CenterScreen;
+            Name = "frmOpenCashSession";
             Text = "frmOpenShift";
             ((System.ComponentModel.ISupportInitialize)numOpenningBalance).EndInit();
             ((System.ComponentModel.ISupportInitialize)pbImage).EndInit();

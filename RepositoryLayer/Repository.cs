@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using RepositoryLayer.Repositories.CashSessions.DTOs;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -51,6 +52,6 @@ namespace RepositoryLayer
         public async Task<int> SaveChangesAsync()
         {
            return await Context.SaveChangesAsync();
-        }
+        } 
     }
 }

@@ -14,12 +14,18 @@ namespace RepositoryLayer.Repositories.CashSessions
 
         public CashSessionRepository(SmartPOSDbContext context) : base(context) { }
 
-        public async Task<decimal?> GetLastCashSessionOpenningBalanceAsync()
+        public async Task<GetCashSessionOpeningResponse?> GetCashSessionOpenningDataAsync()
         {
             return await Context.CashSessions
                 .OrderByDescending(c => c.SessionId)
                 .Where(c => c.Status == enCashSessionStatus.Open)
-                .Select(c=>c.OpeningCash)
+                .Select(c => new GetCashSessionOpeningResponse
+                {
+                    MaxCashSessionOpeningBalance=Context.BusinessSettings
+                        .Select(s => s.MaxCashSessionOpeningBalance)
+                        .SingleOrDefault(),
+                    OpeningCash=c.OpeningCash
+                })
                 .SingleOrDefaultAsync();
         }
 
@@ -27,7 +33,7 @@ namespace RepositoryLayer.Repositories.CashSessions
         {
             return await Context.CashSessions
                 .AnyAsync(c => c.Status == enCashSessionStatus.Open);
-        } 
+        }
 
         public async Task<GetCurrentCashSessionResponse?> GetCurrentCashSessionAsync()
         {
@@ -53,24 +59,24 @@ namespace RepositoryLayer.Repositories.CashSessions
 
         public async Task<GetTransferCashSessionDetailsResponse?> GetTransferCashSessionDetailsAsync()
         {
-            string? sessionCashierName= await Context.CashSessions
-                .Where(s=>s.Status==enCashSessionStatus.Open)
-                .OrderByDescending(s=>s.SessionId)
-                .Select(s=>$"{s.User.FullName} ({s.User.UserName})")
+            string? sessionCashierName = await Context.CashSessions
+                .Where(s => s.Status == enCashSessionStatus.Open)
+                .OrderByDescending(s => s.SessionId)
+                .Select(s => $"{s.User.FullName} ({s.User.UserName})")
                 .SingleOrDefaultAsync();
 
-            if(sessionCashierName is null)
+            if (sessionCashierName is null)
                 return null;
 
             var cashiers = await Context.Users
-                .OrderBy(u=>u.FullName)
-                .ThenBy(u=>u.UserName)
+                .OrderBy(u => u.FullName)
+                .ThenBy(u => u.UserName)
                 .Select(u => new CashierLookUpResponse
                 {
                     CashierId = u.Id,
                     FullName = $"{u.FullName} ({u.UserName})",
                 }).ToListAsync();
-            if(cashiers.Count<=0) return null;
+            if (cashiers.Count <= 0) return null;
 
             return new GetTransferCashSessionDetailsResponse
             {
@@ -85,6 +91,20 @@ namespace RepositoryLayer.Repositories.CashSessions
                 .OrderByDescending(s => s.SessionId)
                 .Where(s => s.Status == enCashSessionStatus.Open)
                 .SingleOrDefaultAsync();
+        }
+
+        public async Task<LoginCashSessionResponse?> GetLoginCashSessionByUserIdAsync(int userId)
+        {
+            return await Context.CashSessions
+                .Where(s => s.UserId == userId)
+                .Select(s => new LoginCashSessionResponse
+                {
+                    UserId = s.UserId,
+                    ClosedAt = s.ClosedAt,
+                    SessionId = s.SessionId,
+                    Status = s.Status,
+                    OpenedAt = s.OpenedAt
+                }).SingleOrDefaultAsync();
         }
     }
 }

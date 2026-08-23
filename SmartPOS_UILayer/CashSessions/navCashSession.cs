@@ -18,11 +18,10 @@ using System.Windows.Forms;
 
 namespace SmartPOS_UILayer.CashSessions
 {
-    public partial class navCashSession : ctrlBaseDashboard
+    public partial class navCashSession : navBaseDashboard
     { 
         public event EventHandler OnForceClose;
-        public event EventHandler OnTransfer;
-
+        public event EventHandler OnTransfered; 
         private readonly ICashSessionService _cashSessionService;
         public navCashSession()
         {
@@ -34,7 +33,6 @@ namespace SmartPOS_UILayer.CashSessions
         protected override async void OnLoad(EventArgs e)
         {  
             SetLanguageKeys();
-            Preferences.ApplyLanguageFromCurrent(this);
             var cashSession = await _cashSessionService.GetCurrentCashSessionAsync();
             bool hasOpenSession = cashSession is not null && cashSession.Status == enCashSessionStatus.Open;
             btnForceClose.Enabled = hasOpenSession && Session.User.HasPermission(enPermissions.CloseCashSession);
@@ -42,8 +40,10 @@ namespace SmartPOS_UILayer.CashSessions
             if (hasOpenSession)
                 SetOpenCashSessionValues(cashSession);
             else
-                SetClosedCashSessionProberties(); 
+                SetClosedCashSessionProberties();
             base.OnLoad(e);
+            Preferences.ApplyLanguageFromCurrent(this);
+            
         }
 
         private void SetClosedCashSessionProberties()
@@ -98,13 +98,19 @@ namespace SmartPOS_UILayer.CashSessions
 
         private void btnTransfer_Click(object sender, EventArgs e)
         {
+            //MessageBox.Show("Are you sure"); && debug TRANSFER navDASHBOARD.ENABLED
             frmTransferCashSession frm = new frmTransferCashSession();
-            frm.OnTransfered += OnTransfer;
+            frm.OnTransfered += OnTransfered;
             frm.OnTransfered += RefreshFormData;
             frm.ShowDialog();
         }
 
-        private void RefreshFormData(object sender, EventArgs e) => OnLoad(null);
+        private async void RefreshFormData(object sender, EventArgs e)
+        { 
+            Session.Cash = await _cashSessionService
+                .GetLoginCashSessionByUserIdAsync(Session.User.Id);
+            OnLoad(null);
+        }
 
         private async void btnForceClose_Click(object sender, EventArgs e)
         {
@@ -133,9 +139,10 @@ namespace SmartPOS_UILayer.CashSessions
                                   LanguageApplier.Get(LanguageKeys.ForceCloseCashSessionSuccessTitle),
                                   MessageBoxButtons.OK,
                                   MessageBoxIcon.Information) == DialogResult.OK)
-                            { 
+                            {
+                                Session.Cash = null;
                                 OnForceClose?.Invoke(this,EventArgs.Empty);  
-                                SetClosedCashSessionProberties();
+                                SetClosedCashSessionProberties(); 
                             }
                             break;
                         }

@@ -25,6 +25,7 @@ namespace SmartPOS_UILayer.POS
             InitializeComponent();
             _frmLogin = frmLogin;
             _frmLauncher = frmLauncher;
+            FormClosed += btnLogout_Click;
         }
 
         private void btnLogout_Click(object sender, EventArgs e)

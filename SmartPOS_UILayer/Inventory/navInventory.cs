@@ -11,7 +11,7 @@ using System.Windows.Forms;
 
 namespace SmartPOS_UILayer.Inventory
 {
-    public partial class navInventory : ctrlBaseDashboard
+    public partial class navInventory : navBaseDashboard
     {
         public navInventory()
         {

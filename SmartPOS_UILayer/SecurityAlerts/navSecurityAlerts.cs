@@ -11,7 +11,7 @@ using System.Windows.Forms;
 
 namespace SmartPOS_UILayer.SecurityAlerts
 {
-    public partial class navSecurityAlerts : ctrlBaseDashboard
+    public partial class navSecurityAlerts : navBaseDashboard
     {
         public navSecurityAlerts()
         {

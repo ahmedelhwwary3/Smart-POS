@@ -69,7 +69,7 @@ namespace SmartPOS_UILayer.Dashboard
         {
             get => lblValue.Text;
             set
-            { 
+            {
                 lblValue.Tag = value;
             }
         }

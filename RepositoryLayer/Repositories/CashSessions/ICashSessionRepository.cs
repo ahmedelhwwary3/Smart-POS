@@ -11,10 +11,11 @@ namespace RepositoryLayer.Repositories.CashSessions
 {
     public interface ICashSessionRepository : IRepository<CashSession>
     {
-        Task<decimal?> GetLastCashSessionOpenningBalanceAsync();
+        Task<GetCashSessionOpeningResponse?> GetCashSessionOpenningDataAsync();
         Task<bool> ExistsOpenShiftAsync();
         Task<GetCurrentCashSessionResponse?> GetCurrentCashSessionAsync();
         Task<GetTransferCashSessionDetailsResponse?> GetTransferCashSessionDetailsAsync();
         Task<CashSession> GetOpenCashSessionAsync();
+        Task<LoginCashSessionResponse?> GetLoginCashSessionByUserIdAsync(int userId);
     }
 }

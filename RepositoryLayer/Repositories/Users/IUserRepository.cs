@@ -1,4 +1,5 @@
 ﻿using RepositoryLayer.Entities;
+using RepositoryLayer.Repositories.CashSessions.DTOs;
 using RepositoryLayer.Repositories.Users.DTOs;
 
 
@@ -8,6 +9,7 @@ namespace RepositoryLayer.Repositories.Users
     {
         Task<LoginSessionsResponse?> GetLoginSessionsByUserNameAsync(string userName);
         Task<bool> HasOpenShiftAsync(int Id);
-        Task<string?> GetPasswordAsync(int Id);
+        Task<string?> GetPasswordAsync(int Id); 
+        
     }
 }

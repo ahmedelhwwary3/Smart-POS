@@ -28,8 +28,8 @@ using System.Windows.Forms;
 
 namespace SmartPOS_UILayer.Dashboard
 {
-    public partial class navDashboard : ctrlBaseDashboard
-    {
+    public partial class navDashboard : navBaseDashboard
+    { 
         private IInvoiceService _invoiceService;
 
         public navDashboard()
@@ -58,14 +58,15 @@ namespace SmartPOS_UILayer.Dashboard
 
             dashboard.SystemAlerts.LicenseRemainingDays =
             LicenseHelper.GetRemainingDays(); 
-            this.TitleTag = "DashboardStatistics";
-            this.SubitleTag = "SystemOverview";
+            this.TitleTag = LanguageKeys.DashboardStatistics;
+            this.SubitleTag = LanguageKeys.SystemOverview;
             this.BackColor = Preferences.Theme.Current.WindowBackground;
-            SetCashSessionValues(dashboard.CashSession);
-            SetSystemAlertsValues(dashboard);
-            SetUserControlProberties(dashboard.Statistics);
             Preferences.ApplyAllFromCurrent(this);
-            base.OnLoad(e); 
+            base.OnLoad(e);
+            SetCashSessionValues(dashboard.CashSession);
+            SetUserControlProberties(dashboard.Statistics); 
+            SetSystemAlertsValues(dashboard); 
+            
         }
 
         
@@ -111,23 +112,32 @@ namespace SmartPOS_UILayer.Dashboard
             lblLowStockProductsValue.Tag= LanguageKeys.NotAvailable;
             lblOpeningCashValue.Tag= LanguageKeys.NotAvailable;
             lblSessionStartedAtValue.Tag= LanguageKeys.NotAvailable;
-            lblInventoryDifferencesValue.Tag= LanguageKeys.NotAvailable;
+            ctrlCustomers.Value= LanguageKeys.NotAvailable;
+            ctrlInvoices.Value = LanguageKeys.NotAvailable;
+            ctrlProfits.Value = LanguageKeys.NotAvailable;
+            ctrlSales.Value = LanguageKeys.NotAvailable;
+            ctrlReturns.Value = LanguageKeys.NotAvailable;
         }
         private void SetUserControlProberties(DashboardSessionStatistics statistics)
         { 
             ctrlReturns.Enabled = Session.User
                 .HasPermission(enPermissions.ViewProfits);
-            ctrlReturns.ChangePercentage = Session.User
-                .HasPermission(enPermissions.ViewProfits)? statistics.ReturnsChangePercentage: 0;
+            if (ctrlReturns.Enabled)
+            {
+                ctrlReturns.ChangePercentage = statistics.ReturnsChangePercentage;
+                ctrlReturns.Value = (statistics.TotalReturns).ToString("F2");
+                ctrlReturns.Icon = Icons.returns64;
+            }
 
-            ctrlProfits.Value = Session.User
-                .HasPermission(enPermissions.ViewProfits) ? (statistics.TotalProfits).ToString("F2") : "N/A";
-            ctrlProfits.Icon = Icons.profits;
-      
-            ctrlReturns.ChangePercentage = statistics.ReturnsChangePercentage;
-            ctrlReturns.Value = (statistics.TotalReturns).ToString("F2");
-            ctrlReturns.Icon = Icons.returns64;
-          
+            ctrlProfits.Enabled = Session.User
+                .HasPermission(enPermissions.ViewProfits);
+            if (ctrlProfits.Enabled)
+            { 
+                ctrlProfits.ChangePercentage = statistics.ProfitsChangePercentage;
+                ctrlProfits.Value = (statistics.TotalProfits).ToString("F2"); 
+                ctrlProfits.Icon = Icons.profits;
+            }  
+
             ctrlSales.ChangePercentage = statistics.SalesChangePercentage;
             ctrlSales.Value = (statistics.TotalSales).ToString("F2");
             ctrlSales.Icon = Icons.sales64;
