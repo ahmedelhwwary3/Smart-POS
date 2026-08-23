@@ -21,6 +21,8 @@ namespace SmartPOS_UILayer.CashSessions
     public partial class navCashSession : ctrlBaseDashboard
     {
         // EVENT ON FORCE CLOSE || ONTRANSFER (REFRESH LAUNCHER) , ALSO: Other Events
+        public event EventHandler OnForceClose;
+
         private readonly ICashSessionService _cashSessionService;
         public navCashSession()
         {
@@ -114,7 +116,7 @@ namespace SmartPOS_UILayer.CashSessions
                                 MessageBoxIcon.Error);
                             break;
                         }
-                    default:
+                    default: // Succeeded
                         {
                             if (MessageBox.Show(
                                   LanguageApplier.Get(LanguageKeys.ForceCloseCashSessionSuccessText),
@@ -122,6 +124,7 @@ namespace SmartPOS_UILayer.CashSessions
                                   MessageBoxButtons.OK,
                                   MessageBoxIcon.Information) == DialogResult.OK)
                             {
+                                OnForceClose?.Invoke(this,EventArgs.Empty);// Alert Only (EMPTY)
                                 btnForceClose.Enabled = false;
                                 btnTransfer.Enabled = false;
                             }

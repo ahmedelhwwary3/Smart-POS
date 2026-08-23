@@ -36,6 +36,7 @@ namespace SmartPOS_UILayer.Dashboard
     public partial class frmDashboard : frmBase
     {
         public event EventHandler OnLogout;
+        public event EventHandler OnForceCloseCashSession;
         private readonly frmLauncher _frmLauncher;
         private readonly frmLogin _frmLogin;
         public frmDashboard(
@@ -143,10 +144,10 @@ namespace SmartPOS_UILayer.Dashboard
             }
             else if (btnCashSession.Checked)
             {
-                pnlContent.Controls.Add(new navCashSession()
-                {
-                    Dock = DockStyle.Fill,
-                });
+                var navCashSession = new navCashSession();
+                navCashSession.OnForceClose += ForceCloseCashSession;
+                navCashSession.Dock= DockStyle.Fill;
+                pnlContent.Controls.Add(navCashSession);
             } 
             else if (btnProducts.Checked)
             {
@@ -215,6 +216,11 @@ namespace SmartPOS_UILayer.Dashboard
             }
             pnlContent.CustomBorderThickness = new Padding(1, 0, 0, 0);
             pnlContent.CustomBorderColor = Preferences.Theme.Current.BorderColor;
+        }
+
+        public void ForceCloseCashSession(object sender,EventArgs e)
+        {
+            OnForceCloseCashSession?.Invoke(sender, e);
         }
 
         private void btnSidebarNavigation_Click(object sender, EventArgs e)

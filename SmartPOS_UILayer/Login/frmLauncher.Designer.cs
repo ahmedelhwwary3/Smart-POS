@@ -341,7 +341,7 @@ namespace SmartPOS_UILayer.Login
             MinimizeBox = false;
             Name = "frmLauncher";
             Tag = "";
-            Text = "";
+            Text = ""; 
             tblLauncher.ResumeLayout(false);
             pnlFooter.ResumeLayout(false);
             pnlBody.ResumeLayout(false);
