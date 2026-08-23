@@ -14,8 +14,7 @@ using SmartPOS_UILayer.Preferences;
 using SmartPOS_UILayer.Preferences.Preference.Theme;
 using SmartPOS_UILayer.Products;
 using SmartPOS_UILayer.Resources;
-using SmartPOS_UILayer.SecurityAlerts;
-using SmartPOS_UILayer.Dashboard.CardControls;
+using SmartPOS_UILayer.SecurityAlerts; 
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -58,7 +57,7 @@ namespace SmartPOS_UILayer.Dashboard
             this.BackColor = Preferences.Theme.Current.WindowBackground;
              
             SetUserControlProberties(dashboard.Statistics);
-            Preferences.ApplyLanguageFromCurrent(this);
+            Preferences.ApplyAllFromCurrent(this);
 
             SetCashSessionValues(dashboard.CashSession);
             SetSystemAlertsValues(dashboard);
@@ -103,10 +102,12 @@ namespace SmartPOS_UILayer.Dashboard
         private void SetUserControlProberties(DashboardSessionStatistics statistics)
         {
             SetLanguageKeys();
-            ctrlProfits.Enabled = Session.User
+
+            ctrlReturns.Enabled = Session.User
                 .HasPermission(enPermissions.ViewProfits);
-            ctrlProfits.ChangePercentage = Session.User
+            ctrlReturns.ChangePercentage = Session.User
                 .HasPermission(enPermissions.ViewProfits)? statistics.ReturnsChangePercentage: 0;
+
             ctrlProfits.Value = Session.User
                 .HasPermission(enPermissions.ViewProfits) ? (statistics.TotalProfits).ToString("F2") : "N/A";
             ctrlProfits.Icon = Icons.profits;
@@ -128,15 +129,8 @@ namespace SmartPOS_UILayer.Dashboard
             ctrlCustomers.Icon = Icons.customer64;
 
 
-            pnlSystemAlertsCard.BackColor = pnlCashSessionCard.FillColor;
-            pnlSystemAlertsCard.Radius = Preferences.Theme.Current.BorderRadius;
-             
-            lblSystemAlertsHeader.Font = SmartFonts.SectionTitle;  
-             
-            pnlCashSessionCard.Radius = Preferences.Theme.Current.BorderRadius;
-            pnlCashSessionCard.BackColor = pnlCashSessionCard.FillColor;
-             
-            lblCashSessionHeader.Font = SmartFonts.SectionTitle;  
+            pnlSystemAlertsCard.BackColor = pnlCashSessionCard.FillColor;   
+            pnlCashSessionCard.BackColor = pnlCashSessionCard.FillColor; 
         }
 
         private void btnLowStockProducts_Click(object sender, EventArgs e)

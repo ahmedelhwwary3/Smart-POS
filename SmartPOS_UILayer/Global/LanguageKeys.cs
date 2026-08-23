@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 namespace SmartPOS_UILayer.Global
 {
     public class LanguageKeys
-    {
+    { 
         #region MBOX
         public const string InvalidCredentialsTitle = nameof(InvalidCredentialsTitle);
         public const string InvalidCredentialsText = nameof(InvalidCredentialsText);
@@ -55,7 +55,8 @@ namespace SmartPOS_UILayer.Global
         public const string UserNameRequired = nameof(UserNameRequired);
         public const string PasswordRequired = nameof(PasswordRequired);
 
-        public const string TransferCashSessionSuccessText =  nameof(TransferCashSessionSuccessText); 
+        public const string TransferCashSessionSuccessText =  nameof(TransferCashSessionSuccessText);
+        public const string TransferCashSessionSuccessTitle = nameof(TransferCashSessionSuccessTitle);
         public const string OpenSessionNotFoundText =  nameof(OpenSessionNotFoundText); 
         public const string TransferCashSessionFailedText =  nameof(TransferCashSessionFailedText); 
         public const string TransferCashSessionTitle = nameof(TransferCashSessionTitle); 
@@ -63,6 +64,12 @@ namespace SmartPOS_UILayer.Global
         public const string TransferCashSessionFailedTitle = nameof(TransferCashSessionFailedTitle);
         public const string CashierIdNotChangedText = nameof(CashierIdNotChangedText);
         public const string CashierIdNotChangedTitle = nameof(CashierIdNotChangedTitle);
+
+        public const string ForceCloseCashSessionText = nameof(ForceCloseCashSessionText);
+        public const string ForceCloseCashSessionTitle = nameof(ForceCloseCashSessionTitle);
+        public const string ForceCloseCashSessionSuccessText = nameof(ForceCloseCashSessionSuccessText);
+        public const string ForceCloseCashSessionSuccessTitle = nameof(ForceCloseCashSessionSuccessTitle);
+
         #endregion
 
         #region Validation

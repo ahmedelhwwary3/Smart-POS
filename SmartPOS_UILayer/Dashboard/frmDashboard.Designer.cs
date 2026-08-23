@@ -102,15 +102,15 @@ namespace SmartPOS_UILayer.Dashboard
             pnlHeader = new Guna.UI2.WinForms.Guna2Panel();
             pnlUser = new Guna.UI2.WinForms.Guna2Panel();
             guna2PictureBox1 = new Guna.UI2.WinForms.Guna2PictureBox();
+            lblUserName = new ctrlSmartLabel();
             btnLogout = new Guna.UI2.WinForms.Guna2Button();
+            lblUserRole = new ctrlSmartLabel();
             pnlLogo = new Guna.UI2.WinForms.Guna2Panel();
             lblAppName = new ctrlSmartLabel();
             pbLogoIcon = new Guna.UI2.WinForms.Guna2PictureBox();
             pnlSearch = new Guna.UI2.WinForms.Guna2Panel();
             pnlContent = new Guna.UI2.WinForms.Guna2Panel();
             guna2Panel1 = new Guna.UI2.WinForms.Guna2Panel();
-            lblUserName = new ctrlSmartLabel();
-            lblUserRole = new ctrlSmartLabel();
             tblMain.SuspendLayout();
             pnlFooter.SuspendLayout();
             pnlSideMenu.SuspendLayout();
@@ -574,6 +574,16 @@ namespace SmartPOS_UILayer.Dashboard
             guna2PictureBox1.TabIndex = 21;
             guna2PictureBox1.TabStop = false;
             // 
+            // lblUserName
+            // 
+            lblUserName.AutoSize = true;
+            lblUserName.Location = new Point(60, 11);
+            lblUserName.Name = "lblUserName";
+            lblUserName.Size = new Size(63, 15);
+            lblUserName.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
+            lblUserName.TabIndex = 1;
+            lblUserName.Text = "User name";
+            // 
             // btnLogout
             // 
             btnLogout.BackColor = Color.Transparent;
@@ -588,14 +598,24 @@ namespace SmartPOS_UILayer.Dashboard
             btnLogout.Image = Resources.Icons.logout_256;
             btnLogout.ImageAlign = HorizontalAlignment.Left;
             btnLogout.ImageSize = new Size(40, 40);
-            btnLogout.Location = new Point(255, 7);
+            btnLogout.Location = new Point(216, 7);
             btnLogout.Name = "btnLogout";
             btnLogout.ShadowDecoration.CustomizableEdges = customizableEdges32;
-            btnLogout.Size = new Size(111, 44);
+            btnLogout.Size = new Size(149, 44);
             btnLogout.TabIndex = 0;
             btnLogout.Text = "Logout";
             btnLogout.TextAlign = HorizontalAlignment.Right;
             btnLogout.Click += btnLogout_Click;
+            // 
+            // lblUserRole
+            // 
+            lblUserRole.AutoSize = true;
+            lblUserRole.Location = new Point(22, 39);
+            lblUserRole.Name = "lblUserRole";
+            lblUserRole.Size = new Size(30, 15);
+            lblUserRole.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
+            lblUserRole.TabIndex = 2;
+            lblUserRole.Text = "Role";
             // 
             // pnlLogo
             // 
@@ -664,26 +684,6 @@ namespace SmartPOS_UILayer.Dashboard
             guna2Panel1.ShadowDecoration.CustomizableEdges = customizableEdges46;
             guna2Panel1.Size = new Size(1338, 53);
             guna2Panel1.TabIndex = 0;
-            // 
-            // lblUserName
-            // 
-            lblUserName.AutoSize = true;
-            lblUserName.Location = new Point(60, 11);
-            lblUserName.Name = "lblUserName";
-            lblUserName.Size = new Size(63, 15);
-            lblUserName.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
-            lblUserName.TabIndex = 1;
-            lblUserName.Text = "User name";
-            // 
-            // lblUserRole
-            // 
-            lblUserRole.AutoSize = true;
-            lblUserRole.Location = new Point(22, 39);
-            lblUserRole.Name = "lblUserRole";
-            lblUserRole.Size = new Size(30, 15);
-            lblUserRole.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
-            lblUserRole.TabIndex = 2;
-            lblUserRole.Text = "Role";
             // 
             // frmDashboard
             // 

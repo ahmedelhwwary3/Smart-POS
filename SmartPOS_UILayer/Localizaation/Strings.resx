@@ -475,4 +475,16 @@
   <data name="CashierIdNotChangedTitle" xml:space="preserve">
     <value>Invalid Cashier Selection</value>
   </data>
+  <data name="ForceCloseCashSessionTitle" xml:space="preserve">
+    <value>Force Close Cash Session</value>
+  </data>
+  <data name="ForceCloseCashSessionText" xml:space="preserve">
+    <value>Are you sure you want to force close the current cash session? No new sales can be made until a new cash session is opened.</value>
+  </data>
+  <data name="ForceCloseCashSessionSuccessText" xml:space="preserve">
+    <value>Cash session has been force closed successfully.</value>
+  </data>
+  <data name="ForceCloseCashSessionSuccessTitle" xml:space="preserve">
+    <value>Cash Session Closed</value>
+  </data>
 </root>

@@ -30,13 +30,13 @@
         {
             SuspendLayout();
             // 
-            // BaseForm
+            // frmBase
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(120, 78);
-            FormBorderStyle = FormBorderStyle.None;
-            Name = "BaseForm";
+            FormBorderStyle = FormBorderStyle.FixedToolWindow;
+            Name = "frmBase";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "BaseForm";
             ResumeLayout(false);

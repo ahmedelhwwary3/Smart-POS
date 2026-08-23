@@ -358,6 +358,42 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Cash session has been force closed successfully..
+        /// </summary>
+        internal static string ForceCloseCashSessionSuccessText {
+            get {
+                return ResourceManager.GetString("ForceCloseCashSessionSuccessText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cash Session Closed.
+        /// </summary>
+        internal static string ForceCloseCashSessionSuccessTitle {
+            get {
+                return ResourceManager.GetString("ForceCloseCashSessionSuccessTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Are you sure you want to force close the current cash session? No new sales can be made until a new cash session is opened..
+        /// </summary>
+        internal static string ForceCloseCashSessionText {
+            get {
+                return ResourceManager.GetString("ForceCloseCashSessionText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Force Close Cash Session.
+        /// </summary>
+        internal static string ForceCloseCashSessionTitle {
+            get {
+                return ResourceManager.GetString("ForceCloseCashSessionTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to This account is inactive. Please contact your administrator..
         /// </summary>
         internal static string InactiveUserText {

@@ -96,4 +96,16 @@ public class CashSessionService : ICashSessionService
         int affectedRows= await _repo.SaveChangesAsync();
         return enTransferCashSessionStatus.Succeeded;
     }
+
+    public async Task<enForceCloseCashSessionStatus> ForceCloseCashSessionAsync()
+    {
+        var currentCashSession = await _repo.GetOpenCashSessionAsync();
+        if (currentCashSession == null)
+            return enForceCloseCashSessionStatus.OpenSessionNotFound;
+
+        currentCashSession.Status = enCashSessionStatus.Closed;
+        currentCashSession.ClosedAt= DateTime.UtcNow;
+        int affectedRows = await _repo.SaveChangesAsync();
+        return enForceCloseCashSessionStatus.Succeeded;
+    }
 }

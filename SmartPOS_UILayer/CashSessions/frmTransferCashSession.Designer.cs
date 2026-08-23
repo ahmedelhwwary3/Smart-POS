@@ -28,16 +28,16 @@
         /// </summary>
         private void InitializeComponent()
         {
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges11 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges12 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges13 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges14 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges15 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges16 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges17 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges18 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges19 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges20 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges1 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges2 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges3 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges4 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges5 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges6 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges7 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges8 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges9 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges10 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             cbCashiers = new Guna.UI2.WinForms.Guna2ComboBox();
             btnTransfer = new Guna.UI2.WinForms.Guna2Button();
             btnClose = new Guna.UI2.WinForms.Guna2Button();
@@ -54,7 +54,7 @@
             // cbCashiers
             // 
             cbCashiers.BackColor = Color.Transparent;
-            cbCashiers.CustomizableEdges = customizableEdges11;
+            cbCashiers.CustomizableEdges = customizableEdges1;
             cbCashiers.DrawMode = DrawMode.OwnerDrawFixed;
             cbCashiers.DropDownStyle = ComboBoxStyle.DropDownList;
             cbCashiers.FocusedColor = Color.FromArgb(94, 148, 255);
@@ -64,13 +64,13 @@
             cbCashiers.ItemHeight = 30;
             cbCashiers.Location = new Point(49, 428);
             cbCashiers.Name = "cbCashiers";
-            cbCashiers.ShadowDecoration.CustomizableEdges = customizableEdges12;
+            cbCashiers.ShadowDecoration.CustomizableEdges = customizableEdges2;
             cbCashiers.Size = new Size(341, 36);
             cbCashiers.TabIndex = 2;
             // 
             // btnTransfer
             // 
-            btnTransfer.CustomizableEdges = customizableEdges13;
+            btnTransfer.CustomizableEdges = customizableEdges3;
             btnTransfer.DisabledState.BorderColor = Color.DarkGray;
             btnTransfer.DisabledState.CustomBorderColor = Color.DarkGray;
             btnTransfer.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -79,7 +79,7 @@
             btnTransfer.ForeColor = Color.White;
             btnTransfer.Location = new Point(49, 510);
             btnTransfer.Name = "btnTransfer";
-            btnTransfer.ShadowDecoration.CustomizableEdges = customizableEdges14;
+            btnTransfer.ShadowDecoration.CustomizableEdges = customizableEdges4;
             btnTransfer.Size = new Size(135, 52);
             btnTransfer.TabIndex = 23;
             btnTransfer.Text = "Transfer";
@@ -87,7 +87,7 @@
             // 
             // btnClose
             // 
-            btnClose.CustomizableEdges = customizableEdges15;
+            btnClose.CustomizableEdges = customizableEdges5;
             btnClose.DisabledState.BorderColor = Color.DarkGray;
             btnClose.DisabledState.CustomBorderColor = Color.DarkGray;
             btnClose.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -96,7 +96,7 @@
             btnClose.ForeColor = Color.White;
             btnClose.Location = new Point(255, 510);
             btnClose.Name = "btnClose";
-            btnClose.ShadowDecoration.CustomizableEdges = customizableEdges16;
+            btnClose.ShadowDecoration.CustomizableEdges = customizableEdges6;
             btnClose.Size = new Size(135, 52);
             btnClose.TabIndex = 22;
             btnClose.Text = "Close";
@@ -114,12 +114,12 @@
             // 
             // pbImage
             // 
-            pbImage.CustomizableEdges = customizableEdges17;
+            pbImage.CustomizableEdges = customizableEdges7;
             pbImage.Image = Resources.Icons.transfer256;
             pbImage.ImageRotate = 0F;
             pbImage.Location = new Point(81, 65);
             pbImage.Name = "pbImage";
-            pbImage.ShadowDecoration.CustomizableEdges = customizableEdges18;
+            pbImage.ShadowDecoration.CustomizableEdges = customizableEdges8;
             pbImage.Size = new Size(279, 261);
             pbImage.TabIndex = 24;
             pbImage.TabStop = false;
@@ -145,10 +145,10 @@
             // pnlCurrentCashier
             // 
             pnlCurrentCashier.Controls.Add(lblCurrentCashierValue);
-            pnlCurrentCashier.CustomizableEdges = customizableEdges19;
+            pnlCurrentCashier.CustomizableEdges = customizableEdges9;
             pnlCurrentCashier.Location = new Point(49, 352);
             pnlCurrentCashier.Name = "pnlCurrentCashier";
-            pnlCurrentCashier.ShadowDecoration.CustomizableEdges = customizableEdges20;
+            pnlCurrentCashier.ShadowDecoration.CustomizableEdges = customizableEdges10;
             pnlCurrentCashier.Size = new Size(341, 36);
             pnlCurrentCashier.TabIndex = 28;
             // 

@@ -1,4 +1,5 @@
 using FluentValidation;
+using Guna.UI2.WinForms;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -52,6 +53,7 @@ using SmartPOS_UILayer.Preferences.Preferences.Language.Manager;
 using SmartPOS_UILayer.Preferences.Preferences.Theme.Applier;
 using SmartPOS_UILayer.Preferences.Preferences.Theme.Manager;
 using SmartPOS_UILayer.Preferences.Preferences.Theme.ThemeHandlers;
+using SmartPOS_UILayer.Preferences.Preferences.Theme.ThemeHandlers.Guna;
 using SmartPOS_UILayer.Products;
 using SmartPOS_UILayer.Users;
 using SmartPOS_UILayer.Users.Validators;
@@ -122,6 +124,7 @@ namespace SmartPOS_UILayer
             services.AddSingleton<IGenericControlThemeHandler, LinkLabelThemeHandler>();
 
             services.AddSingleton<IGenericControlThemeHandler, Guna2CheckBoxThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, Guna2ShadowPanelThemeHandler>();
             services.AddSingleton<IGenericControlThemeHandler, Guna2CircleButtonThemeHandler>();
             services.AddSingleton<IGenericControlThemeHandler, Guna2CirclePictureBoxThemeHandler>();
             services.AddSingleton<IGenericControlThemeHandler, Guna2SidebarButtonThemeHandler>();

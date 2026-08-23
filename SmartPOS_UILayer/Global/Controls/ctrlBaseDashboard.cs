@@ -37,10 +37,9 @@ namespace SmartPOS_UILayer.Global.Controls
         {
             if (ServiceProvider == null)
                 return;
-
+            
             base.OnLoad(e);
-            //Preferences.ApplyAllFromCurrent(this);
-
+            Preferences.ApplyAllFromCurrent(this); 
             BackColor = Preferences?.Theme?.Current?.WindowBackground??Color.White;
             lblLastUpdatedValue.Text = DateTime.UtcNow.ToString(
                 GlobalFormats.DashboardDateTime, Preferences?.Language?.Current??CultureInfo.CurrentCulture);
@@ -48,6 +47,12 @@ namespace SmartPOS_UILayer.Global.Controls
             lblSubtitle.ForeColor = Preferences?.Theme?.Current?.SecondaryText??Color.Red;
             lblLastUpdatedText.ForeColor = Preferences?.Theme?.Current?.PrimaryText??Color.White;
             pnlSeperator.FillColor = Preferences?.Theme?.Current?.SeparatorColor ?? Color.White;
+
+            pnlSeperator.Margin = new Padding(0);
+            pnlSeperator.BorderRadius = 0;
+            pnlSeperator.BorderThickness = 0;
+            pnlSeperator.Padding = new Padding(0);
+            pnlSeperator.BackColor = Preferences?.Theme?.Current?.SurfaceBackground ?? Color.White;
             pnlHeader.Margin = new Padding(0);
             pnlHeader.BorderRadius = 0;
             pnlHeader.BorderThickness = 0;

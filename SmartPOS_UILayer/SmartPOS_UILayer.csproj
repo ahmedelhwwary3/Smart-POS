@@ -40,15 +40,6 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Strings.resx</DependentUpon>
     </Compile>
-    <Compile Update="Dashboard\CardControls\ctrlLicenseAlertCard.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Update="Dashboard\CardControls\ctrlFailedLoginAlertCard.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Update="Dashboard\CardControls\ctrlLowStockAlertCard.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
   </ItemGroup>
 
   <ItemGroup>

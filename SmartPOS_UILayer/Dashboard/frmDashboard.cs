@@ -68,7 +68,7 @@ namespace SmartPOS_UILayer.Dashboard
             SetUserData();
             CustomizeFormControls();
             SetLanguageKeys();
-            Preferences.ApplyLanguageFromCurrent(this);
+            Preferences.ApplyLanguageFromCurrent(this); 
             btnDashboard.PerformClick();
             ShowPermittedNavigations(); 
         }
@@ -96,6 +96,14 @@ namespace SmartPOS_UILayer.Dashboard
 
         private void CustomizeFormControls()
         {
+            pnlSearch.BorderThickness = 0;
+            pnlLogo.BorderThickness= 0;
+            pnlUser.BorderThickness= 0; 
+
+            pnlSearch.BorderRadius = 0;
+            pnlLogo.BorderRadius = 0;
+            pnlUser.BorderRadius = 0; 
+
             pnlFooter.BackColor =
                 Preferences.Theme.Current.SurfaceBackground;
             pnlHeader.BackColor =

@@ -41,8 +41,7 @@ namespace SmartPOS_UILayer.CashSessions
 
         protected override async void OnLoad(EventArgs e)
         {
-            SetLanguageKeys();
-            base.OnLoad(e);
+            SetLanguageKeys(); 
             var details = await _cashSessionService
                 .GetTransferCashSessionDetailsAsync();
             if (details == null)
@@ -53,6 +52,7 @@ namespace SmartPOS_UILayer.CashSessions
 
             lblCurrentCashierValue.Text = details.CashierFullName;
             FillCashiersInComboBox(details);
+            base.OnLoad(e);
         }
 
         private void FillCashiersInComboBox(GetTransferCashSessionDetailsResponse details)
@@ -92,7 +92,7 @@ namespace SmartPOS_UILayer.CashSessions
                     {
                         if (MessageBox.Show(
                          LanguageApplier.Get(LanguageKeys.TransferCashSessionSuccessText),
-                         LanguageApplier.Get(LanguageKeys.TransferCashSessionTitle),
+                         LanguageApplier.Get(LanguageKeys.TransferCashSessionSuccessTitle),
                          MessageBoxButtons.OK,
                          MessageBoxIcon.Information) == DialogResult.OK)
                         {
@@ -107,7 +107,7 @@ namespace SmartPOS_UILayer.CashSessions
                     {
                         MessageBox.Show(
                           LanguageApplier.Get(LanguageKeys.OpenSessionNotFoundText),
-                          LanguageApplier.Get(LanguageKeys.TransferCashSessionTitle),
+                          LanguageApplier.Get(LanguageKeys.OpenSessionNotFoundTitle),
                           MessageBoxButtons.OK,
                           MessageBoxIcon.Warning);
 

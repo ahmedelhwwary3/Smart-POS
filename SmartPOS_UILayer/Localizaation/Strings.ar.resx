@@ -475,4 +475,16 @@
   <data name="CashierIdNotChangedTitle" xml:space="preserve">
     <value>اختيار الكاشير غير صحيح</value>
   </data>
+  <data name="ForceCloseCashSessionTitle" xml:space="preserve">
+    <value>فرض إغلاق جلسة النقدية</value>
+  </data>
+  <data name="ForceCloseCashSessionText" xml:space="preserve">
+    <value>هل أنت متأكد من رغبتك في فرض إغلاق جلسة النقدية الحالية؟ لن يمكن إجراء أي مبيعات جديدة حتى يتم فتح جلسة نقدية جديدة.</value>
+  </data>
+  <data name="ForceCloseCashSessionSuccessText" xml:space="preserve">
+    <value>تم فرض إغلاق جلسة النقدية بنجاح.</value>
+  </data>
+  <data name="ForceCloseCashSessionSuccessTitle" xml:space="preserve">
+    <value>تم إغلاق جلسة النقدية</value>
+  </data>
 </root>

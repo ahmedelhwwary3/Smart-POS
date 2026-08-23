@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace RepositoryLayer.Repositories.Users.Enums
 {
@@ -34,100 +30,101 @@ namespace RepositoryLayer.Repositories.Users.Enums
 
         #region Cash Session
 
-        ViewCashSession = 1L << 9,
-        OpenShift = 1L << 10,
-        CloseShift = 1L << 11,
-        ReviewShifts = 1L << 12,
+        ViewCashSession = 1L << 9, // 512
+        OpenShift = 1L << 10, // 1024
+        CloseCashSession = 1L << 11, // 2048
+        ReviewShifts = 1L << 12, // 4096
+        TransferCashSession = 1L << 13, // 8192
 
         #endregion
 
         #region Categories
 
-        ViewCategories = 1L << 13,
-        CreateCategory = 1L << 14,
-        EditCategory = 1L << 15,
-        DeleteCategory = 1L << 16,
+        ViewCategories = 1L << 14,
+        CreateCategory = 1L << 15,
+        EditCategory = 1L << 16,
+        DeleteCategory = 1L << 17,
 
         #endregion
 
         #region Products
 
-        ViewProducts = 1L << 17,
-        CreateProduct = 1L << 18,
-        EditProduct = 1L << 19,
-        DeleteProduct = 1L << 20,
+        ViewProducts = 1L << 18,
+        CreateProduct = 1L << 19,
+        EditProduct = 1L << 20,
+        DeleteProduct = 1L << 21,
 
         #endregion
 
         #region Variants
 
-        ViewVariants = 1L << 21,
-        CreateVariant = 1L << 22,
-        EditVariant = 1L << 23,
-        DeleteVariant = 1L << 24,
+        ViewVariants = 1L << 22,
+        CreateVariant = 1L << 23,
+        EditVariant = 1L << 24,
+        DeleteVariant = 1L << 25,
 
         #endregion
 
         #region Customers
 
-        ViewCustomers = 1L << 25,
-        CreateCustomer = 1L << 26,
-        EditCustomer = 1L << 27,
-        DeleteCustomer = 1L << 28,
+        ViewCustomers = 1L << 26,
+        CreateCustomer = 1L << 27,
+        EditCustomer = 1L << 28,
+        DeleteCustomer = 1L << 29,
 
         #endregion
 
         #region Users
 
-        ViewUsers = 1L << 29,
-        CreateUser = 1L << 30,
-        EditUser = 1L << 31,
-        DeleteUser = 1L << 32,
+        ViewUsers = 1L << 30,
+        CreateUser = 1L << 31,
+        EditUser = 1L << 32,
+        DeleteUser = 1L << 33,
 
         #endregion
 
         #region Inventory
 
-        ViewInventory = 1L << 33,
-        PerformInventory = 1L << 34,
-        ReviewInventory = 1L << 35,
+        ViewInventory = 1L << 34,
+        PerformInventory = 1L << 35,
+        ReviewInventory = 1L << 36,
 
         #endregion
 
         #region Reports
 
-        ViewReports = 1L << 36,
-        ExportReports = 1L << 37,
-        PrintReports = 1L << 38,
+        ViewReports = 1L << 37,
+        ExportReports = 1L << 38,
+        PrintReports = 1L << 39,
 
         #endregion
 
         #region Settings
 
-        ViewSettings = 1L << 39,
-        EditSettings = 1L << 40,
+        ViewSettings = 1L << 40,
+        EditSettings = 1L << 41,
 
         #endregion
 
         #region System
 
-        ViewAuditLogs = 1L << 41,
-        ViewSystemMonitor = 1L << 42,
-        ManageLicense = 1L << 43,
+        ViewAuditLogs = 1L << 42,
+        ViewSystemMonitor = 1L << 43,
+        ManageLicense = 1L << 44,
 
         #endregion
 
         #region Suppliers
 
-        ViewSuppliers = 1L << 44,
-        ManageSuppliers = 1L << 45,
+        ViewSuppliers = 1L << 45,
+        ManageSuppliers = 1L << 46,
 
         #endregion
 
         #region Purchases
 
-        ViewPurchases = 1L << 46,
-        ManagePurchases = 1L << 47,
+        ViewPurchases = 1L << 47,
+        ManagePurchases = 1L << 48,
 
         #endregion
 

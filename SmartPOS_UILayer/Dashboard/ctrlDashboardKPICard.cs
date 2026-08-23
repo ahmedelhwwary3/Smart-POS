@@ -16,7 +16,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace SmartPOS_UILayer.Dashboard.CardControls
+namespace SmartPOS_UILayer.Dashboard
 {
     public partial class ctrlDashboardKPICard : UserControl
     {
@@ -31,8 +31,15 @@ namespace SmartPOS_UILayer.Dashboard.CardControls
                 return;
 
             Preferences = ServiceProvider
-                .GetRequiredService<IPreferencesManager>();
+                .GetRequiredService<IPreferencesManager>(); 
+        }
 
+        protected override void OnLoad(EventArgs e)
+        {
+            if (ServiceProvider == null)
+                return;
+
+            base.OnLoad(e); 
             lblChangePercentage.BackColor = pnlCard.FillColor;
             lblTitle.BackColor = pnlCard.FillColor;
             lblChangePercentage.BackColor = pnlCard.FillColor;
@@ -42,9 +49,9 @@ namespace SmartPOS_UILayer.Dashboard.CardControls
             lblValue.ForeColor = Preferences.Theme.Current.PrimaryText;
 
             lblTitle.Font = SmartFonts.SectionTitle;
-            lblValue.Font= SmartFonts.ScreenTitle;
-            lblChangePercentage.Font = SmartFonts.BodyText;
-            pnlCard.Radius = Preferences.Theme.Current.BorderRadius;
+            lblValue.Font = SmartFonts.ScreenTitle;
+            lblChangePercentage.Font = SmartFonts.BodyText; 
+            Preferences.ApplyAllFromCurrent(this);
         }
 
         public string TitleTag

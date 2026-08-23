@@ -25,7 +25,7 @@ namespace SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers
         {
             var theme = _themeManager.Current; 
             form.BackColor = theme.SurfaceBackground;
-            form.ForeColor = theme.PrimaryText; 
+            form.ForeColor = theme.PrimaryText;  
         }
 
         public void Apply(Control control)

@@ -30,7 +30,7 @@ namespace SmartPOS_UILayer.Global.Forms
         protected override void OnLoad(EventArgs e)
         { 
             base.OnLoad(e);  
-            Preferences?.ApplyAllFromCurrent(this);
+            Preferences?.ApplyAllFromCurrent(this); 
         } 
            
         protected virtual void SetLanguageKeys()
