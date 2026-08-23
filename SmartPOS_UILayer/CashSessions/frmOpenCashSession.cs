@@ -51,13 +51,12 @@ namespace SmartPOS_UILayer.CashSessions
         }
 
         protected override async void OnLoad(EventArgs e)
-        { 
-            SetLanguageKeys();
-            base.OnLoad(e);
-
+        {  
             decimal? openningCash = await _cashSessionService
                 .GetLastCashSessionOpenningBalanceAsync();
             numOpenningBalance.Value = openningCash ?? 0m;
+            SetLanguageKeys();
+            base.OnLoad(e);
         }
 
         protected override void SetLanguageKeys()

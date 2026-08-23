@@ -24,6 +24,7 @@ namespace SmartPOS_UILayer.Login
 {
     public partial class frmLauncher : frmBase
     {
+        private frmDashboard _frmDashboard;
         private frmLogin _frmLogin;
         private bool _userHasOpenShift;
         public event EventHandler OnLogout;
@@ -35,14 +36,8 @@ namespace SmartPOS_UILayer.Login
         }
 
         protected override async void OnLoad(EventArgs e)
-        {
-
-            await HandleUserOptions();
-            SetLanguageKeys();
-            lblUser.Text = Session.User.UserName;
-            lblRole.Text = Session.User.Role.ToString();
-            base.OnLoad(e);
-
+        { 
+           
             lblDashboardDescription.ForeColor = Preferences.Theme.Current.SecondaryText;
             lblDashboardTitle.ForeColor = Preferences.Theme.Current.PrimaryText;
             lblPOSTitle.ForeColor = Preferences.Theme.Current.PrimaryText;
@@ -55,6 +50,11 @@ namespace SmartPOS_UILayer.Login
 
             btnDashboard.Cursor = Cursors.Hand;
             btnPOS.Cursor = Cursors.Hand;
+            await HandleUserOptions();
+            SetLanguageKeys();
+            lblUser.Text = Session.User.UserName;
+            lblRole.Text = Session.User.Role.ToString();
+            base.OnLoad(e);
         }
 
         protected override void SetLanguageKeys()
@@ -110,8 +110,15 @@ namespace SmartPOS_UILayer.Login
         private void btnDashboard_Click(object sender, EventArgs e)
         {
             frmDashboard frm = new frmDashboard(frmLauncher: this);
-            frm.OnForceCloseCashSession += RefreshData;
+            _frmDashboard = frm;
+            SubscribeLauncherToDashboradEvents();
             frm.ShowDialog();
+        }
+
+        private void SubscribeLauncherToDashboradEvents()
+        {
+            _frmDashboard.OnCashSessionForceClosed += RefreshData;
+            _frmDashboard.OnCashSessionTransfered += RefreshData;
         }
 
         public void RefreshData(object sender, EventArgs e)

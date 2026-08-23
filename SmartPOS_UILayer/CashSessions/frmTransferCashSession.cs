@@ -20,6 +20,7 @@ namespace SmartPOS_UILayer.CashSessions
 {
     public partial class frmTransferCashSession : frmBase
     {
+        public event EventHandler OnTransfered; 
         private readonly ICashSessionService _cashSessionService;
         public frmTransferCashSession()
         {
@@ -40,8 +41,7 @@ namespace SmartPOS_UILayer.CashSessions
         }
 
         protected override async void OnLoad(EventArgs e)
-        {
-            SetLanguageKeys(); 
+        { 
             var details = await _cashSessionService
                 .GetTransferCashSessionDetailsAsync();
             if (details == null)
@@ -52,6 +52,7 @@ namespace SmartPOS_UILayer.CashSessions
 
             lblCurrentCashierValue.Text = details.CashierFullName;
             FillCashiersInComboBox(details);
+            SetLanguageKeys();
             base.OnLoad(e);
         }
 
@@ -84,7 +85,7 @@ namespace SmartPOS_UILayer.CashSessions
         {
             var status = await _cashSessionService
                .TransferCashSessionCashierAsync(Convert.ToInt32(cbCashiers.SelectedValue));
-
+            OnTransfered?.Invoke(this,EventArgs.Empty);
             switch (status)
             {
                 case enTransferCashSessionStatus.Succeeded:

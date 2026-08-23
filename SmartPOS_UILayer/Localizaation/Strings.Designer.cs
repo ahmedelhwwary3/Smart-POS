@@ -142,6 +142,15 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Change percentage.
+        /// </summary>
+        internal static string ChangePercentage {
+            get {
+                return ResourceManager.GetString("ChangePercentage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Close.
         /// </summary>
         internal static string Close {
@@ -354,6 +363,15 @@ namespace SmartPOS_UILayer.Localizaation {
         internal static string FailedLoginAttempts {
             get {
                 return ResourceManager.GetString("FailedLoginAttempts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to إغلاق إجباري.
+        /// </summary>
+        internal static string ForceClose {
+            get {
+                return ResourceManager.GetString("ForceClose", resourceCulture);
             }
         }
         
@@ -660,6 +678,15 @@ namespace SmartPOS_UILayer.Localizaation {
         internal static string NewSales {
             get {
                 return ResourceManager.GetString("NewSales", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to N/A.
+        /// </summary>
+        internal static string NotAvailable {
+            get {
+                return ResourceManager.GetString("NotAvailable", resourceCulture);
             }
         }
         
@@ -1164,6 +1191,15 @@ namespace SmartPOS_UILayer.Localizaation {
         internal static string Valid {
             get {
                 return ResourceManager.GetString("Valid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Value.
+        /// </summary>
+        internal static string Value {
+            get {
+                return ResourceManager.GetString("Value", resourceCulture);
             }
         }
     }

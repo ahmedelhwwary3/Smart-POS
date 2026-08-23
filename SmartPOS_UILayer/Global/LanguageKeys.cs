@@ -10,6 +10,9 @@ namespace SmartPOS_UILayer.Global
 {
     public class LanguageKeys
     { 
+
+        public const string NotAvailable = nameof(NotAvailable);
+
         #region MBOX
         public const string InvalidCredentialsTitle = nameof(InvalidCredentialsTitle);
         public const string InvalidCredentialsText = nameof(InvalidCredentialsText);
@@ -153,7 +156,9 @@ namespace SmartPOS_UILayer.Global
         public const string Status = nameof(Status);
         public const string Actions = nameof(Actions); 
         public const string Open = nameof(Open); 
-        public const string Closed = nameof(Closed); 
+        public const string Closed = nameof(Closed);
+        public const string Value = nameof(Value);
+        public const string ChangePercentage = nameof(ChangePercentage);
 
         #endregion
 
@@ -163,6 +168,7 @@ namespace SmartPOS_UILayer.Global
         public const string Transfer = nameof(Transfer);
         public const string NewCashier = nameof(NewCashier);
         public const string CurrentCashier = nameof(CurrentCashier);
+        public const string ForceClose = nameof(ForceClose);
 
         #endregion
     }

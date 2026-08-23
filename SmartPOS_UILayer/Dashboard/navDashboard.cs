@@ -45,22 +45,27 @@ namespace SmartPOS_UILayer.Dashboard
 
         protected override async void OnLoad(EventArgs e)
         {
-            base.OnLoad(e);
+            SetLanguageKeys(); 
+            if (Session.Cash == null)
+            {
+                base.OnLoad(e);
+                this.Enabled=false;
+                return;
+            }
 
             var dashboard = await _invoiceService
                 .GetDashboardAsync(Session.Cash.SessionId);
-            dashboard.SystemAlerts.LicenseRemainingDays =
-                LicenseHelper.GetRemainingDays();
 
+            dashboard.SystemAlerts.LicenseRemainingDays =
+            LicenseHelper.GetRemainingDays(); 
             this.TitleTag = "DashboardStatistics";
             this.SubitleTag = "SystemOverview";
             this.BackColor = Preferences.Theme.Current.WindowBackground;
-             
-            SetUserControlProberties(dashboard.Statistics);
-            Preferences.ApplyAllFromCurrent(this);
-
             SetCashSessionValues(dashboard.CashSession);
             SetSystemAlertsValues(dashboard);
+            SetUserControlProberties(dashboard.Statistics);
+            Preferences.ApplyAllFromCurrent(this);
+            base.OnLoad(e); 
         }
 
         
@@ -98,11 +103,18 @@ namespace SmartPOS_UILayer.Dashboard
             ctrlReturns.TitleTag = LanguageKeys.Returns;
             ctrlSales.TitleTag = LanguageKeys.Sales;
             ctrlInvoices.TitleTag = LanguageKeys.Invoices;
+
+            lblCashierValue.Tag= LanguageKeys.NotAvailable;
+            lblDurationValue.Tag= LanguageKeys.NotAvailable;
+            lblFailedLoginAttemptsValue.Tag= LanguageKeys.NotAvailable;
+            lblLicenseRemainingDaysValue.Tag= LanguageKeys.NotAvailable;
+            lblLowStockProductsValue.Tag= LanguageKeys.NotAvailable;
+            lblOpeningCashValue.Tag= LanguageKeys.NotAvailable;
+            lblSessionStartedAtValue.Tag= LanguageKeys.NotAvailable;
+            lblInventoryDifferencesValue.Tag= LanguageKeys.NotAvailable;
         }
         private void SetUserControlProberties(DashboardSessionStatistics statistics)
-        {
-            SetLanguageKeys();
-
+        { 
             ctrlReturns.Enabled = Session.User
                 .HasPermission(enPermissions.ViewProfits);
             ctrlReturns.ChangePercentage = Session.User

@@ -39,7 +39,8 @@ namespace SmartPOS_UILayer.Dashboard
             if (ServiceProvider == null)
                 return;
 
-            base.OnLoad(e); 
+            lblValue.Tag = LanguageKeys.NotAvailable;
+            lblChangePercentage.Tag= LanguageKeys.ChangePercentage;
             lblChangePercentage.BackColor = pnlCard.FillColor;
             lblTitle.BackColor = pnlCard.FillColor;
             lblChangePercentage.BackColor = pnlCard.FillColor;
@@ -50,8 +51,9 @@ namespace SmartPOS_UILayer.Dashboard
 
             lblTitle.Font = SmartFonts.SectionTitle;
             lblValue.Font = SmartFonts.ScreenTitle;
-            lblChangePercentage.Font = SmartFonts.BodyText; 
-            Preferences.ApplyAllFromCurrent(this);
+            lblChangePercentage.Font = SmartFonts.BodyText;
+            base.OnLoad(e);
+            Preferences.ApplyAllFromCurrent(this); 
         }
 
         public string TitleTag

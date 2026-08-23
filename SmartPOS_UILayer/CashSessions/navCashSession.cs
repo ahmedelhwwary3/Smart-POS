@@ -19,9 +19,9 @@ using System.Windows.Forms;
 namespace SmartPOS_UILayer.CashSessions
 {
     public partial class navCashSession : ctrlBaseDashboard
-    {
-        // EVENT ON FORCE CLOSE || ONTRANSFER (REFRESH LAUNCHER) , ALSO: Other Events
+    { 
         public event EventHandler OnForceClose;
+        public event EventHandler OnTransfer;
 
         private readonly ICashSessionService _cashSessionService;
         public navCashSession()
@@ -32,37 +32,37 @@ namespace SmartPOS_UILayer.CashSessions
         }
 
         protected override async void OnLoad(EventArgs e)
-        { 
-            Preferences.ApplyLanguageFromCurrent(this);
-            btnForceClose.Enabled = Session.User.HasPermission(enPermissions.CloseCashSession);
-            btnTransfer.Enabled = Session.User.HasPermission(enPermissions.TransferCashSession);
-            var cashSession = await _cashSessionService.GetCurrentCashSessionAsync();
-            if (cashSession is null || cashSession.Status != enCashSessionStatus.Open)
-                SetClosedCashSessionProberties();
-            else
-                SetCashSessionValues(cashSession);
+        {  
             SetLanguageKeys();
+            Preferences.ApplyLanguageFromCurrent(this);
+            var cashSession = await _cashSessionService.GetCurrentCashSessionAsync();
+            bool hasOpenSession = cashSession is not null && cashSession.Status == enCashSessionStatus.Open;
+            btnForceClose.Enabled = hasOpenSession && Session.User.HasPermission(enPermissions.CloseCashSession);
+            btnTransfer.Enabled = hasOpenSession && Session.User.HasPermission(enPermissions.TransferCashSession); 
+            if (hasOpenSession)
+                SetOpenCashSessionValues(cashSession);
+            else
+                SetClosedCashSessionProberties(); 
             base.OnLoad(e);
         }
 
         private void SetClosedCashSessionProberties()
-        {
-            string emptyValue = "N/A";
-            btnForceClose.Enabled = false;
-            btnTransfer.Enabled = false;
+        { 
+            pnlActions.Enabled = false;
+            pnlCashSessionDetails.Enabled = false;
 
-            lblCashierValue.Text = emptyValue;
-            lblDurationValue.Text = emptyValue;
-            lblInvoicesValue.Text = emptyValue;
-            lblOpeningCashValue.Text = emptyValue;
-            lblReturnsValue.Text = emptyValue;
-            lblSalesValue.Text = emptyValue;
-            lblSessionStartedAtValue.Text = emptyValue;
-            lblStatusValue.Tag=LanguageKeys.Closed;
+            lblStatusValue.Tag = LanguageKeys.Closed;  
+            lblCashierValue.Tag = LanguageKeys.NotAvailable;
+            lblDurationValue.Text = LanguageKeys.NotAvailable;
+            lblInvoicesValue.Text = LanguageKeys.NotAvailable;
+            lblOpeningCashValue.Text = LanguageKeys.NotAvailable;
+            lblReturnsValue.Text = LanguageKeys.NotAvailable;
+            lblSalesValue.Text = LanguageKeys.NotAvailable;
+            lblSessionStartedAtValue.Text = LanguageKeys.NotAvailable; 
         }
 
-        private void SetCashSessionValues(GetCurrentCashSessionResponse cashSession)
-        {
+        private void SetOpenCashSessionValues(GetCurrentCashSessionResponse cashSession)
+        { 
             lblCashierValue.Text = cashSession.CashierName;
             lblDurationValue.Text = cashSession.Duration.ToString(GlobalFormats.CashSessionDuration);
             lblInvoicesValue.Text = cashSession.InvoicesCount.ToString();
@@ -79,6 +79,10 @@ namespace SmartPOS_UILayer.CashSessions
         {
             this.SubitleTag = LanguageKeys.CashSessionDescription;
             this.TitleTag = LanguageKeys.CashSession;
+
+            btnForceClose.Tag=LanguageKeys.ForceClose;
+            btnTransfer.Tag=LanguageKeys.Transfer;
+
             lblActionsTitle.Tag = LanguageKeys.Actions;
             lblCashierTitle.Tag = LanguageKeys.Cashier;
             lblDurationTitle.Tag = LanguageKeys.Duration;
@@ -90,11 +94,17 @@ namespace SmartPOS_UILayer.CashSessions
             lblStatusTitle.Tag = LanguageKeys.Status;
         }
 
+
+
         private void btnTransfer_Click(object sender, EventArgs e)
         {
             frmTransferCashSession frm = new frmTransferCashSession();
+            frm.OnTransfered += OnTransfer;
+            frm.OnTransfered += RefreshFormData;
             frm.ShowDialog();
         }
+
+        private void RefreshFormData(object sender, EventArgs e) => OnLoad(null);
 
         private async void btnForceClose_Click(object sender, EventArgs e)
         {
@@ -123,10 +133,9 @@ namespace SmartPOS_UILayer.CashSessions
                                   LanguageApplier.Get(LanguageKeys.ForceCloseCashSessionSuccessTitle),
                                   MessageBoxButtons.OK,
                                   MessageBoxIcon.Information) == DialogResult.OK)
-                            {
-                                OnForceClose?.Invoke(this,EventArgs.Empty);// Alert Only (EMPTY)
-                                btnForceClose.Enabled = false;
-                                btnTransfer.Enabled = false;
+                            { 
+                                OnForceClose?.Invoke(this,EventArgs.Empty);  
+                                SetClosedCashSessionProberties();
                             }
                             break;
                         }

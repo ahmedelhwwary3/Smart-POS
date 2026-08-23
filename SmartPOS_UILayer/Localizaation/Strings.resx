@@ -487,4 +487,16 @@
   <data name="ForceCloseCashSessionSuccessTitle" xml:space="preserve">
     <value>Cash Session Closed</value>
   </data>
+  <data name="ForceClose" xml:space="preserve">
+    <value>إغلاق إجباري</value>
+  </data>
+  <data name="Value" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="ChangePercentage" xml:space="preserve">
+    <value>Change percentage</value>
+  </data>
+  <data name="NotAvailable" xml:space="preserve">
+    <value>N/A</value>
+  </data>
 </root>

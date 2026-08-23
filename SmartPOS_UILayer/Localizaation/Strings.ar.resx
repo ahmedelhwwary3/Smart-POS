@@ -487,4 +487,16 @@
   <data name="ForceCloseCashSessionSuccessTitle" xml:space="preserve">
     <value>تم إغلاق جلسة النقدية</value>
   </data>
+  <data name="ForceClose" xml:space="preserve">
+    <value>إغلاق إجباري</value>
+  </data>
+  <data name="Value" xml:space="preserve">
+    <value>القيمة</value>
+  </data>
+  <data name="ChangePercentage" xml:space="preserve">
+    <value>نسبة التغيير</value>
+  </data>
+  <data name="NotAvailable" xml:space="preserve">
+    <value>غير متوفر</value>
+  </data>
 </root>
