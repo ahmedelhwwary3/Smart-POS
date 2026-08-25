@@ -112,47 +112,50 @@ namespace SmartPOS_UILayer.Dashboard
             lblLowStockProductsValue.Tag= LanguageKeys.NotAvailable;
             lblOpeningCashValue.Tag= LanguageKeys.NotAvailable;
             lblSessionStartedAtValue.Tag= LanguageKeys.NotAvailable;
-            ctrlCustomers.Value= LanguageKeys.NotAvailable;
-            ctrlInvoices.Value = LanguageKeys.NotAvailable;
-            ctrlProfits.Value = LanguageKeys.NotAvailable;
-            ctrlSales.Value = LanguageKeys.NotAvailable;
-            ctrlReturns.Value = LanguageKeys.NotAvailable;
+            ctrlCustomers.ValueTag= LanguageKeys.NotAvailable;
+            ctrlInvoices.ValueTag = LanguageKeys.NotAvailable;
+            ctrlProfits.ValueTag = LanguageKeys.NotAvailable;
+            ctrlSales.ValueTag = LanguageKeys.NotAvailable;
+            ctrlReturns.ValueTag = LanguageKeys.NotAvailable;
         }
         private void SetUserControlProberties(DashboardSessionStatistics statistics)
-        { 
+        {
+            SetCardValues(statistics);
+            pnlSystemAlertsCard.BackColor = pnlCashSessionCard.FillColor;   
+            pnlCashSessionCard.BackColor = pnlCashSessionCard.FillColor; 
+        }
+
+        private void SetCardValues(DashboardSessionStatistics statistics)
+        {
             ctrlReturns.Enabled = Session.User
                 .HasPermission(enPermissions.ViewProfits);
             if (ctrlReturns.Enabled)
             {
                 ctrlReturns.ChangePercentage = statistics.ReturnsChangePercentage;
-                ctrlReturns.Value = (statistics.TotalReturns).ToString("F2");
+                ctrlReturns.ValueText = (statistics.TotalReturns).ToString("F2");
                 ctrlReturns.Icon = Icons.returns64;
             }
 
             ctrlProfits.Enabled = Session.User
                 .HasPermission(enPermissions.ViewProfits);
             if (ctrlProfits.Enabled)
-            { 
+            {
                 ctrlProfits.ChangePercentage = statistics.ProfitsChangePercentage;
-                ctrlProfits.Value = (statistics.TotalProfits).ToString("F2"); 
+                ctrlProfits.ValueText = (statistics.TotalProfits).ToString("F2");
                 ctrlProfits.Icon = Icons.profits;
-            }  
+            }
 
             ctrlSales.ChangePercentage = statistics.SalesChangePercentage;
-            ctrlSales.Value = (statistics.TotalSales).ToString("F2");
+            ctrlSales.ValueText = (statistics.TotalSales).ToString("F2");
             ctrlSales.Icon = Icons.sales64;
-          
+
             ctrlInvoices.ChangePercentage = statistics.InvoicesChangePercentage;
-            ctrlInvoices.Value = (statistics.InvoicesCount).ToString();
+            ctrlInvoices.ValueText = (statistics.InvoicesCount).ToString();
             ctrlInvoices.Icon = Icons.invoice_64;
-             
+
             ctrlCustomers.ChangePercentage = statistics.CustomersChangePercentage;
-            ctrlCustomers.Value = (statistics.CustomersCount).ToString();
+            ctrlCustomers.ValueText = (statistics.CustomersCount).ToString();
             ctrlCustomers.Icon = Icons.customer64;
-
-
-            pnlSystemAlertsCard.BackColor = pnlCashSessionCard.FillColor;   
-            pnlCashSessionCard.BackColor = pnlCashSessionCard.FillColor; 
         }
 
         private void btnLowStockProducts_Click(object sender, EventArgs e)

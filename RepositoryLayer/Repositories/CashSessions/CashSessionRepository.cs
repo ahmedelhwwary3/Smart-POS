@@ -87,16 +87,17 @@ namespace RepositoryLayer.Repositories.CashSessions
 
         public async Task<CashSession?> GetOpenCashSessionAsync()
         {
-            return await Context.CashSessions
-                .OrderByDescending(s => s.SessionId)
+            return await Context.CashSessions 
                 .Where(s => s.Status == enCashSessionStatus.Open)
+                .OrderByDescending(s => s.SessionId)
                 .SingleOrDefaultAsync();
         }
 
-        public async Task<LoginCashSessionResponse?> GetLoginCashSessionByUserIdAsync(int userId)
+        public async Task<LoginCashSessionResponse?> GetLoginCashSessionByUserIdAsync()
         {
             return await Context.CashSessions
-                .Where(s => s.UserId == userId)
+                .Where(s => s.Status == enCashSessionStatus.Open) 
+                .OrderByDescending(s => s.SessionId)
                 .Select(s => new LoginCashSessionResponse
                 {
                     UserId = s.UserId,

@@ -116,8 +116,8 @@ public class CashSessionService : ICashSessionService
     }
 
     public async Task<LoginCashSessionResponse?> 
-        GetLoginCashSessionByUserIdAsync(int userId)
+        GetLoginCashSessionAsync()
     {
-        return await _repo.GetLoginCashSessionByUserIdAsync(userId);
+        return await _repo.GetLoginCashSessionByUserIdAsync();
     }
 }

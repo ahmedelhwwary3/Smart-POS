@@ -10,68 +10,67 @@ namespace SmartPOS_UILayer.Global
 {
     public class LanguageKeys
     { 
-
+        
         public const string NotAvailable = nameof(NotAvailable); 
 
         #region MBOX
-        public const string InvalidCredentialsTitle = nameof(InvalidCredentialsTitle);
+        public const string InvalidCredentialsCaption = nameof(InvalidCredentialsCaption);
         public const string InvalidCredentialsText = nameof(InvalidCredentialsText);
 
-        public const string InactiveUserTitle = nameof(InactiveUserTitle);
+        public const string InactiveUserCaption = nameof(InactiveUserCaption);
         public const string InactiveUserText = nameof(InactiveUserText);
 
-        public const string PasswordExpiredTitle = nameof(PasswordExpiredTitle);
+        public const string PasswordExpiredCaption = nameof(PasswordExpiredCaption);
         public const string PasswordExpiredText = nameof(PasswordExpiredText);
 
-        public const string OpenShiftTitle = nameof(OpenShiftTitle);
+        public const string OpenShiftCaption = nameof(OpenShiftCaption);
         public const string OpenShiftText = nameof(OpenShiftText);
         public const string ExitAppText = nameof(ExitAppText);
 
         public const string NegativeCashBalanceText = nameof(NegativeCashBalanceText);
-        public const string OpenShiftExistsText = nameof(OpenShiftExistsText);
-        public const string NegativeCashBalanceTitle = nameof(NegativeCashBalanceTitle);
-        public const string OpenShiftExistsTitle = nameof(OpenShiftExistsTitle);
+        public const string NegativeCashBalanceCaption = nameof(NegativeCashBalanceCaption);
+
+        public const string OpenShiftExistsText = nameof(OpenShiftExistsText); 
+        public const string OpenShiftExistsCaption = nameof(OpenShiftExistsCaption);
 
         public const string InvalidPasswordPatternText = nameof(InvalidPasswordPatternText);
-        public const string InvalidPasswordPatternTitle = nameof(InvalidPasswordPatternTitle);
+        public const string InvalidPasswordPatternCaption = nameof(InvalidPasswordPatternCaption);
 
         public const string UserNotFoundText = nameof(UserNotFoundText);
-        public const string UserNotFoundTitle = nameof(UserNotFoundTitle);
+        public const string UserNotFoundCaption = nameof(UserNotFoundCaption);
 
         public const string PasswordNotChangedText = nameof(PasswordNotChangedText);
-        public const string PasswordNotChangedTitle = nameof(PasswordNotChangedTitle);
+        public const string PasswordNotChangedCaption = nameof(PasswordNotChangedCaption);
 
         public const string PasswordChangedText = nameof(PasswordChangedText);
-        public const string PasswordChangedTitle = nameof(PasswordChangedTitle); 
+        public const string PasswordChangedCaption = nameof(PasswordChangedCaption); 
 
-        public const string NotMatchedPasswordsTitle = nameof(NotMatchedPasswordsTitle);
         public const string NotMatchedPasswordsText = nameof(NotMatchedPasswordsText);
+        public const string NotMatchedPasswordsCaption = nameof(NotMatchedPasswordsCaption);
 
-        public const string IncorrectPasswordTitle = nameof(IncorrectPasswordTitle);
-        public const string IncorrectPasswordText = nameof(IncorrectPasswordText);
-
-        public const string CurrentPasswordRequired = nameof(CurrentPasswordRequired);
-        public const string NewPasswordRequired = nameof(NewPasswordRequired);
-        public const string ConfirmPasswordRequired = nameof(ConfirmPasswordRequired);
-        public const string InvalidUserId = nameof(InvalidUserId); 
-        public const string PasswordLength = nameof(PasswordLength); 
-        public const string UserNameRequired = nameof(UserNameRequired);
-        public const string PasswordRequired = nameof(PasswordRequired);
+        public const string IncorrectPasswordText = nameof(IncorrectPasswordText); 
+        public const string IncorrectPasswordCaption = nameof(IncorrectPasswordCaption);
 
         public const string TransferCashSessionSuccessText =  nameof(TransferCashSessionSuccessText);
-        public const string TransferCashSessionSuccessTitle = nameof(TransferCashSessionSuccessTitle);
-        public const string OpenSessionNotFoundText =  nameof(OpenSessionNotFoundText); 
-        public const string TransferCashSessionFailedText =  nameof(TransferCashSessionFailedText); 
-        public const string TransferCashSessionTitle = nameof(TransferCashSessionTitle); 
-        public const string OpenSessionNotFoundTitle = nameof(OpenSessionNotFoundTitle); 
-        public const string TransferCashSessionFailedTitle = nameof(TransferCashSessionFailedTitle);
+        public const string TransferCashSessionSuccessCaption = nameof(TransferCashSessionSuccessCaption); 
+
+        public const string TransferCashSessionFailedText =  nameof(TransferCashSessionFailedText);  
+        public const string TransferCashSessionFailedCaption = nameof(TransferCashSessionFailedCaption);
+
+        public const string OpenSessionNotFoundText = nameof(OpenSessionNotFoundText);
+        public const string OpenSessionNotFoundCaption = nameof(OpenSessionNotFoundCaption); 
+   
         public const string CashierIdNotChangedText = nameof(CashierIdNotChangedText);
-        public const string CashierIdNotChangedTitle = nameof(CashierIdNotChangedTitle);
+        public const string CashierIdNotChangedCaption = nameof(CashierIdNotChangedCaption);
 
         public const string ForceCloseCashSessionText = nameof(ForceCloseCashSessionText);
-        public const string ForceCloseCashSessionTitle = nameof(ForceCloseCashSessionTitle);
+        public const string ForceCloseCashSessionCaption = nameof(ForceCloseCashSessionCaption);
+
         public const string ForceCloseCashSessionSuccessText = nameof(ForceCloseCashSessionSuccessText);
-        public const string ForceCloseCashSessionSuccessTitle = nameof(ForceCloseCashSessionSuccessTitle);
+        public const string ForceCloseCashSessionSuccessCaption = nameof(ForceCloseCashSessionSuccessCaption);
+
+        public const string TransferCashSessionCaption = nameof(TransferCashSessionCaption);
+        public const string TransferCashSessionText = nameof(TransferCashSessionText);
 
         #endregion
 
@@ -79,6 +78,16 @@ namespace SmartPOS_UILayer.Global
         public const string PasswordPattern = nameof(PasswordPattern);
         #endregion
 
+        #region frmChangeUserPassword
+        public const string CurrentPasswordRequired = nameof(CurrentPasswordRequired);
+        public const string NewPasswordRequired = nameof(NewPasswordRequired);
+        public const string ConfirmPasswordRequired = nameof(ConfirmPasswordRequired);
+        public const string InvalidUserId = nameof(InvalidUserId);
+        public const string PasswordLength = nameof(PasswordLength);
+        public const string UserNameRequired = nameof(UserNameRequired);
+        public const string PasswordRequired = nameof(PasswordRequired);
+
+        #endregion
         #region frmLogin
         public const string Login = nameof(Login);
         public const string UserName = nameof(UserName);
@@ -167,6 +176,7 @@ namespace SmartPOS_UILayer.Global
 
         #region frmTransferCashSession 
 
+        public const string TransferCashSessionTitle = nameof(TransferCashSessionTitle);
         public const string SelectCashier = nameof(SelectCashier);
         public const string Transfer = nameof(Transfer);
         public const string NewCashier = nameof(NewCashier);

@@ -65,12 +65,21 @@ namespace SmartPOS_UILayer.Dashboard
             }
         }
 
-        public string Value
+        public string ValueTag
         {
             get => lblValue.Text;
             set
             {
                 lblValue.Tag = value;
+            }
+        }
+
+        public string ValueText
+        {
+            get => lblValue.Text;
+            set
+            {
+                lblValue.Text = value;
             }
         }
 

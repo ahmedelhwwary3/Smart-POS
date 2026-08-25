@@ -97,7 +97,7 @@ namespace SmartPOS_UILayer.Users
                     {
                         errorProvider1.Clear();
                         errorProvider1.SetError(txtCurrentPassword,
-                            LanguageKeys.InvalidPasswordPatternTitle);
+                            LanguageKeys.InvalidPasswordPatternCaption);
                         break;
                     }
 
@@ -105,7 +105,7 @@ namespace SmartPOS_UILayer.Users
                     {
                         errorProvider1.Clear();
                         errorProvider1.SetError(txtConfirmPassword,
-                            LanguageKeys.NotMatchedPasswordsTitle);
+                            LanguageKeys.NotMatchedPasswordsCaption);
                         break;
                     }
 
@@ -113,7 +113,7 @@ namespace SmartPOS_UILayer.Users
                     {
                         errorProvider1.Clear();
                         errorProvider1.SetError(txtCurrentPassword,
-                            LanguageKeys.IncorrectPasswordTitle);
+                            LanguageKeys.IncorrectPasswordCaption);
                         break;
                     }
 
@@ -121,7 +121,7 @@ namespace SmartPOS_UILayer.Users
                     {
                         errorProvider1.Clear();
                         errorProvider1.SetError(txtCurrentPassword,
-                            LanguageKeys.UserNotFoundTitle);
+                            LanguageKeys.UserNotFoundCaption);
                         break;
                     }
 
@@ -129,7 +129,7 @@ namespace SmartPOS_UILayer.Users
                     {
                         errorProvider1.Clear();
                         errorProvider1.SetError(txtCurrentPassword,
-                            LanguageKeys.PasswordNotChangedTitle);
+                            LanguageKeys.PasswordNotChangedCaption);
                         break;
                     }
 
@@ -140,7 +140,7 @@ namespace SmartPOS_UILayer.Users
                         this.Close();
                         MessageBox.Show(
                             LanguageApplier.Get(LanguageKeys.PasswordChangedText),
-                            LanguageApplier.Get(LanguageKeys.PasswordChangedTitle),
+                            LanguageApplier.Get(LanguageKeys.PasswordChangedCaption),
                             MessageBoxButtons.OK,
                             MessageBoxIcon.Information);
                         break;

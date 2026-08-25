@@ -264,26 +264,26 @@
   <data name="Valid" xml:space="preserve">
     <value>صالخة</value>
   </data>
-  <data name="InvalidCredentialsTitle" xml:space="preserve">
+  <data name="InvalidCredentialsCaption" xml:space="preserve">
     <value>بيانات تسجيل الدخول غير صحيحة</value>
   </data>
   <data name="InvalidCredentialsText" xml:space="preserve">
     <value>.اسم المستخدم أو كلمة المرور غير صحيحين. يرجى المحاولة مرة أخرى</value>
   </data>
-  <data name="InactiveUserTitle" xml:space="preserve">
+  <data name="InactiveUserCaption" xml:space="preserve">
     <value>الحساب غير نشط</value>
   </data>
   <data name="InactiveUserText" xml:space="preserve">
     <value>.هذا الحساب غير نشط. يرجى التواصل مع المسؤول </value>
   </data>
-  <data name="PasswordExpiredTitle" xml:space="preserve">
+  <data name="PasswordExpiredCaption" xml:space="preserve">
     <value>انتهت صلاحية كلمة المرور</value>
   </data>
   <data name="PasswordExpiredText" xml:space="preserve">
     <value>.يجب تغيير كلمة المرور قبل المتابعة.
 اضغط "موافق" لتغييرها الآن، أو "إلغاء" للعودة إلى شاشة تسجيل الدخول</value>
   </data>
-  <data name="OpenShiftTitle" xml:space="preserve">
+  <data name="OpenShiftCaption" xml:space="preserve">
     <value>توجد وردية مفتوحة</value>
   </data>
   <data name="OpenShiftText" xml:space="preserve">
@@ -310,13 +310,13 @@
   <data name="OpenCashShiftForm" xml:space="preserve">
     <value>فتح وردية جديدة</value>
   </data>
-  <data name="NegativeCashBalanceTitle" xml:space="preserve">
+  <data name="NegativeCashBalanceCaption" xml:space="preserve">
     <value>رصيد افتتاحي غير صالح</value>
   </data>
   <data name="NegativeCashBalanceText" xml:space="preserve">
     <value>.لا يمكن أن يكون الرصيد الافتتاحي أقل من صفر</value>
   </data>
-  <data name="OpenShiftExistsTitle" xml:space="preserve">
+  <data name="OpenShiftExistsCaption" xml:space="preserve">
     <value>توجد وردية مفتوحة</value>
   </data>
   <data name="OpenShiftExistsText" xml:space="preserve">
@@ -349,16 +349,16 @@
   <data name="InvalidPasswordPatternText" xml:space="preserve">
     <value>كلمة مرور غير صالحة</value>
   </data>
-  <data name="UserNotFoundTitle" xml:space="preserve">
+  <data name="UserNotFoundCaption" xml:space="preserve">
     <value>المستخدم غير موجود</value>
   </data>
   <data name="UserNotFoundText" xml:space="preserve">
     <value>تعذر العثور على المستخدم المحدد.</value>
   </data>
-  <data name="PasswordNotChangedTitle" xml:space="preserve">
+  <data name="PasswordNotChangedCaption" xml:space="preserve">
     <value>يجب أن تكون كلمة المرور الجديدة مختلفة عن كلمة المرور الحالية.</value>
   </data>
-  <data name="PasswordChangedTitle" xml:space="preserve">
+  <data name="PasswordChangedCaption" xml:space="preserve">
     <value>تم تغيير كلمة المرور</value>
   </data>
   <data name="PasswordChangedText" xml:space="preserve">
@@ -370,7 +370,7 @@
   <data name="NotMatchedPasswordsText" xml:space="preserve">
     <value>كلمة المرور الجديدة وتأكيد كلمة المرور غير متطابقين.</value>
   </data>
-  <data name="IncorrectPasswordTitle" xml:space="preserve">
+  <data name="IncorrectPasswordCaption" xml:space="preserve">
     <value>كلمة مرور غير صحيحة</value>
   </data>
   <data name="IncorrectPasswordText" xml:space="preserve">
@@ -472,10 +472,7 @@
   <data name="CashierIdNotChangedText" xml:space="preserve">
     <value>يرجى اختيار كاشير آخر لتحويل جلسة الكاشير إليه.</value>
   </data>
-  <data name="CashierIdNotChangedTitle" xml:space="preserve">
-    <value>اختيار الكاشير غير صحيح</value>
-  </data>
-  <data name="ForceCloseCashSessionTitle" xml:space="preserve">
+  <data name="ForceCloseCashSessionCaption" xml:space="preserve">
     <value>فرض إغلاق جلسة النقدية</value>
   </data>
   <data name="ForceCloseCashSessionText" xml:space="preserve">
@@ -484,7 +481,7 @@
   <data name="ForceCloseCashSessionSuccessText" xml:space="preserve">
     <value>تم فرض إغلاق جلسة النقدية بنجاح.</value>
   </data>
-  <data name="ForceCloseCashSessionSuccessTitle" xml:space="preserve">
+  <data name="ForceCloseCashSessionSuccessCaption" xml:space="preserve">
     <value>تم إغلاق جلسة النقدية</value>
   </data>
   <data name="ForceClose" xml:space="preserve">
@@ -498,5 +495,23 @@
   </data>
   <data name="NotAvailable" xml:space="preserve">
     <value>غير متوفر</value>
+  </data>
+  <data name="OpenSessionNotFoundCaption" xml:space="preserve">
+    <value>لا توجد جلسة مفتوحة</value>
+  </data>
+  <data name="TransferCashSessionFailedCaption" xml:space="preserve">
+    <value>فشل تحويل جلسة الكاشير</value>
+  </data>
+  <data name="CashierIdNotChangedCaption" xml:space="preserve">
+    <value>الكاشير غير صحيح</value>
+  </data>
+  <data name="TransferCashSessionCaption" xml:space="preserve">
+    <value>تحويل جلسة الكاشيرر</value>
+  </data>
+  <data name="TransferCashSessionText" xml:space="preserve">
+    <value>هل أنت متأكد من رغبتك في تحويل جلسة النقدية؟</value>
+  </data>
+  <data name="TransferCashSessionSuccessCaption" xml:space="preserve">
+    <value>التحويل نجح</value>
   </data>
 </root>

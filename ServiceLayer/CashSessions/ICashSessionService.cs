@@ -14,5 +14,5 @@ public interface ICashSessionService
     Task<GetTransferCashSessionDetailsResponse?> GetTransferCashSessionDetailsAsync();
     Task<enTransferCashSessionStatus> TransferCashSessionCashierAsync(int cashierId);
     Task<enForceCloseCashSessionStatus> ForceCloseCashSessionAsync();
-    Task<LoginCashSessionResponse?> GetLoginCashSessionByUserIdAsync(int userId);
+    Task<LoginCashSessionResponse?> GetLoginCashSessionAsync();
 }

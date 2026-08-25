@@ -264,19 +264,19 @@
   <data name="Valid" xml:space="preserve">
     <value>Valid</value>
   </data>
-  <data name="InvalidCredentialsTitle" xml:space="preserve">
+  <data name="InvalidCredentialsCaption" xml:space="preserve">
     <value>Invalid Credentials</value>
   </data>
   <data name="InvalidCredentialsText" xml:space="preserve">
     <value>The username or password is incorrect. Please try again.</value>
   </data>
-  <data name="InactiveUserTitle" xml:space="preserve">
+  <data name="InactiveUserCaption" xml:space="preserve">
     <value>Inactive Account</value>
   </data>
   <data name="InactiveUserText" xml:space="preserve">
     <value>This account is inactive. Please contact your administrator.</value>
   </data>
-  <data name="PasswordExpiredTitle" xml:space="preserve">
+  <data name="PasswordExpiredCaption" xml:space="preserve">
     <value>Password Expired</value>
   </data>
   <data name="PasswordExpiredText" xml:space="preserve">
@@ -285,7 +285,7 @@
 Press OK to change your password now.
 Press Cancel to return to the Login screen.</value>
   </data>
-  <data name="OpenShiftTitle" xml:space="preserve">
+  <data name="OpenShiftCaption" xml:space="preserve">
     <value>Open Shift Exists</value>
   </data>
   <data name="OpenShiftText" xml:space="preserve">
@@ -312,13 +312,13 @@ Press Cancel to return to the Login screen.</value>
   <data name="OpenCashShiftForm" xml:space="preserve">
     <value>Open cash shift</value>
   </data>
-  <data name="NegativeCashBalanceTitle" xml:space="preserve">
+  <data name="NegativeCashBalanceCaption" xml:space="preserve">
     <value>Invalid Opening Balance</value>
   </data>
   <data name="NegativeCashBalanceText" xml:space="preserve">
     <value>The opening cash balance cannot be less than zero.</value>
   </data>
-  <data name="OpenShiftExistsTitle" xml:space="preserve">
+  <data name="OpenShiftExistsCaption" xml:space="preserve">
     <value>Open Shift Already Exists</value>
   </data>
   <data name="OpenShiftExistsText" xml:space="preserve">
@@ -351,16 +351,16 @@ Press Cancel to return to the Login screen.</value>
   <data name="InvalidPasswordPatternText" xml:space="preserve">
     <value>Invalid Password</value>
   </data>
-  <data name="UserNotFoundTitle" xml:space="preserve">
+  <data name="UserNotFoundCaption" xml:space="preserve">
     <value>User Not Found</value>
   </data>
   <data name="UserNotFoundText" xml:space="preserve">
     <value>The specified user could not be found.</value>
   </data>
-  <data name="PasswordNotChangedTitle" xml:space="preserve">
+  <data name="PasswordNotChangedCaption" xml:space="preserve">
     <value>The new password must be different from the current password.</value>
   </data>
-  <data name="PasswordChangedTitle" xml:space="preserve">
+  <data name="PasswordChangedCaption" xml:space="preserve">
     <value>Password Changed</value>
   </data>
   <data name="PasswordChangedText" xml:space="preserve">
@@ -372,7 +372,7 @@ Press Cancel to return to the Login screen.</value>
   <data name="NotMatchedPasswordsText" xml:space="preserve">
     <value>The new password and confirmation password do not match.</value>
   </data>
-  <data name="IncorrectPasswordTitle" xml:space="preserve">
+  <data name="IncorrectPasswordCaption" xml:space="preserve">
     <value>Incorrect Password</value>
   </data>
   <data name="IncorrectPasswordText" xml:space="preserve">
@@ -474,10 +474,7 @@ Press Cancel to return to the Login screen.</value>
   <data name="CashierIdNotChangedText" xml:space="preserve">
     <value>Please select a different cashier to transfer the cash session to.</value>
   </data>
-  <data name="CashierIdNotChangedTitle" xml:space="preserve">
-    <value>Invalid Cashier Selection</value>
-  </data>
-  <data name="ForceCloseCashSessionTitle" xml:space="preserve">
+  <data name="ForceCloseCashSessionCaption" xml:space="preserve">
     <value>Force Close Cash Session</value>
   </data>
   <data name="ForceCloseCashSessionText" xml:space="preserve">
@@ -487,7 +484,7 @@ Press Cancel to return to the Login screen.</value>
   <data name="ForceCloseCashSessionSuccessText" xml:space="preserve">
     <value>Cash session has been force closed successfully.</value>
   </data>
-  <data name="ForceCloseCashSessionSuccessTitle" xml:space="preserve">
+  <data name="ForceCloseCashSessionSuccessCaption" xml:space="preserve">
     <value>Cash Session Closed</value>
   </data>
   <data name="ForceClose" xml:space="preserve">
@@ -501,5 +498,23 @@ Press Cancel to return to the Login screen.</value>
   </data>
   <data name="NotAvailable" xml:space="preserve">
     <value>N/A</value>
+  </data>
+  <data name="OpenSessionNotFoundCaption" xml:space="preserve">
+    <value>Open session not found</value>
+  </data>
+  <data name="TransferCashSessionFailedCaption" xml:space="preserve">
+    <value>Transfer cash session failed</value>
+  </data>
+  <data name="CashierIdNotChangedCaption" xml:space="preserve">
+    <value>Invalid Cashier Selection</value>
+  </data>
+  <data name="TransferCashSessionCaption" xml:space="preserve">
+    <value>Transfer Cash Session</value>
+  </data>
+  <data name="TransferCashSessionText" xml:space="preserve">
+    <value>Are you sure you want to transfer the cash session?</value>
+  </data>
+  <data name="TransferCashSessionSuccessCaption" xml:space="preserve">
+    <value>Transfer Success</value>
   </data>
 </root>

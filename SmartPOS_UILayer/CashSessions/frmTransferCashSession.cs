@@ -84,6 +84,13 @@ namespace SmartPOS_UILayer.CashSessions
 
         private async void btnTransfer_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show(
+               LanguageApplier.Get(LanguageKeys.TransferCashSessionText),
+               LanguageApplier.Get(LanguageKeys.TransferCashSessionCaption),
+               MessageBoxButtons.OKCancel,
+               MessageBoxIcon.Question) == DialogResult.Cancel)
+                return;
+             
             var status = await _cashSessionService
                .TransferCashSessionCashierAsync(Convert.ToInt32(cbCashiers.SelectedValue));
             OnTransfered?.Invoke(this,EventArgs.Empty);
@@ -94,12 +101,10 @@ namespace SmartPOS_UILayer.CashSessions
                     {
                         if (MessageBox.Show(
                          LanguageApplier.Get(LanguageKeys.TransferCashSessionSuccessText),
-                         LanguageApplier.Get(LanguageKeys.TransferCashSessionSuccessTitle),
+                         LanguageApplier.Get(LanguageKeys.TransferCashSessionSuccessCaption),
                          MessageBoxButtons.OK,
                          MessageBoxIcon.Information) == DialogResult.OK)
-                        {
                             this.Close();
-                        } 
                         break;
                     }
 
@@ -108,7 +113,7 @@ namespace SmartPOS_UILayer.CashSessions
                     {
                         MessageBox.Show(
                           LanguageApplier.Get(LanguageKeys.OpenSessionNotFoundText),
-                          LanguageApplier.Get(LanguageKeys.OpenSessionNotFoundTitle),
+                          LanguageApplier.Get(LanguageKeys.OpenSessionNotFoundCaption),
                           MessageBoxButtons.OK,
                           MessageBoxIcon.Warning); 
                         break;
@@ -119,7 +124,7 @@ namespace SmartPOS_UILayer.CashSessions
                     {
                         MessageBox.Show(
                          LanguageApplier.Get(LanguageKeys.CashierIdNotChangedText),
-                         LanguageApplier.Get(LanguageKeys.CashierIdNotChangedTitle),
+                         LanguageApplier.Get(LanguageKeys.CashierIdNotChangedCaption),
                          MessageBoxButtons.OK,
                          MessageBoxIcon.Warning); 
                         break;

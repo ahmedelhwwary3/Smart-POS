@@ -97,8 +97,7 @@ namespace SmartPOS_UILayer.CashSessions
 
 
         private void btnTransfer_Click(object sender, EventArgs e)
-        {
-            //MessageBox.Show("Are you sure"); && debug TRANSFER navDASHBOARD.ENABLED
+        {  
             frmTransferCashSession frm = new frmTransferCashSession();
             frm.OnTransfered += OnTransfered;
             frm.OnTransfered += RefreshFormData;
@@ -108,7 +107,7 @@ namespace SmartPOS_UILayer.CashSessions
         private async void RefreshFormData(object sender, EventArgs e)
         { 
             Session.Cash = await _cashSessionService
-                .GetLoginCashSessionByUserIdAsync(Session.User.Id);
+                .GetLoginCashSessionAsync();
             OnLoad(null);
         }
 
@@ -116,37 +115,37 @@ namespace SmartPOS_UILayer.CashSessions
         {
             if (MessageBox.Show(
                 LanguageApplier.Get(LanguageKeys.ForceCloseCashSessionText),
-                LanguageApplier.Get(LanguageKeys.ForceCloseCashSessionTitle),
+                LanguageApplier.Get(LanguageKeys.ForceCloseCashSessionCaption),
                 MessageBoxButtons.OKCancel,
-                MessageBoxIcon.Question) == DialogResult.OK)
+                MessageBoxIcon.Question) == DialogResult.Cancel)
+                return;
+             
+            var status = await _cashSessionService.ForceCloseCashSessionAsync();
+            switch (status)
             {
-                var status = await _cashSessionService.ForceCloseCashSessionAsync();
-                switch (status)
-                {
-                    case enForceCloseCashSessionStatus.OpenSessionNotFound:
+                case enForceCloseCashSessionStatus.OpenSessionNotFound:
+                    {
+                        MessageBox.Show(
+                            LanguageApplier.Get(LanguageKeys.OpenSessionNotFoundText),
+                            LanguageApplier.Get(LanguageKeys.OpenSessionNotFoundCaption),
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Error);
+                        break;
+                    }
+                default: // Succeeded
+                    {
+                        if (MessageBox.Show(
+                              LanguageApplier.Get(LanguageKeys.ForceCloseCashSessionSuccessText),
+                              LanguageApplier.Get(LanguageKeys.ForceCloseCashSessionSuccessCaption),
+                              MessageBoxButtons.OK,
+                              MessageBoxIcon.Information) == DialogResult.OK)
                         {
-                            MessageBox.Show(
-                                LanguageApplier.Get(LanguageKeys.OpenSessionNotFoundText),
-                                LanguageApplier.Get(LanguageKeys.OpenSessionNotFoundTitle),
-                                MessageBoxButtons.OK,
-                                MessageBoxIcon.Error);
-                            break;
+                            Session.Cash = null;
+                            OnForceClose?.Invoke(this, EventArgs.Empty);
+                            SetClosedCashSessionProberties();
                         }
-                    default: // Succeeded
-                        {
-                            if (MessageBox.Show(
-                                  LanguageApplier.Get(LanguageKeys.ForceCloseCashSessionSuccessText),
-                                  LanguageApplier.Get(LanguageKeys.ForceCloseCashSessionSuccessTitle),
-                                  MessageBoxButtons.OK,
-                                  MessageBoxIcon.Information) == DialogResult.OK)
-                            {
-                                Session.Cash = null;
-                                OnForceClose?.Invoke(this,EventArgs.Empty);  
-                                SetClosedCashSessionProberties(); 
-                            }
-                            break;
-                        }
-                }
+                        break;
+                    }
             }
         }
     }

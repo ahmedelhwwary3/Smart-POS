@@ -531,7 +531,7 @@ namespace SmartPOS_UILayer.Dashboard
             ctrlSales.Size = new Size(227, 177);
             ctrlSales.TabIndex = 40;
             ctrlSales.TitleTag = "Title";
-            ctrlSales.Value = "Value";
+            ctrlSales.ValueTag = "Value";
             // 
             // ctrlProfits
             // 
@@ -542,7 +542,7 @@ namespace SmartPOS_UILayer.Dashboard
             ctrlProfits.Size = new Size(227, 177);
             ctrlProfits.TabIndex = 41;
             ctrlProfits.TitleTag = "Title";
-            ctrlProfits.Value = "Value";
+            ctrlProfits.ValueTag = "Value";
             // 
             // ctrlReturns
             // 
@@ -553,7 +553,7 @@ namespace SmartPOS_UILayer.Dashboard
             ctrlReturns.Size = new Size(227, 177);
             ctrlReturns.TabIndex = 42;
             ctrlReturns.TitleTag = "Title";
-            ctrlReturns.Value = "Value";
+            ctrlReturns.ValueTag = "Value";
             // 
             // ctrlCustomers
             // 
@@ -564,7 +564,7 @@ namespace SmartPOS_UILayer.Dashboard
             ctrlCustomers.Size = new Size(227, 177);
             ctrlCustomers.TabIndex = 43;
             ctrlCustomers.TitleTag = "Title";
-            ctrlCustomers.Value = "Value";
+            ctrlCustomers.ValueTag = "Value";
             // 
             // ctrlInvoices
             // 
@@ -575,7 +575,7 @@ namespace SmartPOS_UILayer.Dashboard
             ctrlInvoices.Size = new Size(227, 177);
             ctrlInvoices.TabIndex = 44;
             ctrlInvoices.TitleTag = "Title";
-            ctrlInvoices.Value = "Value";
+            ctrlInvoices.ValueTag = "Value";
             // 
             // navDashboard
             // 

@@ -99,7 +99,7 @@ namespace SmartPOS_UILayer.Login
                     {
                         MessageBox.Show(
                             LanguageApplier.Get(LanguageKeys.InvalidCredentialsText),
-                            LanguageApplier.Get(LanguageKeys.InvalidCredentialsTitle),
+                            LanguageApplier.Get(LanguageKeys.InvalidCredentialsCaption),
                             MessageBoxButtons.OK,
                             MessageBoxIcon.Error);
                         break;
@@ -109,7 +109,7 @@ namespace SmartPOS_UILayer.Login
                     {
                         MessageBox.Show(
                             LanguageApplier.Get(LanguageKeys.InactiveUserText),
-                            LanguageApplier.Get(LanguageKeys.InactiveUserTitle),
+                            LanguageApplier.Get(LanguageKeys.InactiveUserCaption),
                             MessageBoxButtons.OK,
                             MessageBoxIcon.Error);
                         break;
@@ -119,7 +119,7 @@ namespace SmartPOS_UILayer.Login
                     {
                         var dialogResult = MessageBox.Show(
                             LanguageApplier.Get(LanguageKeys.PasswordExpiredText),
-                            LanguageApplier.Get(LanguageKeys.PasswordExpiredTitle),
+                            LanguageApplier.Get(LanguageKeys.PasswordExpiredCaption),
                             MessageBoxButtons.OKCancel,
                             MessageBoxIcon.Warning);
 
@@ -230,7 +230,7 @@ namespace SmartPOS_UILayer.Login
                 // No other user can open shift
                 MessageBox.Show(
                   LanguageApplier.Get(LanguageKeys.OpenShiftText),
-                  LanguageApplier.Get(LanguageKeys.OpenShiftTitle),
+                  LanguageApplier.Get(LanguageKeys.OpenShiftCaption),
                   MessageBoxButtons.OK,
                   MessageBoxIcon.Error); 
                 return;

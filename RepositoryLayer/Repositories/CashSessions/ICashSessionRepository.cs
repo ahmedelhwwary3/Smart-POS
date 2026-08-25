@@ -16,6 +16,6 @@ namespace RepositoryLayer.Repositories.CashSessions
         Task<GetCurrentCashSessionResponse?> GetCurrentCashSessionAsync();
         Task<GetTransferCashSessionDetailsResponse?> GetTransferCashSessionDetailsAsync();
         Task<CashSession> GetOpenCashSessionAsync();
-        Task<LoginCashSessionResponse?> GetLoginCashSessionByUserIdAsync(int userId);
+        Task<LoginCashSessionResponse?> GetLoginCashSessionByUserIdAsync();
     }
 }

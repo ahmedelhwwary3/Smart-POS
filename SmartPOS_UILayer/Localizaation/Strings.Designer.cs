@@ -88,20 +88,20 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Invalid Cashier Selection.
+        /// </summary>
+        internal static string CashierIdNotChangedCaption {
+            get {
+                return ResourceManager.GetString("CashierIdNotChangedCaption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Please select a different cashier to transfer the cash session to..
         /// </summary>
         internal static string CashierIdNotChangedText {
             get {
                 return ResourceManager.GetString("CashierIdNotChangedText", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Invalid Cashier Selection.
-        /// </summary>
-        internal static string CashierIdNotChangedTitle {
-            get {
-                return ResourceManager.GetString("CashierIdNotChangedTitle", resourceCulture);
             }
         }
         
@@ -376,20 +376,29 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Cash session has been force closed successfully..
+        ///   Looks up a localized string similar to Force Close Cash Session.
         /// </summary>
-        internal static string ForceCloseCashSessionSuccessText {
+        internal static string ForceCloseCashSessionCaption {
             get {
-                return ResourceManager.GetString("ForceCloseCashSessionSuccessText", resourceCulture);
+                return ResourceManager.GetString("ForceCloseCashSessionCaption", resourceCulture);
             }
         }
         
         /// <summary>
         ///   Looks up a localized string similar to Cash Session Closed.
         /// </summary>
-        internal static string ForceCloseCashSessionSuccessTitle {
+        internal static string ForceCloseCashSessionSuccessCaption {
             get {
-                return ResourceManager.GetString("ForceCloseCashSessionSuccessTitle", resourceCulture);
+                return ResourceManager.GetString("ForceCloseCashSessionSuccessCaption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cash session has been force closed successfully..
+        /// </summary>
+        internal static string ForceCloseCashSessionSuccessText {
+            get {
+                return ResourceManager.GetString("ForceCloseCashSessionSuccessText", resourceCulture);
             }
         }
         
@@ -403,11 +412,11 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Force Close Cash Session.
+        ///   Looks up a localized string similar to Inactive Account.
         /// </summary>
-        internal static string ForceCloseCashSessionTitle {
+        internal static string InactiveUserCaption {
             get {
-                return ResourceManager.GetString("ForceCloseCashSessionTitle", resourceCulture);
+                return ResourceManager.GetString("InactiveUserCaption", resourceCulture);
             }
         }
         
@@ -421,11 +430,11 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Inactive Account.
+        ///   Looks up a localized string similar to Incorrect Password.
         /// </summary>
-        internal static string InactiveUserTitle {
+        internal static string IncorrectPasswordCaption {
             get {
-                return ResourceManager.GetString("InactiveUserTitle", resourceCulture);
+                return ResourceManager.GetString("IncorrectPasswordCaption", resourceCulture);
             }
         }
         
@@ -439,11 +448,11 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Incorrect Password.
+        ///   Looks up a localized string similar to Invalid Credentials.
         /// </summary>
-        internal static string IncorrectPasswordTitle {
+        internal static string InvalidCredentialsCaption {
             get {
-                return ResourceManager.GetString("IncorrectPasswordTitle", resourceCulture);
+                return ResourceManager.GetString("InvalidCredentialsCaption", resourceCulture);
             }
         }
         
@@ -453,15 +462,6 @@ namespace SmartPOS_UILayer.Localizaation {
         internal static string InvalidCredentialsText {
             get {
                 return ResourceManager.GetString("InvalidCredentialsText", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Invalid Credentials.
-        /// </summary>
-        internal static string InvalidCredentialsTitle {
-            get {
-                return ResourceManager.GetString("InvalidCredentialsTitle", resourceCulture);
             }
         }
         
@@ -610,20 +610,20 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Invalid Opening Balance.
+        /// </summary>
+        internal static string NegativeCashBalanceCaption {
+            get {
+                return ResourceManager.GetString("NegativeCashBalanceCaption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The opening cash balance cannot be less than zero..
         /// </summary>
         internal static string NegativeCashBalanceText {
             get {
                 return ResourceManager.GetString("NegativeCashBalanceText", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Invalid Opening Balance.
-        /// </summary>
-        internal static string NegativeCashBalanceTitle {
-            get {
-                return ResourceManager.GetString("NegativeCashBalanceTitle", resourceCulture);
             }
         }
         
@@ -763,6 +763,15 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Open session not found.
+        /// </summary>
+        internal static string OpenSessionNotFoundCaption {
+            get {
+                return ResourceManager.GetString("OpenSessionNotFoundCaption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to No open cash session was found..
         /// </summary>
         internal static string OpenSessionNotFoundText {
@@ -781,20 +790,29 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to An open shift already exists for your account. Please close the current shift before opening a new one..
+        ///   Looks up a localized string similar to Open Shift Exists.
         /// </summary>
-        internal static string OpenShiftExistsText {
+        internal static string OpenShiftCaption {
             get {
-                return ResourceManager.GetString("OpenShiftExistsText", resourceCulture);
+                return ResourceManager.GetString("OpenShiftCaption", resourceCulture);
             }
         }
         
         /// <summary>
         ///   Looks up a localized string similar to Open Shift Already Exists.
         /// </summary>
-        internal static string OpenShiftExistsTitle {
+        internal static string OpenShiftExistsCaption {
             get {
-                return ResourceManager.GetString("OpenShiftExistsTitle", resourceCulture);
+                return ResourceManager.GetString("OpenShiftExistsCaption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to An open shift already exists for your account. Please close the current shift before opening a new one..
+        /// </summary>
+        internal static string OpenShiftExistsText {
+            get {
+                return ResourceManager.GetString("OpenShiftExistsText", resourceCulture);
             }
         }
         
@@ -808,20 +826,20 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Open Shift Exists.
-        /// </summary>
-        internal static string OpenShiftTitle {
-            get {
-                return ResourceManager.GetString("OpenShiftTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Password.
         /// </summary>
         internal static string Password {
             get {
                 return ResourceManager.GetString("Password", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Password Changed.
+        /// </summary>
+        internal static string PasswordChangedCaption {
+            get {
+                return ResourceManager.GetString("PasswordChangedCaption", resourceCulture);
             }
         }
         
@@ -835,11 +853,11 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Password Changed.
+        ///   Looks up a localized string similar to Password Expired.
         /// </summary>
-        internal static string PasswordChangedTitle {
+        internal static string PasswordExpiredCaption {
             get {
-                return ResourceManager.GetString("PasswordChangedTitle", resourceCulture);
+                return ResourceManager.GetString("PasswordExpiredCaption", resourceCulture);
             }
         }
         
@@ -849,15 +867,6 @@ namespace SmartPOS_UILayer.Localizaation {
         internal static string PasswordExpiredText {
             get {
                 return ResourceManager.GetString("PasswordExpiredText", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Password Expired.
-        /// </summary>
-        internal static string PasswordExpiredTitle {
-            get {
-                return ResourceManager.GetString("PasswordExpiredTitle", resourceCulture);
             }
         }
         
@@ -873,9 +882,9 @@ namespace SmartPOS_UILayer.Localizaation {
         /// <summary>
         ///   Looks up a localized string similar to The new password must be different from the current password..
         /// </summary>
-        internal static string PasswordNotChangedTitle {
+        internal static string PasswordNotChangedCaption {
             get {
-                return ResourceManager.GetString("PasswordNotChangedTitle", resourceCulture);
+                return ResourceManager.GetString("PasswordNotChangedCaption", resourceCulture);
             }
         }
         
@@ -1114,6 +1123,24 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Transfer Cash Session.
+        /// </summary>
+        internal static string TransferCashSessionCaption {
+            get {
+                return ResourceManager.GetString("TransferCashSessionCaption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to TransferCashSessionFailedTitle.
+        /// </summary>
+        internal static string TransferCashSessionFailedCaption {
+            get {
+                return ResourceManager.GetString("TransferCashSessionFailedCaption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Failed to transfer the cash session..
         /// </summary>
         internal static string TransferCashSessionFailedText {
@@ -1123,11 +1150,29 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Transfer Success.
+        /// </summary>
+        internal static string TransferCashSessionSuccessCaption {
+            get {
+                return ResourceManager.GetString("TransferCashSessionSuccessCaption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Cash session transferred successfully..
         /// </summary>
         internal static string TransferCashSessionSuccessText {
             get {
                 return ResourceManager.GetString("TransferCashSessionSuccessText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Are you sure you want to transfer the cash session?.
+        /// </summary>
+        internal static string TransferCashSessionText {
+            get {
+                return ResourceManager.GetString("TransferCashSessionText", resourceCulture);
             }
         }
         
@@ -1159,20 +1204,20 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to User Not Found.
+        /// </summary>
+        internal static string UserNotFoundCaption {
+            get {
+                return ResourceManager.GetString("UserNotFoundCaption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The specified user could not be found..
         /// </summary>
         internal static string UserNotFoundText {
             get {
                 return ResourceManager.GetString("UserNotFoundText", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to User Not Found.
-        /// </summary>
-        internal static string UserNotFoundTitle {
-            get {
-                return ResourceManager.GetString("UserNotFoundTitle", resourceCulture);
             }
         }
         

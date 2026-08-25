@@ -90,7 +90,7 @@ namespace SmartPOS_UILayer.CashSessions
                     {
                         MessageBox.Show(
                             LanguageApplier.Get(LanguageKeys.NegativeCashBalanceText),
-                            LanguageApplier.Get(LanguageKeys.NegativeCashBalanceTitle),
+                            LanguageApplier.Get(LanguageKeys.NegativeCashBalanceCaption),
                             MessageBoxButtons.OK,
                             MessageBoxIcon.Error);
                         break;
@@ -100,7 +100,7 @@ namespace SmartPOS_UILayer.CashSessions
                     {
                         MessageBox.Show(
                           LanguageApplier.Get(LanguageKeys.OpenShiftExistsText),
-                          LanguageApplier.Get(LanguageKeys.OpenShiftExistsTitle),
+                          LanguageApplier.Get(LanguageKeys.OpenShiftExistsCaption),
                           MessageBoxButtons.OK,
                           MessageBoxIcon.Error);
                         break;
