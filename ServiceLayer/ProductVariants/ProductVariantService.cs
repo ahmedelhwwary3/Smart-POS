@@ -1,4 +1,5 @@
 using RepositoryLayer.Repositories.ProductVariants;
+using RepositoryLayer.Repositories.ProductVariants.DTOs;
 
 namespace ServiceLayer.ProductVariants;
 
@@ -9,5 +10,10 @@ public class ProductVariantService : IProductVariantService
     public ProductVariantService(IProductVariantRepository repo)
     {
         _repo = repo;
+    }
+
+    public async Task<List<ProductVariantResponse>> GetProductVariantsByCategoryName(string name)
+    {
+        return await _repo.GetProductVariantsByCategoryName(name);
     }
 }

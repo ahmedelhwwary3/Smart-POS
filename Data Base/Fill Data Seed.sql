@@ -377,36 +377,36 @@ INSERT INTO [dbo].[Categories]
     [Status]
 )
 VALUES
-(N'Beverages',               1, 1),
-(N'Dairy Products',          2, 1),
-(N'Bakery',                  3, 1),
-(N'Snacks',                  4, 1),
-(N'Frozen Foods',            5, 1),
-(N'Fresh Fruits',            6, 1),
-(N'Fresh Vegetables',        7, 1),
-(N'Meat & Poultry',          8, 1),
-(N'Seafood',                 9, 1),
-(N'Rice & Pasta',           10, 1),
-(N'Canned Foods',           11, 1),
-(N'Breakfast',              12, 1),
-(N'Cooking Oils',           13, 1),
-(N'Spices & Seasonings',    14, 1),
-(N'Sweets & Chocolate',     15, 1),
-(N'Baby Products',          16, 1),
-(N'Personal Care',          17, 1),
-(N'Cleaning Supplies',      18, 1),
-(N'Paper Products',         19, 1),
-(N'Pet Supplies',           20, 1),
-
--- Inactive
-(N'Stationery',             21, 2),
-(N'Toys',                   22, 2),
-(N'Seasonal Products',      23, 2),
-(N'Party Supplies',         24, 2),
-
--- Deleted
-(N'Video Games',            25, 3),
-(N'DVD & Blu-ray',          26, 3);
+(N'Beverages',          1),
+(N'Dairy Products',     1),
+(N'Bakery',             1),
+(N'Snacks',             1),
+(N'Frozen Foods',       1),
+(N'Fresh Fruits',       1),
+(N'Fresh Vegetables',   1),
+(N'Meat & Poultry',     1),
+(N'Seafood',            1),
+(N'Rice & Pasta',       1),
+(N'Canned Foods',       1),
+(N'Breakfast',          1),
+(N'Cooking Oils',       1),
+(N'Spices & Seasonings' 1),
+(N'Sweets & Chocolate', 1),
+(N'Baby Products',      1),
+(N'Personal Care',      1),
+(N'Cleaning Supplies',  1),
+(N'Paper Products',     1),
+(N'Pet Supplies',       1),
+                        
+-- Inactive             
+(N'Stationery',         2),
+(N'Toys',               2),
+(N'Seasonal Products',  2),
+(N'Party Supplies',     2),
+                        
+-- Deleted              
+(N'Video Games',        3),
+(N'DVD & Blu-ray',      3);
 GO
 
 

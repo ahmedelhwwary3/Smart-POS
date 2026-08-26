@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using RepositoryLayer.Enums;
 
 namespace RepositoryLayer.Repositories.Categories.Configurations
 {
@@ -16,6 +17,8 @@ namespace RepositoryLayer.Repositories.Categories.Configurations
             builder.HasIndex(e => e.Name, "UQ_Categories_Name")
                  .IsUnique()
                  .HasFilter("([Status]<>(3))");
+
+            builder.HasQueryFilter(e=>e.Status!= enRecordStatus.Deleted);
         }
     }
 }

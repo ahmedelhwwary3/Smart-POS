@@ -1,4 +1,5 @@
 ﻿using RepositoryLayer.Entities;
+using RepositoryLayer.Repositories.ProductVariants.DTOs;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,5 +10,6 @@ namespace RepositoryLayer.Repositories.ProductVariants
 {
     public interface IProductVariantRepository:IRepository<ProductVariant>
     {
+        Task<List<ProductVariantResponse>> GetProductVariantsByCategoryName(string name);
     }
 }

@@ -30,8 +30,7 @@ namespace SmartPOS_UILayer.Dashboard
             if (ServiceProvider == null)
                 return;
 
-            Preferences = ServiceProvider
-                .GetRequiredService<IPreferencesManager>(); 
+            Preferences = ServiceProvider.GetRequiredService<IPreferencesManager>(); 
         }
 
         protected override void OnLoad(EventArgs e)
@@ -41,17 +40,11 @@ namespace SmartPOS_UILayer.Dashboard
 
             lblValue.Tag = LanguageKeys.NotAvailable;
             lblChangePercentage.Tag= LanguageKeys.ChangePercentage;
+
             lblChangePercentage.BackColor = pnlCard.FillColor;
             lblTitle.BackColor = pnlCard.FillColor;
-            lblChangePercentage.BackColor = pnlCard.FillColor;
+            lblChangePercentage.BackColor = pnlCard.FillColor; 
 
-            lblChangePercentage.ForeColor = Preferences.Theme.Current.SecondaryText;
-            lblTitle.ForeColor = Preferences.Theme.Current.PrimaryText;
-            lblValue.ForeColor = Preferences.Theme.Current.PrimaryText;
-
-            lblTitle.Font = SmartFonts.SectionTitle;
-            lblValue.Font = SmartFonts.ScreenTitle;
-            lblChangePercentage.Font = SmartFonts.BodyText;
             base.OnLoad(e);
             Preferences.ApplyAllFromCurrent(this); 
         }

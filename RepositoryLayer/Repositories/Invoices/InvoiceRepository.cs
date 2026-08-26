@@ -111,7 +111,7 @@ namespace RepositoryLayer.Repositories.Invoices
                 .Select(s => new DashboardCashSession
                 {
                     OpenedAt = TimeOnly.FromDateTime(s.OpenedAt),
-                    CashierName = s.User.FullName,
+                    CashierName = $"{s.User.FullName} ({s.User.UserName})",
                     OpeningCash = s.OpeningCash
                 }).SingleOrDefaultAsync();
 

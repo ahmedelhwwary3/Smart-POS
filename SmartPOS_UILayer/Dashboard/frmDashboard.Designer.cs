@@ -103,7 +103,7 @@ namespace SmartPOS_UILayer.Dashboard
             pnlUser = new Guna.UI2.WinForms.Guna2Panel();
             guna2PictureBox1 = new Guna.UI2.WinForms.Guna2PictureBox();
             lblUserName = new ctrlSmartLabel();
-            btnLogout = new Guna.UI2.WinForms.Guna2Button();
+            btnClose = new Guna.UI2.WinForms.Guna2Button();
             lblUserRole = new ctrlSmartLabel();
             pnlLogo = new Guna.UI2.WinForms.Guna2Panel();
             lblAppName = new ctrlSmartLabel();
@@ -552,7 +552,7 @@ namespace SmartPOS_UILayer.Dashboard
             // 
             pnlUser.Controls.Add(guna2PictureBox1);
             pnlUser.Controls.Add(lblUserName);
-            pnlUser.Controls.Add(btnLogout);
+            pnlUser.Controls.Add(btnClose);
             pnlUser.Controls.Add(lblUserRole);
             pnlUser.CustomizableEdges = customizableEdges33;
             pnlUser.Dock = DockStyle.Right;
@@ -584,28 +584,28 @@ namespace SmartPOS_UILayer.Dashboard
             lblUserName.TabIndex = 1;
             lblUserName.Text = "User name";
             // 
-            // btnLogout
+            // btnClose
             // 
-            btnLogout.BackColor = Color.Transparent;
-            btnLogout.CustomizableEdges = customizableEdges31;
-            btnLogout.DisabledState.BorderColor = Color.DarkGray;
-            btnLogout.DisabledState.CustomBorderColor = Color.DarkGray;
-            btnLogout.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
-            btnLogout.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
-            btnLogout.FillColor = Color.Transparent;
-            btnLogout.Font = new Font("Segoe UI", 9F);
-            btnLogout.ForeColor = Color.White;
-            btnLogout.Image = Resources.Icons.logout_256;
-            btnLogout.ImageAlign = HorizontalAlignment.Left;
-            btnLogout.ImageSize = new Size(40, 40);
-            btnLogout.Location = new Point(216, 7);
-            btnLogout.Name = "btnLogout";
-            btnLogout.ShadowDecoration.CustomizableEdges = customizableEdges32;
-            btnLogout.Size = new Size(149, 44);
-            btnLogout.TabIndex = 0;
-            btnLogout.Text = "Logout";
-            btnLogout.TextAlign = HorizontalAlignment.Right;
-            btnLogout.Click += btnLogout_Click;
+            btnClose.BackColor = Color.Transparent;
+            btnClose.CustomizableEdges = customizableEdges31;
+            btnClose.DisabledState.BorderColor = Color.DarkGray;
+            btnClose.DisabledState.CustomBorderColor = Color.DarkGray;
+            btnClose.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
+            btnClose.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
+            btnClose.FillColor = Color.Transparent;
+            btnClose.Font = new Font("Segoe UI", 9F);
+            btnClose.ForeColor = Color.White;
+            btnClose.Image = Resources.Icons.logout_256;
+            btnClose.ImageAlign = HorizontalAlignment.Left;
+            btnClose.ImageSize = new Size(40, 40);
+            btnClose.Location = new Point(257, 7);
+            btnClose.Name = "btnClose";
+            btnClose.ShadowDecoration.CustomizableEdges = customizableEdges32;
+            btnClose.Size = new Size(112, 44);
+            btnClose.TabIndex = 0;
+            btnClose.Text = "Close";
+            btnClose.TextAlign = HorizontalAlignment.Right;
+            btnClose.Click += btnClose_Click;
             // 
             // lblUserRole
             // 
@@ -745,7 +745,7 @@ namespace SmartPOS_UILayer.Dashboard
         private Label lblWhatsApp;
         private Label lblDevelopedBy;
         private Label lblEmail;
-        private Guna.UI2.WinForms.Guna2Button btnLogout;
+        private Guna.UI2.WinForms.Guna2Button btnClose;
         private Guna.UI2.WinForms.Guna2PictureBox guna2PictureBox1;
         private ctrlSmartLabel lblAppName;
         private ctrlSmartLabel lblUserRole;

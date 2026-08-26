@@ -290,24 +290,22 @@ GO
     Product categories displayed in POS.
 
 ==============================================================================*/
+  CREATE TABLE Categories
+  (
+      CategoryId INT IDENTITY(1,1) NOT NULL,
+      Name NVARCHAR(100) NOT NULL,
+      Status TINYINT NOT NULL,
 
-CREATE TABLE Categories
-(
-    CategoryId INT IDENTITY(1,1),
+      CONSTRAINT PK_Categories
+      PRIMARY KEY (CategoryId) ,
 
-    Name NVARCHAR(100) NOT NULL,
+      CONSTRAINT CK_Categories_Status
+      CHECK(Status IN (1,2,3)) 
 
-    DisplayOrder SMALLINT NOT NULL,
-
-    Status TINYINT NOT NULL,
-
-    CONSTRAINT PK_Categories
-        PRIMARY KEY(CategoryId),
-
-    CONSTRAINT CK_Categories_Status
-        CHECK(Status IN (1,2,3))
-);
-GO
+  );
+  CREATE UNIQUE INDEX UQ_Categories_Name
+  ON Categories(Name)
+  WHERE Status <> 3;
 
 /*------------------------------------------------------------------------------
     Unique Category Name
@@ -317,15 +315,7 @@ CREATE UNIQUE INDEX UQ_Categories_Name
 ON Categories(Name)
 WHERE Status <> 3;
 GO
-
-/*------------------------------------------------------------------------------
-    Display Order Index
-------------------------------------------------------------------------------*/
-
-CREATE INDEX IX_Categories_DisplayOrder
-ON Categories(DisplayOrder);
-GO
-
+ 
 /*==============================================================================
     TABLE: Products
 
@@ -339,46 +329,30 @@ GO
 
 ==============================================================================*/
 
-CREATE TABLE Products
-(
-    ProductId INT IDENTITY(1,1),
+    CREATE TABLE Products
+    (
+        ProductId INT IDENTITY(1,1),
 
-    CategoryId INT NOT NULL,
+        CategoryId INT NOT NULL,
 
-    Name NVARCHAR(150) NOT NULL,
+        Name NVARCHAR(150) NOT NULL,
 
-    DisplayOrder SMALLINT NOT NULL,
+        Status TINYINT NOT NULL,
 
-    Status TINYINT NOT NULL,
+        CONSTRAINT PK_Products
+            PRIMARY KEY(ProductId),
 
-    CONSTRAINT PK_Products
-        PRIMARY KEY(ProductId),
+        CONSTRAINT FK_Products_Categories
+            FOREIGN KEY(CategoryId)
+            REFERENCES Categories(CategoryId),
 
-    CONSTRAINT FK_Products_Categories
-        FOREIGN KEY(CategoryId)
-        REFERENCES Categories(CategoryId),
+        CONSTRAINT CK_Products_Status
+            CHECK(Status IN (1,2,3))
+    );
 
-    CONSTRAINT CK_Products_Status
-        CHECK(Status IN (1,2,3))
-);
-GO
-
-/*------------------------------------------------------------------------------
-    Product Name
-------------------------------------------------------------------------------*/
-
-CREATE UNIQUE INDEX UQ_Products_Category_Name
-ON Products(CategoryId, Name)
-WHERE Status <> 3;
-GO
-
-/*------------------------------------------------------------------------------
-    Display Order
-------------------------------------------------------------------------------*/
-
-CREATE INDEX IX_Products_DisplayOrder
-ON Products(DisplayOrder);
-GO
+     CREATE UNIQUE INDEX UQ_Products_Category_Name
+         ON Products(CategoryId, Name)
+         WHERE Status <> 3;
 
 /*==============================================================================
     TABLE: ProductVariants

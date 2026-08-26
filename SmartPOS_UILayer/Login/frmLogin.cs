@@ -197,7 +197,7 @@ namespace SmartPOS_UILayer.Login
         private void ShowDashboardScreen()
         {
             frmDashboard frm = new frmDashboard(this);
-            frm.OnLogout += ApplyPreferencesFromRegistry;
+            frm.OnBackRequested += ApplyPreferencesFromRegistry;
             frm.ShowDialog();
         }
 
@@ -222,7 +222,7 @@ namespace SmartPOS_UILayer.Login
                 if (hasUserOpenShift)
                 {
                     frmPOS frm = new frmPOS(this);
-                    frm.OnLogout += ApplyPreferencesFromRegistry;
+                    frm.OnBackRequested += ApplyPreferencesFromRegistry;
                     frm.ShowDialog();
                     return;
                 }

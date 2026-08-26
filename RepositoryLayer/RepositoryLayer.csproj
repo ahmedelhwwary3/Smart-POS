@@ -22,7 +22,6 @@
     <Folder Include="Repositories\BusinessSettings\DTOs\" />
     <Folder Include="Repositories\BusinessSettings\Enums\" />
     <Folder Include="Repositories\BusinessSettings\Results\" />
-    <Folder Include="Repositories\Categories\DTOs\" />
     <Folder Include="Repositories\Categories\Enums\" />
     <Folder Include="Repositories\Categories\Results\" />
     <Folder Include="Repositories\ReturnedInvoiceItems\DTOs\" />
@@ -53,7 +52,6 @@
     <Folder Include="Repositories\Products\DTOs\" />
     <Folder Include="Repositories\Products\Enums\" />
     <Folder Include="Repositories\Products\Results\" />
-    <Folder Include="Repositories\ProductVariants\DTOs\" />
     <Folder Include="Repositories\ProductVariants\Enums\" />
     <Folder Include="Repositories\ProductVariants\Results\" />
     <Folder Include="Repositories\QuickAccessGroups\DTOs\" />

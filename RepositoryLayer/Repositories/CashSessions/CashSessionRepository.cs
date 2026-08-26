@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using RepositoryLayer.Repositories.CashSessions.Enums;
 using Microsoft.EntityFrameworkCore;
+using RepositoryLayer.Enums;
 using RepositoryLayer.Repositories.CashSessions.DTOs;
 
 namespace RepositoryLayer.Repositories.CashSessions
@@ -60,7 +61,7 @@ namespace RepositoryLayer.Repositories.CashSessions
         public async Task<GetTransferCashSessionDetailsResponse?> GetTransferCashSessionDetailsAsync()
         {
             string? sessionCashierName = await Context.CashSessions
-                .Where(s => s.Status == enCashSessionStatus.Open)
+                .Where(s => s.Status == enCashSessionStatus.Open && s.User.Status==enRecordStatus.Active)
                 .OrderByDescending(s => s.SessionId)
                 .Select(s => $"{s.User.FullName} ({s.User.UserName})")
                 .SingleOrDefaultAsync();

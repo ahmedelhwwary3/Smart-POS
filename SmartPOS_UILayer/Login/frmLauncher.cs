@@ -19,6 +19,7 @@ using SmartPOS_UILayer.CashSessions;
 using SmartPOS_UILayer.Global.Forms;
 using SmartPOS_UILayer.POS;
 using SmartPOS_UILayer.Dashboard;
+using ServiceLayer.CashSessions;
 
 namespace SmartPOS_UILayer.Login
 {
@@ -28,12 +29,14 @@ namespace SmartPOS_UILayer.Login
         private frmLogin _frmLogin;
         private bool _userHasOpenShift;
         public event EventHandler OnLogout;
+        private readonly ICashSessionService _cashSessionService;
 
         public frmLauncher(frmLogin frm)
         {
             this.FormClosed += btnLogout_Click;
             InitializeComponent();
             _frmLogin = frm;
+            _cashSessionService = ServiceProvider.GetRequiredService<ICashSessionService>();
         }
 
         protected override async void OnLoad(EventArgs e)
@@ -59,6 +62,9 @@ namespace SmartPOS_UILayer.Login
 
             btnDashboard.Cursor = Cursors.Hand;
             btnPOS.Cursor = Cursors.Hand;
+
+            lblPOSDecsription.ForeColor= Preferences.Theme.Current.PrimaryText;
+            lblPOSTitle.ForeColor = Preferences.Theme.Current.PrimaryText;
         }
 
         protected override void SetLanguageKeys()
@@ -83,6 +89,8 @@ namespace SmartPOS_UILayer.Login
             pnlPOS.Enabled = (_userHasOpenShift
                 || Session.Cash == null
                 || Session.Cash.Status != enCashSessionStatus.Open);
+
+            pbPOS.Enabled = pnlPOS.Enabled;
 
             lblPOSDecsription.Tag = (_userHasOpenShift ?
                 LanguageKeys.ResumeShift : LanguageKeys.OpenNewShift);
@@ -125,8 +133,9 @@ namespace SmartPOS_UILayer.Login
             _frmDashboard.OnCashSessionTransfered += RefreshData;
         }
 
-        public void RefreshData(object sender, EventArgs e)
-        { 
+        public async void RefreshData(object sender, EventArgs e)
+        {
+            Session.Cash = await _cashSessionService.GetLoginCashSessionAsync();
             OnLoad(null);
         }
 

@@ -32,45 +32,14 @@
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges2 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges3 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges4 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            lblTitle = new Label();
-            lblValue = new Label();
-            lblChangePercentage = new Label();
             pbIcon = new Guna.UI2.WinForms.Guna2PictureBox();
             pnlCard = new Guna.UI2.WinForms.Guna2Panel();
+            lblChangePercentage = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
+            lblValue = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
+            lblTitle = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
             ((System.ComponentModel.ISupportInitialize)pbIcon).BeginInit();
             pnlCard.SuspendLayout();
             SuspendLayout();
-            // 
-            // lblTitle
-            // 
-            lblTitle.AutoSize = true;
-            lblTitle.BackColor = Color.Transparent;
-            lblTitle.Location = new Point(91, 51);
-            lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(29, 15);
-            lblTitle.TabIndex = 19;
-            lblTitle.Text = "Title";
-            // 
-            // lblValue
-            // 
-            lblValue.AutoSize = true;
-            lblValue.BackColor = Color.Transparent;
-            lblValue.Location = new Point(29, 102);
-            lblValue.Name = "lblValue";
-            lblValue.Size = new Size(35, 15);
-            lblValue.TabIndex = 20;
-            lblValue.Text = "Value";
-            // 
-            // lblChangePercentage
-            // 
-            lblChangePercentage.AutoSize = true;
-            lblChangePercentage.BackColor = Color.Transparent;
-            lblChangePercentage.ForeColor = SystemColors.ControlText;
-            lblChangePercentage.Location = new Point(29, 132);
-            lblChangePercentage.Name = "lblChangePercentage";
-            lblChangePercentage.Size = new Size(48, 15);
-            lblChangePercentage.TabIndex = 21;
-            lblChangePercentage.Text = "Change";
             // 
             // pbIcon
             // 
@@ -87,10 +56,11 @@
             // 
             // pnlCard
             // 
-            pnlCard.Controls.Add(pbIcon);
-            pnlCard.Controls.Add(lblTitle);
+            pnlCard.BackColor = Color.Transparent;
             pnlCard.Controls.Add(lblChangePercentage);
+            pnlCard.Controls.Add(pbIcon);
             pnlCard.Controls.Add(lblValue);
+            pnlCard.Controls.Add(lblTitle);
             pnlCard.CustomizableEdges = customizableEdges3;
             pnlCard.Dock = DockStyle.Fill;
             pnlCard.Location = new Point(0, 0);
@@ -98,6 +68,36 @@
             pnlCard.ShadowDecoration.CustomizableEdges = customizableEdges4;
             pnlCard.Size = new Size(332, 186);
             pnlCard.TabIndex = 24;
+            // 
+            // lblChangePercentage
+            // 
+            lblChangePercentage.AutoSize = true;
+            lblChangePercentage.Location = new Point(29, 132);
+            lblChangePercentage.Name = "lblChangePercentage";
+            lblChangePercentage.Size = new Size(110, 15);
+            lblChangePercentage.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
+            lblChangePercentage.TabIndex = 25;
+            lblChangePercentage.Text = "Change Percentage";
+            // 
+            // lblValue
+            // 
+            lblValue.AutoSize = true;
+            lblValue.Location = new Point(29, 102);
+            lblValue.Name = "lblValue";
+            lblValue.Size = new Size(35, 15);
+            lblValue.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
+            lblValue.TabIndex = 24;
+            lblValue.Text = "Value";
+            // 
+            // lblTitle
+            // 
+            lblTitle.AutoSize = true;
+            lblTitle.Location = new Point(91, 51);
+            lblTitle.Name = "lblTitle";
+            lblTitle.Size = new Size(29, 15);
+            lblTitle.SmartFont = Global.Controls.Enums.enSmartLabelFont.SectionTitle;
+            lblTitle.TabIndex = 26;
+            lblTitle.Text = "Title";
             // 
             // ctrlDashboardKPICard
             // 
@@ -112,10 +112,10 @@
         }
 
         #endregion
-        private Label lblTitle;
-        private Label lblValue;
-        private Label lblChangePercentage;
         private Guna.UI2.WinForms.Guna2PictureBox pbIcon;
         private Guna.UI2.WinForms.Guna2Panel pnlCard;
+        private Global.Controls.ctrlSmartLabel lblChangePercentage;
+        private Global.Controls.ctrlSmartLabel lblValue;
+        private Global.Controls.ctrlSmartLabel lblTitle;
     }
 }

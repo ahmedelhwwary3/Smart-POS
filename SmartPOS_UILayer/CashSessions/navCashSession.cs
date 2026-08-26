@@ -37,10 +37,16 @@ namespace SmartPOS_UILayer.CashSessions
             bool hasOpenSession = cashSession is not null && cashSession.Status == enCashSessionStatus.Open;
             btnForceClose.Enabled = hasOpenSession && Session.User.HasPermission(enPermissions.CloseCashSession);
             btnTransfer.Enabled = hasOpenSession && Session.User.HasPermission(enPermissions.TransferCashSession); 
+
             if (hasOpenSession)
+            {
                 SetOpenCashSessionValues(cashSession);
+            }
             else
+            {
                 SetClosedCashSessionProberties();
+            }
+
             base.OnLoad(e);
             Preferences.ApplyLanguageFromCurrent(this);
             
@@ -105,9 +111,7 @@ namespace SmartPOS_UILayer.CashSessions
         }
 
         private async void RefreshFormData(object sender, EventArgs e)
-        { 
-            Session.Cash = await _cashSessionService
-                .GetLoginCashSessionAsync();
+        {  
             OnLoad(null);
         }
 

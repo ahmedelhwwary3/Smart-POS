@@ -5,19 +5,14 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using RepositoryLayer.Enums;
 
-namespace RepositoryLayer.Entities;
-
-[Index("DisplayOrder", Name = "IX_Categories_DisplayOrder")]
+namespace RepositoryLayer.Entities; 
 public partial class Category
 {
     [Key]
     public int CategoryId { get; set; }
 
     [StringLength(100)]
-    public string Name { get; set; } = null!;
-
-    public short DisplayOrder { get; set; }
-
+    public string Name { get; set; } = null!;  
     public enRecordStatus Status { get; set; } 
     public virtual ICollection<Product> Products { get; set; } = new List<Product>();
 }

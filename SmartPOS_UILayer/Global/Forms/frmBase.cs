@@ -44,7 +44,24 @@ namespace SmartPOS_UILayer.Global.Forms
                 ??throw new Exception("Application Version is not configured"); 
         }
 
+        protected string GetDeveloperWhatsApp()
+        {
+            return Program.Configuration.GetSection("Developer").GetSection("WhatsApp").Value
+                 ?? throw new Exception("Developer  WhatsApp is not configured");
+        }
 
+        protected string GetDeveloperEmail()
+        {
+            return Program.Configuration.GetSection("Developer").GetSection("Email").Value
+                 ?? throw new Exception("Developer Email is not configured");
+        }
+
+        protected string GetDeveloperName()
+        {
+            return Program.Configuration.GetSection("Developer").GetSection("Name").Value
+                 ?? throw new Exception("Developer Name is not configured");
+        }
+         
         protected string GetApplicationName()
         {
             return Program.Configuration.GetSection("Application").GetSection("Name").Value

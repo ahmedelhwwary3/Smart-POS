@@ -1,4 +1,5 @@
 ﻿using RepositoryLayer.Entities;
+using RepositoryLayer.Repositories.Categories.DTOs;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,5 +10,6 @@ namespace RepositoryLayer.Repositories.Categories
 {
     public interface ICategoryRepository:IRepository<Category>
     {
+        Task<List<CategoryLookUpResponse>> GetAllCategoryLookUpItemsAsync();
     }
 }

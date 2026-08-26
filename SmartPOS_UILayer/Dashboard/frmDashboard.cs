@@ -35,7 +35,7 @@ namespace SmartPOS_UILayer.Dashboard
 {
     public partial class frmDashboard : frmBase
     {
-        public event EventHandler OnLogout;
+        public event EventHandler OnBackRequested;
         public event EventHandler OnCashSessionForceClosed;
         public event EventHandler OnCashSessionTransfered;
         private readonly frmLauncher _frmLauncher;
@@ -45,7 +45,7 @@ namespace SmartPOS_UILayer.Dashboard
             frmLauncher frmLauncher = null)
         {
             InitializeComponent();
-            this.FormClosed += btnLogout_Click;
+            this.FormClosed += btnClose_Click;
             _frmLogin = frmLogin;
             _frmLauncher = frmLauncher;
         }
@@ -58,7 +58,7 @@ namespace SmartPOS_UILayer.Dashboard
             btnCategories.Tag = LanguageKeys.Categories;
             btnCustomers.Tag = LanguageKeys.Customers;
             btnInventory.Tag = LanguageKeys.Inventory;
-            btnLogout.Tag = LanguageKeys.Logout;
+            btnClose.Tag = LanguageKeys.Close;
             btnProducts.Tag = LanguageKeys.Products; 
             btnReports.Tag = LanguageKeys.Reports;
             btnSettings.Tag = LanguageKeys.Settings;
@@ -114,13 +114,16 @@ namespace SmartPOS_UILayer.Dashboard
             flwNavigation.BackColor =
                 Preferences.Theme.Current.SidebarBackground;
 
-            btnLogout.ForeColor =
+            btnClose.ForeColor =
                 Preferences.Theme.Current.PrimaryText;
 
             lblVersion.Font = SmartFonts.Caption;
             lblVersion.Text = GetApplicationVersion();
             lblAppName.Text = GetApplicationName();
             lblAppName.Font = SmartFonts.SectionTitle;
+            lblWhatsApp.Text = GetDeveloperWhatsApp();
+            lblDevelopedBy.Text = GetDeveloperName();
+            lblEmail.Text = GetDeveloperEmail(); 
 
             pnlContent.CustomBorderThickness = new Padding(1, 0, 0, 0);
             pnlContent.CustomBorderColor =
@@ -226,11 +229,12 @@ namespace SmartPOS_UILayer.Dashboard
             Navigate();
         }
 
-        private void btnLogout_Click(object sender, EventArgs e)
+        private void btnClose_Click(object sender, EventArgs e)
         {
-            OnLogout?.Invoke(this, EventArgs.Empty); 
+            OnBackRequested?.Invoke(this, EventArgs.Empty); 
             if (_frmLauncher != null)
-            {  
+            {
+                _frmLauncher.Refresh();
                 _frmLauncher.Show(); 
             }
             else

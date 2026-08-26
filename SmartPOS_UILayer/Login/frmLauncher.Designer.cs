@@ -59,13 +59,13 @@ namespace SmartPOS_UILayer.Login
             pnlPOS = new Guna.UI2.WinForms.Guna2GradientPanel();
             lblPOSDecsription = new ctrlSmartLabel();
             btnPOS = new Guna.UI2.WinForms.Guna2CircleButton();
-            guna2PictureBox2 = new Guna.UI2.WinForms.Guna2PictureBox();
+            pbPOS = new Guna.UI2.WinForms.Guna2PictureBox();
             lblPOSTitle = new ctrlSmartLabel();
             pnlDashboard = new Guna.UI2.WinForms.Guna2GradientPanel();
             lblDashboardDescription = new ctrlSmartLabel();
             lblDashboardTitle = new ctrlSmartLabel();
             btnDashboard = new Guna.UI2.WinForms.Guna2CircleButton();
-            guna2PictureBox1 = new Guna.UI2.WinForms.Guna2PictureBox();
+            pbDashboard = new Guna.UI2.WinForms.Guna2PictureBox();
             pnlHeader = new Guna.UI2.WinForms.Guna2Panel();
             lblRole = new ctrlSmartLabel();
             lblUser = new ctrlSmartLabel();
@@ -73,9 +73,9 @@ namespace SmartPOS_UILayer.Login
             pnlFooter.SuspendLayout();
             pnlBody.SuspendLayout();
             pnlPOS.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)guna2PictureBox2).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pbPOS).BeginInit();
             pnlDashboard.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)guna2PictureBox1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pbDashboard).BeginInit();
             pnlHeader.SuspendLayout();
             SuspendLayout();
             // 
@@ -163,7 +163,7 @@ namespace SmartPOS_UILayer.Login
             pnlPOS.BorderThickness = 1;
             pnlPOS.Controls.Add(lblPOSDecsription);
             pnlPOS.Controls.Add(btnPOS);
-            pnlPOS.Controls.Add(guna2PictureBox2);
+            pnlPOS.Controls.Add(pbPOS);
             pnlPOS.Controls.Add(lblPOSTitle);
             pnlPOS.CustomizableEdges = customizableEdges10;
             pnlPOS.Location = new Point(311, 62);
@@ -179,7 +179,6 @@ namespace SmartPOS_UILayer.Login
             lblPOSDecsription.Name = "lblPOSDecsription";
             lblPOSDecsription.Size = new Size(89, 15);
             lblPOSDecsription.SmartFont = enSmartLabelFont.SectionTitle;
-            lblPOSDecsription.SmartStyle = enSmartLabelStyle.Secondary;
             lblPOSDecsription.TabIndex = 19;
             lblPOSDecsription.Text = "POSDecsription";
             // 
@@ -202,20 +201,20 @@ namespace SmartPOS_UILayer.Login
             btnPOS.TabIndex = 1;
             btnPOS.Click += btnPOS_Click;
             // 
-            // guna2PictureBox2
+            // pbPOS
             // 
-            guna2PictureBox2.BackColor = Color.Transparent;
-            guna2PictureBox2.CustomizableEdges = customizableEdges8;
-            guna2PictureBox2.FillColor = Color.Transparent;
-            guna2PictureBox2.Image = Resources.Icons.pos128;
-            guna2PictureBox2.ImageRotate = 0F;
-            guna2PictureBox2.Location = new Point(88, 51);
-            guna2PictureBox2.Name = "guna2PictureBox2";
-            guna2PictureBox2.ShadowDecoration.CustomizableEdges = customizableEdges9;
-            guna2PictureBox2.Size = new Size(66, 70);
-            guna2PictureBox2.SizeMode = PictureBoxSizeMode.StretchImage;
-            guna2PictureBox2.TabIndex = 17;
-            guna2PictureBox2.TabStop = false;
+            pbPOS.BackColor = Color.Transparent;
+            pbPOS.CustomizableEdges = customizableEdges8;
+            pbPOS.FillColor = Color.Transparent;
+            pbPOS.Image = Resources.Icons.pos128;
+            pbPOS.ImageRotate = 0F;
+            pbPOS.Location = new Point(88, 51);
+            pbPOS.Name = "pbPOS";
+            pbPOS.ShadowDecoration.CustomizableEdges = customizableEdges9;
+            pbPOS.Size = new Size(66, 70);
+            pbPOS.SizeMode = PictureBoxSizeMode.StretchImage;
+            pbPOS.TabIndex = 17;
+            pbPOS.TabStop = false;
             // 
             // lblPOSTitle
             // 
@@ -224,7 +223,6 @@ namespace SmartPOS_UILayer.Login
             lblPOSTitle.Name = "lblPOSTitle";
             lblPOSTitle.Size = new Size(51, 15);
             lblPOSTitle.SmartFont = enSmartLabelFont.SectionTitle;
-            lblPOSTitle.SmartStyle = enSmartLabelStyle.Secondary;
             lblPOSTitle.TabIndex = 18;
             lblPOSTitle.Text = "POSTitle";
             // 
@@ -236,7 +234,7 @@ namespace SmartPOS_UILayer.Login
             pnlDashboard.Controls.Add(lblDashboardDescription);
             pnlDashboard.Controls.Add(lblDashboardTitle);
             pnlDashboard.Controls.Add(btnDashboard);
-            pnlDashboard.Controls.Add(guna2PictureBox1);
+            pnlDashboard.Controls.Add(pbDashboard);
             pnlDashboard.CustomizableEdges = customizableEdges15;
             pnlDashboard.Location = new Point(41, 62);
             pnlDashboard.Name = "pnlDashboard";
@@ -249,11 +247,10 @@ namespace SmartPOS_UILayer.Login
             lblDashboardDescription.AutoSize = true;
             lblDashboardDescription.Location = new Point(37, 203);
             lblDashboardDescription.Name = "lblDashboardDescription";
-            lblDashboardDescription.Size = new Size(51, 15);
+            lblDashboardDescription.Size = new Size(127, 15);
             lblDashboardDescription.SmartFont = enSmartLabelFont.SectionTitle;
-            lblDashboardDescription.SmartStyle = enSmartLabelStyle.Secondary;
             lblDashboardDescription.TabIndex = 20;
-            lblDashboardDescription.Text = "POSTitle";
+            lblDashboardDescription.Text = "Dashboard Description";
             // 
             // lblDashboardTitle
             // 
@@ -262,7 +259,6 @@ namespace SmartPOS_UILayer.Login
             lblDashboardTitle.Name = "lblDashboardTitle";
             lblDashboardTitle.Size = new Size(86, 15);
             lblDashboardTitle.SmartFont = enSmartLabelFont.SectionTitle;
-            lblDashboardTitle.SmartStyle = enSmartLabelStyle.Secondary;
             lblDashboardTitle.TabIndex = 19;
             lblDashboardTitle.Text = "DashboardTitle";
             // 
@@ -285,19 +281,19 @@ namespace SmartPOS_UILayer.Login
             btnDashboard.TabIndex = 0;
             btnDashboard.Click += btnDashboard_Click;
             // 
-            // guna2PictureBox1
+            // pbDashboard
             // 
-            guna2PictureBox1.BackColor = Color.Transparent;
-            guna2PictureBox1.CustomizableEdges = customizableEdges13;
-            guna2PictureBox1.FillColor = Color.Transparent;
-            guna2PictureBox1.Image = Resources.Icons.dashboard_64;
-            guna2PictureBox1.ImageRotate = 0F;
-            guna2PictureBox1.Location = new Point(86, 51);
-            guna2PictureBox1.Name = "guna2PictureBox1";
-            guna2PictureBox1.ShadowDecoration.CustomizableEdges = customizableEdges14;
-            guna2PictureBox1.Size = new Size(66, 70);
-            guna2PictureBox1.TabIndex = 17;
-            guna2PictureBox1.TabStop = false;
+            pbDashboard.BackColor = Color.Transparent;
+            pbDashboard.CustomizableEdges = customizableEdges13;
+            pbDashboard.FillColor = Color.Transparent;
+            pbDashboard.Image = Resources.Icons.dashboard_64;
+            pbDashboard.ImageRotate = 0F;
+            pbDashboard.Location = new Point(86, 51);
+            pbDashboard.Name = "pbDashboard";
+            pbDashboard.ShadowDecoration.CustomizableEdges = customizableEdges14;
+            pbDashboard.Size = new Size(66, 70);
+            pbDashboard.TabIndex = 17;
+            pbDashboard.TabStop = false;
             // 
             // pnlHeader
             // 
@@ -350,10 +346,10 @@ namespace SmartPOS_UILayer.Login
             pnlBody.ResumeLayout(false);
             pnlPOS.ResumeLayout(false);
             pnlPOS.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)guna2PictureBox2).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pbPOS).EndInit();
             pnlDashboard.ResumeLayout(false);
             pnlDashboard.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)guna2PictureBox1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pbDashboard).EndInit();
             pnlHeader.ResumeLayout(false);
             pnlHeader.PerformLayout();
             ResumeLayout(false);
@@ -369,8 +365,8 @@ namespace SmartPOS_UILayer.Login
         private Guna.UI2.WinForms.Guna2Button btnExit; 
         private Guna.UI2.WinForms.Guna2GradientPanel pnlDashboard; 
         private Guna.UI2.WinForms.Guna2GradientPanel pnlPOS;
-        private Guna.UI2.WinForms.Guna2PictureBox guna2PictureBox2; 
-        private Guna.UI2.WinForms.Guna2PictureBox guna2PictureBox1;
+        private Guna.UI2.WinForms.Guna2PictureBox pbPOS; 
+        private Guna.UI2.WinForms.Guna2PictureBox pbDashboard;
         private Guna.UI2.WinForms.Guna2CircleButton btnPOS;
         private Guna.UI2.WinForms.Guna2CircleButton btnDashboard;
         private ctrlSmartLabel lblRole;

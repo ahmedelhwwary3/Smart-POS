@@ -1,4 +1,6 @@
-﻿using RepositoryLayer.Entities;
+﻿using Microsoft.EntityFrameworkCore;
+using RepositoryLayer.Entities;
+using RepositoryLayer.Repositories.ProductVariants.DTOs;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,6 +17,18 @@ namespace RepositoryLayer.Repositories.ProductVariants
 
         }
 
-
+        public async Task<List<ProductVariantResponse>> GetProductVariantsByCategoryName(string name)
+        {
+            return await Context.ProductVariants
+                .Where(v => v.Product.Category.Name == name)
+                .Select(v => new ProductVariantResponse
+                { 
+                    ProductName = v.Product.Name,
+                    VariantId = v.VariantId,
+                    VariantName = v.Name,
+                    Price = v.SellingPrice,
+                    VariantQuantity = v.Quantity
+                }).ToListAsync(); 
+        }
     }
 }

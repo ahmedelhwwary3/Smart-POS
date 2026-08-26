@@ -6,8 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using RepositoryLayer.Enums;
 
 namespace RepositoryLayer.Entities;
-
-[Index("DisplayOrder", Name = "IX_Products_DisplayOrder")]
+ 
 public partial class Product
 {
     [Key]
@@ -16,10 +15,7 @@ public partial class Product
     public int CategoryId { get; set; }
 
     [StringLength(150)]
-    public string Name { get; set; } = null!;
-
-    public short DisplayOrder { get; set; }
-
+    public string Name { get; set; } = null!;  
     public enRecordStatus Status { get; set; } 
     public virtual Category Category { get; set; } = null!; 
     public virtual ICollection<ProductVariant> ProductVariants { get; set; } = new List<ProductVariant>();

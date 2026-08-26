@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 namespace RepositoryLayer.Repositories.Products
 {
     public interface IProductRepository:IRepository<Product>
-    {
+    { 
+
     }
 }
