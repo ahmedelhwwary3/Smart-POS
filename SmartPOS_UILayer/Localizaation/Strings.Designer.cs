@@ -313,7 +313,7 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Exit.
+        ///   Looks up a localized string similar to Exit Application.
         /// </summary>
         internal static string Exit {
             get {

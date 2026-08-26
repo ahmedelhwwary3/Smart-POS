@@ -48,27 +48,28 @@ namespace SmartPOS_UILayer.POS
             await FillCategoriesInFlowLayoutPanel();
             var firstButton = flwCategories.Controls[0];
             if (firstButton is not ctrlSmartSidebarButton btn)
-                throw new InvalidOperationException("Invalid ctrlSmartSidebarButton cast.");
-
+                throw new InvalidOperationException("Invalid ctrlSmartSidebarButton cast."); 
             btn.PerformClick();
             base.OnLoad(e);
-            SetFormValues();
-            btnClose.ForeColor = Preferences.Theme.Current.PrimaryText;
+            SetFormValues(); 
             flwCategories.Controls[0].Select();
             // Show Invocie Section & btns
         }
 
         private void SetFormValues()
         {
+            btnClose.ForeColor = Preferences.Theme.Current.PrimaryText;
+            flwProductCards.HorizontalScroll.Enabled = false;
             lblShiftOpendAtText.Text = Session.Cash.OpenedAt
                 .ToString(GlobalFormats.DashboardDateTime);
+
             lblAppName.Text = GetApplicationName();
             lblVersion.Text = GetApplicationVersion();
             lblEmail.Text = GetDeveloperEmail();
             lblDevelopedBy.Text = GetDeveloperName();
             lblWhatsApp.Text = GetDeveloperWhatsApp();
             lblRole.Text = Session.User.Role.ToString();
-            lblUserName.Text = Session.User.UserName;
+            lblUserName.Text = Session.User.UserName; 
         }
 
         private async Task FillCategoriesInFlowLayoutPanel()
