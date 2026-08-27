@@ -18,8 +18,57 @@ namespace SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Guna
 
         public void Apply(Guna2TabControl control)
         {
-            var theme = _themeManager.Current;
+            var theme = _themeManager.Current; 
 
+            // =========================================================
+            // Main Control
+            // =========================================================
+
+            control.BackColor = theme.WindowBackground;
+
+            // =========================================================
+            // Tab Button Size
+            // =========================================================
+
+            control.TabButtonSize = new Size(140, 40);
+            control.ItemSize = new Size(140, 40);
+
+            // =========================================================
+            // Idle State
+            // =========================================================
+
+            control.TabButtonIdleState.BorderColor = Color.Empty;
+            control.TabButtonIdleState.FillColor = theme.SurfaceBackground;
+            control.TabButtonIdleState.InnerColor = theme.SurfaceBackground;
+            control.TabButtonIdleState.ForeColor = theme.SecondaryText;
+
+            // =========================================================
+            // Hover State
+            // =========================================================
+
+            control.TabButtonHoverState.BorderColor = Color.Empty;
+            control.TabButtonHoverState.FillColor = theme.SurfaceHover;
+            control.TabButtonHoverState.InnerColor = theme.SurfaceHover;
+            control.TabButtonHoverState.ForeColor = theme.PrimaryText;
+
+            // =========================================================
+            // Selected State
+            // =========================================================
+
+            control.TabButtonSelectedState.BorderColor = Color.Empty;
+            control.TabButtonSelectedState.FillColor = theme.PrimaryColor;
+            control.TabButtonSelectedState.InnerColor = theme.PrimaryColor;
+            control.TabButtonSelectedState.ForeColor = theme.PrimaryText;
+
+            // =========================================================
+            // Selected Tab
+            // =========================================================
+
+            if (control.SelectedTab != null)
+            {
+                control.SelectedTab.BackColor = theme.SurfaceBackground;
+                control.SelectedTab.ForeColor = theme.PrimaryText;
+            }
         }
 
         void IGenericControlThemeHandler.Apply(Control control)

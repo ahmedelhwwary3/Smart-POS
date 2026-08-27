@@ -58,6 +58,7 @@ namespace SmartPOS_UILayer.POS
 
         private void SetFormValues()
         {
+            CustomizeFormControls(); 
             btnClose.ForeColor = Preferences.Theme.Current.PrimaryText;
             flwProductCards.HorizontalScroll.Enabled = false;
             lblShiftOpendAtText.Text = Session.Cash.OpenedAt
@@ -70,6 +71,16 @@ namespace SmartPOS_UILayer.POS
             lblWhatsApp.Text = GetDeveloperWhatsApp();
             lblRole.Text = Session.User.Role.ToString();
             lblUserName.Text = Session.User.UserName; 
+        }
+
+        private void CustomizeFormControls()
+        {
+            pnlUserInfo.BorderRadius = 0;
+            pnlUserInfo.BorderThickness = 0;
+            pnlSearch.BorderRadius = 0;
+            pnlSearch.BorderThickness = 0;
+            pnlLogo.BorderRadius = 0;
+            pnlLogo.BorderThickness = 0;
         }
 
         private async Task FillCategoriesInFlowLayoutPanel()

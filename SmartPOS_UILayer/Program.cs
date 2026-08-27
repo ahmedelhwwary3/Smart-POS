@@ -124,6 +124,7 @@ namespace SmartPOS_UILayer
             services.AddSingleton<IGenericControlThemeHandler, LinkLabelThemeHandler>();
 
             services.AddSingleton<IGenericControlThemeHandler, Guna2CheckBoxThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, Guna2PictureBoxThemeHandler>();
             services.AddSingleton<IGenericControlThemeHandler, Guna2ShadowPanelThemeHandler>();
             services.AddSingleton<IGenericControlThemeHandler, Guna2CircleButtonThemeHandler>();
             services.AddSingleton<IGenericControlThemeHandler, Guna2CirclePictureBoxThemeHandler>();

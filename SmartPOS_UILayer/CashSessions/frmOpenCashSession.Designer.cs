@@ -97,6 +97,7 @@ namespace SmartPOS_UILayer.CashSessions
             // 
             // pbImage
             // 
+            pbImage.BackColor = Color.Transparent;
             pbImage.CustomizableEdges = customizableEdges7;
             pbImage.Image = Resources.Images.openning_cash256;
             pbImage.ImageRotate = 0F;

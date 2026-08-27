@@ -75,7 +75,7 @@ namespace SmartPOS_UILayer.POS
             lblAppName = new ctrlSmartLabel();
             pbLogoIcon = new Guna.UI2.WinForms.Guna2PictureBox();
             lblShiftOpendAtText = new Label();
-            guna2Panel1 = new Guna.UI2.WinForms.Guna2Panel();
+            pnlUserInfo = new Guna.UI2.WinForms.Guna2Panel();
             guna2PictureBox1 = new Guna.UI2.WinForms.Guna2PictureBox();
             lblUserName = new ctrlSmartLabel();
             btnClose = new Guna.UI2.WinForms.Guna2Button();
@@ -97,7 +97,7 @@ namespace SmartPOS_UILayer.POS
             ((System.ComponentModel.ISupportInitialize)guna2PictureBox2).BeginInit();
             pnlLogo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pbLogoIcon).BeginInit();
-            guna2Panel1.SuspendLayout();
+            pnlUserInfo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)guna2PictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pbSearch).BeginInit();
             tapProductTiles.SuspendLayout();
@@ -248,7 +248,7 @@ namespace SmartPOS_UILayer.POS
             pnlSearch.Controls.Add(lblShiftOpenedAtValue);
             pnlSearch.Controls.Add(pnlLogo);
             pnlSearch.Controls.Add(lblShiftOpendAtText);
-            pnlSearch.Controls.Add(guna2Panel1);
+            pnlSearch.Controls.Add(pnlUserInfo);
             pnlSearch.Controls.Add(pbSearch);
             pnlSearch.Controls.Add(txtSearch);
             pnlSearch.CustomizableEdges = customizableEdges49;
@@ -261,6 +261,7 @@ namespace SmartPOS_UILayer.POS
             // 
             // guna2PictureBox2
             // 
+            guna2PictureBox2.BackColor = Color.Transparent;
             guna2PictureBox2.CustomizableEdges = customizableEdges33;
             guna2PictureBox2.Image = Resources.Icons.opendAt65;
             guna2PictureBox2.ImageRotate = 0F;
@@ -330,22 +331,23 @@ namespace SmartPOS_UILayer.POS
             lblShiftOpendAtText.Tag = "";
             lblShiftOpendAtText.Text = "ShiftOpendAt :";
             // 
-            // guna2Panel1
+            // pnlUserInfo
             // 
-            guna2Panel1.Controls.Add(guna2PictureBox1);
-            guna2Panel1.Controls.Add(lblUserName);
-            guna2Panel1.Controls.Add(btnClose);
-            guna2Panel1.Controls.Add(lblRole);
-            guna2Panel1.CustomizableEdges = customizableEdges43;
-            guna2Panel1.Dock = DockStyle.Right;
-            guna2Panel1.Location = new Point(875, 0);
-            guna2Panel1.Name = "guna2Panel1";
-            guna2Panel1.ShadowDecoration.CustomizableEdges = customizableEdges44;
-            guna2Panel1.Size = new Size(485, 58);
-            guna2Panel1.TabIndex = 25;
+            pnlUserInfo.Controls.Add(guna2PictureBox1);
+            pnlUserInfo.Controls.Add(lblUserName);
+            pnlUserInfo.Controls.Add(btnClose);
+            pnlUserInfo.Controls.Add(lblRole);
+            pnlUserInfo.CustomizableEdges = customizableEdges43;
+            pnlUserInfo.Dock = DockStyle.Right;
+            pnlUserInfo.Location = new Point(875, 0);
+            pnlUserInfo.Name = "pnlUserInfo";
+            pnlUserInfo.ShadowDecoration.CustomizableEdges = customizableEdges44;
+            pnlUserInfo.Size = new Size(485, 58);
+            pnlUserInfo.TabIndex = 25;
             // 
             // guna2PictureBox1
             // 
+            guna2PictureBox1.BackColor = Color.Transparent;
             guna2PictureBox1.CustomizableEdges = customizableEdges39;
             guna2PictureBox1.Image = Resources.Icons.user;
             guna2PictureBox1.ImageRotate = 0F;
@@ -416,6 +418,7 @@ namespace SmartPOS_UILayer.POS
             // 
             // txtSearch
             // 
+            txtSearch.BackColor = Color.Transparent;
             txtSearch.BorderRadius = 20;
             txtSearch.CustomizableEdges = customizableEdges47;
             txtSearch.DefaultText = "";
@@ -426,7 +429,7 @@ namespace SmartPOS_UILayer.POS
             txtSearch.FocusedState.BorderColor = Color.FromArgb(94, 148, 255);
             txtSearch.Font = new Font("Segoe UI", 9F);
             txtSearch.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
-            txtSearch.Location = new Point(361, 13);
+            txtSearch.Location = new Point(372, 13);
             txtSearch.Name = "txtSearch";
             txtSearch.PlaceholderText = "Search by barcode or name..";
             txtSearch.SelectedText = "";
@@ -510,8 +513,8 @@ namespace SmartPOS_UILayer.POS
             pnlLogo.ResumeLayout(false);
             pnlLogo.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pbLogoIcon).EndInit();
-            guna2Panel1.ResumeLayout(false);
-            guna2Panel1.PerformLayout();
+            pnlUserInfo.ResumeLayout(false);
+            pnlUserInfo.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)guna2PictureBox1).EndInit();
             ((System.ComponentModel.ISupportInitialize)pbSearch).EndInit();
             tapProductTiles.ResumeLayout(false);
@@ -543,7 +546,7 @@ namespace SmartPOS_UILayer.POS
         private FlowLayoutPanel flwProductCards;
         private TabPage tabPage2;
         private Guna.UI2.WinForms.Guna2Button btnClose;
-        private Guna.UI2.WinForms.Guna2Panel guna2Panel1;
+        private Guna.UI2.WinForms.Guna2Panel pnlUserInfo;
         private Guna.UI2.WinForms.Guna2PictureBox guna2PictureBox1;
         private ctrlSmartLabel lblUserName; 
         private ctrlSmartLabel lblRole;

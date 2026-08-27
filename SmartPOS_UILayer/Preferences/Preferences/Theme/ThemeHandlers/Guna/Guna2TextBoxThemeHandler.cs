@@ -23,6 +23,7 @@ namespace SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Guna
 
             control.FillColor = theme.InputBackground;
             control.ForeColor = theme.InputText;
+            control.BackColor = Color.Transparent;
             control.PlaceholderForeColor = theme.PlaceholderText;
 
             control.BorderColor = theme.InputBorder;

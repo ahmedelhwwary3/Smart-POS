@@ -107,6 +107,7 @@ namespace SmartPOS_UILayer.Dashboard
             // 
             // btnCashier
             // 
+            btnCashier.BackColor = Color.Transparent;
             btnCashier.Cursor = Cursors.Hand;
             btnCashier.DisabledState.BorderColor = Color.DarkGray;
             btnCashier.DisabledState.CustomBorderColor = Color.DarkGray;
@@ -127,6 +128,7 @@ namespace SmartPOS_UILayer.Dashboard
             // 
             // pbDurationIcon
             // 
+            pbDurationIcon.BackColor = Color.Transparent;
             pbDurationIcon.CustomizableEdges = customizableEdges2;
             pbDurationIcon.Image = Resources.Icons.duration;
             pbDurationIcon.ImageRotate = 0F;
@@ -140,6 +142,7 @@ namespace SmartPOS_UILayer.Dashboard
             // 
             // pbStartIcon
             // 
+            pbStartIcon.BackColor = Color.Transparent;
             pbStartIcon.CustomizableEdges = customizableEdges4;
             pbStartIcon.Image = Resources.Icons.start;
             pbStartIcon.ImageRotate = 0F;
@@ -153,6 +156,7 @@ namespace SmartPOS_UILayer.Dashboard
             // 
             // pbOpeningCashIcon
             // 
+            pbOpeningCashIcon.BackColor = Color.Transparent;
             pbOpeningCashIcon.CustomizableEdges = customizableEdges6;
             pbOpeningCashIcon.Image = Resources.Icons.cash_drawer;
             pbOpeningCashIcon.ImageRotate = 0F;
@@ -166,6 +170,7 @@ namespace SmartPOS_UILayer.Dashboard
             // 
             // pbCashierIcon
             // 
+            pbCashierIcon.BackColor = Color.Transparent;
             pbCashierIcon.CustomizableEdges = customizableEdges8;
             pbCashierIcon.Image = Resources.Icons.cashier24;
             pbCashierIcon.ImageRotate = 0F;
@@ -251,6 +256,7 @@ namespace SmartPOS_UILayer.Dashboard
             // 
             // guna2PictureBox4
             // 
+            guna2PictureBox4.BackColor = Color.Transparent;
             guna2PictureBox4.CustomizableEdges = customizableEdges10;
             guna2PictureBox4.Image = Resources.Icons.low_stock64;
             guna2PictureBox4.ImageRotate = 0F;
@@ -264,6 +270,7 @@ namespace SmartPOS_UILayer.Dashboard
             // 
             // guna2PictureBox3
             // 
+            guna2PictureBox3.BackColor = Color.Transparent;
             guna2PictureBox3.CustomizableEdges = customizableEdges12;
             guna2PictureBox3.Image = Resources.Icons.login_fail64;
             guna2PictureBox3.ImageRotate = 0F;
@@ -277,6 +284,7 @@ namespace SmartPOS_UILayer.Dashboard
             // 
             // guna2PictureBox2
             // 
+            guna2PictureBox2.BackColor = Color.Transparent;
             guna2PictureBox2.CustomizableEdges = customizableEdges14;
             guna2PictureBox2.Image = Resources.Icons.license_expire;
             guna2PictureBox2.ImageRotate = 0F;
@@ -290,6 +298,7 @@ namespace SmartPOS_UILayer.Dashboard
             // 
             // guna2PictureBox1
             // 
+            guna2PictureBox1.BackColor = Color.Transparent;
             guna2PictureBox1.CustomizableEdges = customizableEdges16;
             guna2PictureBox1.Image = Resources.Icons.inventory_diff64;
             guna2PictureBox1.ImageRotate = 0F;
@@ -303,6 +312,7 @@ namespace SmartPOS_UILayer.Dashboard
             // 
             // btnLowStockProducts
             // 
+            btnLowStockProducts.BackColor = Color.Transparent;
             btnLowStockProducts.Cursor = Cursors.Hand;
             btnLowStockProducts.DisabledState.BorderColor = Color.DarkGray;
             btnLowStockProducts.DisabledState.CustomBorderColor = Color.DarkGray;
@@ -323,6 +333,7 @@ namespace SmartPOS_UILayer.Dashboard
             // 
             // btnFailedLoginAttempts
             // 
+            btnFailedLoginAttempts.BackColor = Color.Transparent;
             btnFailedLoginAttempts.Cursor = Cursors.Hand;
             btnFailedLoginAttempts.DisabledState.BorderColor = Color.DarkGray;
             btnFailedLoginAttempts.DisabledState.CustomBorderColor = Color.DarkGray;
@@ -343,6 +354,7 @@ namespace SmartPOS_UILayer.Dashboard
             // 
             // btnLicenseRemainingDays
             // 
+            btnLicenseRemainingDays.BackColor = Color.Transparent;
             btnLicenseRemainingDays.Cursor = Cursors.Hand;
             btnLicenseRemainingDays.DisabledState.BorderColor = Color.DarkGray;
             btnLicenseRemainingDays.DisabledState.CustomBorderColor = Color.DarkGray;
@@ -363,6 +375,7 @@ namespace SmartPOS_UILayer.Dashboard
             // 
             // btnInventoryDifference
             // 
+            btnInventoryDifference.BackColor = Color.Transparent;
             btnInventoryDifference.Cursor = Cursors.Hand;
             btnInventoryDifference.DisabledState.BorderColor = Color.DarkGray;
             btnInventoryDifference.DisabledState.CustomBorderColor = Color.DarkGray;
@@ -532,6 +545,7 @@ namespace SmartPOS_UILayer.Dashboard
             ctrlSales.TabIndex = 40;
             ctrlSales.TitleTag = "Title";
             ctrlSales.ValueTag = "Value";
+            ctrlSales.ValueText = "Value";
             // 
             // ctrlProfits
             // 
@@ -543,6 +557,7 @@ namespace SmartPOS_UILayer.Dashboard
             ctrlProfits.TabIndex = 41;
             ctrlProfits.TitleTag = "Title";
             ctrlProfits.ValueTag = "Value";
+            ctrlProfits.ValueText = "Value";
             // 
             // ctrlReturns
             // 
@@ -554,6 +569,7 @@ namespace SmartPOS_UILayer.Dashboard
             ctrlReturns.TabIndex = 42;
             ctrlReturns.TitleTag = "Title";
             ctrlReturns.ValueTag = "Value";
+            ctrlReturns.ValueText = "Value";
             // 
             // ctrlCustomers
             // 
@@ -565,6 +581,7 @@ namespace SmartPOS_UILayer.Dashboard
             ctrlCustomers.TabIndex = 43;
             ctrlCustomers.TitleTag = "Title";
             ctrlCustomers.ValueTag = "Value";
+            ctrlCustomers.ValueText = "Value";
             // 
             // ctrlInvoices
             // 
@@ -576,6 +593,7 @@ namespace SmartPOS_UILayer.Dashboard
             ctrlInvoices.TabIndex = 44;
             ctrlInvoices.TitleTag = "Title";
             ctrlInvoices.ValueTag = "Value";
+            ctrlInvoices.ValueText = "Value";
             // 
             // navDashboard
             // 

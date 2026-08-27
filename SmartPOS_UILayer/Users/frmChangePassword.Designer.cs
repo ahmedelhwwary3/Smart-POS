@@ -119,6 +119,7 @@ namespace SmartPOS_UILayer.Users
             // 
             // guna2PictureBox1
             // 
+            guna2PictureBox1.BackColor = Color.Transparent;
             guna2PictureBox1.CustomizableEdges = customizableEdges1;
             guna2PictureBox1.Image = Resources.Images.change_password;
             guna2PictureBox1.ImageRotate = 0F;

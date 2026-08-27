@@ -114,6 +114,7 @@
             // 
             // pbImage
             // 
+            pbImage.BackColor = Color.Transparent;
             pbImage.CustomizableEdges = customizableEdges7;
             pbImage.Image = Resources.Icons.transfer256;
             pbImage.ImageRotate = 0F;
