@@ -1032,3 +1032,30 @@ SELECT
 FROM @Variants;
 
 GO
+
+
+
+
+
+INSERT INTO QuickAccessItems (VariantId)
+Select VariantId FROM ProductVariants where VariantId <300 and VariantId>100 
+
+
+
+
+ INSERT INTO UserQuickAccessVariants (UserId, VariantId)
+VALUES  
+(6, 3),
+(6, 4 ),
+(6, 5 ),
+(6, 6 ),
+(6, 7 ),
+(6, 8 ),
+(6, 9 ),
+(6, 30 ),
+(6, 40 ),
+(6, 50 ),
+(6, 60 ),
+(6, 70 ),
+(6, 80 ),
+(6, 90 )

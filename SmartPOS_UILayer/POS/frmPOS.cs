@@ -1,9 +1,12 @@
 ﻿using Guna.UI2.WinForms.Suite;
 using Microsoft.Extensions.DependencyInjection;
+using RepositoryLayer.Entities;
 using RepositoryLayer.Repositories.ProductVariants;
-using RepositoryLayer.Repositories.ProductVariants.DTOs;
+using RepositoryLayer.Repositories.ProductVariants.DTOs; 
+using RepositoryLayer.Repositories.UserQuickAccessVariants.DTOs;
 using ServiceLayer.Categories;
-using ServiceLayer.ProductVariants;
+using ServiceLayer.ProductVariants; 
+using ServiceLayer.UserQuickAccessVariants;
 using SmartPOS_UILayer.CashSessions;
 using SmartPOS_UILayer.Global;
 using SmartPOS_UILayer.Global.Controls;
@@ -28,6 +31,8 @@ namespace SmartPOS_UILayer.POS
         private readonly frmLogin _frmLogin;
         private readonly ICategoryService _categoryService;
         private readonly IProductVariantService _variantService;
+        private readonly IUserQuickAccesVariantService _userQuickAccessItemService;
+        private List<QuickAccessProductVariantsResponse> _quickAccessVariants;
         public frmPOS(
             frmLogin frmLogin = null, frmLauncher frmLauncher = null)
         {
@@ -39,20 +44,23 @@ namespace SmartPOS_UILayer.POS
             _categoryService = ServiceProvider
                 .GetRequiredService<ICategoryService>();
             _variantService = ServiceProvider
-         .GetRequiredService<IProductVariantService>();
+                .GetRequiredService<IProductVariantService>();
+            _userQuickAccessItemService=ServiceProvider
+                .GetRequiredService<IUserQuickAccesVariantService>();
         }
 
         protected override async void OnLoad(EventArgs e)
         {
             SetLanguageKeys();
             await FillCategoriesInFlowLayoutPanel();
-            var firstButton = flwCategories.Controls[0];
-            if (firstButton is not ctrlSmartSidebarButton btn)
-                throw new InvalidOperationException("Invalid ctrlSmartSidebarButton cast."); 
-            btn.PerformClick();
+            _quickAccessVariants = await _userQuickAccessItemService
+                .GetQuickAccessVariantsByUserIdAsync(Session.User.Id);
+            var page = flwCategories.Controls[0];
+            if (page is not ctrlSmartSidebarButton quickAccessPage)
+                throw new InvalidCastException();
+            quickAccessPage.Select();
             base.OnLoad(e);
-            SetFormValues(); 
-            flwCategories.Controls[0].Select();
+            SetFormValues();  
             // Show Invocie Section & btns
         }
 
@@ -88,10 +96,12 @@ namespace SmartPOS_UILayer.POS
             var categories = await _categoryService
                 .GetAllCategoryLookUpItemsAsync();
             flwCategories.Controls.Clear();
+            var firstPage = CreateCategoryNavigation(LanguageKeys.QuickAccess);
+            flwCategories.Controls.Add(firstPage); 
             foreach (var category in categories)
             {
-                var btn = CreateCategoryNavigation(category.Name);
-                flwCategories.Controls.Add(btn);
+                var page = CreateCategoryNavigation(category.Name);
+                flwCategories.Controls.Add(page);
             }
         }
 
@@ -99,21 +109,12 @@ namespace SmartPOS_UILayer.POS
         {
             var btn = new ctrlSmartSidebarButton(); 
             btn.Tag = name;
-            btn.Click += ShowClickedCategoryVariants;
-
-            btn.Animated = true;
-            btn.BackColor = Color.Transparent;
-            btn.ButtonMode = Guna.UI2.WinForms.Enums.ButtonMode.RadioButton; 
-            btn.Font = new Font("Segoe UI", 9F);  
-            btn.ImageOffset = new Point(8, 0);
-            btn.ImageSize = new Size(32, 32);
-            btn.Location = new Point(3, 3);
+            btn.Click += ShowClickedCategoryVariants; 
+            btn.BackColor = Color.Transparent; 
+            btn.Font = new Font("Segoe UI", 9F); 
             btn.Name = $"{name}";
             btn.Padding = new Padding(12, 0, 0, 0); 
-            btn.Size = new Size(224, 42); 
-            btn.TextAlign = HorizontalAlignment.Left;
-            btn.TextOffset = new Point(5, 0);
-            btn.UseTransparentBackground = true;
+            btn.Size = new Size(224, 42);  
 
             return btn;
         }
@@ -122,10 +123,16 @@ namespace SmartPOS_UILayer.POS
             (object sender, EventArgs e)
         {
             if (sender is not ctrlSmartSidebarButton btn)
+                throw new InvalidCastException();
+
+            if (btn.Tag == LanguageKeys.QuickAccess)
+            {
+                FillVariantsInFlowLayoutPanelCards(_quickAccessVariants);
                 return;
+            }
 
             var variants = await _variantService
-                .GetProductVariantsByCategoryName(btn.Tag.ToString());
+                .GetProductVariantsByCategoryNameAsync(btn.Tag.ToString());
             FillVariantsInFlowLayoutPanelCards(variants);
         }
 
@@ -140,6 +147,21 @@ namespace SmartPOS_UILayer.POS
                 card.VariantName = variant.VariantName;
                 card.VariantQuantity = variant.VariantQuantity;
                 card.VariantPrice = variant.Price; 
+                flwProductCards.Controls.Add(card);
+            }
+        }
+
+        private void FillVariantsInFlowLayoutPanelCards
+            (List<QuickAccessProductVariantsResponse> variants)
+        {
+            flwProductCards.Controls.Clear();
+            foreach (var variant in variants)
+            {
+                var card = new ctrlProductVariantCard();
+                card.ProductName = variant.ProductName;
+                card.VariantName = variant.VariantName;
+                card.VariantQuantity = variant.VariantQuantity;
+                card.VariantPrice = variant.Price;
                 flwProductCards.Controls.Add(card);
             }
         }

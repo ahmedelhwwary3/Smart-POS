@@ -40,11 +40,9 @@ public partial class SmartPOSDbContext : DbContext
 
     public virtual DbSet<Product> Products { get; set; }
 
-    public virtual DbSet<ProductVariant> ProductVariants { get; set; }
+    public virtual DbSet<ProductVariant> ProductVariants { get; set; }  
 
-    public virtual DbSet<QuickAccessGroup> QuickAccessGroups { get; set; }
-
-    public virtual DbSet<QuickAccessItem> QuickAccessItems { get; set; }
+    public virtual DbSet<UserQuickAccessVariant>UserQuickAccessVariants { get; set; }
 
     public virtual DbSet<User> Users { get; set; }
 

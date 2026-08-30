@@ -12,15 +12,14 @@ namespace RepositoryLayer.Repositories.ProductVariants
     public class ProductVariantRepository : Repository<ProductVariant>, IProductVariantRepository
     {
 
-        public ProductVariantRepository(SmartPOSDbContext context) : base(context)
-        {
+        public ProductVariantRepository(SmartPOSDbContext context) : base(context) { }
 
-        }
-
-        public async Task<List<ProductVariantResponse>> GetProductVariantsByCategoryName(string name)
-        {
+        public async Task<List<ProductVariantResponse>> GetProductVariantsByCategoryName( string name)
+        {  
             return await Context.ProductVariants
+                .AsNoTracking()
                 .Where(v => v.Product.Category.Name == name)
+                .OrderBy(v=>v.Name)
                 .Select(v => new ProductVariantResponse
                 { 
                     ProductName = v.Product.Name,

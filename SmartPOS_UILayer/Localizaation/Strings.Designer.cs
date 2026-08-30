@@ -934,6 +934,15 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Quick Access.
+        /// </summary>
+        internal static string QuickAccess {
+            get {
+                return ResourceManager.GetString("QuickAccess", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Quick actions.
         /// </summary>
         internal static string QuickActions {

@@ -88,6 +88,7 @@ namespace SmartPOS_UILayer.Global
         public const string PasswordRequired = nameof(PasswordRequired);
 
         #endregion
+
         #region frmLogin
         public const string Login = nameof(Login);
         public const string UserName = nameof(UserName);
@@ -182,6 +183,12 @@ namespace SmartPOS_UILayer.Global
         public const string NewCashier = nameof(NewCashier);
         public const string CurrentCashier = nameof(CurrentCashier);
         public const string ForceClose = nameof(ForceClose);
+
+        #endregion
+
+        #region frmPOS 
+
+        public const string QuickAccess = nameof(QuickAccess);
 
         #endregion
     }

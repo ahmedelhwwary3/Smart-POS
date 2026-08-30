@@ -12,7 +12,7 @@ public class ProductVariantService : IProductVariantService
         _repo = repo;
     }
 
-    public async Task<List<ProductVariantResponse>> GetProductVariantsByCategoryName(string name)
+    public async Task<List<ProductVariantResponse>> GetProductVariantsByCategoryNameAsync(string name)
     {
         return await _repo.GetProductVariantsByCategoryName(name);
     }

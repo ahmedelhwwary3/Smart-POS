@@ -28,8 +28,8 @@ public partial class User:Person
 
     public virtual ICollection<AuditLog> CreatedAuditLogs { get; set; } = new List<AuditLog>(); 
     public virtual ICollection<AuditLog> ReviewedAuditLogs { get; set; } = new List<AuditLog>();
-    public virtual ICollection<CashSession> CashSessions { get; set; } = new List<CashSession>(); 
-    public virtual ICollection<InventorySession> InventorySessions { get; set; } = new List<InventorySession>();
-    public virtual ICollection<QuickAccessGroup> QuickAccessGroups { get; set; } = new List<QuickAccessGroup>();
+    public virtual ICollection<CashSession> CashSessions { get; set; } = new List<CashSession>();
+    public virtual ICollection<UserQuickAccessVariant> QuickAccessItems { get; set; } = new HashSet<UserQuickAccessVariant>(); 
+    public virtual ICollection<InventorySession> InventorySessions { get; set; } = new List<InventorySession>(); 
     public virtual UserPreferences? UserPreferences { get; set; }
 }

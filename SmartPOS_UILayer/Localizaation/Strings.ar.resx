@@ -514,4 +514,7 @@
   <data name="TransferCashSessionSuccessCaption" xml:space="preserve">
     <value>التحويل نجح</value>
   </data>
+  <data name="QuickAccess" xml:space="preserve">
+    <value>الوصول السريع</value>
+  </data>
 </root>

@@ -54,14 +54,10 @@
     <Folder Include="Repositories\Products\Results\" />
     <Folder Include="Repositories\ProductVariants\Enums\" />
     <Folder Include="Repositories\ProductVariants\Results\" />
-    <Folder Include="Repositories\QuickAccessGroups\DTOs\" />
-    <Folder Include="Repositories\QuickAccessGroups\Enums\" />
-    <Folder Include="Repositories\QuickAccessGroups\Results\" />
-    <Folder Include="Repositories\QuickAccessItems\DTOs\" />
-    <Folder Include="Repositories\QuickAccessItems\Enums\" />
-    <Folder Include="Repositories\QuickAccessItems\Results\" />
     <Folder Include="Repositories\UserPreferences\DTOs\" />
     <Folder Include="Repositories\UserPreferences\Results\" />
+    <Folder Include="Repositories\UserQuickAccessVariants\Enums\" />
+    <Folder Include="Repositories\UserQuickAccessVariants\Results\" />
     <Folder Include="Repositories\Users\Results\" />
   </ItemGroup>
 

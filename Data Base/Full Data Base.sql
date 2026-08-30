@@ -440,80 +440,39 @@ GO
 
 CREATE INDEX IX_ProductVariants_ProductId
 ON ProductVariants(ProductId);
-GO
+GO  
 
-/*==============================================================================
-    TABLE: QuickAccessGroups
-
-    Description:
-    Favorite groups for every user.
-
-==============================================================================*/
-
-CREATE TABLE QuickAccessGroups
+/*------------------------------------------------------------------------------
+    Prevent Duplicate Variant
+------------------------------------------------------------------------------*/
+ 
+CREATE TABLE UserQuickAccessVariants
 (
-    GroupId INT IDENTITY(1,1),
+    Id INT IDENTITY(1,1),
 
     UserId INT NOT NULL,
 
-    Name NVARCHAR(100) NOT NULL,
-
-    DisplayOrder SMALLINT NOT NULL,
-
-    CONSTRAINT PK_QuickAccessGroups
-        PRIMARY KEY(GroupId),
-
-    CONSTRAINT FK_QuickAccessGroups_Users
-        FOREIGN KEY(UserId)
-        REFERENCES Users(Id)
-);
-GO
-
-/*------------------------------------------------------------------------------
-    Group Name
-------------------------------------------------------------------------------*/
-
-CREATE UNIQUE INDEX UQ_QuickAccessGroups_User_Name
-ON QuickAccessGroups(UserId, Name);
-GO
-
-/*==============================================================================
-    TABLE: QuickAccessItems
-
-    Description:
-    Variants inside favorite groups.
-
-==============================================================================*/
-
-CREATE TABLE QuickAccessItems
-(
-    ItemId INT IDENTITY(1,1),
-
-    GroupId INT NOT NULL,
-
     VariantId INT NOT NULL,
 
-    DisplayOrder SMALLINT NOT NULL,
+    CONSTRAINT PK_UserQuickAccessVariants
+        PRIMARY KEY (Id),
 
-    CONSTRAINT PK_QuickAccessItems
-        PRIMARY KEY(ItemId),
+    CONSTRAINT FK_UserQuickAccessVariants_Users
+        FOREIGN KEY (UserId)
+        REFERENCES Users(Id),
 
-    CONSTRAINT FK_QuickAccessItems_Groups
-        FOREIGN KEY(GroupId)
-        REFERENCES QuickAccessGroups(GroupId),
-
-    CONSTRAINT FK_QuickAccessItems_Variants
-        FOREIGN KEY(VariantId)
+    CONSTRAINT FK_UserQuickAccessVariants_ProductVariants
+        FOREIGN KEY (VariantId)
         REFERENCES ProductVariants(VariantId)
 );
 GO
 
 /*------------------------------------------------------------------------------
-    Prevent Duplicate Variant
+    Prevent Duplicate Variant For Same User
 ------------------------------------------------------------------------------*/
 
-CREATE UNIQUE INDEX UQ_QuickAccessItems_Group_Variant
-ON QuickAccessItems(GroupId, VariantId);
+CREATE UNIQUE INDEX UQ_UserQuickAccessVariants_User_Variant
+ON UserQuickAccessVariants(UserId, VariantId);
 GO
 
 
