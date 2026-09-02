@@ -46,10 +46,10 @@ namespace SmartPOS_UILayer.Login
             lblRole.Text = Session.User.Role.ToString();
             base.OnLoad(e);
             await HandleUserOptions();
-            CustomizeFormProberties();
+            CustomizeFormControls();
         }
 
-        private void CustomizeFormProberties()
+        protected override void CustomizeFormControls()
         {
             pnlHeader.CustomBorderColor = Preferences.Theme.Current.SeparatorColor;
             pnlHeader.CustomBorderThickness = new Padding(0, 0, 0, 2);
@@ -63,9 +63,9 @@ namespace SmartPOS_UILayer.Login
             btnDashboard.Cursor = Cursors.Hand;
             btnPOS.Cursor = Cursors.Hand;
 
-            lblPOSDecsription.ForeColor= Preferences.Theme.Current.PrimaryText;
+            lblPOSDecsription.ForeColor = Preferences.Theme.Current.PrimaryText;
             lblPOSTitle.ForeColor = Preferences.Theme.Current.PrimaryText;
-        }
+        } 
 
         protected override void SetLanguageKeys()
         {

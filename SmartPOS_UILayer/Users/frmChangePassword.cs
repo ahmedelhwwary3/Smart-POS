@@ -147,10 +147,6 @@ namespace SmartPOS_UILayer.Users
                     }
             }
         }
-
-        private void frmChangePassword_Load(object sender, EventArgs e)
-        {
-
-        }
+         
     }
 }

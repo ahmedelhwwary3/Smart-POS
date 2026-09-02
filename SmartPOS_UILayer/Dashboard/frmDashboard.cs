@@ -97,15 +97,15 @@ namespace SmartPOS_UILayer.Dashboard
             btnDashboard.Visible = Session.User.HasPermission(enPermissions.ViewDashboard);
         }
 
-        private void CustomizeFormControls()
+        protected override void CustomizeFormControls()
         {
             pnlSearch.BorderThickness = 0;
-            pnlLogo.BorderThickness= 0;
-            pnlUser.BorderThickness= 0; 
+            pnlLogo.BorderThickness = 0;
+            pnlUser.BorderThickness = 0;
 
             pnlSearch.BorderRadius = 0;
             pnlLogo.BorderRadius = 0;
-            pnlUser.BorderRadius = 0; 
+            pnlUser.BorderRadius = 0;
 
             pnlFooter.BackColor =
                 Preferences.Theme.Current.SurfaceBackground;
@@ -123,7 +123,7 @@ namespace SmartPOS_UILayer.Dashboard
             lblAppName.Font = SmartFonts.SectionTitle;
             lblWhatsApp.Text = GetDeveloperWhatsApp();
             lblDevelopedBy.Text = GetDeveloperName();
-            lblEmail.Text = GetDeveloperEmail(); 
+            lblEmail.Text = GetDeveloperEmail();
 
             pnlContent.CustomBorderThickness = new Padding(1, 0, 0, 0);
             pnlContent.CustomBorderColor =
@@ -137,6 +137,7 @@ namespace SmartPOS_UILayer.Dashboard
             pnlHeader.CustomBorderColor =
                 Preferences.Theme.Current.BorderColor;
         }
+
         private void Navigate()
         {
             pnlContent.Controls.Clear();

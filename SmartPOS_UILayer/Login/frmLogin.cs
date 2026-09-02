@@ -55,14 +55,13 @@ namespace SmartPOS_UILayer.Login
             btnExit.Tag = LanguageKeys.Exit;
             btnLogin.Tag = LanguageKeys.Login;
         }
-
-        public void CustomizeFormControls()
+        protected override void CustomizeFormControls()
         {
             if (Preferences == null)
                 return;
-             
+
             lblVersion.Text = GetApplicationVersion();
-            lblTitle.Text = GetApplicationName(); 
+            lblTitle.Text = GetApplicationName();
         }
 
         public void ApplyPreferencesFromRegistry(object sender, EventArgs args)

@@ -186,8 +186,7 @@ namespace SmartPOS_UILayer.Users
             Controls.Add(lblConfirmPassword);
             Controls.Add(lblCurrentPassword);
             Name = "frmChangePassword";
-            Text = "frmChangePassword";
-            Load += frmChangePassword_Load;
+            Text = "frmChangePassword"; 
             ((System.ComponentModel.ISupportInitialize)guna2PictureBox1).EndInit();
             ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
             ResumeLayout(false);
