@@ -57,10 +57,10 @@ namespace SmartPOS_UILayer.POS
                 .GetQuickAccessVariantsByUserIdAsync(Session.User.Id);
             var page = flwCategories.Controls[0];
             if (page is not ctrlSmartSidebarButton quickAccessPage)
-                throw new InvalidCastException();
-            quickAccessPage.PerformClick();
+                throw new InvalidCastException(); 
             base.OnLoad(e);
-            SetFormValues();   
+            SetFormValues();
+            quickAccessPage.PerformClick();
         }
 
         protected override void SetFormValues()
@@ -68,7 +68,7 @@ namespace SmartPOS_UILayer.POS
             CustomizeFormControls();
             btnClose.ForeColor = Preferences.Theme.Current.PrimaryText;
             flwProductCards.HorizontalScroll.Enabled = false;
-            lblShiftOpendAtText.Text = Session.Cash.OpenedAt
+            lblShiftOpenedAtValue.Text = Session.Cash.OpenedAt
                 .ToString(GlobalFormats.DashboardDateTime);
 
             lblAppName.Text = GetApplicationName();
@@ -83,6 +83,12 @@ namespace SmartPOS_UILayer.POS
         protected override void CustomizeFormControls()
         {
             SetGuna2PanelsToDafaultBorder();
+            pnlFooter.CustomBorderThickness=new Padding(0,
+                Preferences.Theme.Current.BorderThickness, 0, 0);
+            pnlHeader.CustomBorderThickness = new Padding(0, 0, 0,
+                Preferences.Theme.Current.BorderThickness);
+            pnlFooter.CustomBorderColor = Preferences.Theme.Current.BorderColor;
+            pnlHeader.CustomBorderColor = Preferences.Theme.Current.BorderColor;
         }
 
         private async Task FillCategoriesInFlowLayoutPanel()

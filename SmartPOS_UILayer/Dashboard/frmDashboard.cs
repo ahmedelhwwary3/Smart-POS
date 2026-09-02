@@ -68,15 +68,15 @@ namespace SmartPOS_UILayer.Dashboard
         protected override void OnLoad(EventArgs e)
         {  
             ShowPermittedNavigations(); 
-            SetUserData();
-            CustomizeFormControls();
+            SetUserData(); 
             SetLanguageKeys();
             Preferences.ApplyLanguageFromCurrent(this);
             btnDashboard.PerformClick();
             base.OnLoad(e);
+            CustomizeFormControls();
         }
 
-        private void SetUserData()
+        protected override void SetUserData()
         {
             lblUserName.Text = Session.User.UserName;
             lblUserRole.Text = Session.User.Role.ToString();
@@ -99,23 +99,17 @@ namespace SmartPOS_UILayer.Dashboard
 
         protected override void CustomizeFormControls()
         {
-            pnlSearch.BorderThickness = 0;
-            pnlLogo.BorderThickness = 0;
-            pnlUser.BorderThickness = 0;
-
-            pnlSearch.BorderRadius = 0;
-            pnlLogo.BorderRadius = 0;
-            pnlUser.BorderRadius = 0;
-
-            pnlFooter.BackColor =
-                Preferences.Theme.Current.SurfaceBackground;
-            pnlHeader.BackColor =
-                Preferences.Theme.Current.SurfaceBackground;
-            flwNavigation.BackColor =
-                Preferences.Theme.Current.SidebarBackground;
-
+            SetGuna2PanelsToDafaultBorder();  
             btnClose.ForeColor =
                 Preferences.Theme.Current.PrimaryText;
+            pnlHeader.CustomBorderThickness=new Padding(0, 0, 0, 
+                Preferences.Theme.Current.BorderThickness);
+            pnlHeader.CustomBorderColor =
+                Preferences.Theme.Current.BorderColor;
+            pnlFooter.CustomBorderThickness = new Padding(0,
+                Preferences.Theme.Current.BorderThickness, 0,0 );
+            pnlFooter.CustomBorderColor =
+                Preferences.Theme.Current.BorderColor;
 
             lblVersion.Font = SmartFonts.Caption;
             lblVersion.Text = GetApplicationVersion();
@@ -123,19 +117,7 @@ namespace SmartPOS_UILayer.Dashboard
             lblAppName.Font = SmartFonts.SectionTitle;
             lblWhatsApp.Text = GetDeveloperWhatsApp();
             lblDevelopedBy.Text = GetDeveloperName();
-            lblEmail.Text = GetDeveloperEmail();
-
-            pnlContent.CustomBorderThickness = new Padding(1, 0, 0, 0);
-            pnlContent.CustomBorderColor =
-                Preferences.Theme.Current.BorderColor;
-
-            pnlFooter.CustomBorderThickness = new Padding(0, 1, 0, 0);
-            pnlFooter.CustomBorderColor =
-                Preferences.Theme.Current.BorderColor;
-
-            pnlHeader.CustomBorderThickness = new Padding(0, 0, 0, 1);
-            pnlHeader.CustomBorderColor =
-                Preferences.Theme.Current.BorderColor;
+            lblEmail.Text = GetDeveloperEmail();  
         }
 
         private void Navigate()

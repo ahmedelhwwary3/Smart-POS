@@ -38,6 +38,8 @@ namespace SmartPOS_UILayer.Global.Forms
 
         }
 
+        protected virtual void SetUserData() { }
+
         protected virtual void CustomizeFormControls()
         {
 
@@ -57,16 +59,21 @@ namespace SmartPOS_UILayer.Global.Forms
             }
         }
 
-        protected void SetGuna2PanelsToDafaultBorder()
+        protected void SetGuna2PanelsToDafaultBorder(Control control=null)
         {
-            foreach (var ctrl in this.Controls)
+            if (control == null)
+                control = this;
+
+            if (control.GetType() == typeof(Guna2Panel))
             {
-                if(ctrl.GetType() == typeof(Guna2Panel))
-                {
-                    var pnl= ctrl as Guna2Panel;
-                    pnl.BorderRadius = 0;
-                    pnl.BorderThickness = 0;
-                } 
+                var pnl = control as Guna2Panel;
+                pnl.BorderRadius = 0;
+                pnl.BorderThickness = 0;
+            }
+
+            foreach (Control ctrl in control.Controls)
+            {
+                SetGuna2PanelsToDafaultBorder(ctrl);
             }
         }
 

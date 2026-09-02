@@ -80,10 +80,6 @@ namespace SmartPOS_UILayer.Dashboard
             CustomizableEdges customizableEdges46 = new CustomizableEdges();
             tblMain = new TableLayoutPanel();
             pnlFooter = new Guna.UI2.WinForms.Guna2Panel();
-            lblEmail = new Label();
-            lblWhatsApp = new Label();
-            lblDevelopedBy = new Label();
-            lblVersion = new Label();
             pnlSideMenu = new Guna.UI2.WinForms.Guna2Panel();
             pnlSidebar = new Guna.UI2.WinForms.Guna2Panel();
             tblNavigation = new TableLayoutPanel();
@@ -111,6 +107,10 @@ namespace SmartPOS_UILayer.Dashboard
             pnlSearch = new Guna.UI2.WinForms.Guna2Panel();
             pnlContent = new Guna.UI2.WinForms.Guna2Panel();
             guna2Panel1 = new Guna.UI2.WinForms.Guna2Panel();
+            lblDevelopedBy = new ctrlSmartLabel();
+            lblWhatsApp = new ctrlSmartLabel();
+            lblEmail = new ctrlSmartLabel();
+            lblVersion = new ctrlSmartLabel();
             tblMain.SuspendLayout();
             pnlFooter.SuspendLayout();
             pnlSideMenu.SuspendLayout();
@@ -147,10 +147,10 @@ namespace SmartPOS_UILayer.Dashboard
             // pnlFooter
             // 
             tblMain.SetColumnSpan(pnlFooter, 2);
-            pnlFooter.Controls.Add(lblEmail);
-            pnlFooter.Controls.Add(lblWhatsApp);
             pnlFooter.Controls.Add(lblDevelopedBy);
+            pnlFooter.Controls.Add(lblWhatsApp);
             pnlFooter.Controls.Add(lblVersion);
+            pnlFooter.Controls.Add(lblEmail);
             pnlFooter.CustomizableEdges = customizableEdges1;
             pnlFooter.Dock = DockStyle.Fill;
             pnlFooter.Location = new Point(3, 737);
@@ -158,46 +158,6 @@ namespace SmartPOS_UILayer.Dashboard
             pnlFooter.ShadowDecoration.CustomizableEdges = customizableEdges2;
             pnlFooter.Size = new Size(1360, 28);
             pnlFooter.TabIndex = 1;
-            // 
-            // lblEmail
-            // 
-            lblEmail.AutoSize = true;
-            lblEmail.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblEmail.Location = new Point(715, 5);
-            lblEmail.Name = "lblEmail";
-            lblEmail.Size = new Size(210, 20);
-            lblEmail.TabIndex = 3;
-            lblEmail.Text = "Email: ahmed@example.com";
-            // 
-            // lblWhatsApp
-            // 
-            lblWhatsApp.AutoSize = true;
-            lblWhatsApp.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblWhatsApp.Location = new Point(456, 5);
-            lblWhatsApp.Name = "lblWhatsApp";
-            lblWhatsApp.Size = new Size(218, 20);
-            lblWhatsApp.TabIndex = 2;
-            lblWhatsApp.Text = " WhatsApp: +20 10x xxx xxxx";
-            // 
-            // lblDevelopedBy
-            // 
-            lblDevelopedBy.AutoSize = true;
-            lblDevelopedBy.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblDevelopedBy.Location = new Point(176, 5);
-            lblDevelopedBy.Name = "lblDevelopedBy";
-            lblDevelopedBy.Size = new Size(239, 20);
-            lblDevelopedBy.TabIndex = 1;
-            lblDevelopedBy.Text = "Developed by Ahmed El-Hwwary";
-            // 
-            // lblVersion
-            // 
-            lblVersion.AutoSize = true;
-            lblVersion.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblVersion.Location = new Point(81, 5);
-            lblVersion.Name = "lblVersion";
-            lblVersion.Size = new Size(54, 20);
-            lblVersion.TabIndex = 0;
-            lblVersion.Text = "V1.0.0";
             // 
             // pnlSideMenu
             // 
@@ -274,7 +234,7 @@ namespace SmartPOS_UILayer.Dashboard
             btnDashboard.Name = "btnDashboard";
             btnDashboard.Padding = new Padding(12, 0, 0, 0);
             btnDashboard.ShadowDecoration.CustomizableEdges = customizableEdges4;
-            btnDashboard.Size = new Size(213, 42);
+            btnDashboard.Size = new Size(230, 42);
             btnDashboard.TabIndex = 0;
             btnDashboard.Tag = "Dashboard";
             btnDashboard.Text = "Dashboard";
@@ -299,7 +259,7 @@ namespace SmartPOS_UILayer.Dashboard
             btnCashSession.Name = "btnCashSession";
             btnCashSession.Padding = new Padding(12, 0, 0, 0);
             btnCashSession.ShadowDecoration.CustomizableEdges = customizableEdges6;
-            btnCashSession.Size = new Size(213, 42);
+            btnCashSession.Size = new Size(230, 42);
             btnCashSession.TabIndex = 0;
             btnCashSession.Tag = "CashSession";
             btnCashSession.Text = "Cash Session";
@@ -324,7 +284,7 @@ namespace SmartPOS_UILayer.Dashboard
             btnProducts.Name = "btnProducts";
             btnProducts.Padding = new Padding(12, 0, 0, 0);
             btnProducts.ShadowDecoration.CustomizableEdges = customizableEdges8;
-            btnProducts.Size = new Size(213, 42);
+            btnProducts.Size = new Size(230, 42);
             btnProducts.TabIndex = 0;
             btnProducts.Tag = "Products";
             btnProducts.Text = "Products";
@@ -349,7 +309,7 @@ namespace SmartPOS_UILayer.Dashboard
             btnInventory.Name = "btnInventory";
             btnInventory.Padding = new Padding(12, 0, 0, 0);
             btnInventory.ShadowDecoration.CustomizableEdges = customizableEdges10;
-            btnInventory.Size = new Size(213, 42);
+            btnInventory.Size = new Size(230, 42);
             btnInventory.TabIndex = 0;
             btnInventory.Tag = "Inventory";
             btnInventory.Text = "Inventory";
@@ -374,7 +334,7 @@ namespace SmartPOS_UILayer.Dashboard
             btnCategories.Name = "btnCategories";
             btnCategories.Padding = new Padding(12, 0, 0, 0);
             btnCategories.ShadowDecoration.CustomizableEdges = customizableEdges12;
-            btnCategories.Size = new Size(213, 42);
+            btnCategories.Size = new Size(230, 42);
             btnCategories.TabIndex = 0;
             btnCategories.Tag = "Categories";
             btnCategories.Text = "Categories";
@@ -399,7 +359,7 @@ namespace SmartPOS_UILayer.Dashboard
             btnSuppliers.Name = "btnSuppliers";
             btnSuppliers.Padding = new Padding(12, 0, 0, 0);
             btnSuppliers.ShadowDecoration.CustomizableEdges = customizableEdges14;
-            btnSuppliers.Size = new Size(213, 42);
+            btnSuppliers.Size = new Size(230, 42);
             btnSuppliers.TabIndex = 0;
             btnSuppliers.Tag = "Suppliers";
             btnSuppliers.Text = "Suppliers";
@@ -424,7 +384,7 @@ namespace SmartPOS_UILayer.Dashboard
             btnCustomers.Name = "btnCustomers";
             btnCustomers.Padding = new Padding(12, 0, 0, 0);
             btnCustomers.ShadowDecoration.CustomizableEdges = customizableEdges16;
-            btnCustomers.Size = new Size(213, 42);
+            btnCustomers.Size = new Size(230, 42);
             btnCustomers.TabIndex = 0;
             btnCustomers.Tag = "Customers";
             btnCustomers.Text = "Customers";
@@ -449,7 +409,7 @@ namespace SmartPOS_UILayer.Dashboard
             btnReports.Name = "btnReports";
             btnReports.Padding = new Padding(12, 0, 0, 0);
             btnReports.ShadowDecoration.CustomizableEdges = customizableEdges18;
-            btnReports.Size = new Size(213, 42);
+            btnReports.Size = new Size(230, 42);
             btnReports.TabIndex = 0;
             btnReports.Tag = "Reports";
             btnReports.Text = "Reports";
@@ -474,7 +434,7 @@ namespace SmartPOS_UILayer.Dashboard
             btnUsers.Name = "btnUsers";
             btnUsers.Padding = new Padding(12, 0, 0, 0);
             btnUsers.ShadowDecoration.CustomizableEdges = customizableEdges20;
-            btnUsers.Size = new Size(213, 42);
+            btnUsers.Size = new Size(230, 42);
             btnUsers.TabIndex = 0;
             btnUsers.Tag = "Users";
             btnUsers.Text = "Users";
@@ -499,7 +459,7 @@ namespace SmartPOS_UILayer.Dashboard
             btnSettings.Name = "btnSettings";
             btnSettings.Padding = new Padding(12, 0, 0, 0);
             btnSettings.ShadowDecoration.CustomizableEdges = customizableEdges22;
-            btnSettings.Size = new Size(213, 42);
+            btnSettings.Size = new Size(230, 42);
             btnSettings.TabIndex = 0;
             btnSettings.Tag = "Settings";
             btnSettings.Text = "Settings";
@@ -524,7 +484,7 @@ namespace SmartPOS_UILayer.Dashboard
             btnAuditLogs.Name = "btnAuditLogs";
             btnAuditLogs.Padding = new Padding(12, 0, 0, 0);
             btnAuditLogs.ShadowDecoration.CustomizableEdges = customizableEdges24;
-            btnAuditLogs.Size = new Size(213, 42);
+            btnAuditLogs.Size = new Size(230, 42);
             btnAuditLogs.TabIndex = 0;
             btnAuditLogs.Tag = "AuditLogs";
             btnAuditLogs.Text = "AuditLogs";
@@ -686,6 +646,50 @@ namespace SmartPOS_UILayer.Dashboard
             guna2Panel1.Size = new Size(1338, 53);
             guna2Panel1.TabIndex = 0;
             // 
+            // lblDevelopedBy
+            // 
+            lblDevelopedBy.AutoSize = true;
+            lblDevelopedBy.Location = new Point(188, 8);
+            lblDevelopedBy.Name = "lblDevelopedBy";
+            lblDevelopedBy.Size = new Size(181, 15);
+            lblDevelopedBy.SmartFont = Global.Controls.Enums.enSmartLabelFont.Caption;
+            lblDevelopedBy.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
+            lblDevelopedBy.TabIndex = 10;
+            lblDevelopedBy.Text = "Developed by Ahmed El-Hwwary";
+            // 
+            // lblWhatsApp
+            // 
+            lblWhatsApp.AutoSize = true;
+            lblWhatsApp.Location = new Point(468, 8);
+            lblWhatsApp.Name = "lblWhatsApp";
+            lblWhatsApp.Size = new Size(160, 15);
+            lblWhatsApp.SmartFont = Global.Controls.Enums.enSmartLabelFont.Caption;
+            lblWhatsApp.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
+            lblWhatsApp.TabIndex = 9;
+            lblWhatsApp.Text = " WhatsApp: +20 10x xxx xxxx";
+            // 
+            // lblEmail
+            // 
+            lblEmail.AutoSize = true;
+            lblEmail.Location = new Point(727, 8);
+            lblEmail.Name = "lblEmail";
+            lblEmail.Size = new Size(162, 15);
+            lblEmail.SmartFont = Global.Controls.Enums.enSmartLabelFont.Caption;
+            lblEmail.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
+            lblEmail.TabIndex = 8;
+            lblEmail.Text = "Email: ahmed@example.com";
+            // 
+            // lblVersion
+            // 
+            lblVersion.AutoSize = true;
+            lblVersion.Location = new Point(93, 8);
+            lblVersion.Name = "lblVersion";
+            lblVersion.Size = new Size(38, 15);
+            lblVersion.SmartFont = Global.Controls.Enums.enSmartLabelFont.Caption;
+            lblVersion.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
+            lblVersion.TabIndex = 11;
+            lblVersion.Text = "V1.0.0";
+            // 
             // frmDashboard
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -725,7 +729,6 @@ namespace SmartPOS_UILayer.Dashboard
         private Guna.UI2.WinForms.Guna2Panel pnlSideMenu;
         private Guna.UI2.WinForms.Guna2Panel pnlSidebar;
         private TableLayoutPanel tblNavigation;
-        private Label lblVersion;
         private ctrlSmartSidebarFlowLayoutPanel flwNavigation;
         private ctrlSmartSidebarButton btnDashboard;
         private ctrlSmartSidebarButton btnCashSession;
@@ -743,13 +746,14 @@ namespace SmartPOS_UILayer.Dashboard
         private Guna.UI2.WinForms.Guna2Panel pnlLogo;
         private Guna.UI2.WinForms.Guna2PictureBox pbLogoIcon;
         private Guna.UI2.WinForms.Guna2Panel pnlSearch;
-        private Label lblWhatsApp;
-        private Label lblDevelopedBy;
-        private Label lblEmail;
         private Guna.UI2.WinForms.Guna2Button btnClose;
         private Guna.UI2.WinForms.Guna2PictureBox guna2PictureBox1;
         private ctrlSmartLabel lblAppName;
         private ctrlSmartLabel lblUserRole;
         private ctrlSmartLabel lblUserName;
+        private ctrlSmartLabel lblDevelopedBy;
+        private ctrlSmartLabel lblWhatsApp;
+        private ctrlSmartLabel lblVersion;
+        private ctrlSmartLabel lblEmail;
     }
 }

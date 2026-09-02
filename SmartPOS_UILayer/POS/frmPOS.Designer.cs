@@ -59,22 +59,21 @@ namespace SmartPOS_UILayer.POS
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges22 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             tblMain = new TableLayoutPanel();
             pnlFooter = new Guna.UI2.WinForms.Guna2Panel();
-            lblEmail = new Label();
-            lblWhatsApp = new Label();
-            lblDevelopedBy = new Label();
-            lblVersion = new Label();
+            lblDevelopedBy = new ctrlSmartLabel();
+            lblWhatsApp = new ctrlSmartLabel();
+            lblEmail = new ctrlSmartLabel();
+            lblVersion = new ctrlSmartLabel();
             pnlSideMenu = new Guna.UI2.WinForms.Guna2Panel();
             pnlSidebar = new Guna.UI2.WinForms.Guna2Panel();
             tblNavigation = new TableLayoutPanel();
             flwCategories = new ctrlSmartSidebarFlowLayoutPanel();
             pnlHeader = new Guna.UI2.WinForms.Guna2Panel();
             pnlSearch = new Guna.UI2.WinForms.Guna2Panel();
+            lblShiftOpendAtText = new ctrlSmartLabel();
             guna2PictureBox2 = new Guna.UI2.WinForms.Guna2PictureBox();
-            lblShiftOpenedAtValue = new Label();
             pnlLogo = new Guna.UI2.WinForms.Guna2Panel();
             lblAppName = new ctrlSmartLabel();
             pbLogoIcon = new Guna.UI2.WinForms.Guna2PictureBox();
-            lblShiftOpendAtText = new Label();
             pnlUserInfo = new Guna.UI2.WinForms.Guna2Panel();
             guna2PictureBox1 = new Guna.UI2.WinForms.Guna2PictureBox();
             lblUserName = new ctrlSmartLabel();
@@ -82,6 +81,7 @@ namespace SmartPOS_UILayer.POS
             lblRole = new ctrlSmartLabel();
             pbSearch = new Guna.UI2.WinForms.Guna2PictureBox();
             txtSearch = new Guna.UI2.WinForms.Guna2TextBox();
+            lblShiftOpenedAtValue = new ctrlSmartLabel();
             tblInvoices = new TableLayoutPanel();
             flwProductCards = new FlowLayoutPanel();
             tblMain.SuspendLayout();
@@ -124,9 +124,9 @@ namespace SmartPOS_UILayer.POS
             // pnlFooter
             // 
             tblMain.SetColumnSpan(pnlFooter, 3);
-            pnlFooter.Controls.Add(lblEmail);
-            pnlFooter.Controls.Add(lblWhatsApp);
             pnlFooter.Controls.Add(lblDevelopedBy);
+            pnlFooter.Controls.Add(lblWhatsApp);
+            pnlFooter.Controls.Add(lblEmail);
             pnlFooter.Controls.Add(lblVersion);
             pnlFooter.CustomizableEdges = customizableEdges1;
             pnlFooter.Dock = DockStyle.Fill;
@@ -136,44 +136,48 @@ namespace SmartPOS_UILayer.POS
             pnlFooter.Size = new Size(1360, 28);
             pnlFooter.TabIndex = 1;
             // 
-            // lblEmail
+            // lblDevelopedBy
             // 
-            lblEmail.AutoSize = true;
-            lblEmail.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblEmail.Location = new Point(715, 5);
-            lblEmail.Name = "lblEmail";
-            lblEmail.Size = new Size(210, 20);
-            lblEmail.TabIndex = 3;
-            lblEmail.Text = "Email: ahmed@example.com";
+            lblDevelopedBy.AutoSize = true;
+            lblDevelopedBy.Location = new Point(176, 8);
+            lblDevelopedBy.Name = "lblDevelopedBy";
+            lblDevelopedBy.Size = new Size(181, 15);
+            lblDevelopedBy.SmartFont = Global.Controls.Enums.enSmartLabelFont.Caption;
+            lblDevelopedBy.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
+            lblDevelopedBy.TabIndex = 6;
+            lblDevelopedBy.Text = "Developed by Ahmed El-Hwwary";
             // 
             // lblWhatsApp
             // 
             lblWhatsApp.AutoSize = true;
-            lblWhatsApp.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblWhatsApp.Location = new Point(456, 5);
+            lblWhatsApp.Location = new Point(456, 8);
             lblWhatsApp.Name = "lblWhatsApp";
-            lblWhatsApp.Size = new Size(218, 20);
-            lblWhatsApp.TabIndex = 2;
+            lblWhatsApp.Size = new Size(160, 15);
+            lblWhatsApp.SmartFont = Global.Controls.Enums.enSmartLabelFont.Caption;
+            lblWhatsApp.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
+            lblWhatsApp.TabIndex = 5;
             lblWhatsApp.Text = " WhatsApp: +20 10x xxx xxxx";
             // 
-            // lblDevelopedBy
+            // lblEmail
             // 
-            lblDevelopedBy.AutoSize = true;
-            lblDevelopedBy.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblDevelopedBy.Location = new Point(176, 5);
-            lblDevelopedBy.Name = "lblDevelopedBy";
-            lblDevelopedBy.Size = new Size(239, 20);
-            lblDevelopedBy.TabIndex = 1;
-            lblDevelopedBy.Text = "Developed by Ahmed El-Hwwary";
+            lblEmail.AutoSize = true;
+            lblEmail.Location = new Point(715, 8);
+            lblEmail.Name = "lblEmail";
+            lblEmail.Size = new Size(162, 15);
+            lblEmail.SmartFont = Global.Controls.Enums.enSmartLabelFont.Caption;
+            lblEmail.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
+            lblEmail.TabIndex = 4;
+            lblEmail.Text = "Email: ahmed@example.com";
             // 
             // lblVersion
             // 
             lblVersion.AutoSize = true;
-            lblVersion.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblVersion.Location = new Point(81, 5);
+            lblVersion.Location = new Point(81, 8);
             lblVersion.Name = "lblVersion";
-            lblVersion.Size = new Size(54, 20);
-            lblVersion.TabIndex = 0;
+            lblVersion.Size = new Size(38, 15);
+            lblVersion.SmartFont = Global.Controls.Enums.enSmartLabelFont.Caption;
+            lblVersion.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
+            lblVersion.TabIndex = 7;
             lblVersion.Text = "V1.0.0";
             // 
             // pnlSideMenu
@@ -239,13 +243,13 @@ namespace SmartPOS_UILayer.POS
             // 
             // pnlSearch
             // 
-            pnlSearch.Controls.Add(guna2PictureBox2);
-            pnlSearch.Controls.Add(lblShiftOpenedAtValue);
-            pnlSearch.Controls.Add(pnlLogo);
             pnlSearch.Controls.Add(lblShiftOpendAtText);
+            pnlSearch.Controls.Add(guna2PictureBox2);
+            pnlSearch.Controls.Add(pnlLogo);
             pnlSearch.Controls.Add(pnlUserInfo);
             pnlSearch.Controls.Add(pbSearch);
             pnlSearch.Controls.Add(txtSearch);
+            pnlSearch.Controls.Add(lblShiftOpenedAtValue);
             pnlSearch.CustomizableEdges = customizableEdges23;
             pnlSearch.Dock = DockStyle.Fill;
             pnlSearch.Location = new Point(0, 0);
@@ -253,6 +257,16 @@ namespace SmartPOS_UILayer.POS
             pnlSearch.ShadowDecoration.CustomizableEdges = customizableEdges24;
             pnlSearch.Size = new Size(1360, 58);
             pnlSearch.TabIndex = 22;
+            // 
+            // lblShiftOpendAtText
+            // 
+            lblShiftOpendAtText.AutoSize = true;
+            lblShiftOpendAtText.Location = new Point(722, 14);
+            lblShiftOpendAtText.Name = "lblShiftOpendAtText";
+            lblShiftOpendAtText.Size = new Size(88, 15);
+            lblShiftOpendAtText.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
+            lblShiftOpendAtText.TabIndex = 22;
+            lblShiftOpendAtText.Text = "Shift Opend At ";
             // 
             // guna2PictureBox2
             // 
@@ -266,17 +280,6 @@ namespace SmartPOS_UILayer.POS
             guna2PictureBox2.Size = new Size(33, 36);
             guna2PictureBox2.TabIndex = 26;
             guna2PictureBox2.TabStop = false;
-            // 
-            // lblShiftOpenedAtValue
-            // 
-            lblShiftOpenedAtValue.AutoSize = true;
-            lblShiftOpenedAtValue.Font = new Font("Segoe UI", 9.75F);
-            lblShiftOpenedAtValue.Location = new Point(722, 38);
-            lblShiftOpenedAtValue.Name = "lblShiftOpenedAtValue";
-            lblShiftOpenedAtValue.Size = new Size(34, 17);
-            lblShiftOpenedAtValue.TabIndex = 21;
-            lblShiftOpenedAtValue.Tag = "";
-            lblShiftOpenedAtValue.Text = "date";
             // 
             // pnlLogo
             // 
@@ -295,10 +298,11 @@ namespace SmartPOS_UILayer.POS
             lblAppName.AutoSize = true;
             lblAppName.Location = new Point(71, 24);
             lblAppName.Name = "lblAppName";
-            lblAppName.Size = new Size(101, 15);
+            lblAppName.Size = new Size(29, 15);
             lblAppName.SmartFont = Global.Controls.Enums.enSmartLabelFont.SectionTitle;
-            lblAppName.TabIndex = 0;
-            lblAppName.Text = "Smart Secure POS";
+            lblAppName.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
+            lblAppName.TabIndex = 23;
+            lblAppName.Text = "POS";
             // 
             // pbLogoIcon
             // 
@@ -314,17 +318,6 @@ namespace SmartPOS_UILayer.POS
             pbLogoIcon.Size = new Size(32, 32);
             pbLogoIcon.TabIndex = 15;
             pbLogoIcon.TabStop = false;
-            // 
-            // lblShiftOpendAtText
-            // 
-            lblShiftOpendAtText.AutoSize = true;
-            lblShiftOpendAtText.Font = new Font("Segoe UI", 9.75F);
-            lblShiftOpendAtText.Location = new Point(722, 12);
-            lblShiftOpendAtText.Name = "lblShiftOpendAtText";
-            lblShiftOpendAtText.Size = new Size(92, 17);
-            lblShiftOpendAtText.TabIndex = 20;
-            lblShiftOpendAtText.Tag = "";
-            lblShiftOpendAtText.Text = "ShiftOpendAt :";
             // 
             // pnlUserInfo
             // 
@@ -433,6 +426,16 @@ namespace SmartPOS_UILayer.POS
             txtSearch.TabIndex = 16;
             txtSearch.TextOffset = new Point(1, 1);
             // 
+            // lblShiftOpenedAtValue
+            // 
+            lblShiftOpenedAtValue.AutoSize = true;
+            lblShiftOpenedAtValue.Location = new Point(722, 38);
+            lblShiftOpenedAtValue.Name = "lblShiftOpenedAtValue";
+            lblShiftOpenedAtValue.Size = new Size(113, 15);
+            lblShiftOpenedAtValue.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
+            lblShiftOpenedAtValue.TabIndex = 27;
+            lblShiftOpenedAtValue.Text = "ShiftOpenedAtValue";
+            // 
             // tblInvoices
             // 
             tblInvoices.ColumnCount = 1;
@@ -485,11 +488,7 @@ namespace SmartPOS_UILayer.POS
         #endregion
 
         private TableLayoutPanel tblMain;
-        private Guna.UI2.WinForms.Guna2Panel pnlFooter;
-        private Label lblEmail;
-        private Label lblWhatsApp;
-        private Label lblDevelopedBy;
-        private Label lblVersion;
+        private Guna.UI2.WinForms.Guna2Panel pnlFooter; 
         private Guna.UI2.WinForms.Guna2Panel pnlSideMenu;
         private Guna.UI2.WinForms.Guna2Panel pnlSidebar;
         private TableLayoutPanel tblNavigation;
@@ -497,9 +496,7 @@ namespace SmartPOS_UILayer.POS
         private Guna.UI2.WinForms.Guna2Panel pnlHeader;
         private Guna.UI2.WinForms.Guna2Panel pnlSearch;
         private Guna.UI2.WinForms.Guna2TextBox txtSearch;
-        private Guna.UI2.WinForms.Guna2PictureBox pbSearch;
-        private Label lblShiftOpenedAtValue;
-        private Label lblShiftOpendAtText;
+        private Guna.UI2.WinForms.Guna2PictureBox pbSearch; 
         private TableLayoutPanel tblInvoices;
         private Guna.UI2.WinForms.Guna2Button btnClose;
         private Guna.UI2.WinForms.Guna2Panel pnlUserInfo;
@@ -508,8 +505,14 @@ namespace SmartPOS_UILayer.POS
         private ctrlSmartLabel lblRole;
         private Guna.UI2.WinForms.Guna2PictureBox guna2PictureBox2;
         private Guna.UI2.WinForms.Guna2Panel pnlLogo;
-        private ctrlSmartLabel lblAppName;
         private Guna.UI2.WinForms.Guna2PictureBox pbLogoIcon;
         private FlowLayoutPanel flwProductCards;
+        private ctrlSmartLabel lblShiftOpendAtText;
+        private ctrlSmartLabel lblShiftOpenedAtValue;
+        private ctrlSmartLabel lblEmail;
+        private ctrlSmartLabel lblAppName;
+        private ctrlSmartLabel lblWhatsApp;
+        private ctrlSmartLabel lblDevelopedBy;
+        private ctrlSmartLabel lblVersion;
     }
 }
