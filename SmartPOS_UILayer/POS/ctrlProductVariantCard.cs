@@ -16,6 +16,7 @@ namespace SmartPOS_UILayer.POS
     {
         protected readonly IServiceProvider ServiceProvider;
         protected readonly IPreferencesManager Preferences;
+        public event EventHandler OnCardClicked;
         public ctrlProductVariantCard()
         {
             InitializeComponent();
@@ -30,10 +31,11 @@ namespace SmartPOS_UILayer.POS
         {
             if (ServiceProvider == null)
                 return;
-             
-            base.OnLoad(e);
-            Preferences.ApplyThemeFromCurrent(this);
 
+            pnlCard.Click += (sender,e) => OnCardClicked?.Invoke(this, EventArgs.Empty);
+            base.OnLoad(e); 
+            Preferences.ApplyThemeFromCurrent(this);
+            this.Cursor = Cursors.Hand;
             lblPrice.BackColor = pnlCard.FillColor;
             lblProductName.BackColor = pnlCard.FillColor;
             lblQuantity.BackColor = pnlCard.FillColor;
@@ -41,7 +43,12 @@ namespace SmartPOS_UILayer.POS
             lblQuantity.ForeColor = Preferences.Theme.Current.SuccessColor;
         }
 
-        public string ProductName
+        protected override void OnClick(EventArgs e)
+        {
+            OnCardClicked?.Invoke(this,EventArgs.Empty);
+        }
+
+    public string ProductName
         {
             set
             {
@@ -49,7 +56,7 @@ namespace SmartPOS_UILayer.POS
             }
             get => lblProductName.Text;
         }
-        public string VariantName
+        public string ProductVariantName
         {
             set
             {
@@ -75,5 +82,6 @@ namespace SmartPOS_UILayer.POS
             }
             get => Convert.ToDecimal(lblQuantity.Text);
         }
+           
     }
 }

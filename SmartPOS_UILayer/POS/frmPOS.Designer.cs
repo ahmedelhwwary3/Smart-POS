@@ -57,6 +57,10 @@ namespace SmartPOS_UILayer.POS
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges20 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges21 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges22 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges28 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges27 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges29 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges30 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             tblMain = new TableLayoutPanel();
             pnlFooter = new Guna.UI2.WinForms.Guna2Panel();
             lblDevelopedBy = new ctrlSmartLabel();
@@ -84,6 +88,12 @@ namespace SmartPOS_UILayer.POS
             lblShiftOpenedAtValue = new ctrlSmartLabel();
             tblInvoices = new TableLayoutPanel();
             flwProductCards = new FlowLayoutPanel();
+            tableLayoutPanel1 = new TableLayoutPanel();
+            guna2CircleButton1 = new Guna.UI2.WinForms.Guna2CircleButton();
+            ctrlSmartLabel1 = new ctrlSmartLabel();
+            guna2CircleButton2 = new Guna.UI2.WinForms.Guna2CircleButton();
+            pnlInvoicePaging = new Guna.UI2.WinForms.Guna2Panel();
+            flwInvoiceVariantLines = new FlowLayoutPanel();
             tblMain.SuspendLayout();
             pnlFooter.SuspendLayout();
             pnlSideMenu.SuspendLayout();
@@ -97,6 +107,9 @@ namespace SmartPOS_UILayer.POS
             pnlUserInfo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)guna2PictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pbSearch).BeginInit();
+            tblInvoices.SuspendLayout();
+            tableLayoutPanel1.SuspendLayout();
+            pnlInvoicePaging.SuspendLayout();
             SuspendLayout();
             // 
             // tblMain
@@ -118,7 +131,7 @@ namespace SmartPOS_UILayer.POS
             tblMain.RowStyles.Add(new RowStyle(SizeType.Absolute, 65F));
             tblMain.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tblMain.RowStyles.Add(new RowStyle(SizeType.Absolute, 34F));
-            tblMain.Size = new Size(1366, 768);
+            tblMain.Size = new Size(1366, 896);
             tblMain.TabIndex = 1;
             // 
             // pnlFooter
@@ -130,7 +143,7 @@ namespace SmartPOS_UILayer.POS
             pnlFooter.Controls.Add(lblVersion);
             pnlFooter.CustomizableEdges = customizableEdges1;
             pnlFooter.Dock = DockStyle.Fill;
-            pnlFooter.Location = new Point(3, 737);
+            pnlFooter.Location = new Point(3, 865);
             pnlFooter.Name = "pnlFooter";
             pnlFooter.ShadowDecoration.CustomizableEdges = customizableEdges2;
             pnlFooter.Size = new Size(1360, 28);
@@ -188,7 +201,7 @@ namespace SmartPOS_UILayer.POS
             pnlSideMenu.Location = new Point(3, 68);
             pnlSideMenu.Name = "pnlSideMenu";
             pnlSideMenu.ShadowDecoration.CustomizableEdges = customizableEdges6;
-            pnlSideMenu.Size = new Size(239, 663);
+            pnlSideMenu.Size = new Size(239, 791);
             pnlSideMenu.TabIndex = 3;
             // 
             // pnlSidebar
@@ -199,7 +212,7 @@ namespace SmartPOS_UILayer.POS
             pnlSidebar.Location = new Point(0, 0);
             pnlSidebar.Name = "pnlSidebar";
             pnlSidebar.ShadowDecoration.CustomizableEdges = customizableEdges4;
-            pnlSidebar.Size = new Size(239, 663);
+            pnlSidebar.Size = new Size(239, 791);
             pnlSidebar.TabIndex = 0;
             // 
             // tblNavigation
@@ -214,7 +227,7 @@ namespace SmartPOS_UILayer.POS
             tblNavigation.RowCount = 1;
             tblNavigation.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tblNavigation.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            tblNavigation.Size = new Size(239, 663);
+            tblNavigation.Size = new Size(239, 791);
             tblNavigation.TabIndex = 2;
             // 
             // flwCategories
@@ -224,7 +237,7 @@ namespace SmartPOS_UILayer.POS
             flwCategories.FlowDirection = FlowDirection.TopDown;
             flwCategories.Location = new Point(3, 3);
             flwCategories.Name = "flwCategories";
-            flwCategories.Size = new Size(233, 657);
+            flwCategories.Size = new Size(233, 785);
             flwCategories.TabIndex = 2;
             flwCategories.WrapContents = false;
             // 
@@ -440,13 +453,16 @@ namespace SmartPOS_UILayer.POS
             // 
             tblInvoices.ColumnCount = 1;
             tblInvoices.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tblInvoices.Controls.Add(tableLayoutPanel1, 0, 0);
             tblInvoices.Dock = DockStyle.Fill;
             tblInvoices.Location = new Point(976, 68);
             tblInvoices.Name = "tblInvoices";
-            tblInvoices.RowCount = 2;
+            tblInvoices.RowCount = 4;
             tblInvoices.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tblInvoices.RowStyles.Add(new RowStyle(SizeType.Absolute, 40F));
-            tblInvoices.Size = new Size(387, 663);
+            tblInvoices.RowStyles.Add(new RowStyle(SizeType.Absolute, 110F));
+            tblInvoices.RowStyles.Add(new RowStyle(SizeType.Absolute, 170F));
+            tblInvoices.RowStyles.Add(new RowStyle(SizeType.Absolute, 170F));
+            tblInvoices.Size = new Size(387, 791);
             tblInvoices.TabIndex = 6;
             // 
             // flwProductCards
@@ -454,14 +470,94 @@ namespace SmartPOS_UILayer.POS
             flwProductCards.Dock = DockStyle.Fill;
             flwProductCards.Location = new Point(248, 68);
             flwProductCards.Name = "flwProductCards";
-            flwProductCards.Size = new Size(722, 663);
+            flwProductCards.Size = new Size(722, 791);
             flwProductCards.TabIndex = 7;
+            // 
+            // tableLayoutPanel1
+            // 
+            tableLayoutPanel1.ColumnCount = 1;
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tableLayoutPanel1.Controls.Add(pnlInvoicePaging, 0, 0);
+            tableLayoutPanel1.Controls.Add(flwInvoiceVariantLines, 0, 1);
+            tableLayoutPanel1.Dock = DockStyle.Fill;
+            tableLayoutPanel1.Location = new Point(3, 3);
+            tableLayoutPanel1.Name = "tableLayoutPanel1";
+            tableLayoutPanel1.RowCount = 2;
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 60F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tableLayoutPanel1.Size = new Size(381, 335);
+            tableLayoutPanel1.TabIndex = 0;
+            // 
+            // guna2CircleButton1
+            // 
+            guna2CircleButton1.DisabledState.BorderColor = Color.DarkGray;
+            guna2CircleButton1.DisabledState.CustomBorderColor = Color.DarkGray;
+            guna2CircleButton1.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
+            guna2CircleButton1.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
+            guna2CircleButton1.Font = new Font("Segoe UI", 9F);
+            guna2CircleButton1.ForeColor = Color.White;
+            guna2CircleButton1.Location = new Point(276, 6);
+            guna2CircleButton1.Name = "guna2CircleButton1";
+            guna2CircleButton1.ShadowDecoration.CustomizableEdges = customizableEdges28;
+            guna2CircleButton1.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
+            guna2CircleButton1.Size = new Size(42, 42);
+            guna2CircleButton1.TabIndex = 1;
+            guna2CircleButton1.Text = "guna2CircleButton1";
+            // 
+            // ctrlSmartLabel1
+            // 
+            ctrlSmartLabel1.AutoSize = true;
+            ctrlSmartLabel1.Location = new Point(143, 20);
+            ctrlSmartLabel1.Name = "ctrlSmartLabel1";
+            ctrlSmartLabel1.Size = new Size(89, 15);
+            ctrlSmartLabel1.TabIndex = 0;
+            ctrlSmartLabel1.Text = "ctrlSmartLabel1";
+            // 
+            // guna2CircleButton2
+            // 
+            guna2CircleButton2.DisabledState.BorderColor = Color.DarkGray;
+            guna2CircleButton2.DisabledState.CustomBorderColor = Color.DarkGray;
+            guna2CircleButton2.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
+            guna2CircleButton2.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
+            guna2CircleButton2.Font = new Font("Segoe UI", 9F);
+            guna2CircleButton2.ForeColor = Color.White;
+            guna2CircleButton2.Location = new Point(57, 6);
+            guna2CircleButton2.Name = "guna2CircleButton2";
+            guna2CircleButton2.ShadowDecoration.CustomizableEdges = customizableEdges27;
+            guna2CircleButton2.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
+            guna2CircleButton2.Size = new Size(42, 42);
+            guna2CircleButton2.TabIndex = 2;
+            guna2CircleButton2.Text = "guna2CircleButton2";
+            // 
+            // pnlInvoicePaging
+            // 
+            pnlInvoicePaging.Controls.Add(guna2CircleButton2);
+            pnlInvoicePaging.Controls.Add(guna2CircleButton1);
+            pnlInvoicePaging.Controls.Add(ctrlSmartLabel1);
+            pnlInvoicePaging.CustomizableEdges = customizableEdges29;
+            pnlInvoicePaging.Dock = DockStyle.Fill;
+            pnlInvoicePaging.Location = new Point(3, 3);
+            pnlInvoicePaging.Name = "pnlInvoicePaging";
+            pnlInvoicePaging.ShadowDecoration.CustomizableEdges = customizableEdges30;
+            pnlInvoicePaging.Size = new Size(375, 54);
+            pnlInvoicePaging.TabIndex = 0;
+            // 
+            // flwInvoiceVariantLines
+            // 
+            flwInvoiceVariantLines.AutoScroll = true;
+            flwInvoiceVariantLines.Dock = DockStyle.Fill;
+            flwInvoiceVariantLines.FlowDirection = FlowDirection.TopDown;
+            flwInvoiceVariantLines.Location = new Point(3, 63);
+            flwInvoiceVariantLines.Name = "flwInvoiceVariantLines";
+            flwInvoiceVariantLines.Size = new Size(375, 269);
+            flwInvoiceVariantLines.TabIndex = 1;
+            flwInvoiceVariantLines.WrapContents = false;
             // 
             // frmPOS
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1366, 768);
+            ClientSize = new Size(1366, 896);
             Controls.Add(tblMain);
             Name = "frmPOS";
             Text = "frmPOS";
@@ -482,6 +578,10 @@ namespace SmartPOS_UILayer.POS
             pnlUserInfo.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)guna2PictureBox1).EndInit();
             ((System.ComponentModel.ISupportInitialize)pbSearch).EndInit();
+            tblInvoices.ResumeLayout(false);
+            tableLayoutPanel1.ResumeLayout(false);
+            pnlInvoicePaging.ResumeLayout(false);
+            pnlInvoicePaging.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -514,5 +614,11 @@ namespace SmartPOS_UILayer.POS
         private ctrlSmartLabel lblWhatsApp;
         private ctrlSmartLabel lblDevelopedBy;
         private ctrlSmartLabel lblVersion;
+        private TableLayoutPanel tableLayoutPanel1;
+        private Guna.UI2.WinForms.Guna2Panel pnlInvoicePaging;
+        private Guna.UI2.WinForms.Guna2CircleButton guna2CircleButton2;
+        private ctrlSmartLabel ctrlSmartLabel1;
+        private Guna.UI2.WinForms.Guna2CircleButton guna2CircleButton1;
+        private FlowLayoutPanel flwInvoiceVariantLines;
     }
 }
