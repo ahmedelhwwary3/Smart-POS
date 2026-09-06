@@ -530,16 +530,16 @@ Press Cancel to return to the Login screen.</value>
     <value>Phone</value>
   </data>
   <data name="DiscountAmount" xml:space="preserve">
-    <value>Discount Amount :</value>
+    <value>Discount Amount</value>
   </data>
   <data name="TotalPrice" xml:space="preserve">
-    <value>Total Price :</value>
+    <value>Total Price</value>
   </data>
   <data name="SubTotal" xml:space="preserve">
-    <value>Sub Total :</value>
+    <value>Sub Total</value>
   </data>
   <data name="DeliveryFee" xml:space="preserve">
-    <value>Delivery Fee :</value>
+    <value>Delivery Fee</value>
   </data>
   <data name="Payment" xml:space="preserve">
     <value>Payment</value>
@@ -555,5 +555,8 @@ Press Cancel to return to the Login screen.</value>
   </data>
   <data name="AddQuickAccessVariantToolTip" xml:space="preserve">
     <value>Add to quick access  </value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>Address</value>
   </data>
 </root>

@@ -248,6 +248,7 @@ namespace SmartPOS_UILayer.POS
         protected override void SetLanguageKeys()
         {
             btnClose.Tag = LanguageKeys.Close;
+            lblCustomerAddress.Tag = LanguageKeys.Address;
             lblShiftOpendAtText.Tag = LanguageKeys.SessionStartedAt;
             lblCutsomerTitle.Tag = LanguageKeys.Customer;
             lblCustomerPhone.Tag = LanguageKeys.Phone;

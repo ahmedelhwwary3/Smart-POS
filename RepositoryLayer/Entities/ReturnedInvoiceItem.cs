@@ -16,8 +16,5 @@ public partial class ReturnedInvoiceItem
 
     public decimal Quantity { get; set; }
 
-    public decimal UnitPriceSnapshot { get; set; }
-
-    [NotMapped]
-    public decimal LineTotal => Quantity * UnitPriceSnapshot;
+    public decimal UnitPriceSnapshot { get; set; } 
 }

@@ -219,6 +219,8 @@ namespace SmartPOS_UILayer.Global
 
         public const string Cancel = nameof(Cancel); 
 
+        public const string Address = nameof(Address);
+
         #endregion
     }
 }

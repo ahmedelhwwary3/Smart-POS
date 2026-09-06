@@ -30,65 +30,65 @@ namespace SmartPOS_UILayer.POS
         /// </summary>
         private void InitializeComponent()
         {
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges59 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges60 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges63 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges64 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges61 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges62 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges83 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges84 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges81 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges82 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges65 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges66 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges69 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges70 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges67 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges1 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges2 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges5 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges6 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges3 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges4 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges25 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges26 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges23 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges24 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges7 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges8 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges11 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges12 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges9 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmPOS));
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges68 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges75 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges76 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges71 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges72 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges73 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges74 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges77 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges78 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges79 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges80 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges87 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges88 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges85 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges86 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges95 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges96 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges93 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges94 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges103 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges104 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges97 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges98 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges99 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges100 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges101 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges102 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges107 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges108 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges105 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges106 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges115 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges116 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges109 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges110 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges111 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges112 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges113 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges114 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges91 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges92 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges89 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges90 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges10 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges17 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges18 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges13 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges14 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges15 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges16 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges19 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges20 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges21 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges22 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges29 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges30 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges27 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges28 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges37 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges38 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges31 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges32 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges33 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges34 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges35 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges36 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges45 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges46 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges39 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges40 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges41 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges42 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges43 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges44 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges49 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges50 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges47 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges48 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges57 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges58 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges51 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges52 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges53 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges54 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges55 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges56 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             tblMain = new TableLayoutPanel();
             pnlFooter = new Guna.UI2.WinForms.Guna2Panel();
             lblDevelopedBy = new ctrlSmartLabel();
@@ -122,6 +122,8 @@ namespace SmartPOS_UILayer.POS
             lblInvoiceNumber = new ctrlSmartLabel();
             flwInvoiceVariantLines = new FlowLayoutPanel();
             pnlInvoicePrices = new Guna.UI2.WinForms.Guna2Panel();
+            nudDeliveryFee = new Guna.UI2.WinForms.Guna2NumericUpDown();
+            nudDiscount = new Guna.UI2.WinForms.Guna2NumericUpDown();
             lblSubTotalText = new ctrlSmartLabel();
             lblDiscountAmount = new ctrlSmartLabel();
             lblDeliverylFee = new ctrlSmartLabel();
@@ -145,8 +147,6 @@ namespace SmartPOS_UILayer.POS
             btnInvoicePayment = new Guna.UI2.WinForms.Guna2Button();
             btnSuspend = new Guna.UI2.WinForms.Guna2Button();
             flwProductCards = new FlowLayoutPanel();
-            nudDiscount = new Guna.UI2.WinForms.Guna2NumericUpDown();
-            nudDeliveryFee = new Guna.UI2.WinForms.Guna2NumericUpDown();
             tblMain.SuspendLayout();
             pnlFooter.SuspendLayout();
             pnlSideMenu.SuspendLayout();
@@ -164,12 +164,12 @@ namespace SmartPOS_UILayer.POS
             tblInvoiceLines.SuspendLayout();
             pnlInvoicePaging.SuspendLayout();
             pnlInvoicePrices.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)nudDeliveryFee).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudDiscount).BeginInit();
             pnlInvoiceTotalPrice.SuspendLayout();
             pnlCustomer.SuspendLayout();
             pnlPaymentMethod.SuspendLayout();
             pnlInvoiceActions.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)nudDiscount).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)nudDeliveryFee).BeginInit();
             SuspendLayout();
             // 
             // tblMain
@@ -201,11 +201,11 @@ namespace SmartPOS_UILayer.POS
             pnlFooter.Controls.Add(lblWhatsApp);
             pnlFooter.Controls.Add(lblEmail);
             pnlFooter.Controls.Add(lblVersion);
-            pnlFooter.CustomizableEdges = customizableEdges59;
+            pnlFooter.CustomizableEdges = customizableEdges1;
             pnlFooter.Dock = DockStyle.Fill;
             pnlFooter.Location = new Point(3, 865);
             pnlFooter.Name = "pnlFooter";
-            pnlFooter.ShadowDecoration.CustomizableEdges = customizableEdges60;
+            pnlFooter.ShadowDecoration.CustomizableEdges = customizableEdges2;
             pnlFooter.Size = new Size(1764, 28);
             pnlFooter.TabIndex = 1;
             // 
@@ -256,22 +256,22 @@ namespace SmartPOS_UILayer.POS
             // pnlSideMenu
             // 
             pnlSideMenu.Controls.Add(pnlSidebar);
-            pnlSideMenu.CustomizableEdges = customizableEdges63;
+            pnlSideMenu.CustomizableEdges = customizableEdges5;
             pnlSideMenu.Dock = DockStyle.Fill;
             pnlSideMenu.Location = new Point(3, 68);
             pnlSideMenu.Name = "pnlSideMenu";
-            pnlSideMenu.ShadowDecoration.CustomizableEdges = customizableEdges64;
+            pnlSideMenu.ShadowDecoration.CustomizableEdges = customizableEdges6;
             pnlSideMenu.Size = new Size(239, 791);
             pnlSideMenu.TabIndex = 3;
             // 
             // pnlSidebar
             // 
             pnlSidebar.Controls.Add(tblNavigation);
-            pnlSidebar.CustomizableEdges = customizableEdges61;
+            pnlSidebar.CustomizableEdges = customizableEdges3;
             pnlSidebar.Dock = DockStyle.Fill;
             pnlSidebar.Location = new Point(0, 0);
             pnlSidebar.Name = "pnlSidebar";
-            pnlSidebar.ShadowDecoration.CustomizableEdges = customizableEdges62;
+            pnlSidebar.ShadowDecoration.CustomizableEdges = customizableEdges4;
             pnlSidebar.Size = new Size(239, 791);
             pnlSidebar.TabIndex = 0;
             // 
@@ -305,12 +305,12 @@ namespace SmartPOS_UILayer.POS
             // 
             tblMain.SetColumnSpan(pnlHeader, 3);
             pnlHeader.Controls.Add(pnlSearch);
-            pnlHeader.CustomizableEdges = customizableEdges83;
+            pnlHeader.CustomizableEdges = customizableEdges25;
             pnlHeader.Dock = DockStyle.Fill;
             pnlHeader.Location = new Point(3, 3);
             pnlHeader.Name = "pnlHeader";
             pnlHeader.Padding = new Padding(0, 0, 0, 1);
-            pnlHeader.ShadowDecoration.CustomizableEdges = customizableEdges84;
+            pnlHeader.ShadowDecoration.CustomizableEdges = customizableEdges26;
             pnlHeader.Size = new Size(1764, 59);
             pnlHeader.TabIndex = 4;
             // 
@@ -323,11 +323,11 @@ namespace SmartPOS_UILayer.POS
             pnlSearch.Controls.Add(pbSearch);
             pnlSearch.Controls.Add(txtSearch);
             pnlSearch.Controls.Add(lblShiftOpenedAtValue);
-            pnlSearch.CustomizableEdges = customizableEdges81;
+            pnlSearch.CustomizableEdges = customizableEdges23;
             pnlSearch.Dock = DockStyle.Fill;
             pnlSearch.Location = new Point(0, 0);
             pnlSearch.Name = "pnlSearch";
-            pnlSearch.ShadowDecoration.CustomizableEdges = customizableEdges82;
+            pnlSearch.ShadowDecoration.CustomizableEdges = customizableEdges24;
             pnlSearch.Size = new Size(1764, 58);
             pnlSearch.TabIndex = 22;
             // 
@@ -344,12 +344,12 @@ namespace SmartPOS_UILayer.POS
             // guna2PictureBox2
             // 
             guna2PictureBox2.BackColor = Color.Transparent;
-            guna2PictureBox2.CustomizableEdges = customizableEdges65;
+            guna2PictureBox2.CustomizableEdges = customizableEdges7;
             guna2PictureBox2.Image = Resources.Icons.opendAt65;
             guna2PictureBox2.ImageRotate = 0F;
             guna2PictureBox2.Location = new Point(682, 3);
             guna2PictureBox2.Name = "guna2PictureBox2";
-            guna2PictureBox2.ShadowDecoration.CustomizableEdges = customizableEdges66;
+            guna2PictureBox2.ShadowDecoration.CustomizableEdges = customizableEdges8;
             guna2PictureBox2.Size = new Size(33, 36);
             guna2PictureBox2.TabIndex = 26;
             guna2PictureBox2.TabStop = false;
@@ -358,11 +358,11 @@ namespace SmartPOS_UILayer.POS
             // 
             pnlLogo.Controls.Add(lblAppName);
             pnlLogo.Controls.Add(pbLogoIcon);
-            pnlLogo.CustomizableEdges = customizableEdges69;
+            pnlLogo.CustomizableEdges = customizableEdges11;
             pnlLogo.Dock = DockStyle.Left;
             pnlLogo.Location = new Point(0, 0);
             pnlLogo.Name = "pnlLogo";
-            pnlLogo.ShadowDecoration.CustomizableEdges = customizableEdges70;
+            pnlLogo.ShadowDecoration.CustomizableEdges = customizableEdges12;
             pnlLogo.Size = new Size(239, 58);
             pnlLogo.TabIndex = 22;
             // 
@@ -381,13 +381,13 @@ namespace SmartPOS_UILayer.POS
             // 
             pbLogoIcon.BackColor = Color.Transparent;
             pbLogoIcon.BackgroundImageLayout = ImageLayout.None;
-            pbLogoIcon.CustomizableEdges = customizableEdges67;
+            pbLogoIcon.CustomizableEdges = customizableEdges9;
             pbLogoIcon.Image = (Image)resources.GetObject("pbLogoIcon.Image");
             pbLogoIcon.ImageRotate = 0F;
             pbLogoIcon.InitialImage = (Image)resources.GetObject("pbLogoIcon.InitialImage");
             pbLogoIcon.Location = new Point(33, 11);
             pbLogoIcon.Name = "pbLogoIcon";
-            pbLogoIcon.ShadowDecoration.CustomizableEdges = customizableEdges68;
+            pbLogoIcon.ShadowDecoration.CustomizableEdges = customizableEdges10;
             pbLogoIcon.Size = new Size(32, 32);
             pbLogoIcon.TabIndex = 15;
             pbLogoIcon.TabStop = false;
@@ -398,23 +398,23 @@ namespace SmartPOS_UILayer.POS
             pnlUserInfo.Controls.Add(lblUserName);
             pnlUserInfo.Controls.Add(btnClose);
             pnlUserInfo.Controls.Add(lblRole);
-            pnlUserInfo.CustomizableEdges = customizableEdges75;
+            pnlUserInfo.CustomizableEdges = customizableEdges17;
             pnlUserInfo.Dock = DockStyle.Right;
             pnlUserInfo.Location = new Point(1279, 0);
             pnlUserInfo.Name = "pnlUserInfo";
-            pnlUserInfo.ShadowDecoration.CustomizableEdges = customizableEdges76;
+            pnlUserInfo.ShadowDecoration.CustomizableEdges = customizableEdges18;
             pnlUserInfo.Size = new Size(485, 58);
             pnlUserInfo.TabIndex = 25;
             // 
             // guna2PictureBox1
             // 
             guna2PictureBox1.BackColor = Color.Transparent;
-            guna2PictureBox1.CustomizableEdges = customizableEdges71;
+            guna2PictureBox1.CustomizableEdges = customizableEdges13;
             guna2PictureBox1.Image = Resources.Icons.user;
             guna2PictureBox1.ImageRotate = 0F;
             guna2PictureBox1.Location = new Point(20, 3);
             guna2PictureBox1.Name = "guna2PictureBox1";
-            guna2PictureBox1.ShadowDecoration.CustomizableEdges = customizableEdges72;
+            guna2PictureBox1.ShadowDecoration.CustomizableEdges = customizableEdges14;
             guna2PictureBox1.Size = new Size(33, 36);
             guna2PictureBox1.TabIndex = 21;
             guna2PictureBox1.TabStop = false;
@@ -432,7 +432,7 @@ namespace SmartPOS_UILayer.POS
             // btnClose
             // 
             btnClose.BackColor = Color.Transparent;
-            btnClose.CustomizableEdges = customizableEdges73;
+            btnClose.CustomizableEdges = customizableEdges15;
             btnClose.DisabledState.BorderColor = Color.DarkGray;
             btnClose.DisabledState.CustomBorderColor = Color.DarkGray;
             btnClose.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -445,7 +445,7 @@ namespace SmartPOS_UILayer.POS
             btnClose.ImageSize = new Size(40, 40);
             btnClose.Location = new Point(316, 7);
             btnClose.Name = "btnClose";
-            btnClose.ShadowDecoration.CustomizableEdges = customizableEdges74;
+            btnClose.ShadowDecoration.CustomizableEdges = customizableEdges16;
             btnClose.Size = new Size(112, 44);
             btnClose.TabIndex = 0;
             btnClose.Text = "Close";
@@ -466,13 +466,13 @@ namespace SmartPOS_UILayer.POS
             // 
             pbSearch.BackColor = Color.Transparent;
             pbSearch.BackgroundImageLayout = ImageLayout.None;
-            pbSearch.CustomizableEdges = customizableEdges77;
+            pbSearch.CustomizableEdges = customizableEdges19;
             pbSearch.Image = Resources.Icons.search;
             pbSearch.ImageRotate = 0F;
             pbSearch.InitialImage = (Image)resources.GetObject("pbSearch.InitialImage");
             pbSearch.Location = new Point(315, 13);
             pbSearch.Name = "pbSearch";
-            pbSearch.ShadowDecoration.CustomizableEdges = customizableEdges78;
+            pbSearch.ShadowDecoration.CustomizableEdges = customizableEdges20;
             pbSearch.Size = new Size(32, 32);
             pbSearch.TabIndex = 16;
             pbSearch.TabStop = false;
@@ -481,7 +481,7 @@ namespace SmartPOS_UILayer.POS
             // 
             txtSearch.BackColor = Color.Transparent;
             txtSearch.BorderRadius = 20;
-            txtSearch.CustomizableEdges = customizableEdges79;
+            txtSearch.CustomizableEdges = customizableEdges21;
             txtSearch.DefaultText = "";
             txtSearch.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             txtSearch.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
@@ -494,7 +494,7 @@ namespace SmartPOS_UILayer.POS
             txtSearch.Name = "txtSearch";
             txtSearch.PlaceholderText = "Search by barcode or name..";
             txtSearch.SelectedText = "";
-            txtSearch.ShadowDecoration.CustomizableEdges = customizableEdges80;
+            txtSearch.ShadowDecoration.CustomizableEdges = customizableEdges22;
             txtSearch.Size = new Size(302, 33);
             txtSearch.TabIndex = 16;
             txtSearch.TextOffset = new Point(1, 1);
@@ -550,11 +550,11 @@ namespace SmartPOS_UILayer.POS
             pnlInvoicePaging.Controls.Add(btnPrevInvoice);
             pnlInvoicePaging.Controls.Add(btnNextInvoice);
             pnlInvoicePaging.Controls.Add(lblInvoiceNumber);
-            pnlInvoicePaging.CustomizableEdges = customizableEdges87;
+            pnlInvoicePaging.CustomizableEdges = customizableEdges29;
             pnlInvoicePaging.Dock = DockStyle.Fill;
             pnlInvoicePaging.Location = new Point(3, 3);
             pnlInvoicePaging.Name = "pnlInvoicePaging";
-            pnlInvoicePaging.ShadowDecoration.CustomizableEdges = customizableEdges88;
+            pnlInvoicePaging.ShadowDecoration.CustomizableEdges = customizableEdges30;
             pnlInvoicePaging.Size = new Size(321, 54);
             pnlInvoicePaging.TabIndex = 0;
             // 
@@ -572,7 +572,7 @@ namespace SmartPOS_UILayer.POS
             btnPrevInvoice.ForeColor = Color.White;
             btnPrevInvoice.Location = new Point(55, 6);
             btnPrevInvoice.Name = "btnPrevInvoice";
-            btnPrevInvoice.ShadowDecoration.CustomizableEdges = customizableEdges85;
+            btnPrevInvoice.ShadowDecoration.CustomizableEdges = customizableEdges27;
             btnPrevInvoice.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
             btnPrevInvoice.Size = new Size(42, 42);
             btnPrevInvoice.TabIndex = 2;
@@ -592,7 +592,7 @@ namespace SmartPOS_UILayer.POS
             btnNextInvoice.ForeColor = Color.White;
             btnNextInvoice.Location = new Point(284, 6);
             btnNextInvoice.Name = "btnNextInvoice";
-            btnNextInvoice.ShadowDecoration.CustomizableEdges = customizableEdges86;
+            btnNextInvoice.ShadowDecoration.CustomizableEdges = customizableEdges28;
             btnNextInvoice.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
             btnNextInvoice.Size = new Size(42, 42);
             btnNextInvoice.TabIndex = 1;
@@ -627,13 +627,37 @@ namespace SmartPOS_UILayer.POS
             pnlInvoicePrices.Controls.Add(lblDeliverylFee);
             pnlInvoicePrices.Controls.Add(lblSubTotalValue);
             pnlInvoicePrices.Controls.Add(pnlInvoiceTotalPrice);
-            pnlInvoicePrices.CustomizableEdges = customizableEdges95;
+            pnlInvoicePrices.CustomizableEdges = customizableEdges37;
             pnlInvoicePrices.Dock = DockStyle.Fill;
             pnlInvoicePrices.Location = new Point(3, 214);
             pnlInvoicePrices.Name = "pnlInvoicePrices";
-            pnlInvoicePrices.ShadowDecoration.CustomizableEdges = customizableEdges96;
+            pnlInvoicePrices.ShadowDecoration.CustomizableEdges = customizableEdges38;
             pnlInvoicePrices.Size = new Size(327, 184);
             pnlInvoicePrices.TabIndex = 1;
+            // 
+            // nudDeliveryFee
+            // 
+            nudDeliveryFee.BackColor = Color.Transparent;
+            nudDeliveryFee.CustomizableEdges = customizableEdges31;
+            nudDeliveryFee.Font = new Font("Segoe UI", 9F);
+            nudDeliveryFee.Location = new Point(241, 90);
+            nudDeliveryFee.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
+            nudDeliveryFee.Name = "nudDeliveryFee";
+            nudDeliveryFee.ShadowDecoration.CustomizableEdges = customizableEdges32;
+            nudDeliveryFee.Size = new Size(110, 31);
+            nudDeliveryFee.TabIndex = 10;
+            // 
+            // nudDiscount
+            // 
+            nudDiscount.BackColor = Color.Transparent;
+            nudDiscount.CustomizableEdges = customizableEdges33;
+            nudDiscount.Font = new Font("Segoe UI", 9F);
+            nudDiscount.Location = new Point(241, 44);
+            nudDiscount.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
+            nudDiscount.Name = "nudDiscount";
+            nudDiscount.ShadowDecoration.CustomizableEdges = customizableEdges34;
+            nudDiscount.Size = new Size(110, 31);
+            nudDiscount.TabIndex = 9;
             // 
             // lblSubTotalText
             // 
@@ -678,11 +702,11 @@ namespace SmartPOS_UILayer.POS
             // 
             pnlInvoiceTotalPrice.Controls.Add(lblTotalPriceValue);
             pnlInvoiceTotalPrice.Controls.Add(lblTotalPriceText);
-            pnlInvoiceTotalPrice.CustomizableEdges = customizableEdges93;
+            pnlInvoiceTotalPrice.CustomizableEdges = customizableEdges35;
             pnlInvoiceTotalPrice.Dock = DockStyle.Bottom;
             pnlInvoiceTotalPrice.Location = new Point(0, 127);
             pnlInvoiceTotalPrice.Name = "pnlInvoiceTotalPrice";
-            pnlInvoiceTotalPrice.ShadowDecoration.CustomizableEdges = customizableEdges94;
+            pnlInvoiceTotalPrice.ShadowDecoration.CustomizableEdges = customizableEdges36;
             pnlInvoiceTotalPrice.Size = new Size(327, 57);
             pnlInvoiceTotalPrice.TabIndex = 7;
             // 
@@ -716,18 +740,18 @@ namespace SmartPOS_UILayer.POS
             pnlCustomer.Controls.Add(txtCustomerPhone);
             pnlCustomer.Controls.Add(lblCustomerName);
             pnlCustomer.Controls.Add(lblCutsomerTitle);
-            pnlCustomer.CustomizableEdges = customizableEdges103;
+            pnlCustomer.CustomizableEdges = customizableEdges45;
             pnlCustomer.Dock = DockStyle.Fill;
             pnlCustomer.Location = new Point(3, 404);
             pnlCustomer.Name = "pnlCustomer";
-            pnlCustomer.ShadowDecoration.CustomizableEdges = customizableEdges104;
+            pnlCustomer.ShadowDecoration.CustomizableEdges = customizableEdges46;
             pnlCustomer.Size = new Size(327, 224);
             pnlCustomer.TabIndex = 2;
             // 
             // txtCustomerAddress
             // 
             txtCustomerAddress.AcceptsTab = true;
-            txtCustomerAddress.CustomizableEdges = customizableEdges97;
+            txtCustomerAddress.CustomizableEdges = customizableEdges39;
             txtCustomerAddress.DefaultText = "";
             txtCustomerAddress.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             txtCustomerAddress.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
@@ -740,7 +764,7 @@ namespace SmartPOS_UILayer.POS
             txtCustomerAddress.Name = "txtCustomerAddress";
             txtCustomerAddress.PlaceholderText = "";
             txtCustomerAddress.SelectedText = "";
-            txtCustomerAddress.ShadowDecoration.CustomizableEdges = customizableEdges98;
+            txtCustomerAddress.ShadowDecoration.CustomizableEdges = customizableEdges40;
             txtCustomerAddress.Size = new Size(327, 61);
             txtCustomerAddress.Style = Guna.UI2.WinForms.Enums.TextBoxStyle.Material;
             txtCustomerAddress.TabIndex = 7;
@@ -750,14 +774,14 @@ namespace SmartPOS_UILayer.POS
             lblCustomerAddress.AutoSize = true;
             lblCustomerAddress.Location = new Point(24, 133);
             lblCustomerAddress.Name = "lblCustomerAddress";
-            lblCustomerAddress.Size = new Size(39, 15);
+            lblCustomerAddress.Size = new Size(49, 15);
             lblCustomerAddress.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
             lblCustomerAddress.TabIndex = 6;
-            lblCustomerAddress.Text = "Name";
+            lblCustomerAddress.Text = "Address";
             // 
             // txtCustomerName
             // 
-            txtCustomerName.CustomizableEdges = customizableEdges99;
+            txtCustomerName.CustomizableEdges = customizableEdges41;
             txtCustomerName.DefaultText = "";
             txtCustomerName.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             txtCustomerName.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
@@ -770,7 +794,7 @@ namespace SmartPOS_UILayer.POS
             txtCustomerName.Name = "txtCustomerName";
             txtCustomerName.PlaceholderText = "";
             txtCustomerName.SelectedText = "";
-            txtCustomerName.ShadowDecoration.CustomizableEdges = customizableEdges100;
+            txtCustomerName.ShadowDecoration.CustomizableEdges = customizableEdges42;
             txtCustomerName.Size = new Size(327, 26);
             txtCustomerName.TabIndex = 5;
             // 
@@ -786,7 +810,7 @@ namespace SmartPOS_UILayer.POS
             // 
             // txtCustomerPhone
             // 
-            txtCustomerPhone.CustomizableEdges = customizableEdges101;
+            txtCustomerPhone.CustomizableEdges = customizableEdges43;
             txtCustomerPhone.DefaultText = "";
             txtCustomerPhone.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             txtCustomerPhone.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
@@ -799,7 +823,7 @@ namespace SmartPOS_UILayer.POS
             txtCustomerPhone.Name = "txtCustomerPhone";
             txtCustomerPhone.PlaceholderText = "";
             txtCustomerPhone.SelectedText = "";
-            txtCustomerPhone.ShadowDecoration.CustomizableEdges = customizableEdges102;
+            txtCustomerPhone.ShadowDecoration.CustomizableEdges = customizableEdges44;
             txtCustomerPhone.Size = new Size(327, 27);
             txtCustomerPhone.TabIndex = 2;
             // 
@@ -828,11 +852,11 @@ namespace SmartPOS_UILayer.POS
             // 
             pnlPaymentMethod.Controls.Add(lblPaymentMethod);
             pnlPaymentMethod.Controls.Add(cbPaymentMethod);
-            pnlPaymentMethod.CustomizableEdges = customizableEdges107;
+            pnlPaymentMethod.CustomizableEdges = customizableEdges49;
             pnlPaymentMethod.Dock = DockStyle.Fill;
             pnlPaymentMethod.Location = new Point(3, 634);
             pnlPaymentMethod.Name = "pnlPaymentMethod";
-            pnlPaymentMethod.ShadowDecoration.CustomizableEdges = customizableEdges108;
+            pnlPaymentMethod.ShadowDecoration.CustomizableEdges = customizableEdges50;
             pnlPaymentMethod.Size = new Size(327, 74);
             pnlPaymentMethod.TabIndex = 3;
             // 
@@ -849,7 +873,7 @@ namespace SmartPOS_UILayer.POS
             // cbPaymentMethod
             // 
             cbPaymentMethod.BackColor = Color.Transparent;
-            cbPaymentMethod.CustomizableEdges = customizableEdges105;
+            cbPaymentMethod.CustomizableEdges = customizableEdges47;
             cbPaymentMethod.DrawMode = DrawMode.OwnerDrawFixed;
             cbPaymentMethod.DropDownStyle = ComboBoxStyle.DropDownList;
             cbPaymentMethod.FocusedColor = Color.FromArgb(94, 148, 255);
@@ -859,7 +883,7 @@ namespace SmartPOS_UILayer.POS
             cbPaymentMethod.ItemHeight = 30;
             cbPaymentMethod.Location = new Point(24, 25);
             cbPaymentMethod.Name = "cbPaymentMethod";
-            cbPaymentMethod.ShadowDecoration.CustomizableEdges = customizableEdges106;
+            cbPaymentMethod.ShadowDecoration.CustomizableEdges = customizableEdges48;
             cbPaymentMethod.Size = new Size(306, 36);
             cbPaymentMethod.TabIndex = 0;
             // 
@@ -868,17 +892,17 @@ namespace SmartPOS_UILayer.POS
             pnlInvoiceActions.Controls.Add(btnCancel);
             pnlInvoiceActions.Controls.Add(btnInvoicePayment);
             pnlInvoiceActions.Controls.Add(btnSuspend);
-            pnlInvoiceActions.CustomizableEdges = customizableEdges115;
+            pnlInvoiceActions.CustomizableEdges = customizableEdges57;
             pnlInvoiceActions.Dock = DockStyle.Fill;
             pnlInvoiceActions.Location = new Point(3, 714);
             pnlInvoiceActions.Name = "pnlInvoiceActions";
-            pnlInvoiceActions.ShadowDecoration.CustomizableEdges = customizableEdges116;
+            pnlInvoiceActions.ShadowDecoration.CustomizableEdges = customizableEdges58;
             pnlInvoiceActions.Size = new Size(327, 74);
             pnlInvoiceActions.TabIndex = 4;
             // 
             // btnCancel
             // 
-            btnCancel.CustomizableEdges = customizableEdges109;
+            btnCancel.CustomizableEdges = customizableEdges51;
             btnCancel.DisabledState.BorderColor = Color.DarkGray;
             btnCancel.DisabledState.CustomBorderColor = Color.DarkGray;
             btnCancel.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -887,7 +911,7 @@ namespace SmartPOS_UILayer.POS
             btnCancel.ForeColor = Color.White;
             btnCancel.Location = new Point(24, 16);
             btnCancel.Name = "btnCancel";
-            btnCancel.ShadowDecoration.CustomizableEdges = customizableEdges110;
+            btnCancel.ShadowDecoration.CustomizableEdges = customizableEdges52;
             btnCancel.Size = new Size(99, 44);
             btnCancel.TabIndex = 5;
             btnCancel.Text = "Cancel";
@@ -895,7 +919,7 @@ namespace SmartPOS_UILayer.POS
             // 
             // btnInvoicePayment
             // 
-            btnInvoicePayment.CustomizableEdges = customizableEdges111;
+            btnInvoicePayment.CustomizableEdges = customizableEdges53;
             btnInvoicePayment.DisabledState.BorderColor = Color.DarkGray;
             btnInvoicePayment.DisabledState.CustomBorderColor = Color.DarkGray;
             btnInvoicePayment.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -904,7 +928,7 @@ namespace SmartPOS_UILayer.POS
             btnInvoicePayment.ForeColor = Color.White;
             btnInvoicePayment.Location = new Point(252, 16);
             btnInvoicePayment.Name = "btnInvoicePayment";
-            btnInvoicePayment.ShadowDecoration.CustomizableEdges = customizableEdges112;
+            btnInvoicePayment.ShadowDecoration.CustomizableEdges = customizableEdges54;
             btnInvoicePayment.Size = new Size(99, 44);
             btnInvoicePayment.TabIndex = 3;
             btnInvoicePayment.Text = "Payment";
@@ -912,7 +936,7 @@ namespace SmartPOS_UILayer.POS
             // 
             // btnSuspend
             // 
-            btnSuspend.CustomizableEdges = customizableEdges113;
+            btnSuspend.CustomizableEdges = customizableEdges55;
             btnSuspend.DisabledState.BorderColor = Color.DarkGray;
             btnSuspend.DisabledState.CustomBorderColor = Color.DarkGray;
             btnSuspend.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -921,7 +945,7 @@ namespace SmartPOS_UILayer.POS
             btnSuspend.ForeColor = Color.White;
             btnSuspend.Location = new Point(138, 16);
             btnSuspend.Name = "btnSuspend";
-            btnSuspend.ShadowDecoration.CustomizableEdges = customizableEdges114;
+            btnSuspend.ShadowDecoration.CustomizableEdges = customizableEdges56;
             btnSuspend.Size = new Size(99, 44);
             btnSuspend.TabIndex = 4;
             btnSuspend.Text = "Suspend";
@@ -935,30 +959,6 @@ namespace SmartPOS_UILayer.POS
             flwProductCards.Name = "flwProductCards";
             flwProductCards.Size = new Size(1180, 791);
             flwProductCards.TabIndex = 7;
-            // 
-            // nudDiscount
-            // 
-            nudDiscount.BackColor = Color.Transparent;
-            nudDiscount.CustomizableEdges = customizableEdges91;
-            nudDiscount.Font = new Font("Segoe UI", 9F);
-            nudDiscount.Location = new Point(241, 44);
-            nudDiscount.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
-            nudDiscount.Name = "nudDiscount";
-            nudDiscount.ShadowDecoration.CustomizableEdges = customizableEdges92;
-            nudDiscount.Size = new Size(110, 31);
-            nudDiscount.TabIndex = 9;
-            // 
-            // nudDeliveryFee
-            // 
-            nudDeliveryFee.BackColor = Color.Transparent;
-            nudDeliveryFee.CustomizableEdges = customizableEdges89;
-            nudDeliveryFee.Font = new Font("Segoe UI", 9F);
-            nudDeliveryFee.Location = new Point(241, 90);
-            nudDeliveryFee.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
-            nudDeliveryFee.Name = "nudDeliveryFee";
-            nudDeliveryFee.ShadowDecoration.CustomizableEdges = customizableEdges90;
-            nudDeliveryFee.Size = new Size(110, 31);
-            nudDeliveryFee.TabIndex = 10;
             // 
             // frmPOS
             // 
@@ -991,6 +991,8 @@ namespace SmartPOS_UILayer.POS
             pnlInvoicePaging.PerformLayout();
             pnlInvoicePrices.ResumeLayout(false);
             pnlInvoicePrices.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)nudDeliveryFee).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudDiscount).EndInit();
             pnlInvoiceTotalPrice.ResumeLayout(false);
             pnlInvoiceTotalPrice.PerformLayout();
             pnlCustomer.ResumeLayout(false);
@@ -998,8 +1000,6 @@ namespace SmartPOS_UILayer.POS
             pnlPaymentMethod.ResumeLayout(false);
             pnlPaymentMethod.PerformLayout();
             pnlInvoiceActions.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)nudDiscount).EndInit();
-            ((System.ComponentModel.ISupportInitialize)nudDeliveryFee).EndInit();
             ResumeLayout(false);
         }
 

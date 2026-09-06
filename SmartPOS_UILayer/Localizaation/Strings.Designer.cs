@@ -79,6 +79,15 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Address.
+        /// </summary>
+        internal static string Address {
+            get {
+                return ResourceManager.GetString("Address", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Audit Logs.
         /// </summary>
         internal static string AuditLogs {
@@ -295,7 +304,7 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Delivery Fee :.
+        ///   Looks up a localized string similar to Delivery Fee.
         /// </summary>
         internal static string DeliveryFee {
             get {
@@ -340,7 +349,7 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Discount Amount :.
+        ///   Looks up a localized string similar to Discount Amount.
         /// </summary>
         internal static string DiscountAmount {
             get {
@@ -1141,7 +1150,7 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Sub Total :.
+        ///   Looks up a localized string similar to Sub Total.
         /// </summary>
         internal static string SubTotal {
             get {
@@ -1222,7 +1231,7 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Total Price :.
+        ///   Looks up a localized string similar to Total Price.
         /// </summary>
         internal static string TotalPrice {
             get {

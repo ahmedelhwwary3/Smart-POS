@@ -1,0 +1,34 @@
+﻿using System.Collections.Generic;
+
+namespace RepositoryLayer.Entities;
+
+public partial class SuspendedInvoice
+{
+    public long SuspendedInvoiceId { get; set; }
+
+    public int SessionId { get; set; }
+
+    public int? CustomerId { get; set; }
+
+    public DateOnly BusinessDate { get; set; }
+
+    public int UserId { get; set; }
+
+    public string? CustomerNameSnapshot { get; set; }
+
+    public string? CustomerPhoneSnapshot { get; set; }
+
+    public string? CustomerAddressSnapshot { get; set; }
+
+    public decimal SubTotal { get; set; }
+
+    public decimal? DiscountAmount { get; set; }
+
+    public decimal? DeliveryFee { get; set; }
+
+    public decimal Total { get; set; }
+
+    public DateTime SuspendedAt { get; set; }
+
+    public DateTime LastModifiedAt { get; set; }
+}

@@ -527,16 +527,16 @@
     <value>الهاتف</value>
   </data>
   <data name="DiscountAmount" xml:space="preserve">
-    <value>قيمة الخصم:</value>
+    <value>قيمة الخصم</value>
   </data>
   <data name="TotalPrice" xml:space="preserve">
-    <value>السعر الإجمالي:</value>
+    <value>السعر الإجمالي</value>
   </data>
   <data name="SubTotal" xml:space="preserve">
-    <value>الإجمالي الفرعي :</value>
+    <value>الإجمالي الفرعي</value>
   </data>
   <data name="DeliveryFee" xml:space="preserve">
-    <value>رسوم التوصيل :</value>
+    <value>رسوم التوصيل</value>
   </data>
   <data name="Payment" xml:space="preserve">
     <value>دفع</value>
@@ -552,5 +552,8 @@
   </data>
   <data name="AddQuickAccessVariantToolTip" xml:space="preserve">
     <value>إضافة لقائمة الوصول السريع</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>العنوان</value>
   </data>
 </root>

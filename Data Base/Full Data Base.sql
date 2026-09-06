@@ -282,17 +282,19 @@ GO
 
 CREATE TABLE InvoiceNumberCounters
 (
+    Id INT ,
+
     CounterDate DATE NOT NULL,
 
     LastNumber INT NOT NULL
         CONSTRAINT DF_InvoiceNumberCounters_LastNumber
-        DEFAULT (0),
-
-    CONSTRAINT PK_InvoiceNumberCounters
-        PRIMARY KEY (CounterDate),
+        DEFAULT (0), 
 
     CONSTRAINT CK_InvoiceNumberCounters_LastNumber
-        CHECK (LastNumber >= 0)
+        CHECK (LastNumber >= 0),
+
+         CONSTRAINT PK_InvoiceNumberCounters
+        PRIMARY KEY(Id),
 );
 
 /*==============================================================================

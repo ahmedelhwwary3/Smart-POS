@@ -32,10 +32,7 @@ public partial class InvoiceItem
     public decimal UnitProfitSnapshot => UnitPriceSnapshot - UnitCostSnapshot;
 
     [Column(TypeName = "decimal(18, 2)")]
-    public decimal Quantity { get; set; }
-
-    [NotMapped]
-    public decimal LineTotal => UnitPriceSnapshot * Quantity;
+    public decimal Quantity { get; set; } 
     public virtual Invoice Invoice { get; set; } = null!; 
     public virtual ProductVariant Variant { get; set; } = null!;
 }
