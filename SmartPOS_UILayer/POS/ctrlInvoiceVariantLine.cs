@@ -14,6 +14,7 @@ namespace SmartPOS_UILayer.POS
 {
     public partial class ctrlInvoiceVariantLine : UserControl
     {
+        private int _productVariantId;
         private readonly IServiceProvider _serviceProvider;
         private readonly IPreferencesManager Preferences;
         public ctrlInvoiceVariantLine()
@@ -46,6 +47,12 @@ namespace SmartPOS_UILayer.POS
             lblTotalPrice.Text = (decimal.Parse(lblUnitPrice.Text) * nudQuantity.Value).ToString("F2");
         }
 
+        public required int ProductVariantId
+        {
+            get => _productVariantId;
+            set =>_productVariantId = value;
+        }
+
         public string ProductVariantName
         {
             get => lblProductVariantName.Text;
@@ -67,6 +74,12 @@ namespace SmartPOS_UILayer.POS
         public decimal TotalPrice
         {
             get => decimal.Parse(lblTotalPrice.Text);
+        }
+
+        public decimal ProductVariantQuantity
+        {
+            get => nudQuantity.Value;
+            set => nudQuantity.Value = value;
         }
 
         public decimal ProductVariantMaxQuantity

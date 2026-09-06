@@ -13,6 +13,9 @@ namespace RepositoryLayer.Repositories.People.Configurations
     {
         public void Configure(EntityTypeBuilder<Person> builder)
         {
+            builder.HasIndex(p => p.Phone)
+                .HasDatabaseName("UQ_People_Phone")
+                .IsUnique();
             builder.UseTptMappingStrategy();
         }
     }

@@ -34,8 +34,8 @@ public partial class InvoiceItem
     [Column(TypeName = "decimal(18, 2)")]
     public decimal Quantity { get; set; }
 
-    [Column(TypeName = "decimal(18, 2)")]
-    public decimal LineTotal { get; set; } // for discounted items
+    [NotMapped]
+    public decimal LineTotal => UnitPriceSnapshot * Quantity;
     public virtual Invoice Invoice { get; set; } = null!; 
     public virtual ProductVariant Variant { get; set; } = null!;
 }

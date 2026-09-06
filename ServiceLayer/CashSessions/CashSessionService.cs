@@ -39,7 +39,7 @@ public class CashSessionService : ICashSessionService
         {
             UserId= request.UserId,
             OpenedAt=DateTime.UtcNow,
-            BusinessDate=await GetBusinessDate(),
+            BusinessDate=await GetBusinessDateAsync(),
             OpeningCash= request.OpeningCash,
             Status=enCashSessionStatus.Open
         };
@@ -59,8 +59,9 @@ public class CashSessionService : ICashSessionService
             enOpenCashSessionStatus.Succeeded, cashSessionResponse);
     }
 
-    public async Task<DateOnly> GetBusinessDate()
+    public async Task<DateOnly> GetBusinessDateAsync()
     {
+        // Business date means date than shist must start on
         TimeOnly startTime = await _settingsRepo
             .GetGetBusinessDateStartTimeAsync();
 

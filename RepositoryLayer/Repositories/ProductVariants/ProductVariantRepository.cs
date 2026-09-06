@@ -31,5 +31,13 @@ namespace RepositoryLayer.Repositories.ProductVariants
                     IsUserQuickAccessVariant=v.QuickAccessVariants.Any(v=>v.UserId == request.UserId)
                 }).ToListAsync(); 
         }
+
+        public Task<decimal> GetCostPriceByIdAsync(int variantId)
+        {
+            return Context.ProductVariants
+                .Where(v => v.VariantId == variantId && v.Status == enRecordStatus.Active)
+                .Select(v => v.CostPrice)
+                .FirstOrDefaultAsync();
+        }
     }
 }

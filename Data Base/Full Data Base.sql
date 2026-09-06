@@ -49,8 +49,7 @@ CREATE TABLE People
 GO
 
 CREATE UNIQUE INDEX UQ_People_Phone
-ON People (Phone)
-WHERE Phone IS NOT NULL;
+ON People (Phone) 
 GO
 
 /*==============================================================*/
@@ -121,10 +120,7 @@ GO
 CREATE TABLE Customers
 (
     -- Same ID as the related Person.
-    Id INT PRIMARY KEY, 
-
-    -- Internal notes about the customer.
-    Notes NVARCHAR(300) NULL,
+    Id INT PRIMARY KEY,  
 
     CONSTRAINT FK_Customers_People
         FOREIGN KEY (Id)
@@ -282,6 +278,22 @@ VALUES
     '00:00'     -- Business Day Starts
 );
 GO
+
+
+CREATE TABLE InvoiceNumberCounters
+(
+    CounterDate DATE NOT NULL,
+
+    LastNumber INT NOT NULL
+        CONSTRAINT DF_InvoiceNumberCounters_LastNumber
+        DEFAULT (0),
+
+    CONSTRAINT PK_InvoiceNumberCounters
+        PRIMARY KEY (CounterDate),
+
+    CONSTRAINT CK_InvoiceNumberCounters_LastNumber
+        CHECK (LastNumber >= 0)
+);
 
 /*==============================================================================
     TABLE: Categories
@@ -658,9 +670,7 @@ CREATE TABLE InvoiceItems
 
     UnitCostSnapshot DECIMAL(18,2) NOT NULL,
 
-    Quantity DECIMAL(18,2) NOT NULL,
-
-    LineTotal DECIMAL(18,2) NOT NULL,
+    Quantity DECIMAL(18,2) NOT NULL, 
 
     CONSTRAINT PK_InvoiceItems
         PRIMARY KEY(ItemId),
@@ -677,10 +687,7 @@ CREATE TABLE InvoiceItems
         CHECK(Quantity > 0),
 
     CONSTRAINT CK_InvoiceItems_UnitPrice
-        CHECK(UnitPriceSnapshot >= 0),
-
-    CONSTRAINT CK_InvoiceItems_LineTotal
-        CHECK(LineTotal >= 0)
+        CHECK(UnitPriceSnapshot >= 0) 
 );
 GO
 
@@ -797,9 +804,7 @@ CREATE TABLE SuspendedInvoiceItems
 
     UnitPriceSnapshot DECIMAL(18,2) NOT NULL,
 
-    Quantity DECIMAL(18,2) NOT NULL,
-
-    LineTotal DECIMAL(18,2) NOT NULL,
+    Quantity DECIMAL(18,2) NOT NULL, 
 
     CONSTRAINT PK_SuspendedInvoiceItems
         PRIMARY KEY(ItemId),
@@ -816,10 +821,7 @@ CREATE TABLE SuspendedInvoiceItems
         CHECK (Quantity > 0),
 
     CONSTRAINT CK_SuspendedInvoiceItems_UnitPrice
-        CHECK (UnitPriceSnapshot >= 0),
-
-    CONSTRAINT CK_SuspendedInvoiceItems_LineTotal
-        CHECK (LineTotal >= 0)
+        CHECK (UnitPriceSnapshot >= 0) 
 );
 GO
 
@@ -885,9 +887,7 @@ CREATE TABLE ReturnedInvoiceItems
 
     Quantity DECIMAL(18,2) NOT NULL,
 
-    UnitPriceSnapshot DECIMAL(18,2) NOT NULL,
-
-    LineTotal DECIMAL(18,2) NOT NULL,
+    UnitPriceSnapshot DECIMAL(18,2) NOT NULL, 
 
     CONSTRAINT FK_ReturnItems_Returns
         FOREIGN KEY (ReturnedInvoiceId)
@@ -901,10 +901,7 @@ CREATE TABLE ReturnedInvoiceItems
         CHECK (Quantity > 0),
 
     CONSTRAINT CK_ReturnItems_UnitPrice
-        CHECK (UnitPriceSnapshot >= 0),
-
-    CONSTRAINT CK_ReturnItems_LineTotal
-        CHECK (LineTotal >= 0)
+        CHECK (UnitPriceSnapshot >= 0) 
 );
 
 

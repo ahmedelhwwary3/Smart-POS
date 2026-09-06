@@ -11,5 +11,6 @@ namespace RepositoryLayer.Repositories.ProductVariants
     public interface IProductVariantRepository:IRepository<ProductVariant>
     {
         Task<List<ProductVariantResponse>> GetProductVariantsByCategoryName(GetProductVariantRequest request);
+        Task<decimal> GetCostPriceByIdAsync(int variantId);
     }
 }

@@ -1,16 +1,107 @@
- 
+
+using RepositoryLayer.Entities;
+using RepositoryLayer.Repositories.Customers;
 using RepositoryLayer.Repositories.Invoices;
+using RepositoryLayer.Enums;
 using RepositoryLayer.Repositories.Invoices.DTOs;
+using ServiceLayer.CashSessions;
+using RepositoryLayer.Repositories.InvoiceNumberCounters;
+using RepositoryLayer.Repositories.ProductVariants;
 
 namespace ServiceLayer.Invoices;
 
 public class InvoiceService : IInvoiceService
 {
     private readonly IInvoiceRepository _repo;
+    private readonly ICustomerRepository _customerRepo;
+    private readonly ICashSessionService _cashSessionService;
+    private readonly IInvoiceNumberCounterRepository _invoiceNumberCounterRepo;
+    private readonly IProductVariantRepository _variantRepo;
 
-    public InvoiceService(IInvoiceRepository repo)
+    public InvoiceService(
+        IInvoiceRepository repo,
+        ICustomerRepository customerRepo,
+        ICashSessionService cashSessionService,
+        IInvoiceNumberCounterRepository invoiceNumberCounterRepo,
+        IProductVariantRepository variantRepo)
     {
         _repo = repo;
+        _customerRepo = customerRepo;
+        _cashSessionService=cashSessionService;
+        _invoiceNumberCounterRepo = invoiceNumberCounterRepo;
+        _variantRepo = variantRepo;
+    }
+
+    public async Task AddAsync(AddInvoiceRequest request)
+    {
+        var invoice = new Invoice();
+        int lastInvoiceNumber = await _invoiceNumberCounterRepo
+            .GetLastInvoiceNumberAsync();
+        Customer? oldCustomer = await _customerRepo
+            .GetOldCustomerOrDefaultByPhoneAsync(request.CustomerPhoneSnapshot);
+        //1. customer
+        _repo.ChangeAutoDetectChangesStatus(false);
+        if (oldCustomer == null)
+        {
+            var newCustomer = new Customer
+            {
+                FullName = request?.CustomerNameSnapshot,
+                Phone = request?.CustomerPhoneSnapshot,
+                Address = request?.CustomerAddressSnapshot 
+            };
+            await _customerRepo.AddAsync(newCustomer);
+            invoice.CustomerId = newCustomer.Id;
+        }
+        else
+        {
+            oldCustomer.Address= request?.CustomerAddressSnapshot;
+            oldCustomer.FullName= request?.CustomerNameSnapshot;
+            invoice.CustomerId = oldCustomer.Id;
+        }
+
+        //2. invoice & businessDate & counter
+        invoice.SessionId = request.SessionId;
+        invoice.UserId = request.UserId;
+
+        invoice.Status = enRecordStatus.Active;
+        invoice.CustomerPhoneSnapshot= request?.CustomerPhoneSnapshot;
+        invoice.CustomerNameSnapshot = request?.CustomerNameSnapshot;
+        invoice.CustomerAddressSnapshot = request?.CustomerAddressSnapshot;
+
+        var businessDate = await _cashSessionService.GetBusinessDateAsync();
+        invoice.BusinessDate = businessDate;
+        var invoiceNumberCounter = new InvoiceNumberCounter
+        {
+            CounterDate = businessDate,
+            CounterValue = lastInvoiceNumber + 1
+        };  
+        await _invoiceNumberCounterRepo.AddAsync(invoiceNumberCounter);
+
+        invoice.PaymentMethod = request.PaymentMethod;
+        invoice.DeliveryFee= request?.DeliveryFee;
+        invoice.DiscountAmount= request?.DiscountAmount;
+
+        //4. invoice items
+        foreach (var item in request.InvoiceItems)
+        {
+            var invoiceItem = new InvoiceItem
+            {
+                ProductNameSnapshot = item.ProductNameSnapshot,
+                Quantity = item.Quantity, 
+                VariantId=item.VariantId,
+                VariantNameSnapshot=item.VariantNameSnapshot,
+                UnitPriceSnapshot= item.UnitPrice,
+                UnitCostSnapshot = await _variantRepo.GetCostPriceByIdAsync(item.VariantId),  
+            };
+            invoice.InvoiceItems.Add(invoiceItem);
+        }
+
+        invoice.SubTotal = invoice.InvoiceItems.Sum(i => i.UnitPriceSnapshot * i.Quantity);
+        invoice.Total = invoice.SubTotal - invoice?.DiscountAmount?? 0 + invoice?.DeliveryFee??0;
+
+        //5. save
+        _repo.ChangeAutoDetectChangesStatus(true);
+        int affectedRows= await _repo.SaveChangesAsync();
     }
 
     public async Task<GetDashboardResponse> GetDashboardAsync(int cashSessionId)

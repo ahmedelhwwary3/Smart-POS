@@ -9,5 +9,6 @@ namespace RepositoryLayer.Repositories.Customers
 {
     public interface ICustomerRepository:IRepository<Customer>
     {
+        Task<Customer?> GetOldCustomerOrDefaultByPhoneAsync(string phone);
     }
 }

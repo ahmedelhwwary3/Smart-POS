@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace RepositoryLayer.Entities;
 
@@ -17,5 +18,6 @@ public partial class ReturnedInvoiceItem
 
     public decimal UnitPriceSnapshot { get; set; }
 
-    public decimal LineTotal { get; set; }
+    [NotMapped]
+    public decimal LineTotal => Quantity * UnitPriceSnapshot;
 }

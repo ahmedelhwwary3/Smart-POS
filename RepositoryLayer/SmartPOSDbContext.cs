@@ -52,6 +52,8 @@ public partial class SmartPOSDbContext : DbContext
 
     public virtual DbSet<ReturnedInvoiceItem> ReturnedInvoiceItems { get; set; }
 
+    public virtual DbSet<InvoiceNumberCounter> InvoiceNumberCounters { get; set; }>
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(SmartPOSDbContext).Assembly);

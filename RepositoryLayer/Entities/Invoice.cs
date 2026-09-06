@@ -36,7 +36,7 @@ public partial class Invoice
     [StringLength(300)]
     public string? CustomerAddressSnapshot { get; set; }
 
-    public byte PaymentMethod { get; set; }
+    public enPaymentMethod PaymentMethod { get; set; }
 
     [Column(TypeName = "decimal(18, 2)")]
     public decimal SubTotal { get; set; }

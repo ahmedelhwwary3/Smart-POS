@@ -9,5 +9,6 @@ namespace RepositoryLayer.Repositories.People
 {
     public interface IPersonRepository:IRepository<Person>
     {
+       
     }
 }

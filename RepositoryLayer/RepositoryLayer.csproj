@@ -42,7 +42,6 @@
     <Folder Include="Repositories\InventorySessions\DTOs\" />
     <Folder Include="Repositories\InventorySessions\Enums\" />
     <Folder Include="Repositories\InventorySessions\Results\" />
-    <Folder Include="Repositories\InvoiceItems\DTOs\" />
     <Folder Include="Repositories\InvoiceItems\Enums\" />
     <Folder Include="Repositories\InvoiceItems\Results\" />
     <Folder Include="Repositories\Invoices\Results\" />
