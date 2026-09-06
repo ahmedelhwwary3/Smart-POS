@@ -2,6 +2,7 @@
 using RepositoryLayer.Entities;
 using RepositoryLayer.Repositories.ProductVariants.DTOs;
 using System;
+using RepositoryLayer.Enums;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -14,11 +15,11 @@ namespace RepositoryLayer.Repositories.ProductVariants
 
         public ProductVariantRepository(SmartPOSDbContext context) : base(context) { }
 
-        public async Task<List<ProductVariantResponse>> GetProductVariantsByCategoryName( string name)
+        public async Task<List<ProductVariantResponse>> GetProductVariantsByCategoryName(GetProductVariantRequest request)
         {  
             return await Context.ProductVariants
                 .AsNoTracking()
-                .Where(v => v.Product.Category.Name == name)
+                .Where(v => v.Product.Category.Name == request.CategoryName && v.Status==enRecordStatus.Active)
                 .OrderBy(v=>v.Name)
                 .Select(v => new ProductVariantResponse
                 { 
@@ -26,7 +27,8 @@ namespace RepositoryLayer.Repositories.ProductVariants
                     VariantId = v.VariantId,
                     VariantName = v.Name,
                     Price = v.SellingPrice,
-                    VariantQuantity = v.Quantity
+                    VariantQuantity = v.Quantity,
+                    IsUserQuickAccessVariant=v.QuickAccessVariants.Any(v=>v.UserId == request.UserId)
                 }).ToListAsync(); 
         }
     }

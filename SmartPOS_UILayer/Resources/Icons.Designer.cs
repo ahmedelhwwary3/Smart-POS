@@ -113,6 +113,26 @@ namespace SmartPOS_UILayer.Resources {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap bookmarkAdd32 {
+            get {
+                object obj = ResourceManager.GetObject("bookmarkAdd32", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap bookmarkDelete32 {
+            get {
+                object obj = ResourceManager.GetObject("bookmarkDelete32", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap cash_drawer {
             get {
                 object obj = ResourceManager.GetObject("cash drawer", resourceCulture);

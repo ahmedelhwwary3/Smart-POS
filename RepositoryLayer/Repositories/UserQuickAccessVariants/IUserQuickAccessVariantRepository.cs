@@ -9,5 +9,6 @@ namespace RepositoryLayer.Repositories.UserQuickAccessVariants
     public interface IUserQuickAccessVariantRepository : IRepository<UserQuickAccessVariant>
     {
         Task<List<QuickAccessProductVariantsResponse>> GetQuickAccessVariantsByUserIdAsync(int userId);
+        Task DeleteByVariantIdAndUserIdAsync(DeleteUserQuickAccessVariantRequest request);
     }
 }

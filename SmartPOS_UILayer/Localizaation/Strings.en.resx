@@ -550,4 +550,10 @@ Press Cancel to return to the Login screen.</value>
   <data name="Cancel" xml:space="preserve">
     <value>Cancel</value>
   </data>
+  <data name="RemoveQuickAccessVariantToolTip" xml:space="preserve">
+    <value>Remove from quick access</value>
+  </data>
+  <data name="AddQuickAccessVariantToolTip" xml:space="preserve">
+    <value>Add to quick access  </value>
+  </data>
 </root>

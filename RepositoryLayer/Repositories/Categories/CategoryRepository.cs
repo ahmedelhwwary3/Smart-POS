@@ -21,7 +21,7 @@ namespace RepositoryLayer.Repositories.Categories
         {
             return await Context.Categories
                 .AsNoTracking()
-                .Where(c=>c.Status!=enRecordStatus.Inactive) // !Deleted is global filter
+                .Where(c=>c.Status==enRecordStatus.Active)  
                 .Select(c => new CategoryLookUpResponse
                 { 
                     Name = c.Name

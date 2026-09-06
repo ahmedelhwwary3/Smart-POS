@@ -133,6 +133,12 @@
   <data name="bell" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>bell.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="bookmarkAdd32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>bookmarkAdd32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="bookmarkDelete32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>bookmarkDelete32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="cash drawer" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>cash drawer.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>

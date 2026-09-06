@@ -12,8 +12,8 @@ public class ProductVariantService : IProductVariantService
         _repo = repo;
     }
 
-    public async Task<List<ProductVariantResponse>> GetProductVariantsByCategoryNameAsync(string name)
+    public async Task<List<ProductVariantResponse>> GetProductVariantsByCategoryNameAsync(GetProductVariantRequest request)
     {
-        return await _repo.GetProductVariantsByCategoryName(name);
+        return await _repo.GetProductVariantsByCategoryName(request);
     }
 }

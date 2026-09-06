@@ -28,13 +28,17 @@
         /// </summary>
         private void InitializeComponent()
         {
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges1 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            components = new System.ComponentModel.Container();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges2 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges3 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges1 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             lblQuantity = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
             lblPrice = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
             lblProductName = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
             pnlCard = new Guna.UI2.WinForms.Guna2Panel();
+            btnQuickAccess = new Guna.UI2.WinForms.Guna2CircleButton();
             lblVariantName = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
+            toolTip1 = new ToolTip(components);
             pnlCard.SuspendLayout();
             SuspendLayout();
             // 
@@ -71,14 +75,36 @@
             // 
             // pnlCard
             // 
+            pnlCard.Controls.Add(btnQuickAccess);
             pnlCard.Controls.Add(lblVariantName);
-            pnlCard.CustomizableEdges = customizableEdges1;
+            pnlCard.CustomizableEdges = customizableEdges2;
             pnlCard.Dock = DockStyle.Fill;
             pnlCard.Location = new Point(0, 0);
             pnlCard.Name = "pnlCard";
-            pnlCard.ShadowDecoration.CustomizableEdges = customizableEdges2;
+            pnlCard.ShadowDecoration.CustomizableEdges = customizableEdges3;
             pnlCard.Size = new Size(218, 125);
             pnlCard.TabIndex = 31;
+            // 
+            // btnQuickAccess
+            // 
+            btnQuickAccess.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnQuickAccess.BackColor = Color.Transparent;
+            btnQuickAccess.BackgroundImageLayout = ImageLayout.Center;
+            btnQuickAccess.DisabledState.BorderColor = Color.DarkGray;
+            btnQuickAccess.DisabledState.CustomBorderColor = Color.DarkGray;
+            btnQuickAccess.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
+            btnQuickAccess.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
+            btnQuickAccess.FillColor = Color.Transparent;
+            btnQuickAccess.Font = new Font("Segoe UI", 9F);
+            btnQuickAccess.ForeColor = Color.White;
+            btnQuickAccess.ImageSize = new Size(32, 32);
+            btnQuickAccess.Location = new Point(187, 3);
+            btnQuickAccess.Name = "btnQuickAccess";
+            btnQuickAccess.ShadowDecoration.CustomizableEdges = customizableEdges1;
+            btnQuickAccess.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
+            btnQuickAccess.Size = new Size(28, 28);
+            btnQuickAccess.TabIndex = 32;
+            btnQuickAccess.Click += btnQuickAccess_Click;
             // 
             // lblVariantName
             // 
@@ -114,5 +140,7 @@
         private Global.Controls.ctrlSmartLabel lblProductName;
         private Guna.UI2.WinForms.Guna2Panel pnlCard;
         private Global.Controls.ctrlSmartLabel lblVariantName;
+        private Guna.UI2.WinForms.Guna2CircleButton btnQuickAccess;
+        private ToolTip toolTip1;
     }
 }

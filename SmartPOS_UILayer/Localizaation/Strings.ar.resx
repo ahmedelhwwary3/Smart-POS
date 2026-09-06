@@ -547,4 +547,10 @@
   <data name="Cancel" xml:space="preserve">
     <value>إلغاء</value>
   </data>
+  <data name="RemoveQuickAccessVariantToolTip" xml:space="preserve">
+    <value>إزالة من قائمة الوصول السريع</value>
+  </data>
+  <data name="AddQuickAccessVariantToolTip" xml:space="preserve">
+    <value>إضافة لقائمة الوصول السريع</value>
+  </data>
 </root>

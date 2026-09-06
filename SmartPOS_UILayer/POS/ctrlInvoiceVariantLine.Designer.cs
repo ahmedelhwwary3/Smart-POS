@@ -56,7 +56,7 @@
             nudQuantity.Increment = new decimal(new int[] { 10, 0, 0, 196608 });
             nudQuantity.Location = new Point(246, 6);
             nudQuantity.Name = "nudQuantity";
-            nudQuantity.Size = new Size(138, 23);
+            nudQuantity.Size = new Size(122, 23);
             nudQuantity.TabIndex = 11;
             nudQuantity.ValueChanged += nudQuantity_ValueChanged;
             // 
@@ -98,7 +98,7 @@
             pnlLine.Location = new Point(0, 0);
             pnlLine.Name = "pnlLine";
             pnlLine.ShadowDecoration.CustomizableEdges = customizableEdges2;
-            pnlLine.Size = new Size(391, 55);
+            pnlLine.Size = new Size(375, 55);
             pnlLine.TabIndex = 15;
             // 
             // ctrlInvoiceVariantLine
@@ -110,7 +110,7 @@
             Controls.Add(lblProductVariantName);
             Controls.Add(pnlLine);
             Name = "ctrlInvoiceVariantLine";
-            Size = new Size(391, 55);
+            Size = new Size(375, 55);
             ((System.ComponentModel.ISupportInitialize)nudQuantity).EndInit();
             pnlLine.ResumeLayout(false);
             pnlLine.PerformLayout();

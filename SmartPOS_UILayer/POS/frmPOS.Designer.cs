@@ -112,19 +112,19 @@ namespace SmartPOS_UILayer.POS
             lblInvoiceNumber = new ctrlSmartLabel();
             flwInvoiceVariantLines = new FlowLayoutPanel();
             pnlInvoicePrices = new Guna.UI2.WinForms.Guna2Panel();
+            lblDeliverylFeeValue = new ctrlSmartLabel();
             lblSubTotalText = new ctrlSmartLabel();
+            lblDiscountAmountValue = new ctrlSmartLabel();
             lblDiscountAmountText = new ctrlSmartLabel();
             lblDeliverylFeeText = new ctrlSmartLabel();
+            lblSubTotalValue = new ctrlSmartLabel();
             pnlInvoiceTotalPrice = new Guna.UI2.WinForms.Guna2Panel();
             lblTotalPriceValue = new ctrlSmartLabel();
             lblTotalPriceText = new ctrlSmartLabel();
             pnlCustomer = new Guna.UI2.WinForms.Guna2Panel();
             txtCustomerName = new Guna.UI2.WinForms.Guna2TextBox();
-            lblDeliverylFeeValue = new ctrlSmartLabel();
             lblCustomerPhone = new ctrlSmartLabel();
-            lblDiscountAmountValue = new ctrlSmartLabel();
             txtCustomerPhone = new Guna.UI2.WinForms.Guna2TextBox();
-            lblSubTotalValue = new ctrlSmartLabel();
             lblCustomerName = new ctrlSmartLabel();
             lblCutsomerTitle = new ctrlSmartLabel();
             pnlInvoiceActions = new Guna.UI2.WinForms.Guna2Panel();
@@ -158,8 +158,8 @@ namespace SmartPOS_UILayer.POS
             // 
             tblMain.ColumnCount = 3;
             tblMain.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 245F));
-            tblMain.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 74.42623F));
-            tblMain.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25.57377F));
+            tblMain.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 77.77049F));
+            tblMain.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 22.2295074F));
             tblMain.Controls.Add(pnlFooter, 0, 2);
             tblMain.Controls.Add(pnlSideMenu, 0, 1);
             tblMain.Controls.Add(pnlHeader, 0, 0);
@@ -345,7 +345,7 @@ namespace SmartPOS_UILayer.POS
             pnlLogo.Location = new Point(0, 0);
             pnlLogo.Name = "pnlLogo";
             pnlLogo.ShadowDecoration.CustomizableEdges = customizableEdges12;
-            pnlLogo.Size = new Size(303, 58);
+            pnlLogo.Size = new Size(239, 58);
             pnlLogo.TabIndex = 22;
             // 
             // lblAppName
@@ -500,14 +500,14 @@ namespace SmartPOS_UILayer.POS
             tblInvoices.Controls.Add(pnlCustomer, 0, 2);
             tblInvoices.Controls.Add(pnlInvoiceActions, 0, 3);
             tblInvoices.Dock = DockStyle.Fill;
-            tblInvoices.Location = new Point(1383, 68);
+            tblInvoices.Location = new Point(1434, 68);
             tblInvoices.Name = "tblInvoices";
             tblInvoices.RowCount = 4;
             tblInvoices.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tblInvoices.RowStyles.Add(new RowStyle(SizeType.Absolute, 190F));
             tblInvoices.RowStyles.Add(new RowStyle(SizeType.Absolute, 150F));
             tblInvoices.RowStyles.Add(new RowStyle(SizeType.Absolute, 80F));
-            tblInvoices.Size = new Size(384, 791);
+            tblInvoices.Size = new Size(333, 791);
             tblInvoices.TabIndex = 6;
             // 
             // tblInvoiceLines
@@ -522,7 +522,7 @@ namespace SmartPOS_UILayer.POS
             tblInvoiceLines.RowCount = 2;
             tblInvoiceLines.RowStyles.Add(new RowStyle(SizeType.Absolute, 60F));
             tblInvoiceLines.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tblInvoiceLines.Size = new Size(378, 365);
+            tblInvoiceLines.Size = new Size(327, 365);
             tblInvoiceLines.TabIndex = 0;
             // 
             // pnlInvoicePaging
@@ -535,7 +535,7 @@ namespace SmartPOS_UILayer.POS
             pnlInvoicePaging.Location = new Point(3, 3);
             pnlInvoicePaging.Name = "pnlInvoicePaging";
             pnlInvoicePaging.ShadowDecoration.CustomizableEdges = customizableEdges30;
-            pnlInvoicePaging.Size = new Size(372, 54);
+            pnlInvoicePaging.Size = new Size(321, 54);
             pnlInvoicePaging.TabIndex = 0;
             // 
             // btnPrevInvoice
@@ -550,7 +550,7 @@ namespace SmartPOS_UILayer.POS
             btnPrevInvoice.FillColor = Color.Transparent;
             btnPrevInvoice.Font = new Font("Segoe UI", 9F);
             btnPrevInvoice.ForeColor = Color.White;
-            btnPrevInvoice.Location = new Point(63, 6);
+            btnPrevInvoice.Location = new Point(55, 6);
             btnPrevInvoice.Name = "btnPrevInvoice";
             btnPrevInvoice.ShadowDecoration.CustomizableEdges = customizableEdges27;
             btnPrevInvoice.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
@@ -570,7 +570,7 @@ namespace SmartPOS_UILayer.POS
             btnNextInvoice.FillColor = Color.Transparent;
             btnNextInvoice.Font = new Font("Segoe UI", 9F);
             btnNextInvoice.ForeColor = Color.White;
-            btnNextInvoice.Location = new Point(292, 6);
+            btnNextInvoice.Location = new Point(284, 6);
             btnNextInvoice.Name = "btnNextInvoice";
             btnNextInvoice.ShadowDecoration.CustomizableEdges = customizableEdges28;
             btnNextInvoice.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
@@ -581,10 +581,9 @@ namespace SmartPOS_UILayer.POS
             // lblInvoiceNumber
             // 
             lblInvoiceNumber.AutoSize = true;
-            lblInvoiceNumber.Location = new Point(174, 20);
+            lblInvoiceNumber.Location = new Point(166, 20);
             lblInvoiceNumber.Name = "lblInvoiceNumber";
             lblInvoiceNumber.Size = new Size(49, 15);
-            lblInvoiceNumber.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
             lblInvoiceNumber.TabIndex = 0;
             lblInvoiceNumber.Text = "INV_001";
             // 
@@ -595,38 +594,59 @@ namespace SmartPOS_UILayer.POS
             flwInvoiceVariantLines.FlowDirection = FlowDirection.TopDown;
             flwInvoiceVariantLines.Location = new Point(3, 63);
             flwInvoiceVariantLines.Name = "flwInvoiceVariantLines";
-            flwInvoiceVariantLines.Size = new Size(372, 299);
+            flwInvoiceVariantLines.Size = new Size(321, 299);
             flwInvoiceVariantLines.TabIndex = 1;
             flwInvoiceVariantLines.WrapContents = false;
             // 
             // pnlInvoicePrices
             // 
+            pnlInvoicePrices.Controls.Add(lblDeliverylFeeValue);
             pnlInvoicePrices.Controls.Add(lblSubTotalText);
+            pnlInvoicePrices.Controls.Add(lblDiscountAmountValue);
             pnlInvoicePrices.Controls.Add(lblDiscountAmountText);
             pnlInvoicePrices.Controls.Add(lblDeliverylFeeText);
+            pnlInvoicePrices.Controls.Add(lblSubTotalValue);
             pnlInvoicePrices.Controls.Add(pnlInvoiceTotalPrice);
             pnlInvoicePrices.CustomizableEdges = customizableEdges33;
             pnlInvoicePrices.Dock = DockStyle.Fill;
             pnlInvoicePrices.Location = new Point(3, 374);
             pnlInvoicePrices.Name = "pnlInvoicePrices";
             pnlInvoicePrices.ShadowDecoration.CustomizableEdges = customizableEdges34;
-            pnlInvoicePrices.Size = new Size(378, 184);
+            pnlInvoicePrices.Size = new Size(327, 184);
             pnlInvoicePrices.TabIndex = 1;
+            // 
+            // lblDeliverylFeeValue
+            // 
+            lblDeliverylFeeValue.AutoSize = true;
+            lblDeliverylFeeValue.Location = new Point(281, 103);
+            lblDeliverylFeeValue.Name = "lblDeliverylFeeValue";
+            lblDeliverylFeeValue.Size = new Size(70, 15);
+            lblDeliverylFeeValue.TabIndex = 10;
+            lblDeliverylFeeValue.Text = "Delivery Fee";
             // 
             // lblSubTotalText
             // 
             lblSubTotalText.AutoSize = true;
-            lblSubTotalText.Location = new Point(29, 11);
+            lblSubTotalText.Location = new Point(24, 11);
             lblSubTotalText.Name = "lblSubTotalText";
             lblSubTotalText.Size = new Size(52, 15);
             lblSubTotalText.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
             lblSubTotalText.TabIndex = 2;
             lblSubTotalText.Text = "SubTotal";
             // 
+            // lblDiscountAmountValue
+            // 
+            lblDiscountAmountValue.AutoSize = true;
+            lblDiscountAmountValue.Location = new Point(297, 57);
+            lblDiscountAmountValue.Name = "lblDiscountAmountValue";
+            lblDiscountAmountValue.Size = new Size(54, 15);
+            lblDiscountAmountValue.TabIndex = 9;
+            lblDiscountAmountValue.Text = "Discount";
+            // 
             // lblDiscountAmountText
             // 
             lblDiscountAmountText.AutoSize = true;
-            lblDiscountAmountText.Location = new Point(29, 57);
+            lblDiscountAmountText.Location = new Point(24, 57);
             lblDiscountAmountText.Name = "lblDiscountAmountText";
             lblDiscountAmountText.Size = new Size(54, 15);
             lblDiscountAmountText.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
@@ -636,12 +656,21 @@ namespace SmartPOS_UILayer.POS
             // lblDeliverylFeeText
             // 
             lblDeliverylFeeText.AutoSize = true;
-            lblDeliverylFeeText.Location = new Point(29, 103);
+            lblDeliverylFeeText.Location = new Point(24, 103);
             lblDeliverylFeeText.Name = "lblDeliverylFeeText";
             lblDeliverylFeeText.Size = new Size(70, 15);
             lblDeliverylFeeText.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
             lblDeliverylFeeText.TabIndex = 4;
             lblDeliverylFeeText.Text = "Delivery Fee";
+            // 
+            // lblSubTotalValue
+            // 
+            lblSubTotalValue.AutoSize = true;
+            lblSubTotalValue.Location = new Point(299, 11);
+            lblSubTotalValue.Name = "lblSubTotalValue";
+            lblSubTotalValue.Size = new Size(52, 15);
+            lblSubTotalValue.TabIndex = 8;
+            lblSubTotalValue.Text = "SubTotal";
             // 
             // pnlInvoiceTotalPrice
             // 
@@ -652,13 +681,13 @@ namespace SmartPOS_UILayer.POS
             pnlInvoiceTotalPrice.Location = new Point(0, 130);
             pnlInvoiceTotalPrice.Name = "pnlInvoiceTotalPrice";
             pnlInvoiceTotalPrice.ShadowDecoration.CustomizableEdges = customizableEdges32;
-            pnlInvoiceTotalPrice.Size = new Size(378, 54);
+            pnlInvoiceTotalPrice.Size = new Size(327, 54);
             pnlInvoiceTotalPrice.TabIndex = 7;
             // 
             // lblTotalPriceValue
             // 
             lblTotalPriceValue.AutoSize = true;
-            lblTotalPriceValue.Location = new Point(324, 19);
+            lblTotalPriceValue.Location = new Point(313, 19);
             lblTotalPriceValue.Name = "lblTotalPriceValue";
             lblTotalPriceValue.Size = new Size(32, 15);
             lblTotalPriceValue.SmartFont = Global.Controls.Enums.enSmartLabelFont.SectionTitle;
@@ -668,21 +697,19 @@ namespace SmartPOS_UILayer.POS
             // lblTotalPriceText
             // 
             lblTotalPriceText.AutoSize = true;
-            lblTotalPriceText.Location = new Point(29, 19);
+            lblTotalPriceText.Location = new Point(24, 19);
             lblTotalPriceText.Name = "lblTotalPriceText";
             lblTotalPriceText.Size = new Size(32, 15);
             lblTotalPriceText.SmartFont = Global.Controls.Enums.enSmartLabelFont.SectionTitle;
+            lblTotalPriceText.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
             lblTotalPriceText.TabIndex = 6;
             lblTotalPriceText.Text = "Total";
             // 
             // pnlCustomer
             // 
             pnlCustomer.Controls.Add(txtCustomerName);
-            pnlCustomer.Controls.Add(lblDeliverylFeeValue);
             pnlCustomer.Controls.Add(lblCustomerPhone);
-            pnlCustomer.Controls.Add(lblDiscountAmountValue);
             pnlCustomer.Controls.Add(txtCustomerPhone);
-            pnlCustomer.Controls.Add(lblSubTotalValue);
             pnlCustomer.Controls.Add(lblCustomerName);
             pnlCustomer.Controls.Add(lblCutsomerTitle);
             pnlCustomer.CustomizableEdges = customizableEdges39;
@@ -690,7 +717,7 @@ namespace SmartPOS_UILayer.POS
             pnlCustomer.Location = new Point(3, 564);
             pnlCustomer.Name = "pnlCustomer";
             pnlCustomer.ShadowDecoration.CustomizableEdges = customizableEdges40;
-            pnlCustomer.Size = new Size(378, 144);
+            pnlCustomer.Size = new Size(327, 144);
             pnlCustomer.TabIndex = 2;
             // 
             // txtCustomerName
@@ -704,7 +731,7 @@ namespace SmartPOS_UILayer.POS
             txtCustomerName.FocusedState.BorderColor = Color.FromArgb(94, 148, 255);
             txtCustomerName.Font = new Font("Segoe UI", 9F);
             txtCustomerName.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
-            txtCustomerName.Location = new Point(29, 56);
+            txtCustomerName.Location = new Point(24, 56);
             txtCustomerName.Name = "txtCustomerName";
             txtCustomerName.PlaceholderText = "";
             txtCustomerName.SelectedText = "";
@@ -712,35 +739,15 @@ namespace SmartPOS_UILayer.POS
             txtCustomerName.Size = new Size(327, 26);
             txtCustomerName.TabIndex = 5;
             // 
-            // lblDeliverylFeeValue
-            // 
-            lblDeliverylFeeValue.AutoSize = true;
-            lblDeliverylFeeValue.Location = new Point(439, 94);
-            lblDeliverylFeeValue.Name = "lblDeliverylFeeValue";
-            lblDeliverylFeeValue.Size = new Size(70, 15);
-            lblDeliverylFeeValue.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
-            lblDeliverylFeeValue.TabIndex = 10;
-            lblDeliverylFeeValue.Text = "Delivery Fee";
-            // 
             // lblCustomerPhone
             // 
             lblCustomerPhone.AutoSize = true;
-            lblCustomerPhone.Location = new Point(29, 87);
+            lblCustomerPhone.Location = new Point(24, 87);
             lblCustomerPhone.Name = "lblCustomerPhone";
             lblCustomerPhone.Size = new Size(41, 15);
             lblCustomerPhone.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
             lblCustomerPhone.TabIndex = 2;
             lblCustomerPhone.Text = "Phone";
-            // 
-            // lblDiscountAmountValue
-            // 
-            lblDiscountAmountValue.AutoSize = true;
-            lblDiscountAmountValue.Location = new Point(455, 53);
-            lblDiscountAmountValue.Name = "lblDiscountAmountValue";
-            lblDiscountAmountValue.Size = new Size(54, 15);
-            lblDiscountAmountValue.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
-            lblDiscountAmountValue.TabIndex = 9;
-            lblDiscountAmountValue.Text = "Discount";
             // 
             // txtCustomerPhone
             // 
@@ -753,7 +760,7 @@ namespace SmartPOS_UILayer.POS
             txtCustomerPhone.FocusedState.BorderColor = Color.FromArgb(94, 148, 255);
             txtCustomerPhone.Font = new Font("Segoe UI", 9F);
             txtCustomerPhone.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
-            txtCustomerPhone.Location = new Point(29, 106);
+            txtCustomerPhone.Location = new Point(24, 106);
             txtCustomerPhone.Name = "txtCustomerPhone";
             txtCustomerPhone.PlaceholderText = "";
             txtCustomerPhone.SelectedText = "";
@@ -761,20 +768,10 @@ namespace SmartPOS_UILayer.POS
             txtCustomerPhone.Size = new Size(327, 27);
             txtCustomerPhone.TabIndex = 2;
             // 
-            // lblSubTotalValue
-            // 
-            lblSubTotalValue.AutoSize = true;
-            lblSubTotalValue.Location = new Point(457, 12);
-            lblSubTotalValue.Name = "lblSubTotalValue";
-            lblSubTotalValue.Size = new Size(52, 15);
-            lblSubTotalValue.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
-            lblSubTotalValue.TabIndex = 8;
-            lblSubTotalValue.Text = "SubTotal";
-            // 
             // lblCustomerName
             // 
             lblCustomerName.AutoSize = true;
-            lblCustomerName.Location = new Point(29, 37);
+            lblCustomerName.Location = new Point(24, 37);
             lblCustomerName.Name = "lblCustomerName";
             lblCustomerName.Size = new Size(39, 15);
             lblCustomerName.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
@@ -784,10 +781,11 @@ namespace SmartPOS_UILayer.POS
             // lblCutsomerTitle
             // 
             lblCutsomerTitle.AutoSize = true;
-            lblCutsomerTitle.Location = new Point(29, 10);
+            lblCutsomerTitle.Location = new Point(24, 10);
             lblCutsomerTitle.Name = "lblCutsomerTitle";
             lblCutsomerTitle.Size = new Size(59, 15);
             lblCutsomerTitle.SmartFont = Global.Controls.Enums.enSmartLabelFont.SectionTitle;
+            lblCutsomerTitle.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
             lblCutsomerTitle.TabIndex = 0;
             lblCutsomerTitle.Text = "Customer";
             // 
@@ -801,7 +799,7 @@ namespace SmartPOS_UILayer.POS
             pnlInvoiceActions.Location = new Point(3, 714);
             pnlInvoiceActions.Name = "pnlInvoiceActions";
             pnlInvoiceActions.ShadowDecoration.CustomizableEdges = customizableEdges48;
-            pnlInvoiceActions.Size = new Size(378, 74);
+            pnlInvoiceActions.Size = new Size(327, 74);
             pnlInvoiceActions.TabIndex = 3;
             // 
             // btnCancel
@@ -813,7 +811,7 @@ namespace SmartPOS_UILayer.POS
             btnCancel.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
             btnCancel.Font = new Font("Segoe UI", 9F);
             btnCancel.ForeColor = Color.White;
-            btnCancel.Location = new Point(42, 16);
+            btnCancel.Location = new Point(24, 16);
             btnCancel.Name = "btnCancel";
             btnCancel.ShadowDecoration.CustomizableEdges = customizableEdges42;
             btnCancel.Size = new Size(99, 44);
@@ -830,7 +828,7 @@ namespace SmartPOS_UILayer.POS
             btnSuspend.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
             btnSuspend.Font = new Font("Segoe UI", 9F);
             btnSuspend.ForeColor = Color.White;
-            btnSuspend.Location = new Point(156, 16);
+            btnSuspend.Location = new Point(138, 16);
             btnSuspend.Name = "btnSuspend";
             btnSuspend.ShadowDecoration.CustomizableEdges = customizableEdges44;
             btnSuspend.Size = new Size(99, 44);
@@ -847,7 +845,7 @@ namespace SmartPOS_UILayer.POS
             btnPayment.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
             btnPayment.Font = new Font("Segoe UI", 9F);
             btnPayment.ForeColor = Color.White;
-            btnPayment.Location = new Point(270, 16);
+            btnPayment.Location = new Point(252, 16);
             btnPayment.Name = "btnPayment";
             btnPayment.ShadowDecoration.CustomizableEdges = customizableEdges46;
             btnPayment.Size = new Size(99, 44);
@@ -861,7 +859,7 @@ namespace SmartPOS_UILayer.POS
             flwProductCards.Dock = DockStyle.Fill;
             flwProductCards.Location = new Point(248, 68);
             flwProductCards.Name = "flwProductCards";
-            flwProductCards.Size = new Size(1129, 791);
+            flwProductCards.Size = new Size(1180, 791);
             flwProductCards.TabIndex = 7;
             // 
             // frmPOS

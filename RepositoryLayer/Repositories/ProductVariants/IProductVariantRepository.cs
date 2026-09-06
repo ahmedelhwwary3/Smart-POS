@@ -10,6 +10,6 @@ namespace RepositoryLayer.Repositories.ProductVariants
 {
     public interface IProductVariantRepository:IRepository<ProductVariant>
     {
-        Task<List<ProductVariantResponse>> GetProductVariantsByCategoryName(string name);
+        Task<List<ProductVariantResponse>> GetProductVariantsByCategoryName(GetProductVariantRequest request);
     }
 }

@@ -12,7 +12,15 @@ namespace SmartPOS_UILayer.Global
     public class LanguageKeys
     { 
         
-        public const string NotAvailable = nameof(NotAvailable); 
+        public const string NotAvailable = nameof(NotAvailable);
+
+        #region ToolTip 
+
+        public const string AddQuickAccessVariantToolTip = nameof(AddQuickAccessVariantToolTip);
+
+        public const string RemoveQuickAccessVariantToolTip = nameof(RemoveQuickAccessVariantToolTip);
+
+        #endregion
 
         #region MBOX
         public const string InvalidCredentialsCaption = nameof(InvalidCredentialsCaption);

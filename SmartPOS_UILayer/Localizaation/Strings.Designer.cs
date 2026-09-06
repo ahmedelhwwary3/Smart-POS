@@ -70,6 +70,15 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Add quick access variant .
+        /// </summary>
+        internal static string AddQuickAccessVariantToolTip {
+            get {
+                return ResourceManager.GetString("AddQuickAccessVariantToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Audit Logs.
         /// </summary>
         internal static string AuditLogs {
@@ -1020,6 +1029,15 @@ namespace SmartPOS_UILayer.Localizaation {
         internal static string RecentSecurityAlerts {
             get {
                 return ResourceManager.GetString("RecentSecurityAlerts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove from quick access.
+        /// </summary>
+        internal static string RemoveQuickAccessVariantToolTip {
+            get {
+                return ResourceManager.GetString("RemoveQuickAccessVariantToolTip", resourceCulture);
             }
         }
         

@@ -13,5 +13,6 @@ namespace RepositoryLayer.Repositories.ProductVariants.DTOs
         public string ProductName { get; set; }
         public decimal Price { get; set; }
         public decimal VariantQuantity  { get; set; }
+        public bool IsUserQuickAccessVariant { get; set; }
     }
 }

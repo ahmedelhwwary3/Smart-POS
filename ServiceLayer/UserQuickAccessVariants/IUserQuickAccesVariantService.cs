@@ -11,5 +11,7 @@ namespace ServiceLayer.UserQuickAccessVariants
     public interface IUserQuickAccesVariantService
     {
         Task<List<QuickAccessProductVariantsResponse>> GetQuickAccessVariantsByUserIdAsync(int userId);
+        Task DeleteByVariantAndUserIdAsync(DeleteUserQuickAccessVariantRequest request);
+        Task AddAsync(AddUserQuickAccessVariantRequest request);
     }
 }

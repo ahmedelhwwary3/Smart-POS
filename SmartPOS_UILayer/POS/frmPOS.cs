@@ -26,6 +26,7 @@ namespace SmartPOS_UILayer.POS
 {
     public partial class frmPOS : frmBase
     {
+        ctrlSmartSidebarButton _lastClickedCategoryButton;
         public event EventHandler OnBackRequested;
         private readonly frmLauncher _frmLauncher;
         private readonly frmLogin _frmLogin;
@@ -129,8 +130,13 @@ namespace SmartPOS_UILayer.POS
                 return;
             }
 
+            var request = new GetProductVariantRequest
+            {
+                CategoryName = btn.Tag.ToString(),
+                UserId = Session.User.Id
+            };
             var variants = await _variantService
-                .GetProductVariantsByCategoryNameAsync(btn.Tag.ToString());
+                .GetProductVariantsByCategoryNameAsync(request);
             FillVariantsInFlowLayoutPanelCards(variants);
         }
 
@@ -139,6 +145,10 @@ namespace SmartPOS_UILayer.POS
             var btn = new ctrlSmartSidebarButton();
             btn.Tag = name;
             btn.Click += ShowClickedCategoryVariants;
+            btn.Click+=(sender,e) =>
+            { 
+                _lastClickedCategoryButton = btn;
+            };
             btn.BackColor = Color.Transparent;
             btn.Font = new Font("Segoe UI", 9F);
             btn.Name = $"{name}";
@@ -154,14 +164,26 @@ namespace SmartPOS_UILayer.POS
             flwProductCards.Controls.Clear();
             foreach (var variant in variants)
             {
-                var card = new ctrlProductVariantCard();
-                card.ProductName = variant.ProductName;
-                card.ProductVariantName = variant.VariantName;
-                card.VariantQuantity = variant.VariantQuantity;
-                card.VariantPrice = variant.Price;
+                var card = new ctrlProductVariantCard()
+                {
+                    VariantId = variant.VariantId,
+                    ProductName = variant.ProductName,
+                    ProductVariantName = variant.VariantName,
+                    VariantQuantity = variant.VariantQuantity,
+                    VariantPrice = variant.Price 
+                };
+                card.QuickAccessChanged += RefreshProductVariants;
                 card.OnCardClicked += AddProductVariantToInvoice;
-                flwProductCards.Controls.Add(card);
+                card.IsQuickAccessVariant = variant.IsUserQuickAccessVariant; 
+                flwProductCards.Controls.Add(card); 
             }
+        }
+
+        private async void RefreshProductVariants(object sender, EventArgs e)
+        {
+            _quickAccessVariants = await _userQuickAccessItemService
+              .GetQuickAccessVariantsByUserIdAsync(Session.User.Id);
+            _lastClickedCategoryButton.PerformClick();
         }
 
         private void FillVariantsInFlowLayoutPanelCards
@@ -170,11 +192,17 @@ namespace SmartPOS_UILayer.POS
             flwProductCards.Controls.Clear();
             foreach (var variant in variants)
             {
-                var card = new ctrlProductVariantCard();
-                card.ProductName = variant.ProductName;
-                card.ProductVariantName = variant.VariantName;
-                card.VariantQuantity = variant.VariantQuantity;
-                card.VariantPrice = variant.Price;
+                var card = new ctrlProductVariantCard()
+                {
+                    VariantId = variant.VariantId,
+                    ProductName = variant.ProductName,
+                    ProductVariantName = variant.VariantName,
+                    VariantQuantity = variant.VariantQuantity,
+                    VariantPrice = variant.Price,
+                    IsQuickAccessVariant=true
+                };
+                card.IsQuickAccessVariant =  true;
+                card.QuickAccessChanged += RefreshProductVariants;
                 card.OnCardClicked += AddProductVariantToInvoice;
                 flwProductCards.Controls.Add(card);
             }

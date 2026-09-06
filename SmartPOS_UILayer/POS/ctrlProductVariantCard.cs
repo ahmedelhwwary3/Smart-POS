@@ -1,5 +1,9 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using RepositoryLayer.Repositories.UserQuickAccessVariants.DTOs;
+using ServiceLayer.UserQuickAccessVariants;
+using SmartPOS_UILayer.Global;
 using SmartPOS_UILayer.Preferences;
+using SmartPOS_UILayer.Preferences.Preferences.Language.Applier;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -14,8 +18,13 @@ namespace SmartPOS_UILayer.POS
 {
     public partial class ctrlProductVariantCard : UserControl
     {
+        public event EventHandler QuickAccessChanged;
+        private int _variantId;
+        private readonly IUserQuickAccesVariantService _userQuickAccesVariantService;
+        private bool _isQuickAccessVariant=false;
         protected readonly IServiceProvider ServiceProvider;
         protected readonly IPreferencesManager Preferences;
+        private readonly ILanguageApplier _languageApplier;
         public event EventHandler OnCardClicked;
         public ctrlProductVariantCard()
         {
@@ -25,34 +34,83 @@ namespace SmartPOS_UILayer.POS
                 return;
 
             Preferences = ServiceProvider.GetRequiredService<IPreferencesManager>();
+            _userQuickAccesVariantService = ServiceProvider.GetRequiredService<IUserQuickAccesVariantService>();
+            _languageApplier = ServiceProvider.GetRequiredService<ILanguageApplier>();
         }
-
+          
         protected override void OnLoad(EventArgs e)
         {
             if (ServiceProvider == null)
                 return;
-
-            pnlCard.Click += (sender,e) => OnCardClicked?.Invoke(this, EventArgs.Empty);
-            base.OnLoad(e); 
+             
+            pnlCard.Click += (sender, e) => OnCardClicked?.Invoke(this, EventArgs.Empty);
+            base.OnLoad(e);
             Preferences.ApplyThemeFromCurrent(this);
+            string buttonText = _isQuickAccessVariant ? _languageApplier
+                .Get(LanguageKeys.RemoveQuickAccessVariantToolTip) : 
+                _languageApplier.Get(LanguageKeys.AddQuickAccessVariantToolTip);
+            toolTip1.SetToolTip(btnQuickAccess, buttonText);
+
             this.Cursor = Cursors.Hand;
             lblPrice.BackColor = pnlCard.FillColor;
             lblProductName.BackColor = pnlCard.FillColor;
             lblQuantity.BackColor = pnlCard.FillColor;
-            lblVariantName.BackColor = pnlCard.FillColor;  
+            lblVariantName.BackColor = pnlCard.FillColor;
             lblQuantity.ForeColor = Preferences.Theme.Current.SuccessColor;
+            btnQuickAccess.Anchor =
+                AnchorStyles.Top | AnchorStyles.Right;
+            btnQuickAccess.Location = new Point(
+             pnlCard.ClientSize.Width - btnQuickAccess.Width - 8, 8);
         }
 
         protected override void OnClick(EventArgs e)
         {
-            OnCardClicked?.Invoke(this,EventArgs.Empty);
+            OnCardClicked?.Invoke(this, EventArgs.Empty);
         }
 
-    public string ProductName
+        private async void btnQuickAccess_Click(object sender, EventArgs e)
+        { 
+            if (_isQuickAccessVariant)
+            {
+                var request = new DeleteUserQuickAccessVariantRequest
+                {
+                    UserId = Session.User.Id,
+                    VariantId = _variantId
+                };
+                await _userQuickAccesVariantService
+                    .DeleteByVariantAndUserIdAsync(request); 
+            }
+            else
+            {
+                var request = new AddUserQuickAccessVariantRequest 
+                {
+                    UserId = Session.User.Id,
+                    VariantId = _variantId
+                };
+                await _userQuickAccesVariantService
+                    .AddAsync(request);
+            }
+            QuickAccessChanged?.Invoke(this, EventArgs.Empty);
+           
+
+        }
+
+        public bool IsQuickAccessVariant
         {
             set
             {
-                lblProductName.Text= value;
+                _isQuickAccessVariant = value;
+                btnQuickAccess.Image = _isQuickAccessVariant ?
+                    Resources.Icons.bookmarkDelete32 : Resources.Icons.bookmarkAdd32;
+            }
+            get => _isQuickAccessVariant;
+        }
+
+        public string ProductName
+        {
+            set
+            {
+                lblProductName.Text = value;
             }
             get => lblProductName.Text;
         }
@@ -64,7 +122,16 @@ namespace SmartPOS_UILayer.POS
             }
             get => lblVariantName.Text;
         }
-         
+
+        public required int VariantId
+        {
+            set
+            {
+                _variantId=value;
+            }
+            get => _variantId;
+        }
+
         public decimal VariantPrice
         {
             set
@@ -82,6 +149,6 @@ namespace SmartPOS_UILayer.POS
             }
             get => Convert.ToDecimal(lblQuantity.Text);
         }
-           
+
     }
 }

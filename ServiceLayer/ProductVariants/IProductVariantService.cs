@@ -4,5 +4,5 @@ namespace ServiceLayer.ProductVariants;
 
 public interface IProductVariantService
 {
-    Task<List<ProductVariantResponse>> GetProductVariantsByCategoryNameAsync(string name);
+    Task<List<ProductVariantResponse>> GetProductVariantsByCategoryNameAsync(GetProductVariantRequest request);
 }

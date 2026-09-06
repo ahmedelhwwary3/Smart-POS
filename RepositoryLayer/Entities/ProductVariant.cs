@@ -44,5 +44,5 @@ public partial class ProductVariant
     public virtual ICollection<InventorySessionItem> InventorySessionItems { get; set; } = new List<InventorySessionItem>();
     public virtual ICollection<InvoiceItem> InvoiceItems { get; set; } = new List<InvoiceItem>(); 
     public virtual Product Product { get; set; } = null!; 
-    public virtual ICollection<UserQuickAccessVariant> QuickAccessItems { get; set; } = new List<UserQuickAccessVariant>();
+    public virtual ICollection<UserQuickAccessVariant> QuickAccessVariants { get; set; } = new List<UserQuickAccessVariant>();
 }
