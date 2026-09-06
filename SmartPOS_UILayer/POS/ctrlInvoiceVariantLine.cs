@@ -29,6 +29,8 @@ namespace SmartPOS_UILayer.POS
         {
             base.OnLoad(e);
             Preferences.ApplyAllFromCurrent(this);
+            pnlLine.FillColor = ControlPaint.Light(pnlLine.FillColor, 0.15F);
+            pnlLine.BackColor = pnlLine.FillColor;
             nudQuantity.Minimum = 1;
             lblUnitPrice.BackColor = pnlLine.FillColor;
             lblProductName.BackColor = pnlLine.FillColor;
@@ -36,6 +38,7 @@ namespace SmartPOS_UILayer.POS
             lblTotalPrice.BackColor = pnlLine.FillColor;
             nudQuantity.ForeColor = Preferences.Theme.Current.SuccessColor;
             nudQuantity.BackColor = pnlLine.FillColor;
+            this.Margin = new Padding(5); 
         }
 
         private void nudQuantity_ValueChanged(object sender, EventArgs e)

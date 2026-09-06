@@ -54,9 +54,9 @@
             // 
             nudQuantity.DecimalPlaces = 2;
             nudQuantity.Increment = new decimal(new int[] { 10, 0, 0, 196608 });
-            nudQuantity.Location = new Point(358, 6);
+            nudQuantity.Location = new Point(246, 6);
             nudQuantity.Name = "nudQuantity";
-            nudQuantity.Size = new Size(186, 23);
+            nudQuantity.Size = new Size(138, 23);
             nudQuantity.TabIndex = 11;
             nudQuantity.ValueChanged += nudQuantity_ValueChanged;
             // 
@@ -72,7 +72,7 @@
             // lblUnitPrice
             // 
             lblUnitPrice.AutoSize = true;
-            lblUnitPrice.Location = new Point(300, 8);
+            lblUnitPrice.Location = new Point(196, 6);
             lblUnitPrice.Name = "lblUnitPrice";
             lblUnitPrice.Size = new Size(28, 15);
             lblUnitPrice.TabIndex = 13;
@@ -81,7 +81,7 @@
             // lblTotalPrice
             // 
             lblTotalPrice.AutoSize = true;
-            lblTotalPrice.Location = new Point(300, 33);
+            lblTotalPrice.Location = new Point(190, 33);
             lblTotalPrice.Name = "lblTotalPrice";
             lblTotalPrice.Size = new Size(34, 15);
             lblTotalPrice.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
@@ -98,7 +98,7 @@
             pnlLine.Location = new Point(0, 0);
             pnlLine.Name = "pnlLine";
             pnlLine.ShadowDecoration.CustomizableEdges = customizableEdges2;
-            pnlLine.Size = new Size(561, 55);
+            pnlLine.Size = new Size(391, 55);
             pnlLine.TabIndex = 15;
             // 
             // ctrlInvoiceVariantLine
@@ -110,7 +110,7 @@
             Controls.Add(lblProductVariantName);
             Controls.Add(pnlLine);
             Name = "ctrlInvoiceVariantLine";
-            Size = new Size(561, 55);
+            Size = new Size(391, 55);
             ((System.ComponentModel.ISupportInitialize)nudQuantity).EndInit();
             pnlLine.ResumeLayout(false);
             pnlLine.PerformLayout();

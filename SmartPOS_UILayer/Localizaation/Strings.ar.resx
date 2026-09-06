@@ -517,4 +517,34 @@
   <data name="QuickAccess" xml:space="preserve">
     <value>الوصول السريع</value>
   </data>
+  <data name="Customer" xml:space="preserve">
+    <value>العميل</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>الإسم</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>الهاتف</value>
+  </data>
+  <data name="DiscountAmount" xml:space="preserve">
+    <value>قيمة الخصم:</value>
+  </data>
+  <data name="TotalPrice" xml:space="preserve">
+    <value>السعر الإجمالي:</value>
+  </data>
+  <data name="SubTotal" xml:space="preserve">
+    <value>الإجمالي الفرعي :</value>
+  </data>
+  <data name="DeliveryFee" xml:space="preserve">
+    <value>رسوم التوصيل :</value>
+  </data>
+  <data name="Payment" xml:space="preserve">
+    <value>دفع</value>
+  </data>
+  <data name="Suspend" xml:space="preserve">
+    <value>تعليق</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
 </root>

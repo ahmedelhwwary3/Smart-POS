@@ -77,7 +77,7 @@
             pnlCard.Location = new Point(0, 0);
             pnlCard.Name = "pnlCard";
             pnlCard.ShadowDecoration.CustomizableEdges = customizableEdges2;
-            pnlCard.Size = new Size(229, 125);
+            pnlCard.Size = new Size(218, 125);
             pnlCard.TabIndex = 31;
             // 
             // lblVariantName
@@ -100,7 +100,7 @@
             Controls.Add(lblPrice);
             Controls.Add(pnlCard);
             Name = "ctrlProductVariantCard";
-            Size = new Size(229, 125);
+            Size = new Size(218, 125);
             pnlCard.ResumeLayout(false);
             pnlCard.PerformLayout();
             ResumeLayout(false);

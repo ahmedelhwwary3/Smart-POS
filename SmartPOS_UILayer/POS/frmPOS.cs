@@ -33,7 +33,7 @@ namespace SmartPOS_UILayer.POS
         private readonly IProductVariantService _variantService;
         private readonly IUserQuickAccesVariantService _userQuickAccessItemService;
         private List<QuickAccessProductVariantsResponse> _quickAccessVariants;
-        private List<Tuple<string, string>> _productVariantNames=new List<Tuple<string, string>>();
+        private List<Tuple<string, string>> _productVariantNames = new List<Tuple<string, string>>();
         public frmPOS(
             frmLogin frmLogin = null, frmLauncher frmLauncher = null)
         {
@@ -46,7 +46,7 @@ namespace SmartPOS_UILayer.POS
                 .GetRequiredService<ICategoryService>();
             _variantService = ServiceProvider
                 .GetRequiredService<IProductVariantService>();
-            _userQuickAccessItemService=ServiceProvider
+            _userQuickAccessItemService = ServiceProvider
                 .GetRequiredService<IUserQuickAccesVariantService>();
         }
 
@@ -58,7 +58,7 @@ namespace SmartPOS_UILayer.POS
                 .GetQuickAccessVariantsByUserIdAsync(Session.User.Id);
             var page = flwCategories.Controls[0];
             if (page is not ctrlSmartSidebarButton quickAccessPage)
-                throw new InvalidCastException(); 
+                throw new InvalidCastException();
             base.OnLoad(e);
             SetFormValues();
             quickAccessPage.PerformClick();
@@ -83,8 +83,18 @@ namespace SmartPOS_UILayer.POS
 
         protected override void CustomizeFormControls()
         {
-            SetGuna2PanelsToDafaultBorder();
-            pnlFooter.CustomBorderThickness=new Padding(0,
+            SetGuna2PanelsToDafaultBorder();  
+            int borderThickness = Preferences.Theme.Current.BorderThickness;
+            pnlCustomer.CustomBorderColor = Preferences.Theme.Current.BorderColor;
+            pnlInvoicePrices.CustomBorderColor = Preferences.Theme.Current.BorderColor;
+            pnlCustomer.CustomBorderThickness = new Padding(0, borderThickness, 0, borderThickness);
+            pnlInvoicePrices.CustomBorderThickness = new Padding(0, borderThickness, 0, borderThickness);
+            btnNextInvoice.Image = Resources.Icons.next32;
+            btnPrevInvoice.Image = Resources.Icons.prev32;
+            flwInvoiceVariantLines.BackColor = pnlInvoicePaging.FillColor;
+            lblTotalPriceValue.ForeColor = Preferences.Theme.Current.SuccessColor;
+            lblTotalPriceText.ForeColor = Preferences.Theme.Current.SuccessColor;
+            pnlFooter.CustomBorderThickness = new Padding(0,
                 Preferences.Theme.Current.BorderThickness, 0, 0);
             pnlHeader.CustomBorderThickness = new Padding(0, 0, 0,
                 Preferences.Theme.Current.BorderThickness);
@@ -98,7 +108,7 @@ namespace SmartPOS_UILayer.POS
                 .GetAllCategoryLookUpItemsAsync();
             flwCategories.Controls.Clear();
             var firstPage = CreateCategoryNavigation(LanguageKeys.QuickAccess);
-            flwCategories.Controls.Add(firstPage); 
+            flwCategories.Controls.Add(firstPage);
             foreach (var category in categories)
             {
                 var page = CreateCategoryNavigation(category.Name);
@@ -126,34 +136,34 @@ namespace SmartPOS_UILayer.POS
 
         private ctrlSmartSidebarButton CreateCategoryNavigation(string name)
         {
-            var btn = new ctrlSmartSidebarButton(); 
+            var btn = new ctrlSmartSidebarButton();
             btn.Tag = name;
-            btn.Click += ShowClickedCategoryVariants; 
-            btn.BackColor = Color.Transparent; 
-            btn.Font = new Font("Segoe UI", 9F); 
+            btn.Click += ShowClickedCategoryVariants;
+            btn.BackColor = Color.Transparent;
+            btn.Font = new Font("Segoe UI", 9F);
             btn.Name = $"{name}";
-            btn.Padding = new Padding(12, 0, 0, 0); 
-            btn.Size = new Size(224, 42);  
+            btn.Padding = new Padding(12, 0, 0, 0);
+            btn.Size = new Size(224, 42);
 
             return btn;
         }
-         
+
         private void FillVariantsInFlowLayoutPanelCards
             (List<ProductVariantResponse> variants)
         {
             flwProductCards.Controls.Clear();
             foreach (var variant in variants)
             {
-                var card = new ctrlProductVariantCard(); 
-                card.ProductName=variant.ProductName;
+                var card = new ctrlProductVariantCard();
+                card.ProductName = variant.ProductName;
                 card.ProductVariantName = variant.VariantName;
                 card.VariantQuantity = variant.VariantQuantity;
-                card.VariantPrice = variant.Price; 
-                card.OnCardClicked+=AddProductVariantToInvoice;
+                card.VariantPrice = variant.Price;
+                card.OnCardClicked += AddProductVariantToInvoice;
                 flwProductCards.Controls.Add(card);
             }
         }
-         
+
         private void FillVariantsInFlowLayoutPanelCards
             (List<QuickAccessProductVariantsResponse> variants)
         {
@@ -177,22 +187,32 @@ namespace SmartPOS_UILayer.POS
             if (_productVariantNames.Contains(variantIdentifier))
                 return;
 
-            var line=new ctrlInvoiceVariantLine();
+            var line = new ctrlInvoiceVariantLine();
             line.ProductVariantName = card.ProductVariantName;
             line.ProductName = card.ProductName;
             line.ProductVariantMaxQuantity = card.VariantQuantity;
             line.UnitPrice = card.VariantPrice;
-            line.Margin = new Padding(0, 0, 10, 0);
-            flwInvoiceVariantLines.Controls.Add(line);  
+            line.Margin = new Padding(15, 0, 15, 0); 
+            flwInvoiceVariantLines.Controls.Add(line);
             _productVariantNames.Add(variantIdentifier);
         }
-         
+
         protected override void SetLanguageKeys()
         {
             btnClose.Tag = LanguageKeys.Close;
-            lblShiftOpendAtText.Tag = LanguageKeys.SessionStartedAt; 
+            lblShiftOpendAtText.Tag = LanguageKeys.SessionStartedAt;
+            lblCutsomerTitle.Tag = LanguageKeys.Customer;
+            lblCustomerPhone.Tag = LanguageKeys.Phone;
+            lblCustomerName.Tag = LanguageKeys.Name;
+            lblDiscountAmountText.Tag = LanguageKeys.DiscountAmount;
+            lblTotalPriceText.Tag = LanguageKeys.TotalPrice;
+            lblSubTotalText.Tag = LanguageKeys.SubTotal;
+            lblDeliverylFeeText.Tag = LanguageKeys.DeliveryFee;
+            btnPayment.Tag = LanguageKeys.Payment;
+            btnSuspend.Tag = LanguageKeys.Suspend;
+            btnCancel.Tag = LanguageKeys.Cancel;
         }
-          
+
         private void btnClose_Click(object sender, EventArgs e)
         {
             OnBackRequested?.Invoke(this, EventArgs.Empty);
@@ -206,6 +226,31 @@ namespace SmartPOS_UILayer.POS
                 _frmLogin.Show();
             }
             this.Close();
+        }
+
+        private void btnNextInvoice_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnPrevInvoice_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnPayment_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnSuspend_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnCancel_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

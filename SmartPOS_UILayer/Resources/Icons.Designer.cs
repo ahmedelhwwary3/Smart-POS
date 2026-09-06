@@ -383,6 +383,16 @@ namespace SmartPOS_UILayer.Resources {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap next32 {
+            get {
+                object obj = ResourceManager.GetObject("next32", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap opendAt65 {
             get {
                 object obj = ResourceManager.GetObject("opendAt65", resourceCulture);
@@ -406,6 +416,16 @@ namespace SmartPOS_UILayer.Resources {
         internal static System.Drawing.Bitmap pos128 {
             get {
                 object obj = ResourceManager.GetObject("pos128", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap prev32 {
+            get {
+                object obj = ResourceManager.GetObject("prev32", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

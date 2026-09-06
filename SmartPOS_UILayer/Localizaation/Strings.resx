@@ -517,4 +517,34 @@
   <data name="QuickAccess" xml:space="preserve">
     <value>Quick Access</value>
   </data>
+  <data name="Customer" xml:space="preserve">
+    <value>Customer</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>Phone</value>
+  </data>
+  <data name="DiscountAmount" xml:space="preserve">
+    <value>Discount Amount :</value>
+  </data>
+  <data name="TotalPrice" xml:space="preserve">
+    <value>Total Price :</value>
+  </data>
+  <data name="SubTotal" xml:space="preserve">
+    <value>Sub Total :</value>
+  </data>
+  <data name="DeliveryFee" xml:space="preserve">
+    <value>Delivery Fee :</value>
+  </data>
+  <data name="Payment" xml:space="preserve">
+    <value>Payment</value>
+  </data>
+  <data name="Suspend" xml:space="preserve">
+    <value>Suspend</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
 </root>

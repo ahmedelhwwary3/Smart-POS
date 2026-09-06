@@ -22,7 +22,7 @@ namespace SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Guna
 
             control.Size = new Size(48, 48);
 
-            control.FillColor = theme.PrimaryColor;
+            control.FillColor = Color.Transparent; 
             control.FocusedColor= Color.Transparent;
             control.ForeColor = theme.PrimaryText;
 
@@ -38,7 +38,7 @@ namespace SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Guna
 
             control.PressedColor = ControlPaint.Dark(theme.PrimaryColor);
 
-            control.ImageSize = new Size(18, 18);
+            control.ImageSize = new Size(32, 32);
         }
 
         void IGenericControlThemeHandler.Apply(Control control)

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Security.Cryptography.Xml;
 using System.Text;
+using System.Threading.Channels;
 using System.Threading.Tasks;
 
 namespace SmartPOS_UILayer.Global
@@ -188,7 +189,27 @@ namespace SmartPOS_UILayer.Global
 
         #region frmPOS 
 
-        public const string QuickAccess = nameof(QuickAccess);
+        public const string QuickAccess = nameof(QuickAccess); 
+
+        public const string Customer = nameof(Customer);
+
+        public const string Phone = nameof(Phone);
+
+        public const string Name = nameof(Name);   
+
+        public const string DiscountAmount = nameof(DiscountAmount);
+
+        public const string TotalPrice = nameof(TotalPrice);
+
+        public const string SubTotal = nameof(SubTotal);
+
+        public const string DeliveryFee = nameof(DeliveryFee); 
+
+        public const string Payment = nameof(Payment);
+
+        public const string Suspend = nameof(Suspend);
+
+        public const string Cancel = nameof(Cancel); 
 
         #endregion
     }
