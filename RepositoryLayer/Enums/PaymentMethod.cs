@@ -8,10 +8,10 @@ namespace RepositoryLayer.Enums
 {
     public enum enPaymentMethod : byte
     {
-        Cash = 1,
-        Card = 2,
-        Wallet = 3,
-        BankTransfer = 4
+        Cash = 0,
+        Card = 1,
+        Wallet = 2,
+        BankTransfer = 3
     }
 
 }

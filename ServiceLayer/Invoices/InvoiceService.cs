@@ -50,7 +50,7 @@ public class InvoiceService : IInvoiceService
                 Address = request?.CustomerAddressSnapshot 
             };
             await _customerRepo.AddAsync(newCustomer);
-            invoice.CustomerId = newCustomer.Id;
+            invoice.Customer = newCustomer;
         }
         else
         {
@@ -73,7 +73,7 @@ public class InvoiceService : IInvoiceService
         var invoiceNumberCounter = new InvoiceNumberCounter
         {
             CounterDate = businessDate,
-            CounterValue = lastInvoiceNumber + 1
+            LastNumber = lastInvoiceNumber + 1
         };  
         await _invoiceNumberCounterRepo.AddAsync(invoiceNumberCounter);
 
@@ -81,7 +81,7 @@ public class InvoiceService : IInvoiceService
         invoice.DeliveryFee= request?.DeliveryFee;
         invoice.DiscountAmount= request?.DiscountAmount;
 
-        //4. invoice items
+        //4. invoice items 
         foreach (var item in request.InvoiceItems)
         {
             var invoiceItem = new InvoiceItem
@@ -93,13 +93,19 @@ public class InvoiceService : IInvoiceService
                 UnitPriceSnapshot= item.UnitPrice,
                 UnitCostSnapshot = await _variantRepo.GetCostPriceByIdAsync(item.VariantId),  
             };
+            //5. update stock
+            var variant = await _variantRepo.FindAsync(item.VariantId);
+            if (variant.Quantity < item.Quantity)
+                throw new Exception();
+
+            variant.Quantity -= item.Quantity;
             invoice.InvoiceItems.Add(invoiceItem);
         }
 
         invoice.SubTotal = invoice.InvoiceItems.Sum(i => i.UnitPriceSnapshot * i.Quantity);
         invoice.Total = invoice.SubTotal - invoice?.DiscountAmount?? 0 + invoice?.DeliveryFee??0;
-
-        //5. save
+         
+        //6. save
         _repo.ChangeAutoDetectChangesStatus(true);
         int affectedRows= await _repo.SaveChangesAsync();
     }

@@ -12,9 +12,7 @@ namespace RepositoryLayer.Repositories.Suppliers.Configurations
     public class SupplierConfigurations:IEntityTypeConfiguration<Supplier>
     {
         public void Configure(EntityTypeBuilder<Supplier>builder)
-        { 
-
-            builder.Property(e => e.Id).ValueGeneratedNever();
+        {  
         }
     }
 }

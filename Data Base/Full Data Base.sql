@@ -125,7 +125,7 @@ CREATE TABLE Customers
     CONSTRAINT FK_Customers_People
         FOREIGN KEY (Id)
         REFERENCES People(Id)
-);Users
+);
 GO 
 
 /*==============================================================*/
@@ -282,7 +282,7 @@ GO
 
 CREATE TABLE InvoiceNumberCounters
 (
-    Id INT ,
+    Id INT IDENTITY(1,1),
 
     CounterDate DATE NOT NULL,
 

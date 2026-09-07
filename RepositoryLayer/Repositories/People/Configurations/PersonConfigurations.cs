@@ -13,9 +13,15 @@ namespace RepositoryLayer.Repositories.People.Configurations
     {
         public void Configure(EntityTypeBuilder<Person> builder)
         {
+            builder.HasKey(p => p.Id);
+
+            builder.Property(p => p.Id)
+                .ValueGeneratedOnAdd();
+
             builder.HasIndex(p => p.Phone)
                 .HasDatabaseName("UQ_People_Phone")
                 .IsUnique();
+
             builder.UseTptMappingStrategy();
         }
     }

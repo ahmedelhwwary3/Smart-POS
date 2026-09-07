@@ -13,9 +13,7 @@ namespace RepositoryLayer.Repositories.Users.Configurations
     {
         public void Configure(EntityTypeBuilder<User> builder)
         {
-
-            builder.Property(e=>e.Id)
-                .ValueGeneratedNever();
+            builder.ToTable("Users"); 
 
             builder.HasIndex(e => e.UserName, "UQ_Users_UserName")
                 .IsUnique()

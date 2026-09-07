@@ -11,9 +11,7 @@ namespace RepositoryLayer.Repositories.UserPreferences.Configurations
     internal class UserPreferencesConfigurations : IEntityTypeConfiguration<Entities.UserPreferences>
     {
         public void Configure(EntityTypeBuilder<Entities.UserPreferences> builder)
-        {
-            builder.Property(e => e.UserId)
-                .ValueGeneratedNever();
+        { 
 
             builder.HasOne(d => d.User).WithOne(p => p.UserPreferences)
                 .OnDelete(DeleteBehavior.NoAction)

@@ -10,7 +10,7 @@ namespace RepositoryLayer.Entities
     {
         public int Id { get; set; } 
         public DateOnly CounterDate { get; set; }
-        public int CounterValue { get; set; }
+        public int LastNumber { get; set; }
 
     }
 }

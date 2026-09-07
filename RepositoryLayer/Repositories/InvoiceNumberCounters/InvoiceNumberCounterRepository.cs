@@ -18,14 +18,11 @@ namespace RepositoryLayer.Repositories.InvoiceNumberCounters
         public async Task<int> GetLastInvoiceNumberAsync()
         {
             var today = DateOnly.FromDateTime(DateTime.UtcNow);
-            int? lastInvoiceNumber = await Context.InvoiceNumberCounters
+            return await Context.InvoiceNumberCounters
                 .Where(c => c.CounterDate == today)
-                .Select(c => c.CounterValue)
-                .SingleOrDefaultAsync();
-
-            if (lastInvoiceNumber.HasValue)
-                return lastInvoiceNumber.Value;
-            return 0;
+                .OrderByDescending(c=>c.Id)
+                .Select(c => c.LastNumber)
+                .FirstOrDefaultAsync(); //default 0 
         }
     }
 }

@@ -21,8 +21,11 @@ namespace SmartPOS_UILayer.Global.Helpers
             for (int i=0;i< input.Length;i++)
             {
                 if (i == 0) // Exception for the first character
+                {
+                    word += input[i];
                     continue;
-
+                }
+                    
                 // New word detected
                 if (char.IsUpper(input[i]))
                 {

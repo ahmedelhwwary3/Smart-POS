@@ -8,4 +8,5 @@ namespace RepositoryLayer.Entities;
 
 public partial class Customer:Person
 {  
+
 }

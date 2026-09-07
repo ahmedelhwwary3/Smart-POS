@@ -91,11 +91,11 @@ namespace SmartPOS_UILayer.POS
         private void FillPaymentMethodsInComboBox()
         {
             cbPaymentMethod.Items.Clear();
-            cbPaymentMethod.Items.Add(new { Value = enPaymentMethod.Cash, Text = strHP.GetSeperatedString(enPaymentMethod.Cash.ToString()) });
-            cbPaymentMethod.Items.Add(new { Value = enPaymentMethod.Card, Text = strHP.GetSeperatedString(enPaymentMethod.Card.ToString()) });
-            cbPaymentMethod.Items.Add(new { Value = enPaymentMethod.Wallet, Text = strHP.GetSeperatedString(enPaymentMethod.Wallet.ToString()) });
-            cbPaymentMethod.Items.Add(new { Value = enPaymentMethod.BankTransfer, Text = strHP.GetSeperatedString(enPaymentMethod.BankTransfer.ToString()) });
-            cbPaymentMethod.SelectedIndex = cbPaymentMethod.FindString(strHP.GetSeperatedString(enPaymentMethod.Cash.ToString()));
+            foreach (var pay in Enum.GetValues<enPaymentMethod>())
+            {
+                cbPaymentMethod.Items.Add(strHP.GetSeperatedString(pay.ToString()));
+            }
+            cbPaymentMethod.SelectedItem = cbPaymentMethod.Items[0];
         }
 
         protected override void CustomizeFormControls()
@@ -298,7 +298,7 @@ namespace SmartPOS_UILayer.POS
                 SessionId=Session.Cash.SessionId,
                 UserId=Session.User.Id,
 
-                PaymentMethod = (enPaymentMethod)cbPaymentMethod.SelectedValue,
+                PaymentMethod = (enPaymentMethod)cbPaymentMethod.SelectedIndex,
                 DiscountAmount = nudDiscount.Value,
                 DeliveryFee = nudDeliveryFee.Value 
             }; 
@@ -320,6 +320,9 @@ namespace SmartPOS_UILayer.POS
 
             await _invoiceService.AddAsync(request);
         }
+        // after payment (refresh items)
+        // buttons.Enabled
+        // validations before click buttons
 
         private void btnSuspend_Click(object sender, EventArgs e)
         {
