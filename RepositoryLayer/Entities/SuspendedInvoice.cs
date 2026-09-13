@@ -8,11 +8,15 @@ public partial class SuspendedInvoice
 
     public int SessionId { get; set; }
 
-    public int? CustomerId { get; set; }
+    public int? CustomerId { get; set; } = null;
+
+    public virtual Customer Customer { get; set; } = null;
 
     public DateOnly BusinessDate { get; set; }
 
     public int UserId { get; set; }
+
+    public virtual User User { get; set; }
 
     public string? CustomerNameSnapshot { get; set; }
 
@@ -31,4 +35,6 @@ public partial class SuspendedInvoice
     public DateTime SuspendedAt { get; set; }
 
     public DateTime LastModifiedAt { get; set; }
+
+    public ICollection<SuspendedInvoiceItem> SuspendedInvoiceItems { get; set; } = new HashSet<SuspendedInvoiceItem>() { };
 }

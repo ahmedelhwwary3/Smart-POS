@@ -1,4 +1,5 @@
 ﻿using RepositoryLayer.Entities;
+using RepositoryLayer.Repositories.SuspendedInvoices.DTOs;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,5 +14,7 @@ namespace RepositoryLayer.Repositories.SuspendedInvoices
         {
 
         }
+
+       
     }
 }

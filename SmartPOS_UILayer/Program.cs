@@ -19,6 +19,7 @@ using RepositoryLayer.Repositories.Invoices;
 using RepositoryLayer.Repositories.People;
 using RepositoryLayer.Repositories.Products;
 using RepositoryLayer.Repositories.ProductVariants;
+using RepositoryLayer.Repositories.SuspendedInvoiceItems;
 using RepositoryLayer.Repositories.SuspendedInvoices;
 using RepositoryLayer.Repositories.UserPreferences;
 using RepositoryLayer.Repositories.UserQuickAccessItems;
@@ -29,6 +30,7 @@ using ServiceLayer.AuditLogs;
 using ServiceLayer.BusinessSettings;
 using ServiceLayer.CashSessions;
 using ServiceLayer.Categories;
+using ServiceLayer.Customers;
 using ServiceLayer.InventorySessionItems;
 using ServiceLayer.InventorySessions;
 using ServiceLayer.InvoiceItems;
@@ -163,6 +165,7 @@ namespace SmartPOS_UILayer
             services.AddSingleton<IValidator<ChangePasswordRequest>, ChangePasswordValidator>();
 
             services.AddSingleton<IBusinessSettingService, BusinessSettingService>();
+            services.AddSingleton<ICustomerService, CustomerService>();
             services.AddSingleton<ICategoryService, CategoryService>();
             services.AddSingleton<IAuditLogService, AuditLogService>();
             services.AddSingleton<ICashSessionService, CashSessionService>();
@@ -180,9 +183,10 @@ namespace SmartPOS_UILayer
 
             services.AddSingleton<IBusinessSettingsRepository, BusinessSettingsRepository>();
             services.AddSingleton<ISuspendedInvoiceRepository, SuspendedInvoiceRepository>();
-            services.AddSingleton<ICategoryRepository, CategoryRepository>();
+            services.AddSingleton<ICategoryRepository, CategoryRepository>(); 
             services.AddSingleton<IAuditLogRepository, AuditLogRepository>();
             services.AddSingleton<ICashSessionRepository, CashSessionRepository>();
+            services.AddSingleton<ISuspendedInvoiceItemRepository, SuspendedInvoiceItemRepository>();
             services.AddSingleton<IInventorySessionItemRepository, InventorySessionItemRepository>();
             services.AddSingleton<IInventorySessionRepository, InventorySessionRepository>();
             services.AddSingleton<IInvoiceItemRepository, InvoiceItemRepository>();
@@ -194,8 +198,8 @@ namespace SmartPOS_UILayer
             services.AddSingleton<IUserPreferencesRepository, UserPreferencesRepository>();
             services.AddSingleton<IInvoiceNumberCounterRepository, InvoiceNumberCounterRepository>();
             services.AddSingleton<ICustomerRepository, CustomerRepository>();
-            services.AddSingleton<IUserRepository, UserRepository>();
-             
+            services.AddSingleton<IUserRepository, UserRepository>(); 
+
             services.AddTransient<frmCategories>(); 
             services.AddTransient<frmOpenCashSession>(); 
             services.AddTransient<frmInventoryCount>();

@@ -114,7 +114,7 @@ namespace SmartPOS_UILayer.POS
             pbSearch = new Guna.UI2.WinForms.Guna2PictureBox();
             txtSearch = new Guna.UI2.WinForms.Guna2TextBox();
             lblShiftOpenedAtValue = new ctrlSmartLabel();
-            tblInvoices = new TableLayoutPanel();
+            tblInvoice = new TableLayoutPanel();
             tblInvoiceLines = new TableLayoutPanel();
             pnlInvoicePaging = new Guna.UI2.WinForms.Guna2Panel();
             btnPrevInvoice = new Guna.UI2.WinForms.Guna2CircleButton();
@@ -143,7 +143,7 @@ namespace SmartPOS_UILayer.POS
             lblPaymentMethod = new ctrlSmartLabel();
             cbPaymentMethod = new Guna.UI2.WinForms.Guna2ComboBox();
             pnlInvoiceActions = new Guna.UI2.WinForms.Guna2Panel();
-            btnCancel = new Guna.UI2.WinForms.Guna2Button();
+            btnReset = new Guna.UI2.WinForms.Guna2Button();
             btnInvoicePayment = new Guna.UI2.WinForms.Guna2Button();
             btnSuspend = new Guna.UI2.WinForms.Guna2Button();
             flwProductCards = new FlowLayoutPanel();
@@ -160,7 +160,7 @@ namespace SmartPOS_UILayer.POS
             pnlUserInfo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)guna2PictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pbSearch).BeginInit();
-            tblInvoices.SuspendLayout();
+            tblInvoice.SuspendLayout();
             tblInvoiceLines.SuspendLayout();
             pnlInvoicePaging.SuspendLayout();
             pnlInvoicePrices.SuspendLayout();
@@ -181,7 +181,7 @@ namespace SmartPOS_UILayer.POS
             tblMain.Controls.Add(pnlFooter, 0, 2);
             tblMain.Controls.Add(pnlSideMenu, 0, 1);
             tblMain.Controls.Add(pnlHeader, 0, 0);
-            tblMain.Controls.Add(tblInvoices, 2, 1);
+            tblMain.Controls.Add(tblInvoice, 2, 1);
             tblMain.Controls.Add(flwProductCards, 1, 1);
             tblMain.Dock = DockStyle.Fill;
             tblMain.GrowStyle = TableLayoutPanelGrowStyle.FixedSize;
@@ -509,26 +509,26 @@ namespace SmartPOS_UILayer.POS
             lblShiftOpenedAtValue.TabIndex = 27;
             lblShiftOpenedAtValue.Text = "ShiftOpenedAtValue";
             // 
-            // tblInvoices
+            // tblInvoice
             // 
-            tblInvoices.ColumnCount = 1;
-            tblInvoices.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            tblInvoices.Controls.Add(tblInvoiceLines, 0, 0);
-            tblInvoices.Controls.Add(pnlInvoicePrices, 0, 1);
-            tblInvoices.Controls.Add(pnlCustomer, 0, 2);
-            tblInvoices.Controls.Add(pnlPaymentMethod, 0, 3);
-            tblInvoices.Controls.Add(pnlInvoiceActions, 0, 4);
-            tblInvoices.Dock = DockStyle.Fill;
-            tblInvoices.Location = new Point(1434, 68);
-            tblInvoices.Name = "tblInvoices";
-            tblInvoices.RowCount = 5;
-            tblInvoices.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tblInvoices.RowStyles.Add(new RowStyle(SizeType.Absolute, 190F));
-            tblInvoices.RowStyles.Add(new RowStyle(SizeType.Absolute, 230F));
-            tblInvoices.RowStyles.Add(new RowStyle(SizeType.Absolute, 80F));
-            tblInvoices.RowStyles.Add(new RowStyle(SizeType.Absolute, 80F));
-            tblInvoices.Size = new Size(333, 791);
-            tblInvoices.TabIndex = 6;
+            tblInvoice.ColumnCount = 1;
+            tblInvoice.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tblInvoice.Controls.Add(tblInvoiceLines, 0, 0);
+            tblInvoice.Controls.Add(pnlInvoicePrices, 0, 1);
+            tblInvoice.Controls.Add(pnlCustomer, 0, 2);
+            tblInvoice.Controls.Add(pnlPaymentMethod, 0, 3);
+            tblInvoice.Controls.Add(pnlInvoiceActions, 0, 4);
+            tblInvoice.Dock = DockStyle.Fill;
+            tblInvoice.Location = new Point(1434, 68);
+            tblInvoice.Name = "tblInvoice";
+            tblInvoice.RowCount = 5;
+            tblInvoice.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tblInvoice.RowStyles.Add(new RowStyle(SizeType.Absolute, 190F));
+            tblInvoice.RowStyles.Add(new RowStyle(SizeType.Absolute, 230F));
+            tblInvoice.RowStyles.Add(new RowStyle(SizeType.Absolute, 80F));
+            tblInvoice.RowStyles.Add(new RowStyle(SizeType.Absolute, 80F));
+            tblInvoice.Size = new Size(333, 791);
+            tblInvoice.TabIndex = 6;
             // 
             // tblInvoiceLines
             // 
@@ -865,10 +865,10 @@ namespace SmartPOS_UILayer.POS
             lblPaymentMethod.AutoSize = true;
             lblPaymentMethod.Location = new Point(24, 7);
             lblPaymentMethod.Name = "lblPaymentMethod";
-            lblPaymentMethod.Size = new Size(39, 15);
+            lblPaymentMethod.Size = new Size(99, 15);
             lblPaymentMethod.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
             lblPaymentMethod.TabIndex = 7;
-            lblPaymentMethod.Text = "Name";
+            lblPaymentMethod.Text = "Payment Method";
             // 
             // cbPaymentMethod
             // 
@@ -881,7 +881,7 @@ namespace SmartPOS_UILayer.POS
             cbPaymentMethod.Font = new Font("Segoe UI", 10F);
             cbPaymentMethod.ForeColor = Color.FromArgb(68, 88, 112);
             cbPaymentMethod.ItemHeight = 30;
-            cbPaymentMethod.Location = new Point(24, 25);
+            cbPaymentMethod.Location = new Point(24, 27);
             cbPaymentMethod.Name = "cbPaymentMethod";
             cbPaymentMethod.ShadowDecoration.CustomizableEdges = customizableEdges48;
             cbPaymentMethod.Size = new Size(306, 36);
@@ -889,7 +889,7 @@ namespace SmartPOS_UILayer.POS
             // 
             // pnlInvoiceActions
             // 
-            pnlInvoiceActions.Controls.Add(btnCancel);
+            pnlInvoiceActions.Controls.Add(btnReset);
             pnlInvoiceActions.Controls.Add(btnInvoicePayment);
             pnlInvoiceActions.Controls.Add(btnSuspend);
             pnlInvoiceActions.CustomizableEdges = customizableEdges57;
@@ -900,22 +900,22 @@ namespace SmartPOS_UILayer.POS
             pnlInvoiceActions.Size = new Size(327, 74);
             pnlInvoiceActions.TabIndex = 4;
             // 
-            // btnCancel
+            // btnReset
             // 
-            btnCancel.CustomizableEdges = customizableEdges51;
-            btnCancel.DisabledState.BorderColor = Color.DarkGray;
-            btnCancel.DisabledState.CustomBorderColor = Color.DarkGray;
-            btnCancel.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
-            btnCancel.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
-            btnCancel.Font = new Font("Segoe UI", 9F);
-            btnCancel.ForeColor = Color.White;
-            btnCancel.Location = new Point(24, 16);
-            btnCancel.Name = "btnCancel";
-            btnCancel.ShadowDecoration.CustomizableEdges = customizableEdges52;
-            btnCancel.Size = new Size(99, 44);
-            btnCancel.TabIndex = 5;
-            btnCancel.Text = "Cancel";
-            btnCancel.Click += btnCancel_Click;
+            btnReset.CustomizableEdges = customizableEdges51;
+            btnReset.DisabledState.BorderColor = Color.DarkGray;
+            btnReset.DisabledState.CustomBorderColor = Color.DarkGray;
+            btnReset.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
+            btnReset.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
+            btnReset.Font = new Font("Segoe UI", 9F);
+            btnReset.ForeColor = Color.White;
+            btnReset.Location = new Point(24, 16);
+            btnReset.Name = "btnReset";
+            btnReset.ShadowDecoration.CustomizableEdges = customizableEdges52;
+            btnReset.Size = new Size(99, 44);
+            btnReset.TabIndex = 5;
+            btnReset.Text = "Reset";
+            btnReset.Click += btnReset_Click;
             // 
             // btnInvoicePayment
             // 
@@ -985,7 +985,7 @@ namespace SmartPOS_UILayer.POS
             pnlUserInfo.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)guna2PictureBox1).EndInit();
             ((System.ComponentModel.ISupportInitialize)pbSearch).EndInit();
-            tblInvoices.ResumeLayout(false);
+            tblInvoice.ResumeLayout(false);
             tblInvoiceLines.ResumeLayout(false);
             pnlInvoicePaging.ResumeLayout(false);
             pnlInvoicePaging.PerformLayout();
@@ -1015,7 +1015,7 @@ namespace SmartPOS_UILayer.POS
         private Guna.UI2.WinForms.Guna2Panel pnlSearch;
         private Guna.UI2.WinForms.Guna2TextBox txtSearch;
         private Guna.UI2.WinForms.Guna2PictureBox pbSearch; 
-        private TableLayoutPanel tblInvoices;
+        private TableLayoutPanel tblInvoice;
         private Guna.UI2.WinForms.Guna2Button btnClose;
         private Guna.UI2.WinForms.Guna2Panel pnlUserInfo;
         private Guna.UI2.WinForms.Guna2PictureBox guna2PictureBox1;
@@ -1055,7 +1055,7 @@ namespace SmartPOS_UILayer.POS
         private ctrlSmartLabel lblSubTotalValue;
         private ctrlSmartLabel lblTotalPriceValue;
         private Guna.UI2.WinForms.Guna2Panel pnlPaymentMethod;
-        private Guna.UI2.WinForms.Guna2Button btnCancel;
+        private Guna.UI2.WinForms.Guna2Button btnReset;
         private Guna.UI2.WinForms.Guna2Button btnSuspend;
         private Guna.UI2.WinForms.Guna2Button btnInvoicePayment;
         private Guna.UI2.WinForms.Guna2TextBox txtCustomerAddress;

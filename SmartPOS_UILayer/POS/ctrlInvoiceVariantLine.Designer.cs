@@ -28,14 +28,16 @@
         /// </summary>
         private void InitializeComponent()
         {
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges1 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges2 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges3 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges1 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             lblProductVariantName = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
             nudQuantity = new NumericUpDown();
             lblProductName = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
             lblUnitPrice = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
             lblTotalPrice = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
             pnlLine = new Guna.UI2.WinForms.Guna2Panel();
+            btnRemove = new Guna.UI2.WinForms.Guna2CircleButton();
             ((System.ComponentModel.ISupportInitialize)nudQuantity).BeginInit();
             pnlLine.SuspendLayout();
             SuspendLayout();
@@ -43,7 +45,7 @@
             // lblProductVariantName
             // 
             lblProductVariantName.AutoSize = true;
-            lblProductVariantName.Location = new Point(6, 31);
+            lblProductVariantName.Location = new Point(8, 31);
             lblProductVariantName.Name = "lblProductVariantName";
             lblProductVariantName.Size = new Size(35, 15);
             lblProductVariantName.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
@@ -54,16 +56,16 @@
             // 
             nudQuantity.DecimalPlaces = 2;
             nudQuantity.Increment = new decimal(new int[] { 10, 0, 0, 196608 });
-            nudQuantity.Location = new Point(246, 6);
+            nudQuantity.Location = new Point(204, 6);
             nudQuantity.Name = "nudQuantity";
-            nudQuantity.Size = new Size(122, 23);
+            nudQuantity.Size = new Size(99, 23);
             nudQuantity.TabIndex = 11;
             nudQuantity.ValueChanged += nudQuantity_ValueChanged;
             // 
             // lblProductName
             // 
             lblProductName.AutoSize = true;
-            lblProductName.Location = new Point(6, 6);
+            lblProductName.Location = new Point(8, 6);
             lblProductName.Name = "lblProductName";
             lblProductName.Size = new Size(84, 15);
             lblProductName.TabIndex = 12;
@@ -72,7 +74,7 @@
             // lblUnitPrice
             // 
             lblUnitPrice.AutoSize = true;
-            lblUnitPrice.Location = new Point(196, 6);
+            lblUnitPrice.Location = new Point(160, 6);
             lblUnitPrice.Name = "lblUnitPrice";
             lblUnitPrice.Size = new Size(28, 15);
             lblUnitPrice.TabIndex = 13;
@@ -81,7 +83,7 @@
             // lblTotalPrice
             // 
             lblTotalPrice.AutoSize = true;
-            lblTotalPrice.Location = new Point(190, 33);
+            lblTotalPrice.Location = new Point(154, 33);
             lblTotalPrice.Name = "lblTotalPrice";
             lblTotalPrice.Size = new Size(34, 15);
             lblTotalPrice.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
@@ -90,16 +92,37 @@
             // 
             // pnlLine
             // 
+            pnlLine.Controls.Add(btnRemove);
             pnlLine.Controls.Add(lblTotalPrice);
             pnlLine.Controls.Add(nudQuantity);
             pnlLine.Controls.Add(lblUnitPrice);
-            pnlLine.CustomizableEdges = customizableEdges1;
+            pnlLine.CustomizableEdges = customizableEdges2;
             pnlLine.Dock = DockStyle.Fill;
             pnlLine.Location = new Point(0, 0);
             pnlLine.Name = "pnlLine";
-            pnlLine.ShadowDecoration.CustomizableEdges = customizableEdges2;
-            pnlLine.Size = new Size(375, 55);
+            pnlLine.ShadowDecoration.CustomizableEdges = customizableEdges3;
+            pnlLine.Size = new Size(356, 55);
             pnlLine.TabIndex = 15;
+            // 
+            // btnRemove
+            // 
+            btnRemove.BackgroundImage = Resources.Icons.remove;
+            btnRemove.BackgroundImageLayout = ImageLayout.Center;
+            btnRemove.DisabledState.BorderColor = Color.DarkGray;
+            btnRemove.DisabledState.CustomBorderColor = Color.DarkGray;
+            btnRemove.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
+            btnRemove.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
+            btnRemove.FillColor = Color.Transparent;
+            btnRemove.Font = new Font("Segoe UI", 9F);
+            btnRemove.ForeColor = Color.White;
+            btnRemove.Location = new Point(311, 2);
+            btnRemove.Name = "btnRemove";
+            btnRemove.ShadowDecoration.CustomizableEdges = customizableEdges1;
+            btnRemove.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
+            btnRemove.Size = new Size(35, 43);
+            btnRemove.TabIndex = 15;
+            btnRemove.Text = " ";
+            btnRemove.Click += btnRemove_Click;
             // 
             // ctrlInvoiceVariantLine
             // 
@@ -110,7 +133,7 @@
             Controls.Add(lblProductVariantName);
             Controls.Add(pnlLine);
             Name = "ctrlInvoiceVariantLine";
-            Size = new Size(375, 55);
+            Size = new Size(356, 55);
             ((System.ComponentModel.ISupportInitialize)nudQuantity).EndInit();
             pnlLine.ResumeLayout(false);
             pnlLine.PerformLayout();
@@ -125,5 +148,6 @@
         private Global.Controls.ctrlSmartLabel lblUnitPrice;
         private Global.Controls.ctrlSmartLabel lblTotalPrice;
         private Guna.UI2.WinForms.Guna2Panel pnlLine;
+        private Guna.UI2.WinForms.Guna2CircleButton btnRemove;
     }
 }

@@ -15,7 +15,7 @@ namespace RepositoryLayer.Repositories.BusinessSettings
 
         }
 
-        public async Task<TimeOnly> GetGetBusinessDateStartTimeAsync()
+        public async Task<TimeOnly> GetBusinessDateStartTimeAsync()
         {
             return await Context.BusinessSettings
                 .Select(s => s.BusinessDayStartTime)

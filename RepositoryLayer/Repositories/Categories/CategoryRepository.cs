@@ -23,10 +23,9 @@ namespace RepositoryLayer.Repositories.Categories
                 .AsNoTracking()
                 .Where(c=>c.Status==enRecordStatus.Active)  
                 .Select(c => new CategoryLookUpResponse
-                { 
+                {
                     Name = c.Name
-                }
-                ).ToListAsync();
+                }).ToListAsync();
         }
     }
 }

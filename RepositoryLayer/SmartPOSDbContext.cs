@@ -56,6 +56,8 @@ public partial class SmartPOSDbContext : DbContext
 
     public virtual DbSet<SuspendedInvoice> SuspendedInvoices { get; set; }
 
+    public virtual DbSet<SuspendedInvoiceItem> SuspendedInvoiceItems { get; set; }
+
 
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)

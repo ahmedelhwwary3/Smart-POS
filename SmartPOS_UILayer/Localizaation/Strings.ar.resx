@@ -544,8 +544,8 @@
   <data name="Suspend" xml:space="preserve">
     <value>تعليق</value>
   </data>
-  <data name="Cancel" xml:space="preserve">
-    <value>إلغاء</value>
+  <data name="Reset" xml:space="preserve">
+    <value>إعادة</value>
   </data>
   <data name="RemoveQuickAccessVariantToolTip" xml:space="preserve">
     <value>إزالة من قائمة الوصول السريع</value>

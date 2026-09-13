@@ -1,4 +1,5 @@
-﻿using System;
+﻿using RepositoryLayer.Repositories.SuspendedInvoices.DTOs;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,5 +9,6 @@ namespace ServiceLayer.SuspendedInvoices
 {
     public interface ISuspendedInvoiceService
     {
+        Task AddAsync(AddSuspendedInvoiceRequest request);
     }
 }

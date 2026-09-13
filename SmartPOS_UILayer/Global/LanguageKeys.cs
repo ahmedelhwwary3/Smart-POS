@@ -217,7 +217,7 @@ namespace SmartPOS_UILayer.Global
 
         public const string Suspend = nameof(Suspend);
 
-        public const string Cancel = nameof(Cancel); 
+        public const string Reset = nameof(Reset); 
 
         public const string Address = nameof(Address);
 

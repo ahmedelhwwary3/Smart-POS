@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using RepositoryLayer.Entities;
 using RepositoryLayer.Enums;
+using RepositoryLayer.Repositories.Customers.DTOs;
 using RepositoryLayer.Repositories.InvoiceItems.DTOs;
 using System;
 using System.Collections.Generic;
@@ -17,9 +18,7 @@ namespace RepositoryLayer.Repositories.Invoices.DTOs
         public int SessionId { get; set; }   
         public int UserId { get; set; }
          
-        public string? CustomerNameSnapshot { get; set; } 
-        public string? CustomerPhoneSnapshot { get; set; } 
-        public string? CustomerAddressSnapshot { get; set; }
+        public AddOrUpdateCustomerRequest Customer { get; set; }
 
         public enPaymentMethod PaymentMethod { get; set; } 
         public decimal? DiscountAmount { get; set; } 

@@ -7,6 +7,8 @@ using RepositoryLayer.Repositories.Invoices.DTOs;
 using ServiceLayer.CashSessions;
 using RepositoryLayer.Repositories.InvoiceNumberCounters;
 using RepositoryLayer.Repositories.ProductVariants;
+using ServiceLayer.Customers;
+using RepositoryLayer.Repositories.Customers.Enums;
 
 namespace ServiceLayer.Invoices;
 
@@ -17,58 +19,49 @@ public class InvoiceService : IInvoiceService
     private readonly ICashSessionService _cashSessionService;
     private readonly IInvoiceNumberCounterRepository _invoiceNumberCounterRepo;
     private readonly IProductVariantRepository _variantRepo;
+    private readonly ICustomerService _customerService;
 
     public InvoiceService(
         IInvoiceRepository repo,
         ICustomerRepository customerRepo,
         ICashSessionService cashSessionService,
         IInvoiceNumberCounterRepository invoiceNumberCounterRepo,
-        IProductVariantRepository variantRepo)
+        IProductVariantRepository variantRepo,
+        ICustomerService customerService)
     {
         _repo = repo;
         _customerRepo = customerRepo;
         _cashSessionService=cashSessionService;
         _invoiceNumberCounterRepo = invoiceNumberCounterRepo;
         _variantRepo = variantRepo;
+        _customerService= customerService;
     }
 
-    public async Task AddAsync(AddInvoiceRequest request)
+    public async Task<bool> AddAsync(AddInvoiceRequest request)
     {
         var invoice = new Invoice();
+        
         int lastInvoiceNumber = await _invoiceNumberCounterRepo
             .GetLastInvoiceNumberAsync();
-        Customer? oldCustomer = await _customerRepo
-            .GetOldCustomerOrDefaultByPhoneAsync(request.CustomerPhoneSnapshot);
-        //1. customer
-        _repo.ChangeAutoDetectChangesStatus(false);
-        if (oldCustomer == null)
+        var customerResult =await _customerService
+            .AddOrUpdateCustomerAsync(request.Customer);
+
+        if (customerResult.Status != enAddOrUpdateCustomerStatus.Empty)
         {
-            var newCustomer = new Customer
-            {
-                FullName = request?.CustomerNameSnapshot,
-                Phone = request?.CustomerPhoneSnapshot,
-                Address = request?.CustomerAddressSnapshot 
-            };
-            await _customerRepo.AddAsync(newCustomer);
-            invoice.Customer = newCustomer;
-        }
-        else
-        {
-            oldCustomer.Address= request?.CustomerAddressSnapshot;
-            oldCustomer.FullName= request?.CustomerNameSnapshot;
-            invoice.CustomerId = oldCustomer.Id;
+            invoice.CustomerId = customerResult.CustomerId; 
         }
 
+        _repo.ChangeAutoDetectChangesStatus(false);
         //2. invoice & businessDate & counter
         invoice.SessionId = request.SessionId;
-        invoice.UserId = request.UserId;
+        invoice.UserId = request.UserId; 
 
         invoice.Status = enRecordStatus.Active;
-        invoice.CustomerPhoneSnapshot= request?.CustomerPhoneSnapshot;
-        invoice.CustomerNameSnapshot = request?.CustomerNameSnapshot;
-        invoice.CustomerAddressSnapshot = request?.CustomerAddressSnapshot;
+        invoice.CustomerPhoneSnapshot= request?.Customer?.PhoneSnapshot;
+        invoice.CustomerNameSnapshot = request?.Customer?.FullNameSnapshot;
+        invoice.CustomerAddressSnapshot = request?.Customer?.AddressSnapshot;
 
-        var businessDate = await _cashSessionService.GetBusinessDateAsync();
+        var businessDate = await _cashSessionService.GetCashSessionBusinessDateAsync();
         invoice.BusinessDate = businessDate;
         var invoiceNumberCounter = new InvoiceNumberCounter
         {
@@ -108,6 +101,7 @@ public class InvoiceService : IInvoiceService
         //6. save
         _repo.ChangeAutoDetectChangesStatus(true);
         int affectedRows= await _repo.SaveChangesAsync();
+        return true;
     }
 
     public async Task<GetDashboardResponse> GetDashboardAsync(int cashSessionId)

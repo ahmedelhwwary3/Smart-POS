@@ -8,5 +8,6 @@ namespace RepositoryLayer.Entities;
 
 public partial class Customer:Person
 {  
-
+    public ICollection<SuspendedInvoice>SuspendedInvoices { get; set; }=new HashSet<SuspendedInvoice>();
+    public ICollection<Invoice> Invoices { get; set; } = new HashSet<Invoice>();
 }

@@ -14,6 +14,7 @@ namespace SmartPOS_UILayer.POS
 {
     public partial class ctrlInvoiceVariantLine : UserControl
     {
+        public event EventHandler OnInvoiceVariantRemoved;
         private int _productVariantId;
         private readonly IServiceProvider _serviceProvider;
         private readonly IPreferencesManager Preferences;
@@ -39,7 +40,7 @@ namespace SmartPOS_UILayer.POS
             lblTotalPrice.BackColor = pnlLine.FillColor;
             nudQuantity.ForeColor = Preferences.Theme.Current.SuccessColor;
             nudQuantity.BackColor = pnlLine.FillColor;
-            this.Margin = new Padding(5); 
+            this.Margin = new Padding(5);
         }
 
         private void nudQuantity_ValueChanged(object sender, EventArgs e)
@@ -47,10 +48,15 @@ namespace SmartPOS_UILayer.POS
             lblTotalPrice.Text = (decimal.Parse(lblUnitPrice.Text) * nudQuantity.Value).ToString("F2");
         }
 
+        private void btnRemove_Click(object sender, EventArgs e)
+        {
+            OnInvoiceVariantRemoved?.Invoke(this,EventArgs.Empty);
+        }
+
         public required int ProductVariantId
         {
             get => _productVariantId;
-            set =>_productVariantId = value;
+            set => _productVariantId = value;
         }
 
         public string ProductVariantName

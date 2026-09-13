@@ -1,19 +1,25 @@
-﻿using Guna.UI2.WinForms.Suite;
+﻿using Azure.Core;
+using Guna.UI2.WinForms.Suite;
 using Microsoft.Extensions.DependencyInjection;
 using RepositoryLayer.Entities;
+using RepositoryLayer.Enums;
+using RepositoryLayer.Repositories.Customers.DTOs;
 using RepositoryLayer.Repositories.InvoiceItems.DTOs;
 using RepositoryLayer.Repositories.Invoices.DTOs;
 using RepositoryLayer.Repositories.ProductVariants;
-using RepositoryLayer.Enums;
 using RepositoryLayer.Repositories.ProductVariants.DTOs; 
+using RepositoryLayer.Repositories.SuspendedInvoices.DTOs;
 using RepositoryLayer.Repositories.UserQuickAccessVariants.DTOs;
 using ServiceLayer.Categories;
+using ServiceLayer.Invoices;
 using ServiceLayer.ProductVariants; 
+using ServiceLayer.SuspendedInvoices;
 using ServiceLayer.UserQuickAccessVariants;
 using SmartPOS_UILayer.CashSessions;
 using SmartPOS_UILayer.Global;
 using SmartPOS_UILayer.Global.Controls;
 using SmartPOS_UILayer.Global.Forms;
+using SmartPOS_UILayer.Global.Helpers;
 using SmartPOS_UILayer.Login;
 using System;
 using System.Collections.Generic;
@@ -21,18 +27,17 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Media;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using strHP = SmartPOS_UILayer.Global.Helpers.StringHelper;
-using SmartPOS_UILayer.Global.Helpers;
-using ServiceLayer.Invoices;
 
 namespace SmartPOS_UILayer.POS
 {
     public partial class frmPOS : frmBase
     {
-        private readonly IInvoiceService _invoiceService;
+        private int _variantLineIndex = -1;
         ctrlSmartSidebarButton _lastClickedCategoryButton;
         public event EventHandler OnBackRequested;
         private readonly frmLauncher _frmLauncher;
@@ -40,6 +45,8 @@ namespace SmartPOS_UILayer.POS
         private readonly ICategoryService _categoryService;
         private readonly IProductVariantService _variantService;
         private readonly IUserQuickAccesVariantService _userQuickAccessItemService;
+        private readonly IInvoiceService _invoiceService;
+        private readonly ISuspendedInvoiceService _suspendedInvoiceService;
         private List<QuickAccessProductVariantsResponse> _quickAccessVariants;
         private List<Tuple<string, string>> _productVariantNames = new List<Tuple<string, string>>();
         public frmPOS(
@@ -54,6 +61,7 @@ namespace SmartPOS_UILayer.POS
             _variantService = ServiceProvider.GetRequiredService<IProductVariantService>();
             _userQuickAccessItemService = ServiceProvider.GetRequiredService<IUserQuickAccesVariantService>();
             _invoiceService = ServiceProvider.GetRequiredService<IInvoiceService>();
+            _suspendedInvoiceService = ServiceProvider.GetRequiredService<ISuspendedInvoiceService>();
         }
 
         protected override async void OnLoad(EventArgs e)
@@ -100,7 +108,7 @@ namespace SmartPOS_UILayer.POS
 
         protected override void CustomizeFormControls()
         {
-            SetGuna2PanelsToDafaultBorder();  
+            SetGuna2PanelsToDafaultBorder();
             int borderThickness = Preferences.Theme.Current.BorderThickness;
             pnlCustomer.CustomBorderColor = Preferences.Theme.Current.BorderColor;
             pnlInvoicePrices.CustomBorderColor = Preferences.Theme.Current.BorderColor;
@@ -117,6 +125,10 @@ namespace SmartPOS_UILayer.POS
                 Preferences.Theme.Current.BorderThickness);
             pnlFooter.CustomBorderColor = Preferences.Theme.Current.BorderColor;
             pnlHeader.CustomBorderColor = Preferences.Theme.Current.BorderColor;
+
+            btnInvoicePayment.Enabled = false;
+            btnReset.Enabled = false;
+            btnSuspend.Enabled = false;
         }
 
         private async Task FillCategoriesInFlowLayoutPanel()
@@ -161,8 +173,8 @@ namespace SmartPOS_UILayer.POS
             var btn = new ctrlSmartSidebarButton();
             btn.Tag = name;
             btn.Click += ShowClickedCategoryVariants;
-            btn.Click+=(sender,e) =>
-            { 
+            btn.Click += (sender, e) =>
+            {
                 _lastClickedCategoryButton = btn;
             };
             btn.BackColor = Color.Transparent;
@@ -186,12 +198,12 @@ namespace SmartPOS_UILayer.POS
                     ProductName = variant.ProductName,
                     ProductVariantName = variant.VariantName,
                     VariantQuantity = variant.VariantQuantity,
-                    VariantPrice = variant.Price 
+                    VariantPrice = variant.Price
                 };
                 card.QuickAccessChanged += RefreshProductVariants;
                 card.OnCardClicked += AddProductVariantToInvoice;
-                card.IsQuickAccessVariant = variant.IsUserQuickAccessVariant; 
-                flwProductCards.Controls.Add(card); 
+                card.IsQuickAccessVariant = variant.IsUserQuickAccessVariant;
+                flwProductCards.Controls.Add(card);
             }
         }
 
@@ -200,6 +212,7 @@ namespace SmartPOS_UILayer.POS
             _quickAccessVariants = await _userQuickAccessItemService
               .GetQuickAccessVariantsByUserIdAsync(Session.User.Id);
             _lastClickedCategoryButton.PerformClick();
+
         }
 
         private void FillVariantsInFlowLayoutPanelCards
@@ -215,17 +228,33 @@ namespace SmartPOS_UILayer.POS
                     ProductVariantName = variant.VariantName,
                     VariantQuantity = variant.VariantQuantity,
                     VariantPrice = variant.Price,
-                    IsQuickAccessVariant=true
+                    IsQuickAccessVariant = true
                 };
-                card.IsQuickAccessVariant =  true;
+                card.IsQuickAccessVariant = true;
                 card.QuickAccessChanged += RefreshProductVariants;
                 card.OnCardClicked += AddProductVariantToInvoice;
+                card.OnCardClicked += EnableInvoiceActionButtons;
                 flwProductCards.Controls.Add(card);
             }
         }
 
+        private void EnableInvoiceActionButtons(object sender, EventArgs e)
+        {
+            btnSuspend.Enabled = true;
+            btnReset.Enabled = true;
+            btnInvoicePayment.Enabled = true;
+        }
+
         private void AddProductVariantToInvoice(object sender, EventArgs e)
         {
+            if (!flwInvoiceVariantLines.Enabled)
+            {
+                btnReset.PerformClick();
+                ArchiveInvoice(false);
+            }
+
+            _variantLineIndex++;
+            btnSuspend.Enabled = true;
             var card = sender as ctrlProductVariantCard;
             var variantIdentifier = Tuple.Create(card.ProductName, card.ProductVariantName);
             if (_productVariantNames.Contains(variantIdentifier))
@@ -238,12 +267,72 @@ namespace SmartPOS_UILayer.POS
                 ProductVariantMaxQuantity = card.VariantQuantity,
                 UnitPrice = card.VariantPrice,
                 Margin = new Padding(15, 0, 15, 0),
-                ProductVariantId = card.VariantId 
+                ProductVariantId = card.VariantId
+            };
+            line.OnInvoiceVariantRemoved += (sender, e) =>
+            {
+                flwInvoiceVariantLines.Controls.RemoveAt(_variantLineIndex--);
+                if (flwInvoiceVariantLines.Controls.Count == 0)
+                    DisableInvoiceActionButtons(null, null);
             };
 
             flwInvoiceVariantLines.Controls.Add(line);
             _productVariantNames.Add(variantIdentifier);
         }
+
+
+        private async void btnInvoicePayment_Click(object sender, EventArgs e)
+        {
+            btnSuspend.Enabled = false;
+            var request = new AddInvoiceRequest
+            {
+                Customer = new AddOrUpdateCustomerRequest
+                {
+                    AddressSnapshot = txtCustomerAddress.Text.Trim(),
+                    FullNameSnapshot = txtCustomerName.Text.Trim(),
+                    PhoneSnapshot = txtCustomerPhone.Text.Trim(),
+                },
+
+                SessionId = Session.Cash.SessionId,
+                UserId = Session.User.Id,
+
+                PaymentMethod = (enPaymentMethod)cbPaymentMethod.SelectedIndex,
+                DiscountAmount = nudDiscount.Value,
+                DeliveryFee = nudDeliveryFee.Value,
+
+                InvoiceItems= ConvertVariantLinesToInvoiceItems()
+            };  
+
+            bool succeeded = await _invoiceService.AddAsync(request);
+            if (!succeeded)
+                return;
+
+            SystemSounds.Asterisk.Play();
+            RefreshProductVariants(null, null);
+            ArchiveInvoice();
+            DisableInvoiceActionButtons(null, null); 
+        } 
+
+        private List<AddInvoiceItemRequest> ConvertVariantLinesToInvoiceItems()
+        {
+            var items = new List<AddInvoiceItemRequest>();
+            foreach (var item in flwInvoiceVariantLines.Controls)
+            {
+                if (item is not ctrlInvoiceVariantLine line)
+                    throw new InvalidCastException();
+
+                items.Add(new AddInvoiceItemRequest
+                {
+                    VariantId = line.ProductVariantId,
+                    Quantity = line.ProductVariantQuantity,
+                    ProductNameSnapshot = line.ProductName,
+                    VariantNameSnapshot = line.ProductVariantName,
+                    UnitPrice = line.UnitPrice,
+                });
+            }
+            return items;
+        }
+
 
         protected override void SetLanguageKeys()
         {
@@ -259,7 +348,7 @@ namespace SmartPOS_UILayer.POS
             lblDeliverylFee.Tag = LanguageKeys.DeliveryFee;
             btnInvoicePayment.Tag = LanguageKeys.Payment;
             btnSuspend.Tag = LanguageKeys.Suspend;
-            btnCancel.Tag = LanguageKeys.Cancel;
+            btnReset.Tag = LanguageKeys.Reset;
         }
 
         private void btnClose_Click(object sender, EventArgs e)
@@ -287,51 +376,78 @@ namespace SmartPOS_UILayer.POS
 
         }
 
-        private async void btnInvoicePayment_Click(object sender, EventArgs e)
+        //when click card (if achived => new invoice created)
+        // next , prev
+
+        private void ArchiveInvoice(bool archived=true)
         {
-            var request = new AddInvoiceRequest
+            pnlCustomer.Enabled = archived; 
+            pnlInvoicePrices.Enabled = archived;
+            pnlInvoiceTotalPrice.Enabled = archived;
+            pnlPaymentMethod.Enabled = archived;
+            flwInvoiceVariantLines.Enabled = archived;
+            btnSuspend.Enabled = archived;
+            btnInvoicePayment.Enabled = archived;
+        }
+
+        private void DisableInvoiceActionButtons(object sender, EventArgs e)
+        {
+            btnSuspend.Enabled = false; 
+            btnInvoicePayment.Enabled = false;
+        }
+          
+        private void btnReset_Click(object sender, EventArgs e)
+        {
+            ClearInvoiceFullData();
+            DisableInvoiceActionButtons(null, null); 
+        }
+
+        private async void btnSuspend_Click(object sender, EventArgs e)
+        {
+            DisableInvoiceActionButtons(null,null);
+            await SuspendInvoiceData();
+            ClearInvoiceFullData();
+            SystemSounds.Beep.Play();
+        }
+
+        private async Task SuspendInvoiceData()
+        {
+            var request = new AddSuspendedInvoiceRequest
             {
-                CustomerAddressSnapshot = txtCustomerAddress.Text.Trim(),
-                CustomerNameSnapshot = txtCustomerName.Text.Trim(),
-                CustomerPhoneSnapshot = txtCustomerPhone.Text.Trim(),
-
-                SessionId=Session.Cash.SessionId,
-                UserId=Session.User.Id,
-
-                PaymentMethod = (enPaymentMethod)cbPaymentMethod.SelectedIndex,
                 DiscountAmount = nudDiscount.Value,
-                DeliveryFee = nudDeliveryFee.Value 
+                DeliveryFee = nudDiscount.Value,
+
+                SessionId = Session.Cash.SessionId,
+                UserId = Session.User.Id,
+
+                Customer = new AddOrUpdateCustomerRequest
+                {
+                    AddressSnapshot = txtCustomerAddress.Text.Trim(),
+                    FullNameSnapshot = txtCustomerName.Text.Trim(),
+                    PhoneSnapshot = txtCustomerPhone.Text.Trim()
+                },
+
+                SuspendedInvoiceItems = ConvertVariantLinesToInvoiceItems()
             }; 
 
-            foreach(var item in flwInvoiceVariantLines.Controls)
-            {
-                if (item is not ctrlInvoiceVariantLine line)
-                    throw new InvalidCastException();
-
-                request.InvoiceItems.Add(new AddInvoiceItemRequest
-                {
-                    VariantId = line.ProductVariantId,
-                    Quantity = line.ProductVariantQuantity,
-                    ProductNameSnapshot=line.ProductName,
-                    VariantNameSnapshot= line.ProductVariantName,
-                    UnitPrice=line.UnitPrice,
-                });
-            }
-
-            await _invoiceService.AddAsync(request);
+            await _suspendedInvoiceService.AddAsync(request); 
         }
-        // after payment (refresh items)
-        // buttons.Enabled
-        // validations before click buttons
-
-        private void btnSuspend_Click(object sender, EventArgs e)
+          
+        private void ClearInvoiceFullData()
         {
-
+            _variantLineIndex = -1;
+            flwInvoiceVariantLines.Controls.Clear();
+            ClearCustomerData();
+            nudDiscount.Value = 0;
+            nudDeliveryFee.Value = 0;
+            cbPaymentMethod.SelectedIndex = (int)enPaymentMethod.Cash;
         }
 
-        private void btnCancel_Click(object sender, EventArgs e)
+        private void ClearCustomerData()
         {
-
+            txtCustomerAddress.Text = string.Empty;
+            txtCustomerName.Text = string.Empty;
+            txtCustomerPhone.Text = string.Empty;
         }
     }
 }

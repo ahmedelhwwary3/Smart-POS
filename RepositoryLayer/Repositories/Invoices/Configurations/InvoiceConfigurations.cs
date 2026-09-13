@@ -16,9 +16,9 @@ namespace RepositoryLayer.Repositories.Invoices.Configurations
             builder.HasOne(d => d.User)
                 .WithMany()
                 .HasConstraintName("FK_Invoices_Users");
-
+             
             builder.HasOne(d => d.Customer)
-                .WithMany()
+                .WithMany(e=>e.Invoices)
                 .HasConstraintName("FK_Invoices_Customers");
 
             builder.HasOne(d => d.Session)

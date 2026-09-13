@@ -1,5 +1,13 @@
-﻿using RepositoryLayer.Repositories.SuspendedInvoices;
+﻿using RepositoryLayer.Entities;
+using RepositoryLayer.Repositories.BusinessSettings;
+using RepositoryLayer.Repositories.ProductVariants;
+using RepositoryLayer.Repositories.SuspendedInvoices;
+using RepositoryLayer.Repositories.SuspendedInvoices.DTOs;
+using ServiceLayer.BusinessSettings;
+using ServiceLayer.CashSessions;
+using ServiceLayer.Customers;
 using System;
+using RepositoryLayer.Repositories.Customers.Enums;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -10,9 +18,66 @@ namespace ServiceLayer.SuspendedInvoices
     public class SuspendedInvoiceService:ISuspendedInvoiceService
     {
         private readonly ISuspendedInvoiceRepository _repo;
-        public SuspendedInvoiceService(ISuspendedInvoiceRepository repo)
+        private readonly ICustomerService _customerService;
+        private readonly IProductVariantRepository _variantRepo;
+        private readonly ICashSessionService _cashSessionService;
+        public SuspendedInvoiceService(
+            ISuspendedInvoiceRepository repo,
+            ICustomerService customerService,
+            ICashSessionService cashSessionService,
+            IProductVariantRepository variantRepo)
         {
             _repo= repo;
+            _customerService= customerService;
+            _cashSessionService = cashSessionService;
+            _variantRepo = variantRepo;
+        }
+        public async Task AddAsync(AddSuspendedInvoiceRequest request)
+        { 
+            //1. customer
+            var customerResult = await _customerService
+                .AddOrUpdateCustomerAsync(request.Customer);
+            var suspendedInvoice = new SuspendedInvoice();  
+            if(customerResult.Status != enAddOrUpdateCustomerStatus.Empty)
+            {
+                suspendedInvoice.CustomerId = customerResult.CustomerId; 
+            }
+            //2. disable autoDetectChagnes
+            _repo.ChangeAutoDetectChangesStatus(false); 
+            suspendedInvoice.CustomerAddressSnapshot = request.Customer.AddressSnapshot;
+            suspendedInvoice.CustomerNameSnapshot = request.Customer.FullNameSnapshot;
+            suspendedInvoice.CustomerPhoneSnapshot = request.Customer.PhoneSnapshot;
+            suspendedInvoice.CustomerId = customerResult.CustomerId;
+            suspendedInvoice.UserId = request.UserId;
+            suspendedInvoice.SessionId = request.SessionId;
+            suspendedInvoice.DeliveryFee = request.DeliveryFee;
+            suspendedInvoice.DiscountAmount = request.DiscountAmount;
+            suspendedInvoice.LastModifiedAt = DateTime.UtcNow;
+            suspendedInvoice.SuspendedAt = DateTime.UtcNow;
+            suspendedInvoice.BusinessDate = await _cashSessionService.GetCashSessionBusinessDateAsync();
+
+            //3. items
+            foreach (var item in request.SuspendedInvoiceItems )
+            {
+                var suspendedInvoiceItem = new SuspendedInvoiceItem
+                {
+                    ProductNameSnapshot = item.ProductNameSnapshot,
+                    Quantity = item.Quantity,
+                    VariantId = item.VariantId,
+                    VariantNameSnapshot = item.VariantNameSnapshot,
+                    UnitPriceSnapshot = item.UnitPrice, 
+                }; 
+                suspendedInvoice.SuspendedInvoiceItems.Add(suspendedInvoiceItem);
+            }
+
+            //4. total , subtotal
+            suspendedInvoice.SubTotal = suspendedInvoice.SuspendedInvoiceItems.Sum(i => i.UnitPriceSnapshot * i.Quantity);
+            suspendedInvoice.Total = suspendedInvoice.SubTotal - suspendedInvoice?.DiscountAmount ?? 0 + suspendedInvoice?.DeliveryFee ?? 0;
+
+            //5. enable detect changes + save  
+            _repo.ChangeAutoDetectChangesStatus(true);  
+            await _repo.AddAsync(suspendedInvoice);
+            await _repo.SaveChangesAsync();
         }
     }
 }

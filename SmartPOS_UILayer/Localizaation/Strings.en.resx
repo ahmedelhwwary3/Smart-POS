@@ -547,8 +547,8 @@ Press Cancel to return to the Login screen.</value>
   <data name="Suspend" xml:space="preserve">
     <value>Suspend</value>
   </data>
-  <data name="Cancel" xml:space="preserve">
-    <value>Cancel</value>
+  <data name="Reset" xml:space="preserve">
+    <value>Reset</value>
   </data>
   <data name="RemoveQuickAccessVariantToolTip" xml:space="preserve">
     <value>Remove from quick access</value>

@@ -4,6 +4,7 @@ using RepositoryLayer.Repositories.CashSessions;
 using RepositoryLayer.Repositories.CashSessions.DTOs;
 using RepositoryLayer.Repositories.CashSessions.Enums;
 using RepositoryLayer.Repositories.CashSessions.Results;
+using ServiceLayer.BusinessSettings;
 
 namespace ServiceLayer.CashSessions;
 
@@ -11,13 +12,16 @@ public class CashSessionService : ICashSessionService
 {
     private readonly ICashSessionRepository _repo;
     private readonly IBusinessSettingsRepository _settingsRepo;
+    private readonly IBusinessSettingService _settingService;
 
     public CashSessionService(
         ICashSessionRepository repo,
-        IBusinessSettingsRepository settingsRepo)
+        IBusinessSettingsRepository settingsRepo,
+        IBusinessSettingService settingsService)
     {
         _repo = repo;
         _settingsRepo= settingsRepo;
+        _settingService= settingsService;
     }
 
     public async Task<GetCashSessionOpeningResponse?> GetCashSessionOpenningDataAsync()
@@ -39,7 +43,7 @@ public class CashSessionService : ICashSessionService
         {
             UserId= request.UserId,
             OpenedAt=DateTime.UtcNow,
-            BusinessDate=await GetBusinessDateAsync(),
+            BusinessDate=await GetCashSessionBusinessDateAsync(),
             OpeningCash= request.OpeningCash,
             Status=enCashSessionStatus.Open
         };
@@ -59,20 +63,7 @@ public class CashSessionService : ICashSessionService
             enOpenCashSessionStatus.Succeeded, cashSessionResponse);
     }
 
-    public async Task<DateOnly> GetBusinessDateAsync()
-    {
-        // Business date means date than shist must start on
-        TimeOnly startTime = await _settingsRepo
-            .GetGetBusinessDateStartTimeAsync();
-
-        DateTime dateTimeNow = DateTime.UtcNow;
-
-        var currentTime= TimeOnly.FromDateTime(dateTimeNow);
-        if (currentTime < startTime)
-            return DateOnly.FromDateTime(dateTimeNow.AddDays(-1));
-
-        return DateOnly.FromDateTime(dateTimeNow);
-    }
+    
 
     public async Task<GetCurrentCashSessionResponse?>
         GetCurrentCashSessionAsync()
@@ -120,5 +111,20 @@ public class CashSessionService : ICashSessionService
         GetLoginCashSessionAsync()
     {
         return await _repo.GetLoginCashSessionByUserIdAsync();
+    }
+
+    public async Task<DateOnly> GetCashSessionBusinessDateAsync()
+    {
+        // Business date means date than shist must start on
+        TimeOnly startTime = await _settingsRepo
+            .GetBusinessDateStartTimeAsync();
+
+        DateTime dateTimeNow = DateTime.UtcNow;
+
+        var currentTime = TimeOnly.FromDateTime(dateTimeNow);
+        if (currentTime < startTime)
+            return DateOnly.FromDateTime(dateTimeNow.AddDays(-1));
+
+        return DateOnly.FromDateTime(dateTimeNow);
     }
 }

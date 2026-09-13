@@ -10,4 +10,6 @@ public class BusinessSettingService : IBusinessSettingService
     {
         _repo = repo;
     }
+
+   
 }

@@ -33,9 +33,6 @@
     <Folder Include="Repositories\Suppliers\DTOs\" />
     <Folder Include="Repositories\Suppliers\Enums\" />
     <Folder Include="Repositories\Suppliers\Results\" />
-    <Folder Include="Repositories\Customers\DTOs\" />
-    <Folder Include="Repositories\Customers\Enums\" />
-    <Folder Include="Repositories\Customers\Results\" />
     <Folder Include="Repositories\InventorySessionItems\DTOs\" />
     <Folder Include="Repositories\InventorySessionItems\Enums\" />
     <Folder Include="Repositories\InventorySessionItems\Results\" />

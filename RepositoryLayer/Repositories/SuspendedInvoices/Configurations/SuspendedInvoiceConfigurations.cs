@@ -13,6 +13,8 @@ namespace RepositoryLayer.Repositories.SuspendedInvoices.Configurations
     {
         public void Configure(EntityTypeBuilder<SuspendedInvoice> builder)
         {
+            builder.HasOne(e => e.Customer ).WithMany(e=>e.SuspendedInvoices);
+
             builder.HasIndex(e => e.SessionId, "IX_SuspendedInvoices_SessionId");
 
             builder.HasIndex(e => e.SuspendedAt, "IX_SuspendedInvoices_SuspendedAt").IsDescending();
@@ -24,6 +26,7 @@ namespace RepositoryLayer.Repositories.SuspendedInvoices.Configurations
             builder.Property(e => e.CustomerPhoneSnapshot)
                 .HasMaxLength(20)
                 .IsUnicode(false);
+
             builder.Property(e => e.DeliveryFee).HasColumnType("decimal(18, 2)");
             builder.Property(e => e.DiscountAmount).HasColumnType("decimal(18, 2)");
             builder.Property(e => e.SubTotal).HasColumnType("decimal(18, 2)");
