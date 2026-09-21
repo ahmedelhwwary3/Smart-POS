@@ -616,7 +616,10 @@ CREATE TABLE Invoices
         CHECK(Status IN (1,2,3,4)),
 
     CONSTRAINT CK_Invoices_PaymentMethod
-        CHECK(PaymentMethod IN (1,2,3,4))
+        CHECK(PaymentMethod IN (1,2,3,4))و
+
+    CONSTRAINT UQ_Invoices_BusinessDate_InvoiceNumber
+        UNIQUE (BusinessDate, InvoiceNumber)
 );
 GO
 

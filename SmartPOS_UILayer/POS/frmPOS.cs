@@ -5,14 +5,17 @@ using RepositoryLayer.Entities;
 using RepositoryLayer.Enums;
 using RepositoryLayer.Repositories.Customers.DTOs;
 using RepositoryLayer.Repositories.InvoiceItems.DTOs;
+using RepositoryLayer.Repositories.InvoiceNumberCounters;
 using RepositoryLayer.Repositories.Invoices.DTOs;
+using RepositoryLayer.Repositories.Invoices.Enums;
 using RepositoryLayer.Repositories.ProductVariants;
 using RepositoryLayer.Repositories.ProductVariants.DTOs; 
 using RepositoryLayer.Repositories.SuspendedInvoices.DTOs;
 using RepositoryLayer.Repositories.UserQuickAccessVariants.DTOs;
 using ServiceLayer.Categories;
+using ServiceLayer.InvoiceNumberCounters;
 using ServiceLayer.Invoices;
-using ServiceLayer.ProductVariants; 
+using ServiceLayer.ProductVariants;
 using ServiceLayer.SuspendedInvoices;
 using ServiceLayer.UserQuickAccessVariants;
 using SmartPOS_UILayer.CashSessions;
@@ -31,6 +34,7 @@ using System.Media;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.ComponentModel.Design.ObjectSelectorEditor;
 using strHP = SmartPOS_UILayer.Global.Helpers.StringHelper;
 
 namespace SmartPOS_UILayer.POS
@@ -38,11 +42,12 @@ namespace SmartPOS_UILayer.POS
     public partial class frmPOS : frmBase
     {
         private int _variantLineIndex = -1;
-        ctrlSmartSidebarButton _lastClickedCategoryButton;
+        private long? _currentInvoiceId;
+        private ctrlSmartSidebarButton _lastClickedCategoryButton;
         public event EventHandler OnBackRequested;
         private readonly frmLauncher _frmLauncher;
         private readonly frmLogin _frmLogin;
-        private readonly ICategoryService _categoryService;
+        private readonly ICategoryService _categoryService; 
         private readonly IProductVariantService _variantService;
         private readonly IUserQuickAccesVariantService _userQuickAccessItemService;
         private readonly IInvoiceService _invoiceService;
@@ -76,6 +81,31 @@ namespace SmartPOS_UILayer.POS
             base.OnLoad(e);
             SetFormValues();
             quickAccessPage.PerformClick();
+            var invoiceRequest = new GetSessionInvoiceRequest
+            {
+                InvoiceId=null, 
+                SessionId=Session.Cash.SessionId, 
+                Status=enSessionInvoiceStatus.Last
+            };
+            var currentInvoice = await _invoiceService.GetSessionInvoiceAsync(invoiceRequest); 
+            if (currentInvoice.InvoiceId != null)
+            {
+                ArchiveInvoice();
+            }
+            _currentInvoiceId = currentInvoice.InvoiceId;
+            FillInvoiceDataInPanels(currentInvoice); 
+            await RefreshInvoiceCounts(currentInvoice.InvoiceId);
+        }
+
+        private async Task RefreshInvoiceCounts(long invoiceId)
+        {
+            var countRequest = new GetInvoiceNumberCountRequest
+            {
+                InvoiceId = invoiceId,
+                SessionId = Session.Cash.SessionId
+            };
+            var counts = await _invoiceService.GetCountAsync(countRequest);
+            lblInvoiceNumber.Text = $"{counts.Current} / {counts.Total}";
         }
 
         protected override void SetFormValues()
@@ -296,7 +326,7 @@ namespace SmartPOS_UILayer.POS
                 SessionId = Session.Cash.SessionId,
                 UserId = Session.User.Id,
 
-                PaymentMethod = (enPaymentMethod)cbPaymentMethod.SelectedIndex,
+                PaymentMethod = (enPaymentMethod)cbPaymentMethod.SelectedIndex+1,
                 DiscountAmount = nudDiscount.Value,
                 DeliveryFee = nudDeliveryFee.Value,
 
@@ -308,9 +338,9 @@ namespace SmartPOS_UILayer.POS
                 return;
 
             SystemSounds.Asterisk.Play();
-            RefreshProductVariants(null, null);
-            ArchiveInvoice();
-            DisableInvoiceActionButtons(null, null); 
+            RefreshProductVariants(null, null); 
+            ArchiveInvoice(); 
+            _currentInvoiceId = null;
         } 
 
         private List<AddInvoiceItemRequest> ConvertVariantLinesToInvoiceItems()
@@ -366,28 +396,78 @@ namespace SmartPOS_UILayer.POS
             this.Close();
         }
 
-        private void btnNextInvoice_Click(object sender, EventArgs e)
-        {
 
+        private async void btnPrevInvoice_Click(object sender, EventArgs e)
+        {  
+            await MoveInvoice(false);
+        }
+         
+        private async void btnNextInvoice_Click(object sender, EventArgs e)
+        {  
+            //1.cureent is new invoice
+            if (flwInvoiceVariantLines.Enabled) 
+                return; 
+
+            //2.current is old invoice 
+            await MoveInvoice(true); 
         }
 
-        private void btnPrevInvoice_Click(object sender, EventArgs e)
+        private async Task MoveInvoice(bool toNext)
         {
+            var request = new GetSessionInvoiceRequest
+            {
+                SessionId = Session.Cash.SessionId,
+                InvoiceId = _currentInvoiceId,
+                Status = toNext? enSessionInvoiceStatus.Next : enSessionInvoiceStatus.Previous
+            };
 
+            var movedToInvoice = await _invoiceService.GetSessionInvoiceAsync(request);
+            if (movedToInvoice == null)
+                return; 
+
+            ClearInvoiceFullData();
+            FillInvoiceDataInPanels(movedToInvoice);
+            if (movedToInvoice.InvoiceId == _currentInvoiceId ||
+                request.Status == enSessionInvoiceStatus.Previous)
+            {
+                ArchiveInvoice();
+            }
+
+            _currentInvoiceId = movedToInvoice.InvoiceId;
+            await RefreshInvoiceCounts(movedToInvoice.InvoiceId); 
         }
 
-        //when click card (if achived => new invoice created)
-        // next , prev
+        private void FillInvoiceDataInPanels(GetSessionInvoiceResponse invoice)
+        {
+            if (invoice == null)
+                return;
+
+            nudDeliveryFee.Value = invoice.DeliveryFee ?? 0;
+            nudDiscount.Value = invoice.DiscountAmount ?? 0;
+
+            txtCustomerAddress.Text = invoice.Customer?.AddressSnapshot;
+            txtCustomerName.Text = invoice.Customer?.FullNameSnapshot;
+            txtCustomerPhone.Text = invoice.Customer?.PhoneSnapshot;
+
+            cbPaymentMethod.SelectedIndex = (byte)invoice.PaymentMethod - 1;
+
+            lblTotalPriceValue.Text = invoice.Total.ToString("F2");
+            lblSubTotalValue.Text = invoice.SubTotal.ToString("F2");
+
+            if (_currentInvoiceId == null) // LastInvoice
+                ArchiveInvoice();// To prevent repeat old invoice 
+        } 
 
         private void ArchiveInvoice(bool archived=true)
         {
-            pnlCustomer.Enabled = archived; 
-            pnlInvoicePrices.Enabled = archived;
-            pnlInvoiceTotalPrice.Enabled = archived;
-            pnlPaymentMethod.Enabled = archived;
-            flwInvoiceVariantLines.Enabled = archived;
-            btnSuspend.Enabled = archived;
-            btnInvoicePayment.Enabled = archived;
+            DisableInvoiceActionButtons(null, null);
+            pnlCustomer.Enabled = !archived; 
+            pnlInvoicePrices.Enabled = !archived;
+            pnlInvoiceTotalPrice.Enabled = !archived;
+            pnlPaymentMethod.Enabled = !archived;
+            flwInvoiceVariantLines.Enabled = !archived;
+            btnSuspend.Enabled = !archived;
+            btnInvoicePayment.Enabled = !archived;
         }
 
         private void DisableInvoiceActionButtons(object sender, EventArgs e)
@@ -399,7 +479,8 @@ namespace SmartPOS_UILayer.POS
         private void btnReset_Click(object sender, EventArgs e)
         {
             ClearInvoiceFullData();
-            DisableInvoiceActionButtons(null, null); 
+            DisableInvoiceActionButtons(null, null);
+            _currentInvoiceId = null;
         }
 
         private async void btnSuspend_Click(object sender, EventArgs e)
@@ -408,6 +489,7 @@ namespace SmartPOS_UILayer.POS
             await SuspendInvoiceData();
             ClearInvoiceFullData();
             SystemSounds.Beep.Play();
+            _currentInvoiceId = null;
         }
 
         private async Task SuspendInvoiceData()
@@ -440,7 +522,7 @@ namespace SmartPOS_UILayer.POS
             ClearCustomerData();
             nudDiscount.Value = 0;
             nudDeliveryFee.Value = 0;
-            cbPaymentMethod.SelectedIndex = (int)enPaymentMethod.Cash;
+            cbPaymentMethod.SelectedIndex = (int)enPaymentMethod.Cash-1;
         }
 
         private void ClearCustomerData()

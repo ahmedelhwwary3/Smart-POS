@@ -132,7 +132,7 @@
             lblCurrentCashierTitle.Name = "lblCurrentCashierTitle";
             lblCurrentCashierTitle.Size = new Size(89, 15);
             lblCurrentCashierTitle.TabIndex = 26;
-            lblCurrentCashierTitle.Text = "Current Cashier";
+            lblCurrentCashierTitle.Text = "Last Cashier";
             // 
             // lblNewCashierTitle
             // 
@@ -160,7 +160,7 @@
             lblCurrentCashierValue.Name = "lblCurrentCashierValue";
             lblCurrentCashierValue.Size = new Size(89, 15);
             lblCurrentCashierValue.TabIndex = 29;
-            lblCurrentCashierValue.Text = "Current Cashier";
+            lblCurrentCashierValue.Text = "Last Cashier";
             // 
             // frmTransferCashSession
             // 

@@ -5,5 +5,7 @@ namespace ServiceLayer.Invoices;
 public interface IInvoiceService
 {
      Task<GetDashboardResponse> GetDashboardAsync(int cashSessionId);
-     Task<bool> AddAsync(AddInvoiceRequest request);
+     Task<bool> AddAsync(AddInvoiceRequest request); 
+    Task<GetSessionInvoiceResponse?> GetSessionInvoiceAsync(GetSessionInvoiceRequest request);
+    Task<GetInvoiceCountsResponse> GetCountAsync(GetInvoiceNumberCountRequest request);
 }

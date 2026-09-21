@@ -69,7 +69,7 @@ namespace SmartPOS_UILayer.Users
             lblCurrentPassword.Name = "lblCurrentPassword";
             lblCurrentPassword.Size = new Size(100, 15);
             lblCurrentPassword.TabIndex = 29;
-            lblCurrentPassword.Text = "Current Password";
+            lblCurrentPassword.Text = "Last Password";
             // 
             // lblNewPassword
             // 

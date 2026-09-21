@@ -1,14 +1,14 @@
 
 using RepositoryLayer.Entities;
-using RepositoryLayer.Repositories.Customers;
-using RepositoryLayer.Repositories.Invoices;
 using RepositoryLayer.Enums;
-using RepositoryLayer.Repositories.Invoices.DTOs;
-using ServiceLayer.CashSessions;
-using RepositoryLayer.Repositories.InvoiceNumberCounters;
-using RepositoryLayer.Repositories.ProductVariants;
-using ServiceLayer.Customers;
+using RepositoryLayer.Repositories.Customers;
 using RepositoryLayer.Repositories.Customers.Enums;
+using RepositoryLayer.Repositories.InvoiceNumberCounters;
+using RepositoryLayer.Repositories.Invoices;
+using RepositoryLayer.Repositories.Invoices.DTOs;
+using RepositoryLayer.Repositories.ProductVariants;
+using ServiceLayer.CashSessions;
+using ServiceLayer.Customers;
 
 namespace ServiceLayer.Invoices;
 
@@ -73,6 +73,7 @@ public class InvoiceService : IInvoiceService
         invoice.PaymentMethod = request.PaymentMethod;
         invoice.DeliveryFee= request?.DeliveryFee;
         invoice.DiscountAmount= request?.DiscountAmount;
+        invoice.InvoiceNumber = invoiceNumberCounter.LastNumber;
 
         //4. invoice items 
         foreach (var item in request.InvoiceItems)
@@ -96,16 +97,26 @@ public class InvoiceService : IInvoiceService
         }
 
         invoice.SubTotal = invoice.InvoiceItems.Sum(i => i.UnitPriceSnapshot * i.Quantity);
-        invoice.Total = invoice.SubTotal - invoice?.DiscountAmount?? 0 + invoice?.DeliveryFee??0;
-         
+        invoice.Total = invoice.SubTotal - invoice?.DiscountAmount?? 0 + invoice?.DeliveryFee??0; 
         //6. save
         _repo.ChangeAutoDetectChangesStatus(true);
+        await _repo.AddAsync(invoice);
         int affectedRows= await _repo.SaveChangesAsync();
         return true;
+    }
+
+    public async Task<GetInvoiceCountsResponse> GetCountAsync(GetInvoiceNumberCountRequest request)
+    {
+        return await _repo.GetNumberCountAsync(request);
     }
 
     public async Task<GetDashboardResponse> GetDashboardAsync(int cashSessionId)
     { 
         return await _repo.GetDashboardAsync(cashSessionId);
     }
+
+    public async Task<GetSessionInvoiceResponse?> GetSessionInvoiceAsync(GetSessionInvoiceRequest request)
+    {
+        return await _repo.GetSessionInvoiceAsync(request);
+    } 
 }

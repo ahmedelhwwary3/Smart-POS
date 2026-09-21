@@ -1,9 +1,11 @@
 ﻿
 using Microsoft.EntityFrameworkCore;
-using RepositoryLayer.Repositories.Invoices.DTOs;
-using RepositoryLayer.Repositories.AuditLogs.Enums;
-using RepositoryLayer.Repositories.Invoices.Enums;
 using RepositoryLayer.Entities;
+using RepositoryLayer.Repositories.AuditLogs.Enums;
+using RepositoryLayer.Repositories.Customers.DTOs;
+using RepositoryLayer.Repositories.InvoiceItems.DTOs;
+using RepositoryLayer.Repositories.Invoices.DTOs;
+using RepositoryLayer.Repositories.Invoices.Enums;
 
 namespace RepositoryLayer.Repositories.Invoices
 {
@@ -11,6 +13,17 @@ namespace RepositoryLayer.Repositories.Invoices
     {
 
         public InvoiceRepository(SmartPOSDbContext context) : base(context) { }
+
+        public async Task<GetInvoiceCountsResponse> GetNumberCountAsync(GetInvoiceNumberCountRequest request)
+        {
+            return await Context.Invoices
+                .Where(i => i.InvoiceId == request.InvoiceId)
+                .Select(i => new GetInvoiceCountsResponse
+                {
+                    Current = i.InvoiceNumber,
+                    Total = Context.Invoices.Where(i => i.SessionId == request.SessionId).Count()
+                }).SingleAsync();
+        }
 
         public async Task<GetDashboardResponse> GetDashboardAsync(int cashSessionId)
         {
@@ -160,5 +173,62 @@ namespace RepositoryLayer.Repositories.Invoices
                 }
             };
         }
+
+        public async Task<GetSessionInvoiceResponse?> GetSessionInvoiceAsync(GetSessionInvoiceRequest request)
+        {
+            Nullable<long> invoiceId = request.Status switch
+            {
+                enSessionInvoiceStatus.Previous => request.InvoiceId - 1,
+
+                enSessionInvoiceStatus.Next => request.InvoiceId + 1,
+
+                _ => null
+            };
+
+            var query = Context.Invoices
+                .Where(i => i.SessionId == request.SessionId)
+                .Select(i => new GetSessionInvoiceResponse
+                {
+                    Customer = new AddOrUpdateCustomerRequest
+                    {
+                        AddressSnapshot = i.CustomerAddressSnapshot,
+                        FullNameSnapshot = i.CustomerNameSnapshot,
+                        PhoneSnapshot = i.CustomerPhoneSnapshot
+                    },
+
+                    InvoiceItems = i.InvoiceItems
+                    .Select(item => new AddInvoiceItemRequest
+                    {
+                        ProductNameSnapshot = item.ProductNameSnapshot,
+                        Quantity = item.Quantity,
+                        UnitPrice = item.UnitPriceSnapshot,
+                        VariantId = item.VariantId,
+                        VariantNameSnapshot = item.VariantNameSnapshot
+                    }).ToList(),
+
+                    DiscountAmount = i.DiscountAmount,
+                    PaymentMethod = i.PaymentMethod,
+                    DeliveryFee = i.DeliveryFee,
+                    InvoiceId = i.InvoiceId,
+
+                    SubTotal = i.SubTotal,
+                    Total = i.Total,
+
+                    UserId = i.UserId,
+                    SessionId = i.SessionId,
+                });
+
+            if (invoiceId == null)
+            {
+                return await query
+                    .OrderByDescending(i => i.InvoiceId)
+                    .FirstOrDefaultAsync();
+            }
+
+            return await query
+                .Where(i => i.InvoiceId == invoiceId)
+                .SingleOrDefaultAsync();
+        }
+
     }
 }

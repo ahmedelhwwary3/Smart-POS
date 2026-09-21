@@ -34,6 +34,7 @@ using ServiceLayer.Customers;
 using ServiceLayer.InventorySessionItems;
 using ServiceLayer.InventorySessions;
 using ServiceLayer.InvoiceItems;
+using ServiceLayer.InvoiceNumberCounters;
 using ServiceLayer.Invoices;
 using ServiceLayer.People;
 using ServiceLayer.Products;
@@ -178,6 +179,7 @@ namespace SmartPOS_UILayer
             services.AddSingleton<IProductVariantService, ProductVariantService>(); 
             services.AddSingleton<IUserQuickAccesVariantService, UserQuickAccessVariantService>(); 
             services.AddSingleton<IUserPreferenceService, UserPreferenceService>();
+            services.AddSingleton<IInvoiceNumberCounterService, InvoiceNumberCounterService>();
             services.AddSingleton<ISuspendedInvoiceService, SuspendedInvoiceService>();
             services.AddSingleton<IUserService, UserService>(); 
 

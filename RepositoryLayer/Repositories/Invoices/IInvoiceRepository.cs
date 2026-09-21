@@ -11,5 +11,7 @@ namespace RepositoryLayer.Repositories.Invoices
     public interface IInvoiceRepository:IRepository<Invoice>
     {
         Task<GetDashboardResponse> GetDashboardAsync(int cashSessionId);
+        Task<GetSessionInvoiceResponse?> GetSessionInvoiceAsync(GetSessionInvoiceRequest request);
+        Task<GetInvoiceCountsResponse> GetNumberCountAsync(GetInvoiceNumberCountRequest request);  
     }
 }
