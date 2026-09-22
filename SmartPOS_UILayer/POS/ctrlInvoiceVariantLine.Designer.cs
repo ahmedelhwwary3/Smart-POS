@@ -101,7 +101,7 @@
             pnlLine.Location = new Point(0, 0);
             pnlLine.Name = "pnlLine";
             pnlLine.ShadowDecoration.CustomizableEdges = customizableEdges3;
-            pnlLine.Size = new Size(356, 55);
+            pnlLine.Size = new Size(365, 55);
             pnlLine.TabIndex = 15;
             // 
             // btnRemove
@@ -132,8 +132,9 @@
             Controls.Add(lblProductName);
             Controls.Add(lblProductVariantName);
             Controls.Add(pnlLine);
+            Margin = new Padding(5);
             Name = "ctrlInvoiceVariantLine";
-            Size = new Size(356, 55);
+            Size = new Size(365, 55);
             ((System.ComponentModel.ISupportInitialize)nudQuantity).EndInit();
             pnlLine.ResumeLayout(false);
             pnlLine.PerformLayout();

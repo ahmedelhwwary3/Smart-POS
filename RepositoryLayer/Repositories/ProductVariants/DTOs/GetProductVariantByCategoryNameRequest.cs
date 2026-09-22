@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace RepositoryLayer.Repositories.ProductVariants.DTOs
 {
-    public class GetProductVariantRequest
+    public class GetProductVariantByCategoryNameRequest
     {
         public string CategoryName { get; set; }
         public int UserId { get; set; }

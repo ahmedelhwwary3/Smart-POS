@@ -40,14 +40,15 @@ using strHP = SmartPOS_UILayer.Global.Helpers.StringHelper;
 namespace SmartPOS_UILayer.POS
 {
     public partial class frmPOS : frmBase
-    { 
+    {
+        private CancellationTokenSource? _searchCts;
         private int _variantLineIndex = -1;
         private long? _currentInvoiceId;
         private ctrlSmartSidebarButton _lastClickedCategoryButton;
         public event EventHandler OnBackRequested;
         private readonly frmLauncher _frmLauncher;
         private readonly frmLogin _frmLogin;
-        private readonly ICategoryService _categoryService; 
+        private readonly ICategoryService _categoryService;
         private readonly IProductVariantService _variantService;
         private readonly IUserQuickAccesVariantService _userQuickAccessItemService;
         private readonly IInvoiceService _invoiceService;
@@ -67,6 +68,65 @@ namespace SmartPOS_UILayer.POS
             _userQuickAccessItemService = ServiceProvider.GetRequiredService<IUserQuickAccesVariantService>();
             _invoiceService = ServiceProvider.GetRequiredService<IInvoiceService>();
             _suspendedInvoiceService = ServiceProvider.GetRequiredService<ISuspendedInvoiceService>();
+            txtSearch.OnTextChanged += Search;
+        }
+
+        private async void Search(object sender, EventArgs e)
+        {
+            _searchCts?.Cancel();
+            _searchCts?.Dispose();
+
+            _searchCts = new CancellationTokenSource();
+            var token = _searchCts.Token;
+
+            string search = txtSearch.Text.Trim();
+
+            //1. None
+            if (string.IsNullOrEmpty(search))
+            {
+                var navQuickAccess = flwCategories.Controls[0] as ctrlSmartSidebarButton;
+
+                if (navQuickAccess == null)
+                    throw new Exception("navQuickAccess is not found");
+
+                navQuickAccess.PerformClick();
+                return;
+            }
+
+            //2. Barcode
+            var request = new SearchProductVariantRequest
+            {
+                Search = search,
+                UserId = Session.User.Id
+            };
+            var variant = await _variantService.GetByBarcodeAsync(request);
+            if (variant != null)
+            {
+                await AddProductVariantToInvoice(variant);
+                return;
+            }
+
+            try
+            {
+                // Debounce: wait until the user stops typing
+                await Task.Delay(800, token);
+
+                if (token.IsCancellationRequested)
+                    return;
+
+                //3. Manual search 
+                var variants = await _variantService.SearchByNameAsync(request);
+
+                if (token.IsCancellationRequested)
+                    return;
+
+                FillVariantsInFlowLayoutPanelCards(variants); 
+            }
+            catch (OperationCanceledException)
+            {
+                // Normal behavior:
+                // The user typed another character before the 300ms elapsed.
+            }
         }
 
         protected override async void OnLoad(EventArgs e)
@@ -81,19 +141,24 @@ namespace SmartPOS_UILayer.POS
             base.OnLoad(e);
             SetFormValues();
             quickAccessPage.PerformClick();
+            await DisplayCurrentInvoice();
+        }
+
+        private async Task DisplayCurrentInvoice()
+        {
             var invoiceRequest = new GetSessionInvoiceRequest
             {
-                InvoiceId=null, 
-                SessionId=Session.Cash.SessionId, 
-                Status=enSessionInvoiceStatus.Last
+                InvoiceId = null,
+                SessionId = Session.Cash.SessionId,
+                Status = enSessionInvoiceStatus.Last
             };
-            var currentInvoice = await _invoiceService.GetSessionInvoiceAsync(invoiceRequest); 
+            var currentInvoice = await _invoiceService.GetSessionInvoiceAsync(invoiceRequest);
             if (currentInvoice.InvoiceId != null)
             {
                 ArchiveInvoice();
             }
             _currentInvoiceId = currentInvoice.InvoiceId;
-            FillInvoiceDataInPanels(currentInvoice); 
+            FillInvoiceDataInPanels(currentInvoice);
             await RefreshInvoiceCounts(currentInvoice.InvoiceId);
         }
 
@@ -102,7 +167,7 @@ namespace SmartPOS_UILayer.POS
         /// </summary>
         /// <param name="invoiceId"></param>
         /// <returns></returns>
-        private async Task RefreshInvoiceCounts(long? invoiceId=null)
+        private async Task RefreshInvoiceCounts(long? invoiceId = null)
         {
             var countRequest = new GetInvoiceNumberCountRequest
             {
@@ -110,8 +175,8 @@ namespace SmartPOS_UILayer.POS
                 SessionId = Session.Cash.SessionId
             };
 
-            var counts = await _invoiceService.GetCountAsync(countRequest); 
-            lblInvoiceNumber.Text = counts==null?"0":
+            var counts = await _invoiceService.GetCountAsync(countRequest);
+            lblInvoiceNumber.Text = counts == null ? "0" :
                 $"{counts.Current} / {counts.Total}";
         }
 
@@ -195,13 +260,13 @@ namespace SmartPOS_UILayer.POS
                 return;
             }
 
-            var request = new GetProductVariantRequest
+            var request = new GetProductVariantByCategoryNameRequest
             {
                 CategoryName = btn.Tag.ToString(),
                 UserId = Session.User.Id
             };
             var variants = await _variantService
-                .GetProductVariantsByCategoryNameAsync(request);
+                .GetVariantsByCategoryNameAsync(request);
             FillVariantsInFlowLayoutPanelCards(variants);
         }
 
@@ -237,11 +302,16 @@ namespace SmartPOS_UILayer.POS
                     VariantQuantity = variant.VariantQuantity,
                     VariantPrice = variant.Price
                 };
-                card.QuickAccessChanged += RefreshProductVariants;
-                card.OnCardSelected += AddProductVariantToInvoice; 
+                SubscribeToVariantCardEvents(card); 
                 card.IsQuickAccessVariant = variant.IsUserQuickAccessVariant;
                 flwProductCards.Controls.Add(card);
             }
+        }
+
+        private void SubscribeToVariantCardEvents(ctrlProductVariantCard card)
+        {
+            card.QuickAccessChanged += RefreshProductVariants;
+            card.OnCardSelected += AddProductVariantToInvoice;
         }
 
         private async void RefreshProductVariants(object sender, EventArgs e)
@@ -282,6 +352,46 @@ namespace SmartPOS_UILayer.POS
             btnInvoicePayment.Enabled = true;
         }
 
+        private async Task AddProductVariantToInvoice(ProductVariantResponse response)
+        {
+            if (!flwInvoiceVariantLines.Enabled)
+            {
+                btnReset.PerformClick();
+                ArchiveInvoice(false);
+            }
+
+            _variantLineIndex++;
+            btnSuspend.Enabled = true;
+            var variantIdentifier = Tuple.Create(response.ProductName, response.VariantName);
+            if (_productVariantNames.Contains(variantIdentifier))
+                return;
+
+            var line = new ctrlInvoiceVariantLine()
+            {
+                ProductVariantName = response.VariantName,
+                ProductName = response.ProductName,
+                ProductVariantMaxQuantity = response.VariantQuantity,
+                UnitPrice = response.Price,
+                Margin = new Padding(15, 0, 15, 0),
+                ProductVariantId = response.VariantId
+            };
+
+            line.OnInvoiceVariantRemoved += (sender, e) =>
+            {
+                flwInvoiceVariantLines.Controls.RemoveAt(_variantLineIndex--);
+                if (flwInvoiceVariantLines.Controls.Count == 0)
+                    DisableInvoiceActionButtons(null, null);
+            };
+
+            btnReset.Enabled = true;
+            line.OnInvoiceVariantQuantityChanged += RecalculatePrices;
+            line.OnInvoiceVariantRemoved += RecalculatePrices;
+            flwInvoiceVariantLines.Controls.Add(line);
+            _productVariantNames.Add(variantIdentifier);
+            RecalculatePrices(null, null);
+            await RefreshInvoiceCounts();
+        }
+
         private async void AddProductVariantToInvoice(object sender, EventArgs e)
         {
             if (!flwInvoiceVariantLines.Enabled)
@@ -311,18 +421,20 @@ namespace SmartPOS_UILayer.POS
                 flwInvoiceVariantLines.Controls.RemoveAt(_variantLineIndex--);
                 if (flwInvoiceVariantLines.Controls.Count == 0)
                     DisableInvoiceActionButtons(null, null);
-            }; 
+            };
+
+            btnReset.Enabled = true;
             line.OnInvoiceVariantQuantityChanged += RecalculatePrices;
-            line.OnInvoiceVariantRemoved += RecalculatePrices; 
+            line.OnInvoiceVariantRemoved += RecalculatePrices;
             flwInvoiceVariantLines.Controls.Add(line);
             _productVariantNames.Add(variantIdentifier);
             RecalculatePrices(null, null);
-            await RefreshInvoiceCounts(); 
+            await RefreshInvoiceCounts();
         }
-        
-        private void RecalculatePrices(object sender,EventArgs e)
+
+        private void RecalculatePrices(object sender, EventArgs e)
         {
-            decimal subTotal=0;
+            decimal subTotal = 0;
             decimal total = 0;
             foreach (var line in flwInvoiceVariantLines.Controls)
             {
@@ -332,8 +444,8 @@ namespace SmartPOS_UILayer.POS
                 subTotal += variant.UnitPrice * variant.ProductVariantQuantity;
             }
             total = subTotal + nudDeliveryFee.Value - nudDiscount.Value;
-            lblSubTotalValue.Text = subTotal.ToString("F2"); 
-            lblTotalPriceValue.Text = total.ToString("F2"); 
+            lblSubTotalValue.Text = subTotal.ToString("F2");
+            lblTotalPriceValue.Text = total.ToString("F2");
         }
 
         private async void btnPayment_Click(object sender, EventArgs e)
@@ -351,23 +463,23 @@ namespace SmartPOS_UILayer.POS
                 SessionId = Session.Cash.SessionId,
                 UserId = Session.User.Id,
 
-                PaymentMethod = (enPaymentMethod)cbPaymentMethod.SelectedIndex+1,
+                PaymentMethod = (enPaymentMethod)cbPaymentMethod.SelectedIndex + 1,
                 DiscountAmount = nudDiscount.Value,
                 DeliveryFee = nudDeliveryFee.Value,
 
-                InvoiceItems= ConvertVariantLinesToInvoiceItems()
-            };  
+                InvoiceItems = ConvertVariantLinesToInvoiceItems()
+            };
 
             bool succeeded = await _invoiceService.AddAsync(request);
             if (!succeeded)
                 return;
 
-            SystemSounds.Asterisk.Play(); 
+            SystemSounds.Asterisk.Play();
             await RefreshInvoiceCounts();
             RefreshProductVariants(null, null);
-            ArchiveInvoice(); 
+            ArchiveInvoice();
             _currentInvoiceId = null;
-        } 
+        }
 
         private List<AddInvoiceItemRequest> ConvertVariantLinesToInvoiceItems()
         {
@@ -424,33 +536,33 @@ namespace SmartPOS_UILayer.POS
 
 
         private async void btnPrevInvoice_Click(object sender, EventArgs e)
-        {  
+        {
             await MoveInvoice(false);
         }
-         
+
         private async void btnNextInvoice_Click(object sender, EventArgs e)
-        {  
+        {
             //1.cureent is new invoice
-            if (flwInvoiceVariantLines.Enabled) 
-                return; 
+            if (flwInvoiceVariantLines.Enabled)
+                return;
 
             //2.current is old invoice 
-            await MoveInvoice(true); 
+            await MoveInvoice(true);
         }
 
         private async Task MoveInvoice(bool toNext)
-        { 
+        {
             var request = new GetSessionInvoiceRequest
             {
                 SessionId = Session.Cash.SessionId,
                 InvoiceId = _currentInvoiceId,
-                Status = flwInvoiceVariantLines.Enabled?enSessionInvoiceStatus.Last:
+                Status = flwInvoiceVariantLines.Enabled ? enSessionInvoiceStatus.Last :
                 toNext ? enSessionInvoiceStatus.Next : enSessionInvoiceStatus.Previous
             };
 
             var movedToInvoice = await _invoiceService.GetSessionInvoiceAsync(request);
             if (movedToInvoice == null)
-                return; 
+                return;
 
             ClearInvoiceFullData();
             FillInvoiceDataInPanels(movedToInvoice);
@@ -461,7 +573,7 @@ namespace SmartPOS_UILayer.POS
             }
 
             _currentInvoiceId = movedToInvoice.InvoiceId;
-            await RefreshInvoiceCounts(movedToInvoice.InvoiceId); 
+            await RefreshInvoiceCounts(movedToInvoice.InvoiceId);
         }
 
         private void FillInvoiceDataInPanels(GetSessionInvoiceResponse invoice)
@@ -483,12 +595,12 @@ namespace SmartPOS_UILayer.POS
 
             if (_currentInvoiceId == null) // LastInvoice
                 ArchiveInvoice();// To prevent repeat old invoice 
-        } 
+        }
 
-        private void ArchiveInvoice(bool archived=true)
+        private void ArchiveInvoice(bool archived = true)
         {
             DisableInvoiceActionButtons(null, null);
-            pnlCustomer.Enabled = !archived; 
+            pnlCustomer.Enabled = !archived;
             pnlInvoicePrices.Enabled = !archived;
             pnlInvoiceTotalPrice.Enabled = !archived;
             pnlPaymentMethod.Enabled = !archived;
@@ -499,10 +611,10 @@ namespace SmartPOS_UILayer.POS
 
         private void DisableInvoiceActionButtons(object sender, EventArgs e)
         {
-            btnSuspend.Enabled = false; 
+            btnSuspend.Enabled = false;
             btnInvoicePayment.Enabled = false;
         }
-          
+
         private void btnReset_Click(object sender, EventArgs e)
         {
             ClearInvoiceFullData();
@@ -512,9 +624,10 @@ namespace SmartPOS_UILayer.POS
 
         private async void btnSuspend_Click(object sender, EventArgs e)
         {
-            DisableInvoiceActionButtons(null,null);
+            DisableInvoiceActionButtons(null, null);
             await SuspendInvoiceData();
             ClearInvoiceFullData();
+            await DisplayCurrentInvoice();
             SystemSounds.Beep.Play();
             _currentInvoiceId = null;
         }
@@ -537,21 +650,21 @@ namespace SmartPOS_UILayer.POS
                 },
 
                 SuspendedInvoiceItems = ConvertVariantLinesToInvoiceItems()
-            }; 
+            };
 
-            await _suspendedInvoiceService.AddAsync(request); 
+            await _suspendedInvoiceService.AddAsync(request);
         }
-          
+
         private void ClearInvoiceFullData()
         {
             _variantLineIndex = -1;
             flwInvoiceVariantLines.Controls.Clear();
-            lblTotalPriceText.Text = string.Empty;
-            lblTotalPriceValue.Text = string.Empty;
+            lblTotalPriceValue.Text = "0.00";
+            lblSubTotalValue.Text = "0.00";
             ClearCustomerData();
             nudDiscount.Value = 0;
             nudDeliveryFee.Value = 0;
-            cbPaymentMethod.SelectedIndex = (int)enPaymentMethod.Cash-1;
+            cbPaymentMethod.SelectedIndex = (int)enPaymentMethod.Cash - 1;
         }
 
         private void ClearCustomerData()
@@ -559,6 +672,6 @@ namespace SmartPOS_UILayer.POS
             txtCustomerAddress.Text = string.Empty;
             txtCustomerName.Text = string.Empty;
             txtCustomerPhone.Text = string.Empty;
-        }
+        } 
     }
 }

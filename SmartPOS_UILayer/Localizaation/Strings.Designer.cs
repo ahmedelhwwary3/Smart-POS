@@ -979,6 +979,15 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Enter Cash Session.
+        /// </summary>
+        internal static string POSDescription {
+            get {
+                return ResourceManager.GetString("POSDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Point Of Sale.
         /// </summary>
         internal static string POSTitle {

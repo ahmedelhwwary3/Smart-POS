@@ -45,7 +45,7 @@
             // lblQuantity
             // 
             lblQuantity.AutoSize = true;
-            lblQuantity.Location = new Point(7, 97);
+            lblQuantity.Location = new Point(7, 103);
             lblQuantity.Name = "lblQuantity";
             lblQuantity.Size = new Size(53, 15);
             lblQuantity.SmartFont = Global.Controls.Enums.enSmartLabelFont.SectionTitle;
@@ -56,7 +56,7 @@
             // lblPrice
             // 
             lblPrice.AutoSize = true;
-            lblPrice.Location = new Point(7, 67);
+            lblPrice.Location = new Point(7, 81);
             lblPrice.Name = "lblPrice";
             lblPrice.Size = new Size(33, 15);
             lblPrice.SmartFont = Global.Controls.Enums.enSmartLabelFont.SectionTitle;
@@ -66,7 +66,7 @@
             // lblProductName
             // 
             lblProductName.AutoSize = true;
-            lblProductName.Location = new Point(7, 7);
+            lblProductName.Location = new Point(7, 11);
             lblProductName.Name = "lblProductName";
             lblProductName.Size = new Size(49, 15);
             lblProductName.SmartFont = Global.Controls.Enums.enSmartLabelFont.SectionTitle;
@@ -75,6 +75,7 @@
             // 
             // pnlCard
             // 
+            pnlCard.AutoScroll = true;
             pnlCard.Controls.Add(btnQuickAccess);
             pnlCard.Controls.Add(lblVariantName);
             pnlCard.CustomizableEdges = customizableEdges2;
@@ -82,7 +83,7 @@
             pnlCard.Location = new Point(0, 0);
             pnlCard.Name = "pnlCard";
             pnlCard.ShadowDecoration.CustomizableEdges = customizableEdges3;
-            pnlCard.Size = new Size(218, 125);
+            pnlCard.Size = new Size(249, 135);
             pnlCard.TabIndex = 31;
             // 
             // btnQuickAccess
@@ -98,7 +99,7 @@
             btnQuickAccess.Font = new Font("Segoe UI", 9F);
             btnQuickAccess.ForeColor = Color.White;
             btnQuickAccess.ImageSize = new Size(32, 32);
-            btnQuickAccess.Location = new Point(187, 3);
+            btnQuickAccess.Location = new Point(218, 3);
             btnQuickAccess.Name = "btnQuickAccess";
             btnQuickAccess.ShadowDecoration.CustomizableEdges = customizableEdges1;
             btnQuickAccess.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
@@ -109,7 +110,7 @@
             // lblVariantName
             // 
             lblVariantName.AutoSize = true;
-            lblVariantName.Location = new Point(7, 37);
+            lblVariantName.Location = new Point(7, 33);
             lblVariantName.Name = "lblVariantName";
             lblVariantName.Size = new Size(46, 15);
             lblVariantName.SmartFont = Global.Controls.Enums.enSmartLabelFont.SectionTitle;
@@ -126,7 +127,7 @@
             Controls.Add(lblPrice);
             Controls.Add(pnlCard);
             Name = "ctrlProductVariantCard";
-            Size = new Size(218, 125);
+            Size = new Size(249, 135);
             pnlCard.ResumeLayout(false);
             pnlCard.PerformLayout();
             ResumeLayout(false);

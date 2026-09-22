@@ -1,8 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Azure.Core;
+using Microsoft.EntityFrameworkCore;
 using RepositoryLayer.Entities;
+using RepositoryLayer.Enums;
 using RepositoryLayer.Repositories.ProductVariants.DTOs;
 using System;
-using RepositoryLayer.Enums;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -15,29 +16,62 @@ namespace RepositoryLayer.Repositories.ProductVariants
 
         public ProductVariantRepository(SmartPOSDbContext context) : base(context) { }
 
-        public async Task<List<ProductVariantResponse>> GetProductVariantsByCategoryName(GetProductVariantRequest request)
-        {  
+        public async Task<List<ProductVariantResponse>> GetProductVariantsByCategoryName(GetProductVariantByCategoryNameRequest request)
+        {
             return await Context.ProductVariants
                 .AsNoTracking()
-                .Where(v => v.Product.Category.Name == request.CategoryName && v.Status==enRecordStatus.Active)
-                .OrderBy(v=>v.Name)
+                .Where(v => v.Product.Category.Name == request.CategoryName && v.Status == enRecordStatus.Active)
+                .OrderBy(v => v.Name)
                 .Select(v => new ProductVariantResponse
-                { 
+                {
                     ProductName = v.Product.Name,
                     VariantId = v.VariantId,
                     VariantName = v.Name,
                     Price = v.SellingPrice,
                     VariantQuantity = v.Quantity,
-                    IsUserQuickAccessVariant=v.QuickAccessVariants.Any(v=>v.UserId == request.UserId)
-                }).ToListAsync(); 
+                    IsUserQuickAccessVariant = v.QuickAccessVariants.Any(v => v.UserId == request.UserId)
+                }).ToListAsync();
         }
 
         public Task<decimal> GetCostPriceByIdAsync(int variantId)
         {
             return Context.ProductVariants
+                .AsNoTracking()
                 .Where(v => v.VariantId == variantId && v.Status == enRecordStatus.Active)
                 .Select(v => v.CostPrice)
                 .FirstOrDefaultAsync();
+        }
+
+        public async Task<List<ProductVariantResponse>> GetByVariantNameOrBarcodeAsync(SearchProductVariantRequest request)
+        {
+            return await Context.ProductVariants
+                .Where(v =>
+                v.Product.Name.Contains(request.Search) || v.Name.Contains(request.Search))
+               .Select(v => new ProductVariantResponse
+               {
+                   ProductName = v.Product.Name,
+                   VariantId = v.VariantId,
+                   VariantName = v.Name,
+                   Price = v.SellingPrice,
+                   VariantQuantity = v.Quantity,
+                   IsUserQuickAccessVariant = v.QuickAccessVariants.Any(v => v.UserId == request.UserId)
+               })
+                .ToListAsync();
+        }
+
+        public async Task<ProductVariantResponse?> GetByBarcodeAsync(SearchProductVariantRequest request)
+        {
+            return await Context.ProductVariants
+                  .Where(v => v.Barcode == request.Search)
+                  .Select(v => new ProductVariantResponse
+                  {
+                      ProductName = v.Product.Name,
+                      VariantId = v.VariantId,
+                      VariantName = v.Name,
+                      Price = v.SellingPrice,
+                      VariantQuantity = v.Quantity,
+                      IsUserQuickAccessVariant = v.QuickAccessVariants.Any(q=>q.UserId==request.UserId)
+                  }).SingleOrDefaultAsync();
         }
     }
 }

@@ -556,4 +556,7 @@
   <data name="Address" xml:space="preserve">
     <value>العنوان</value>
   </data>
+  <data name="POSDescription" xml:space="preserve">
+    <value>دخول جلسة الكاشير</value>
+  </data>
 </root>

@@ -10,7 +10,9 @@ namespace RepositoryLayer.Repositories.ProductVariants
 {
     public interface IProductVariantRepository:IRepository<ProductVariant>
     {
-        Task<List<ProductVariantResponse>> GetProductVariantsByCategoryName(GetProductVariantRequest request);
+        Task<List<ProductVariantResponse>> GetProductVariantsByCategoryName(GetProductVariantByCategoryNameRequest request);
         Task<decimal> GetCostPriceByIdAsync(int variantId);
+        Task<List<ProductVariantResponse>> GetByVariantNameOrBarcodeAsync(SearchProductVariantRequest request);
+        Task<ProductVariantResponse?> GetByBarcodeAsync(SearchProductVariantRequest request);
     }
 }

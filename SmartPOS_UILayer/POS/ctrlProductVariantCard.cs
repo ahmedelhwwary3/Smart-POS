@@ -99,7 +99,7 @@ namespace SmartPOS_UILayer.POS
         {
             set
             {
-                _isQuickAccessVariant = value;
+                _isQuickAccessVariant = value ;
                 btnQuickAccess.Image = _isQuickAccessVariant ?
                     Resources.Icons.bookmarkDelete32 : Resources.Icons.bookmarkAdd32;
             }

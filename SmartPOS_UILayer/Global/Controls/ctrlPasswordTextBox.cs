@@ -30,7 +30,7 @@ namespace SmartPOS_UILayer.Controls
 
                 txtPassword.PasswordChar = _isPassword ?
                     _passwordChar : '\0';
-                pbIcon.Image = _isPassword ?
+                pbVisibility.Image = _isPassword ?
                     Resources.Icons.eye_show : Resources.Icons.eye_hide;
             }
         }

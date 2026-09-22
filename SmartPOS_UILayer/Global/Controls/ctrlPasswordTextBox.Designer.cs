@@ -28,19 +28,19 @@
         /// </summary>
         private void InitializeComponent()
         {
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges1 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges2 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges3 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges4 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges5 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges6 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             txtPassword = new Guna.UI2.WinForms.Guna2TextBox();
-            pbIcon = new Guna.UI2.WinForms.Guna2CirclePictureBox();
-            ((System.ComponentModel.ISupportInitialize)pbIcon).BeginInit();
+            pbVisibility = new Guna.UI2.WinForms.Guna2CirclePictureBox();
+            ((System.ComponentModel.ISupportInitialize)pbVisibility).BeginInit();
             SuspendLayout();
             // 
             // txtPassword
             // 
             txtPassword.BackColor = Color.Transparent;
             txtPassword.BorderRadius = 12;
-            txtPassword.CustomizableEdges = customizableEdges1;
+            txtPassword.CustomizableEdges = customizableEdges4;
             txtPassword.DefaultText = "";
             txtPassword.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             txtPassword.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
@@ -56,45 +56,45 @@
             txtPassword.PasswordChar = '*';
             txtPassword.PlaceholderText = "";
             txtPassword.SelectedText = "";
-            txtPassword.ShadowDecoration.CustomizableEdges = customizableEdges2;
+            txtPassword.ShadowDecoration.CustomizableEdges = customizableEdges5;
             txtPassword.Size = new Size(378, 54);
             txtPassword.TabIndex = 27;
             // 
-            // pbIcon
+            // pbVisibility
             // 
-            pbIcon.BackColor = Color.Transparent;
-            pbIcon.Dock = DockStyle.Right;
-            pbIcon.FillColor = Color.Transparent;
-            pbIcon.Image = Resources.Icons.eye_hide;
-            pbIcon.ImageRotate = 0F;
-            pbIcon.Location = new Point(332, 0);
-            pbIcon.Name = "pbIcon";
-            pbIcon.Padding = new Padding(5);
-            pbIcon.ShadowDecoration.CustomizableEdges = customizableEdges3;
-            pbIcon.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
-            pbIcon.Size = new Size(46, 54);
-            pbIcon.SizeMode = PictureBoxSizeMode.CenterImage;
-            pbIcon.TabIndex = 34;
-            pbIcon.TabStop = false;
-            pbIcon.UseTransparentBackground = true;
-            pbIcon.Click += pbIcon_Click;
+            pbVisibility.BackColor = Color.Transparent;
+            pbVisibility.Dock = DockStyle.Right;
+            pbVisibility.FillColor = Color.Transparent;
+            pbVisibility.Image = Resources.Icons.eye_hide;
+            pbVisibility.ImageRotate = 0F;
+            pbVisibility.Location = new Point(332, 0);
+            pbVisibility.Name = "pbVisibility";
+            pbVisibility.Padding = new Padding(5);
+            pbVisibility.ShadowDecoration.CustomizableEdges = customizableEdges6;
+            pbVisibility.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
+            pbVisibility.Size = new Size(46, 54);
+            pbVisibility.SizeMode = PictureBoxSizeMode.CenterImage;
+            pbVisibility.TabIndex = 34;
+            pbVisibility.TabStop = false;
+            pbVisibility.UseTransparentBackground = true;
+            pbVisibility.Click += pbIcon_Click;
             // 
             // ctrlPasswordTextBox
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Transparent;
-            Controls.Add(pbIcon);
+            Controls.Add(pbVisibility);
             Controls.Add(txtPassword);
             Name = "ctrlPasswordTextBox";
             Size = new Size(378, 54);
-            ((System.ComponentModel.ISupportInitialize)pbIcon).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pbVisibility).EndInit();
             ResumeLayout(false);
         }
 
         #endregion
 
         private Guna.UI2.WinForms.Guna2TextBox txtPassword;
-        private Guna.UI2.WinForms.Guna2CirclePictureBox pbIcon;
+        private Guna.UI2.WinForms.Guna2CirclePictureBox pbVisibility;
     }
 }

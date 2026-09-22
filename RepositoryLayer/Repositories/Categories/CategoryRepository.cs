@@ -22,6 +22,7 @@ namespace RepositoryLayer.Repositories.Categories
             return await Context.Categories
                 .AsNoTracking()
                 .Where(c=>c.Status==enRecordStatus.Active)  
+                .OrderBy(c=>c.Name)
                 .Select(c => new CategoryLookUpResponse
                 {
                     Name = c.Name

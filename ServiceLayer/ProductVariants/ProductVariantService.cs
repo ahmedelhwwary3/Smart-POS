@@ -12,8 +12,18 @@ public class ProductVariantService : IProductVariantService
         _repo = repo;
     }
 
-    public async Task<List<ProductVariantResponse>> GetProductVariantsByCategoryNameAsync(GetProductVariantRequest request)
+    public async Task<List<ProductVariantResponse>> SearchByNameAsync(SearchProductVariantRequest request)
+    {
+        return await _repo.GetByVariantNameOrBarcodeAsync(request);
+    }
+
+    public async Task<List<ProductVariantResponse>> GetVariantsByCategoryNameAsync(GetProductVariantByCategoryNameRequest request)
     {
         return await _repo.GetProductVariantsByCategoryName(request);
+    }
+
+    public async Task<ProductVariantResponse?> GetByBarcodeAsync(SearchProductVariantRequest request)
+    {
+        return await _repo.GetByBarcodeAsync(request);
     }
 }

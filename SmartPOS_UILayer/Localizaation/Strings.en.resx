@@ -559,4 +559,7 @@ Press Cancel to return to the Login screen.</value>
   <data name="Address" xml:space="preserve">
     <value>Address</value>
   </data>
+  <data name="POSDescription" xml:space="preserve">
+    <value>Enter Cash Session</value>
+  </data>
 </root>

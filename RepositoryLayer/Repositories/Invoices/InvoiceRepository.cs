@@ -18,6 +18,7 @@ namespace RepositoryLayer.Repositories.Invoices
         {
             return request.InvoiceId.HasValue ?
                 await Context.Invoices
+                .AsNoTracking()
                 .Where(i => i.InvoiceId == request.InvoiceId)
                 .Select(i => new GetInvoiceCountsResponse
                 {
@@ -28,6 +29,7 @@ namespace RepositoryLayer.Repositories.Invoices
                 }).SingleOrDefaultAsync() :
 
                 await Context.Invoices
+                .AsNoTracking()
                 .OrderByDescending(i => i.InvoiceId)
                 .Select(i => new GetInvoiceCountsResponse
                 {
@@ -199,6 +201,7 @@ namespace RepositoryLayer.Repositories.Invoices
             };
 
             var query = Context.Invoices
+                .AsNoTracking()
                 .Where(i => i.SessionId == request.SessionId)
                 .Select(i => new GetSessionInvoiceResponse
                 {
