@@ -25,7 +25,7 @@ namespace SmartPOS_UILayer.POS
         protected readonly IServiceProvider ServiceProvider;
         protected readonly IPreferencesManager Preferences;
         private readonly ILanguageApplier _languageApplier;
-        public event EventHandler OnCardClicked;
+        public event EventHandler OnCardSelected;
         public ctrlProductVariantCard()
         {
             InitializeComponent();
@@ -43,7 +43,7 @@ namespace SmartPOS_UILayer.POS
             if (ServiceProvider == null)
                 return;
              
-            pnlCard.Click += (sender, e) => OnCardClicked?.Invoke(this, EventArgs.Empty);
+            pnlCard.Click += (sender, e) => OnCardSelected?.Invoke(this, EventArgs.Empty);
             base.OnLoad(e);
             Preferences.ApplyThemeFromCurrent(this);
             string buttonText = _isQuickAccessVariant ? _languageApplier
@@ -65,7 +65,7 @@ namespace SmartPOS_UILayer.POS
 
         protected override void OnClick(EventArgs e)
         {
-            OnCardClicked?.Invoke(this, EventArgs.Empty);
+            OnCardSelected?.Invoke(this, EventArgs.Empty);
         }
 
         private async void btnQuickAccess_Click(object sender, EventArgs e)

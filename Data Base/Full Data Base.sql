@@ -284,7 +284,7 @@ CREATE TABLE InvoiceNumberCounters
 (
     Id INT IDENTITY(1,1),
 
-    CounterDate DATE NOT NULL,
+    SessionId INT,
 
     LastNumber INT NOT NULL
         CONSTRAINT DF_InvoiceNumberCounters_LastNumber
@@ -295,6 +295,10 @@ CREATE TABLE InvoiceNumberCounters
 
          CONSTRAINT PK_InvoiceNumberCounters
         PRIMARY KEY(Id),
+
+          CONSTRAINT FK_InvoiceNumberCounters_CashSessions
+            FOREIGN KEY(SessionId)
+            REFERENCES CashSessions(SessionId),
 );
 
 /*==============================================================================

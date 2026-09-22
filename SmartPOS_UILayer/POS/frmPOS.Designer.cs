@@ -601,7 +601,7 @@ namespace SmartPOS_UILayer.POS
             // lblInvoiceNumber
             // 
             lblInvoiceNumber.AutoSize = true;
-            lblInvoiceNumber.Location = new Point(166, 20);
+            lblInvoiceNumber.Location = new Point(176, 20);
             lblInvoiceNumber.Name = "lblInvoiceNumber";
             lblInvoiceNumber.Size = new Size(49, 15);
             lblInvoiceNumber.TabIndex = 0;
@@ -884,7 +884,7 @@ namespace SmartPOS_UILayer.POS
             cbPaymentMethod.Location = new Point(24, 27);
             cbPaymentMethod.Name = "cbPaymentMethod";
             cbPaymentMethod.ShadowDecoration.CustomizableEdges = customizableEdges48;
-            cbPaymentMethod.Size = new Size(306, 36);
+            cbPaymentMethod.Size = new Size(327, 36);
             cbPaymentMethod.TabIndex = 0;
             // 
             // pnlInvoiceActions
@@ -932,7 +932,7 @@ namespace SmartPOS_UILayer.POS
             btnInvoicePayment.Size = new Size(99, 44);
             btnInvoicePayment.TabIndex = 3;
             btnInvoicePayment.Text = "Payment";
-            btnInvoicePayment.Click += btnInvoicePayment_Click;
+            btnInvoicePayment.Click += btnPayment_Click;
             // 
             // btnSuspend
             // 

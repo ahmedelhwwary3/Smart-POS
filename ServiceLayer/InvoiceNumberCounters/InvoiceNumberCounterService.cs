@@ -15,10 +15,6 @@ namespace ServiceLayer.InvoiceNumberCounters
         {
             _repo = repo;
         }
-
-        public Task<GetInvoiceCountsResponse> GetCountAsync(int invoiceId)
-        {
-            throw new NotImplementedException();
-        }
+         
     }
 }

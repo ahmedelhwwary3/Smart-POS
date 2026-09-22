@@ -42,7 +42,7 @@ public class InvoiceService : IInvoiceService
         var invoice = new Invoice();
         
         int lastInvoiceNumber = await _invoiceNumberCounterRepo
-            .GetLastInvoiceNumberAsync();
+            .GetLastInvoiceNumberAsync(request.SessionId);
         var customerResult =await _customerService
             .AddOrUpdateCustomerAsync(request.Customer);
 
@@ -65,7 +65,7 @@ public class InvoiceService : IInvoiceService
         invoice.BusinessDate = businessDate;
         var invoiceNumberCounter = new InvoiceNumberCounter
         {
-            CounterDate = businessDate,
+            SessionId=request.SessionId, 
             LastNumber = lastInvoiceNumber + 1
         };  
         await _invoiceNumberCounterRepo.AddAsync(invoiceNumberCounter);
@@ -105,7 +105,7 @@ public class InvoiceService : IInvoiceService
         return true;
     }
 
-    public async Task<GetInvoiceCountsResponse> GetCountAsync(GetInvoiceNumberCountRequest request)
+    public async Task<GetInvoiceCountsResponse?> GetCountAsync(GetInvoiceNumberCountRequest request)
     {
         return await _repo.GetNumberCountAsync(request);
     }

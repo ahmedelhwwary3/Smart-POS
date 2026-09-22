@@ -8,7 +8,7 @@ namespace RepositoryLayer.Repositories.Invoices.DTOs
 {
     public class GetInvoiceNumberCountRequest
     { 
-        public long  InvoiceId {  get; set; }
+        public long?  InvoiceId {  get; set; }
         public int SessionId { get; set; }
     }
 }

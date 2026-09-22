@@ -14,15 +14,28 @@ namespace RepositoryLayer.Repositories.Invoices
 
         public InvoiceRepository(SmartPOSDbContext context) : base(context) { }
 
-        public async Task<GetInvoiceCountsResponse> GetNumberCountAsync(GetInvoiceNumberCountRequest request)
+        public async Task<GetInvoiceCountsResponse?> GetNumberCountAsync(GetInvoiceNumberCountRequest request)
         {
-            return await Context.Invoices
+            return request.InvoiceId.HasValue ?
+                await Context.Invoices
                 .Where(i => i.InvoiceId == request.InvoiceId)
                 .Select(i => new GetInvoiceCountsResponse
                 {
                     Current = i.InvoiceNumber,
-                    Total = Context.Invoices.Where(i => i.SessionId == request.SessionId).Count()
-                }).SingleAsync();
+                    Total = Context.Invoices
+                    .Where(i => i.SessionId == request.SessionId)
+                    .Count()
+                }).SingleOrDefaultAsync() :
+
+                await Context.Invoices
+                .OrderByDescending(i => i.InvoiceId)
+                .Select(i => new GetInvoiceCountsResponse
+                {
+                    Current = i.InvoiceNumber,
+                    Total = Context.Invoices
+                    .Where(i => i.SessionId == request.SessionId)
+                    .Count()
+                }).FirstOrDefaultAsync(); 
         }
 
         public async Task<GetDashboardResponse> GetDashboardAsync(int cashSessionId)

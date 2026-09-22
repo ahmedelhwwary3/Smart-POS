@@ -12,6 +12,6 @@ namespace RepositoryLayer.Repositories.Invoices
     {
         Task<GetDashboardResponse> GetDashboardAsync(int cashSessionId);
         Task<GetSessionInvoiceResponse?> GetSessionInvoiceAsync(GetSessionInvoiceRequest request);
-        Task<GetInvoiceCountsResponse> GetNumberCountAsync(GetInvoiceNumberCountRequest request);  
+        Task<GetInvoiceCountsResponse?> GetNumberCountAsync(GetInvoiceNumberCountRequest request);  
     }
 }

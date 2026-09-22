@@ -8,7 +8,6 @@ using System.Threading.Tasks;
 namespace ServiceLayer.InvoiceNumberCounters
 {
     public interface IInvoiceNumberCounterService
-    {
-        Task<GetInvoiceCountsResponse> GetCountAsync(int invoiceId);
+    { 
     }
 }

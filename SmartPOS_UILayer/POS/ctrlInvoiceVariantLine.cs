@@ -14,6 +14,7 @@ namespace SmartPOS_UILayer.POS
 {
     public partial class ctrlInvoiceVariantLine : UserControl
     {
+        public event EventHandler OnInvoiceVariantQuantityChanged;
         public event EventHandler OnInvoiceVariantRemoved;
         private int _productVariantId;
         private readonly IServiceProvider _serviceProvider;
@@ -46,6 +47,7 @@ namespace SmartPOS_UILayer.POS
         private void nudQuantity_ValueChanged(object sender, EventArgs e)
         {
             lblTotalPrice.Text = (decimal.Parse(lblUnitPrice.Text) * nudQuantity.Value).ToString("F2");
+            OnInvoiceVariantQuantityChanged?.Invoke(this,EventArgs.Empty); 
         }
 
         private void btnRemove_Click(object sender, EventArgs e)

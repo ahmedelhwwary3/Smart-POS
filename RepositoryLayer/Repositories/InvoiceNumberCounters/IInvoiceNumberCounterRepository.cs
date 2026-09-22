@@ -9,6 +9,6 @@ namespace RepositoryLayer.Repositories.InvoiceNumberCounters
 {
     public interface IInvoiceNumberCounterRepository:IRepository<InvoiceNumberCounter>
     {
-        Task<int> GetLastInvoiceNumberAsync(); 
+        Task<int> GetLastInvoiceNumberAsync(int sessionId); 
     }
 }
