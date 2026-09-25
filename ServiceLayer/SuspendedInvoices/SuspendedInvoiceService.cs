@@ -80,6 +80,19 @@ namespace ServiceLayer.SuspendedInvoices
             await _repo.SaveChangesAsync();
         }
 
-        
+        public async Task<List<GetAllCashSessionSuspendedInvoicesResponse>> GetAllCashSessionSuspendedInvoicesAsync(int sessionId)
+        {
+            return await _repo.GetAllCashSessionSuspendedInvoicesAsync(sessionId);
+        }
+
+        public async Task<GetCashSessionSuspendedInvoiceResponse?> GetCashSessionSuspendedInvoiceAsync(long suspendedInvoiceId)
+        {
+            return await _repo.GetCashSessionSuspendedInvoiceAsync(suspendedInvoiceId);
+        }
+
+        public async Task<int> GetCountByCashSessionIdAsync(int sessionId)
+        {
+            return await _repo.GetCountByCashSessionIdAsync(sessionId);
+        }
     }
 }

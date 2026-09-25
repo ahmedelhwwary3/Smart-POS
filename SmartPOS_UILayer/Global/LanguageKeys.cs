@@ -222,9 +222,13 @@ namespace SmartPOS_UILayer.Global
         public const string Address = nameof(Address);
 
         #region dlgSuspendedInvoices
-
-        public const string SuspendendInvoices = nameof(SuspendendInvoices);
-
+         
+        public const string CustomerName = nameof(CustomerName);
+        public const string ItemCount = nameof(ItemCount);
+        public const string SuspendendInvoices = nameof(SuspendendInvoices); 
+        public const string SuspendedAt = nameof(SuspendedAt);  
+        public const string InvoiceDetails = nameof(InvoiceDetails); 
+        public const string CompleteInvoice= nameof(CompleteInvoice);
         #endregion
 
         #endregion

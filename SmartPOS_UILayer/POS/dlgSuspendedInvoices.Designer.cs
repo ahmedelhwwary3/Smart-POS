@@ -28,26 +28,34 @@
         /// </summary>
         private void InitializeComponent()
         {
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             splitContainer1 = new SplitContainer();
-            lstSuspendedInvoices = new ListBox();
+            dgvSuspendedInvoices = new Guna.UI2.WinForms.Guna2DataGridView();
+            cmsCompleteInvoice = new Guna.UI2.WinForms.Guna2ContextMenuStrip();
+            toolStripMenuItem1 = new ToolStripMenuItem();
             lblSuspendedInvoices = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
-            lblInvoiceDetails = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
-            lblCustomer = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
-            lblSuspendedAtText = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
-            flwInvoiceVariants = new FlowLayoutPanel();
+            flwItems = new FlowLayoutPanel();
+            lblCustomerValue = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
+            lblSuspendedAtValue = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
+            lblDeliverylFeeValue = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
+            lblDiscountValue = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
             lblSubTotalText = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
             lblDiscountText = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
             lblDeliverylFeeText = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
             lblTotalPriceText = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
             lblSubTotalValue = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
             lblTotalPriceValue = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
-            lblDiscountValue = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
-            lblDeliverylFeeValue = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
-            lblSuspendedAtValue = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
+            lblSuspendedAtText = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
+            lblCustomerText = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
+            lblInvoiceDetails = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
             splitContainer1.Panel1.SuspendLayout();
             splitContainer1.Panel2.SuspendLayout();
             splitContainer1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvSuspendedInvoices).BeginInit();
+            cmsCompleteInvoice.SuspendLayout();
             SuspendLayout();
             // 
             // splitContainer1
@@ -58,11 +66,13 @@
             // 
             // splitContainer1.Panel1
             // 
+            splitContainer1.Panel1.Controls.Add(dgvSuspendedInvoices);
             splitContainer1.Panel1.Controls.Add(lblSuspendedInvoices);
-            splitContainer1.Panel1.Controls.Add(lstSuspendedInvoices);
             // 
             // splitContainer1.Panel2
             // 
+            splitContainer1.Panel2.Controls.Add(flwItems);
+            splitContainer1.Panel2.Controls.Add(lblCustomerValue);
             splitContainer1.Panel2.Controls.Add(lblSuspendedAtValue);
             splitContainer1.Panel2.Controls.Add(lblDeliverylFeeValue);
             splitContainer1.Panel2.Controls.Add(lblDiscountValue);
@@ -72,23 +82,70 @@
             splitContainer1.Panel2.Controls.Add(lblTotalPriceText);
             splitContainer1.Panel2.Controls.Add(lblSubTotalValue);
             splitContainer1.Panel2.Controls.Add(lblTotalPriceValue);
-            splitContainer1.Panel2.Controls.Add(flwInvoiceVariants);
             splitContainer1.Panel2.Controls.Add(lblSuspendedAtText);
-            splitContainer1.Panel2.Controls.Add(lblCustomer);
+            splitContainer1.Panel2.Controls.Add(lblCustomerText);
             splitContainer1.Panel2.Controls.Add(lblInvoiceDetails);
             splitContainer1.Size = new Size(907, 527);
             splitContainer1.SplitterDistance = 489;
             splitContainer1.TabIndex = 0;
             // 
-            // lstSuspendedInvoices
+            // dgvSuspendedInvoices
             // 
-            lstSuspendedInvoices.Dock = DockStyle.Bottom;
-            lstSuspendedInvoices.FormattingEnabled = true;
-            lstSuspendedInvoices.ItemHeight = 15;
-            lstSuspendedInvoices.Location = new Point(0, 43);
-            lstSuspendedInvoices.Name = "lstSuspendedInvoices";
-            lstSuspendedInvoices.Size = new Size(489, 484);
-            lstSuspendedInvoices.TabIndex = 0;
+            dataGridViewCellStyle1.BackColor = Color.White;
+            dgvSuspendedInvoices.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(100, 88, 255);
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle2.ForeColor = Color.White;
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            dgvSuspendedInvoices.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dgvSuspendedInvoices.ColumnHeadersHeight = 4;
+            dgvSuspendedInvoices.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
+            dgvSuspendedInvoices.ContextMenuStrip = cmsCompleteInvoice;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = Color.White;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle3.ForeColor = Color.FromArgb(71, 69, 94);
+            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(231, 229, 255);
+            dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(71, 69, 94);
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+            dgvSuspendedInvoices.DefaultCellStyle = dataGridViewCellStyle3;
+            dgvSuspendedInvoices.Dock = DockStyle.Bottom;
+            dgvSuspendedInvoices.GridColor = Color.FromArgb(231, 229, 255);
+            dgvSuspendedInvoices.Location = new Point(0, 65);
+            dgvSuspendedInvoices.Name = "dgvSuspendedInvoices";
+            dgvSuspendedInvoices.RowHeadersVisible = false;
+            dgvSuspendedInvoices.Size = new Size(489, 462);
+            dgvSuspendedInvoices.TabIndex = 2;
+            dgvSuspendedInvoices.ThemeStyle.AlternatingRowsStyle.BackColor = Color.White;
+            dgvSuspendedInvoices.ThemeStyle.HeaderStyle.Font = new Font("Segoe UI", 9F);
+            dgvSuspendedInvoices.ThemeStyle.HeaderStyle.Height = 4;
+            dgvSuspendedInvoices.ThemeStyle.RowsStyle.Font = new Font("Segoe UI", 9F);
+            dgvSuspendedInvoices.ThemeStyle.RowsStyle.Height = 25;
+            dgvSuspendedInvoices.CellClick += dgvSuspendedInvoices_CellClick;
+            dgvSuspendedInvoices.DataBindingComplete += dgvSuspendedInvoices_DataBindingComplete;
+            // 
+            // cmsCompleteInvoice
+            // 
+            cmsCompleteInvoice.Items.AddRange(new ToolStripItem[] { toolStripMenuItem1 });
+            cmsCompleteInvoice.Name = "cmsCompleteInvoice";
+            cmsCompleteInvoice.RenderStyle.ArrowColor = Color.FromArgb(151, 143, 255);
+            cmsCompleteInvoice.RenderStyle.BorderColor = Color.Gainsboro;
+            cmsCompleteInvoice.RenderStyle.ColorTable = null;
+            cmsCompleteInvoice.RenderStyle.RoundedEdges = true;
+            cmsCompleteInvoice.RenderStyle.SelectionArrowColor = Color.White;
+            cmsCompleteInvoice.RenderStyle.SelectionBackColor = Color.FromArgb(100, 88, 255);
+            cmsCompleteInvoice.RenderStyle.SelectionForeColor = Color.White;
+            cmsCompleteInvoice.RenderStyle.SeparatorColor = Color.Gainsboro;
+            cmsCompleteInvoice.RenderStyle.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault;
+            cmsCompleteInvoice.Size = new Size(181, 48);
+            // 
+            // toolStripMenuItem1
+            // 
+            toolStripMenuItem1.Name = "toolStripMenuItem1";
+            toolStripMenuItem1.Size = new Size(180, 22);
             // 
             // lblSuspendedInvoices
             // 
@@ -100,44 +157,48 @@
             lblSuspendedInvoices.TabIndex = 1;
             lblSuspendedInvoices.Text = "SuspendedInvoices";
             // 
-            // lblInvoiceDetails
+            // flwItems
             // 
-            lblInvoiceDetails.AutoSize = true;
-            lblInvoiceDetails.Location = new Point(178, 15);
-            lblInvoiceDetails.Name = "lblInvoiceDetails";
-            lblInvoiceDetails.Size = new Size(80, 15);
-            lblInvoiceDetails.SmartFont = Global.Controls.Enums.enSmartLabelFont.SectionTitle;
-            lblInvoiceDetails.TabIndex = 2;
-            lblInvoiceDetails.Text = "InvoiceDetails";
+            flwItems.Location = new Point(16, 83);
+            flwItems.Name = "flwItems";
+            flwItems.Size = new Size(386, 198);
+            flwItems.TabIndex = 19;
             // 
-            // lblCustomer
+            // lblCustomerValue
             // 
-            lblCustomer.AutoSize = true;
-            lblCustomer.Location = new Point(14, 65);
-            lblCustomer.Name = "lblCustomer";
-            lblCustomer.Size = new Size(59, 15);
-            lblCustomer.TabIndex = 3;
-            lblCustomer.Text = "Customer";
+            lblCustomerValue.AutoSize = true;
+            lblCustomerValue.Location = new Point(343, 65);
+            lblCustomerValue.Name = "lblCustomerValue";
+            lblCustomerValue.Size = new Size(59, 15);
+            lblCustomerValue.TabIndex = 18;
+            lblCustomerValue.Text = "Customer";
             // 
-            // lblSuspendedAtText
+            // lblSuspendedAtValue
             // 
-            lblSuspendedAtText.AutoSize = true;
-            lblSuspendedAtText.Location = new Point(14, 482);
-            lblSuspendedAtText.Name = "lblSuspendedAtText";
-            lblSuspendedAtText.Size = new Size(80, 15);
-            lblSuspendedAtText.TabIndex = 8;
-            lblSuspendedAtText.Text = "Suspended At";
+            lblSuspendedAtValue.AutoSize = true;
+            lblSuspendedAtValue.Location = new Point(110, 482);
+            lblSuspendedAtValue.Name = "lblSuspendedAtValue";
+            lblSuspendedAtValue.Size = new Size(80, 15);
+            lblSuspendedAtValue.TabIndex = 17;
+            lblSuspendedAtValue.Text = "1/1/2026 2PM";
             // 
-            // flwInvoiceVariants
+            // lblDeliverylFeeValue
             // 
-            flwInvoiceVariants.AutoScroll = true;
-            flwInvoiceVariants.FlowDirection = FlowDirection.TopDown;
-            flwInvoiceVariants.Location = new Point(14, 87);
-            flwInvoiceVariants.Name = "flwInvoiceVariants";
-            flwInvoiceVariants.Padding = new Padding(3);
-            flwInvoiceVariants.Size = new Size(388, 202);
-            flwInvoiceVariants.TabIndex = 2;
-            flwInvoiceVariants.WrapContents = false;
+            lblDeliverylFeeValue.AutoSize = true;
+            lblDeliverylFeeValue.Location = new Point(348, 374);
+            lblDeliverylFeeValue.Name = "lblDeliverylFeeValue";
+            lblDeliverylFeeValue.Size = new Size(54, 15);
+            lblDeliverylFeeValue.TabIndex = 16;
+            lblDeliverylFeeValue.Text = "Discount";
+            // 
+            // lblDiscountValue
+            // 
+            lblDiscountValue.AutoSize = true;
+            lblDiscountValue.Location = new Point(348, 336);
+            lblDiscountValue.Name = "lblDiscountValue";
+            lblDiscountValue.Size = new Size(54, 15);
+            lblDiscountValue.TabIndex = 15;
+            lblDiscountValue.Text = "Discount";
             // 
             // lblSubTotalText
             // 
@@ -193,32 +254,33 @@
             lblTotalPriceValue.TabIndex = 13;
             lblTotalPriceValue.Text = "Total";
             // 
-            // lblDiscountValue
+            // lblSuspendedAtText
             // 
-            lblDiscountValue.AutoSize = true;
-            lblDiscountValue.Location = new Point(348, 336);
-            lblDiscountValue.Name = "lblDiscountValue";
-            lblDiscountValue.Size = new Size(54, 15);
-            lblDiscountValue.TabIndex = 15;
-            lblDiscountValue.Text = "Discount";
+            lblSuspendedAtText.AutoSize = true;
+            lblSuspendedAtText.Location = new Point(14, 482);
+            lblSuspendedAtText.Name = "lblSuspendedAtText";
+            lblSuspendedAtText.Size = new Size(80, 15);
+            lblSuspendedAtText.TabIndex = 8;
+            lblSuspendedAtText.Text = "Suspended At";
             // 
-            // lblDeliverylFeeValue
+            // lblCustomerText
             // 
-            lblDeliverylFeeValue.AutoSize = true;
-            lblDeliverylFeeValue.Location = new Point(348, 374);
-            lblDeliverylFeeValue.Name = "lblDeliverylFeeValue";
-            lblDeliverylFeeValue.Size = new Size(54, 15);
-            lblDeliverylFeeValue.TabIndex = 16;
-            lblDeliverylFeeValue.Text = "Discount";
+            lblCustomerText.AutoSize = true;
+            lblCustomerText.Location = new Point(14, 65);
+            lblCustomerText.Name = "lblCustomerText";
+            lblCustomerText.Size = new Size(59, 15);
+            lblCustomerText.TabIndex = 3;
+            lblCustomerText.Text = "Customer";
             // 
-            // lblSuspendedAtValue
+            // lblInvoiceDetails
             // 
-            lblSuspendedAtValue.AutoSize = true;
-            lblSuspendedAtValue.Location = new Point(110, 482);
-            lblSuspendedAtValue.Name = "lblSuspendedAtValue";
-            lblSuspendedAtValue.Size = new Size(80, 15);
-            lblSuspendedAtValue.TabIndex = 17;
-            lblSuspendedAtValue.Text = "1/1/2026 2PM";
+            lblInvoiceDetails.AutoSize = true;
+            lblInvoiceDetails.Location = new Point(178, 15);
+            lblInvoiceDetails.Name = "lblInvoiceDetails";
+            lblInvoiceDetails.Size = new Size(80, 15);
+            lblInvoiceDetails.SmartFont = Global.Controls.Enums.enSmartLabelFont.SectionTitle;
+            lblInvoiceDetails.TabIndex = 2;
+            lblInvoiceDetails.Text = "InvoiceDetails";
             // 
             // dlgSuspendedInvoices
             // 
@@ -233,18 +295,18 @@
             splitContainer1.Panel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).EndInit();
             splitContainer1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dgvSuspendedInvoices).EndInit();
+            cmsCompleteInvoice.ResumeLayout(false);
             ResumeLayout(false);
         }
 
         #endregion
 
         private SplitContainer splitContainer1;
-        private ListBox lstSuspendedInvoices;
         private Global.Controls.ctrlSmartLabel lblSuspendedInvoices;
         private Global.Controls.ctrlSmartLabel lblInvoiceDetails;
         private Global.Controls.ctrlSmartLabel lblSuspendedAtText;
-        private Global.Controls.ctrlSmartLabel lblCustomer;
-        private FlowLayoutPanel flwInvoiceVariants;
+        private Global.Controls.ctrlSmartLabel lblCustomerText;
         private Global.Controls.ctrlSmartLabel lblSubTotalText;
         private Global.Controls.ctrlSmartLabel lblDiscountText;
         private Global.Controls.ctrlSmartLabel lblDeliverylFeeText;
@@ -254,5 +316,10 @@
         private Global.Controls.ctrlSmartLabel lblDeliverylFeeValue;
         private Global.Controls.ctrlSmartLabel lblDiscountValue;
         private Global.Controls.ctrlSmartLabel lblSuspendedAtValue;
+        private Guna.UI2.WinForms.Guna2DataGridView dgvSuspendedInvoices;
+        private Global.Controls.ctrlSmartLabel lblCustomerValue;
+        private FlowLayoutPanel flwItems;
+        private Guna.UI2.WinForms.Guna2ContextMenuStrip cmsCompleteInvoice;
+        private ToolStripMenuItem toolStripMenuItem1;
     }
 }

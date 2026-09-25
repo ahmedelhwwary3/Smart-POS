@@ -117,7 +117,11 @@ namespace SmartPOS_UILayer.Preferences.Preference.Theme.Themes
 
             GridSelectedText = Color.FromArgb(15, 23, 42),
 
-            GridLines = Color.FromArgb(203, 213, 225),
+            GridRowText = Color.FromArgb(30, 41, 59),
+
+            GridLines = Color.FromArgb(55, 65, 81),
+
+            GridBorder = Color.FromArgb(71, 85, 105),
 
             #endregion
 

@@ -15,6 +15,8 @@ namespace RepositoryLayer.Repositories.SuspendedInvoices.Configurations
         {
             builder.HasOne(e => e.Customer ).WithMany(e=>e.SuspendedInvoices);
 
+            builder.HasOne(e => e.CashSession).WithMany(e => e.SuspendedInvoices);
+
             builder.HasIndex(e => e.SessionId, "IX_SuspendedInvoices_SessionId");
 
             builder.HasIndex(e => e.SuspendedAt, "IX_SuspendedInvoices_SuspendedAt").IsDescending();

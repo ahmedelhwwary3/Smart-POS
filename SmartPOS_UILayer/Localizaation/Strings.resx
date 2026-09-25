@@ -562,4 +562,19 @@
   <data name="SuspendendInvoices" xml:space="preserve">
     <value>Suspendend Invoices</value>
   </data>
+  <data name="CustomerName" xml:space="preserve">
+    <value>Customer Name</value>
+  </data>
+  <data name="ItemCount" xml:space="preserve">
+    <value>Item Count</value>
+  </data>
+  <data name="SuspendedAt" xml:space="preserve">
+    <value>Suspended At</value>
+  </data>
+  <data name="InvoiceDetails" xml:space="preserve">
+    <value>Invoice Details</value>
+  </data>
+  <data name="CompleteInvoice" xml:space="preserve">
+    <value>Complete Invoice</value>
+  </data>
 </root>

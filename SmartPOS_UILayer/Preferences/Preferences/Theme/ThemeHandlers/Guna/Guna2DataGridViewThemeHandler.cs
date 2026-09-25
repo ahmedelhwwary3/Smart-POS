@@ -24,18 +24,40 @@ namespace SmartPOS_UILayer.Preferences.Preference.Theme.ThemeHandlers.Guna
             control.GridColor = theme.GridLines;
 
             control.DefaultCellStyle.BackColor = theme.GridRowBackground;
-            control.DefaultCellStyle.ForeColor = theme.PrimaryText;
+            control.DefaultCellStyle.ForeColor = theme.GridRowText;
 
-            control.AlternatingRowsDefaultCellStyle.BackColor = theme.GridAlternateRowBackground;
+            control.AlternatingRowsDefaultCellStyle.BackColor =
+                theme.GridAlternateRowBackground;
 
-            control.DefaultCellStyle.SelectionBackColor = theme.GridSelectedRow;
-            control.DefaultCellStyle.SelectionForeColor = theme.GridSelectedText;
+            control.DefaultCellStyle.SelectionBackColor =
+                theme.GridSelectedRow;
 
-            control.ColumnHeadersDefaultCellStyle.BackColor = theme.GridHeaderBackground;
-            control.ColumnHeadersDefaultCellStyle.ForeColor = theme.GridHeaderText;
+            control.DefaultCellStyle.SelectionForeColor =
+                theme.GridSelectedText;
 
-            control.EnableHeadersVisualStyles = false;
-             
+            control.ColumnHeadersDefaultCellStyle.BackColor =
+                theme.GridHeaderBackground;
+
+            control.ColumnHeadersDefaultCellStyle.ForeColor =
+                theme.GridHeaderText;
+
+            control.RowHeadersVisible = false;
+            control.AllowUserToAddRows = false;
+            control.AllowUserToResizeRows = false; 
+            control.ColumnHeadersHeight = 40;
+            control.RowTemplate.Height = 32;
+            control.MultiSelect = false;
+
+            control.SelectionMode =
+                DataGridViewSelectionMode.FullRowSelect;
+            control.EnableHeadersVisualStyles = false; 
+            control.CellBorderStyle =
+                DataGridViewCellBorderStyle.SingleHorizontal;
+            control.CellBorderStyle =
+                DataGridViewCellBorderStyle.Single;
+            control.BorderStyle = BorderStyle.FixedSingle;
+            control.GridColor = theme.GridLines; 
+
         }
 
         void IGenericControlThemeHandler.Apply(Control control)

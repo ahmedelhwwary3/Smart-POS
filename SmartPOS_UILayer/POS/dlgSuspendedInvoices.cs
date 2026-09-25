@@ -8,6 +8,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Microsoft.Extensions.DependencyInjection;
+using RepositoryLayer.Repositories.SuspendedInvoices.DTOs;
+using ServiceLayer.SuspendedInvoices;
 using SmartPOS_UILayer.Global;
 using SmartPOS_UILayer.Global.Forms;
 
@@ -15,21 +18,125 @@ namespace SmartPOS_UILayer.POS
 {
     public partial class dlgSuspendedInvoices : dlgBase
     {
+        public class OnSuspendedInvoiceSelectedEventArgs : EventArgs
+        {
+            public long SuspendedInvoiceId { get; set; }
+            public OnSuspendedInvoiceSelectedEventArgs(long suspendedInvoiceId)
+            {
+                this.SuspendedInvoiceId = suspendedInvoiceId;
+            }
+        }
+
+        public event EventHandler<OnSuspendedInvoiceSelectedEventArgs> OnSuspendedInvoiceSelected;
+        private readonly ISuspendedInvoiceService _suspendedInvoiceService;
         public dlgSuspendedInvoices()
         {
             InitializeComponent();
+            _suspendedInvoiceService = ServiceProvider.GetRequiredService<ISuspendedInvoiceService>();
         }
 
-        protected override void OnLoad(EventArgs e)
+        protected override async void OnLoad(EventArgs e)
         {
+            SetLanguageKeys();
             base.OnLoad(e);
+            lblTotalPriceValue.ForeColor = Preferences.Theme.Current.SuccessColor;
+            lblTotalPriceText.ForeColor = Preferences.Theme.Current.SuccessColor;
+            var suspendedInvoices = await _suspendedInvoiceService
+                .GetAllCashSessionSuspendedInvoicesAsync(Session.Cash.SessionId);
+            dgvSuspendedInvoices.DataSource = suspendedInvoices;
+            dgvSuspendedInvoices.Columns[nameof(GetAllCashSessionSuspendedInvoicesResponse.SuspendedInvoiceId)].Visible = false;
+            dgvSuspendedInvoices.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         }
 
         protected override void SetLanguageKeys()
         {
             this.Tag = LanguageKeys.SuspendendInvoices;
+            lblSuspendedAtText.Tag = LanguageKeys.SuspendedAt;
+            lblSuspendedInvoices.Tag = LanguageKeys.SuspendendInvoices;
+            lblTotalPriceText.Tag = LanguageKeys.TotalPrice;
+            lblDeliverylFeeText.Tag = LanguageKeys.DeliveryFee;
+            lblDiscountText.Tag = LanguageKeys.DiscountAmount;
+            lblInvoiceDetails.Tag = LanguageKeys.InvoiceDetails;
+            lblSubTotalText.Tag = LanguageKeys.SubTotal;
+            var cmsCompleteInvoiceItem1 = new ToolStripMenuItem
+            {
+                Name = "cmsCompleteInvoiceItem1",
+                Text = LanguageApplier.Get(LanguageKeys.CompleteInvoice)
+            };
+            cmsCompleteInvoice.Text = LanguageApplier.Get(LanguageKeys.CompleteInvoice);
+            cmsCompleteInvoice.Items.Clear();
+            cmsCompleteInvoice.Items.Add(cmsCompleteInvoiceItem1);
+            cmsCompleteInvoiceItem1.Click += CompleteInvoice;
         }
 
+        private void CompleteInvoice(object sender,EventArgs e)
+        {
+            OnSuspendedInvoiceSelected?.Invoke(this, new OnSuspendedInvoiceSelectedEventArgs(
+                     (long)dgvSuspendedInvoices.CurrentRow.Cells[
+                     nameof(GetAllCashSessionSuspendedInvoicesResponse.SuspendedInvoiceId)].Value));
 
+            this.Close();
+        }
+
+        private void dgvSuspendedInvoices_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
+        {
+            if (dgvSuspendedInvoices.Columns.Count != 4)
+                throw new Exception();
+
+
+            dgvSuspendedInvoices.Columns[nameof(GetAllCashSessionSuspendedInvoicesResponse.CustomerName)].HeaderText =
+                LanguageApplier.Get(LanguageKeys.CustomerName);
+
+            dgvSuspendedInvoices.Columns[nameof(GetAllCashSessionSuspendedInvoicesResponse.TotalPrice)].HeaderText =
+                LanguageApplier.Get(LanguageKeys.TotalPrice);
+
+            dgvSuspendedInvoices.Columns[nameof(GetAllCashSessionSuspendedInvoicesResponse.ItemCount)].HeaderText =
+                LanguageApplier.Get(LanguageKeys.ItemCount);
+
+            dgvSuspendedInvoices.Columns[
+            nameof(GetAllCashSessionSuspendedInvoicesResponse.CustomerName)].FillWeight = 50;
+
+            dgvSuspendedInvoices.Columns[
+                nameof(GetAllCashSessionSuspendedInvoicesResponse.ItemCount)].FillWeight = 20;
+
+            dgvSuspendedInvoices.Columns[
+                nameof(GetAllCashSessionSuspendedInvoicesResponse.TotalPrice)].FillWeight = 30;
+
+        }
+
+        private async void dgvSuspendedInvoices_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0)
+                return;
+
+            var row = dgvSuspendedInvoices.Rows[e.RowIndex];
+            long suspendedInvoiceId = (long)row.Cells[nameof(GetAllCashSessionSuspendedInvoicesResponse.SuspendedInvoiceId)].Value;
+            var suspendedInvoice = await _suspendedInvoiceService.GetCashSessionSuspendedInvoiceAsync(suspendedInvoiceId);
+            DisplaySuspendedInvoiceDetails(suspendedInvoice);
+        }
+
+        private void DisplaySuspendedInvoiceDetails(GetCashSessionSuspendedInvoiceResponse suspendedInvoice)
+        {
+            flwItems.Controls.Clear();
+            lblCustomerValue.Text = suspendedInvoice.CustomerName;
+            lblDeliverylFeeValue.Text = suspendedInvoice?.DeliveryFee?.ToString("F2");
+            lblDiscountValue.Text = suspendedInvoice?.Discount?.ToString("F2");
+            lblSubTotalValue.Text = suspendedInvoice?.SubTotal.ToString("F2");
+            lblTotalPriceValue.Text = suspendedInvoice?.TotalPrice.ToString("F2");
+            lblSuspendedAtValue.Text = suspendedInvoice?.SuspendedAt.ToString(GlobalFormats.DashboardDateTime);
+            foreach (var variant in suspendedInvoice.Items)
+            {
+                var item = new ctrlSuspendedInvoiceItem
+                {
+                    ProductVariantName = variant.VariantName,
+                    ProductName = variant.ProductName,
+                    UnitPrice = variant.UnitPrice,
+                    Quantity = variant.Quantity,
+                    TotalPrice = variant.UnitPrice * variant.Quantity
+                };
+                flwItems.Controls.Add(item);
+            }
+        }
+         
     }
 }

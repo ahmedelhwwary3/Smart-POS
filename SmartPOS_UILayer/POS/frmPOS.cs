@@ -34,6 +34,7 @@ using System.Media;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static SmartPOS_UILayer.POS.dlgSuspendedInvoices;
 using static System.ComponentModel.Design.ObjectSelectorEditor;
 using strHP = SmartPOS_UILayer.Global.Helpers.StringHelper;
 
@@ -120,7 +121,7 @@ namespace SmartPOS_UILayer.POS
                 if (token.IsCancellationRequested)
                     return;
 
-                FillVariantsInFlowLayoutPanelCards(variants); 
+                FillVariantsInFlowLayoutPanelCards(variants);
             }
             catch (OperationCanceledException)
             {
@@ -140,12 +141,25 @@ namespace SmartPOS_UILayer.POS
                 throw new InvalidCastException();
             base.OnLoad(e);
             SetFormValues();
+            await RefreshSuspendedInvoiceCount();
             quickAccessPage.PerformClick();
             await DisplayCurrentInvoice();
         }
 
-        private async Task DisplayCurrentInvoice()
+        private async Task RefreshSuspendedInvoiceCount()
         {
+            int suspendedInvoices = await _suspendedInvoiceService
+                .GetCountByCashSessionIdAsync(Session.Cash.SessionId);
+            btnSuspendedInvoices.Text += $" ({suspendedInvoices})";
+        }
+
+        private async Task DisplayCurrentInvoice(long? Id=null)
+        {
+            if (Id.HasValue)
+            {
+                _currentInvoiceId = Id;
+            }
+
             var invoiceRequest = new GetSessionInvoiceRequest
             {
                 InvoiceId = null,
@@ -302,7 +316,7 @@ namespace SmartPOS_UILayer.POS
                     VariantQuantity = variant.VariantQuantity,
                     VariantPrice = variant.Price
                 };
-                SubscribeToVariantCardEvents(card); 
+                SubscribeToVariantCardEvents(card);
                 card.IsQuickAccessVariant = variant.IsUserQuickAccessVariant;
                 flwProductCards.Controls.Add(card);
             }
@@ -628,8 +642,9 @@ namespace SmartPOS_UILayer.POS
             await SuspendInvoiceData();
             ClearInvoiceFullData();
             await DisplayCurrentInvoice();
+            await RefreshSuspendedInvoiceCount();
             SystemSounds.Beep.Play();
-            _currentInvoiceId = null;
+            _currentInvoiceId = null; 
         }
 
         private async Task SuspendInvoiceData()
@@ -672,6 +687,20 @@ namespace SmartPOS_UILayer.POS
             txtCustomerAddress.Text = string.Empty;
             txtCustomerName.Text = string.Empty;
             txtCustomerPhone.Text = string.Empty;
-        } 
+        }
+
+        private void btnSuspendedInvoices_Click(object sender, EventArgs e)
+        {
+            dlgSuspendedInvoices dlg=new dlgSuspendedInvoices();
+            dlg.OnSuspendedInvoiceSelected += CompleteSuspendedInvoice;
+            dlg.ShowDialog();
+        }
+
+        private async void CompleteSuspendedInvoice(object sender, OnSuspendedInvoiceSelectedEventArgs e)
+        {
+            btnReset.PerformClick();
+            _currentInvoiceId = e.SuspendedInvoiceId;
+            await DisplayCurrentInvoice();
+        }
     }
 }

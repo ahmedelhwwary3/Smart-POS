@@ -10,5 +10,8 @@ namespace ServiceLayer.SuspendedInvoices
     public interface ISuspendedInvoiceService
     {
         Task AddAsync(AddSuspendedInvoiceRequest request);
+        Task<int> GetCountByCashSessionIdAsync(int sessionId);
+        Task<List<GetAllCashSessionSuspendedInvoicesResponse>> GetAllCashSessionSuspendedInvoicesAsync(int sessionId);
+        Task<GetCashSessionSuspendedInvoiceResponse?> GetCashSessionSuspendedInvoiceAsync(long suspendedInvoiceId);
     }
 }

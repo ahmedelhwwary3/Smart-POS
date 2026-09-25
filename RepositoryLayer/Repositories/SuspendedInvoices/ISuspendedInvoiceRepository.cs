@@ -10,6 +10,8 @@ namespace RepositoryLayer.Repositories.SuspendedInvoices
 {
     public interface ISuspendedInvoiceRepository:IRepository<SuspendedInvoice>
     {
-       
+        Task<int> GetCountByCashSessionIdAsync(int sessionId);
+        Task<List<GetAllCashSessionSuspendedInvoicesResponse>> GetAllCashSessionSuspendedInvoicesAsync(int sessionId);
+        Task<GetCashSessionSuspendedInvoiceResponse?> GetCashSessionSuspendedInvoiceAsync(long suspendedInvoiceId);
     }
 }

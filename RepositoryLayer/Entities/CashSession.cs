@@ -34,7 +34,8 @@ public partial class CashSession
     public DateTime? ReviewedAt { get; set; }
 
     public int? ReviewedByUserId { get; set; } 
-    public virtual ICollection<InvoiceNumberCounter>InvoiceNumberCounters {  get; set; } = new HashSet<InvoiceNumberCounter>();
+    public virtual ICollection<SuspendedInvoice> SuspendedInvoices {  get; set; } = new HashSet<SuspendedInvoice>();
+    public virtual ICollection<InvoiceNumberCounter> InvoiceNumberCounters { get; set; } = new HashSet<InvoiceNumberCounter>();
     public virtual InventorySession? InventorySession { get; set; } 
     public virtual ICollection<Invoice> Invoices { get; set; } = new HashSet<Invoice>(); 
     public virtual User User { get; set; } = null!; 

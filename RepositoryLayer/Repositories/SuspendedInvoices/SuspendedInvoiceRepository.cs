@@ -18,6 +18,49 @@ namespace RepositoryLayer.Repositories.SuspendedInvoices
 
         }
 
-        
+        public async Task<List<GetAllCashSessionSuspendedInvoicesResponse>> GetAllCashSessionSuspendedInvoicesAsync(int sessionId)
+        {
+            return await Context.SuspendedInvoices
+                .Where(i => i.SessionId == sessionId)
+                .Select(i => new GetAllCashSessionSuspendedInvoicesResponse
+                {
+                    CustomerName = i.CustomerNameSnapshot,
+                    TotalPrice = i.Total,
+                    SuspendedInvoiceId=i.SuspendedInvoiceId,
+                    ItemCount = i.SuspendedInvoiceItems.Count(),
+                }).ToListAsync();
+        }
+
+        public async Task<GetCashSessionSuspendedInvoiceResponse?> GetCashSessionSuspendedInvoiceAsync(long suspendedInvoiceId)
+        {
+            return await Context.SuspendedInvoices
+                .Where(i => i.SuspendedInvoiceId == suspendedInvoiceId)
+                .Select(i => new GetCashSessionSuspendedInvoiceResponse
+                {
+                    SuspendedAt = i.SuspendedAt,
+                    CustomerName = i.CustomerNameSnapshot,
+                    DeliveryFee = i.DeliveryFee,
+                    Discount = i.DiscountAmount,
+                    SubTotal = i.SubTotal,
+                    TotalPrice = i.Total,
+
+                    Items=i.SuspendedInvoiceItems.Select(m=>
+                    new CashSessionSuspendedInvoiceItem
+                    {
+                        ItemId=m.ItemId,
+                        ProductName=m.ProductNameSnapshot,
+                        Quantity=m.Quantity,
+                        UnitPrice=m.UnitPriceSnapshot,
+                        VariantName=m.VariantNameSnapshot
+                    }).ToList()
+                }).SingleOrDefaultAsync();
+        }
+
+        public async Task<int> GetCountByCashSessionIdAsync(int sessionId)
+        {
+            return await Context.SuspendedInvoices
+                .Where(i => i.SessionId == sessionId)
+                .CountAsync();
+        }
     }
 }

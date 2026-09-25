@@ -12,7 +12,7 @@ using System.Windows.Forms;
 namespace SmartPOS_UILayer.Global.Forms
 {
     public partial class dlgBase : frmBase
-    {
+    { 
         public dlgBase()
         {
             InitializeComponent();

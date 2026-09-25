@@ -116,6 +116,10 @@ namespace SmartPOS_UILayer.Preferences.Preference.Theme.Themes
 
         public required Color GridLines { get; init; }
 
+        public required Color GridRowText { get; init; }
+
+        public required Color GridBorder { get; init; } 
+
         #endregion
 
         #region Style

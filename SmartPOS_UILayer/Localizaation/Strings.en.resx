@@ -565,4 +565,19 @@ Press Cancel to return to the Login screen.</value>
   <data name="SuspendendInvoices" xml:space="preserve">
     <value>Suspendend Invoices</value>
   </data>
+  <data name="CustomerName" xml:space="preserve">
+    <value>CustomerName</value>
+  </data>
+  <data name="ItemCount" xml:space="preserve">
+    <value>Item Count</value>
+  </data>
+  <data name="SuspendedAt" xml:space="preserve">
+    <value>Suspended At</value>
+  </data>
+  <data name="InvoiceDetails" xml:space="preserve">
+    <value>InvoiceDetails</value>
+  </data>
+  <data name="CompleteInvoice" xml:space="preserve">
+    <value>CompleteInvoice</value>
+  </data>
 </root>
