@@ -562,4 +562,7 @@ Press Cancel to return to the Login screen.</value>
   <data name="POSDescription" xml:space="preserve">
     <value>Enter Cash Session</value>
   </data>
+  <data name="SuspendendInvoices" xml:space="preserve">
+    <value>Suspendend Invoices</value>
+  </data>
 </root>

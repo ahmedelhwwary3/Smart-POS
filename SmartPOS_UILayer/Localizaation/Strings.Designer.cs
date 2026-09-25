@@ -1186,6 +1186,15 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Suspendend Invoices.
+        /// </summary>
+        internal static string SuspendendInvoices {
+            get {
+                return ResourceManager.GetString("SuspendendInvoices", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to System alerts.
         /// </summary>
         internal static string SystemAlerts {

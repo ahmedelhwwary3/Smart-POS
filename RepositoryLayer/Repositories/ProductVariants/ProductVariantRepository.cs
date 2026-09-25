@@ -42,11 +42,11 @@ namespace RepositoryLayer.Repositories.ProductVariants
                 .FirstOrDefaultAsync();
         }
 
-        public async Task<List<ProductVariantResponse>> GetByVariantNameOrBarcodeAsync(SearchProductVariantRequest request)
+        public async Task<List<ProductVariantResponse>> SearchByNameAsync(SearchProductVariantRequest request)
         {
             return await Context.ProductVariants
-                .Where(v =>
-                v.Product.Name.Contains(request.Search) || v.Name.Contains(request.Search))
+                .Where(v => v.Status == enRecordStatus.Active &&
+                (v.Product.Name.Contains(request.Search) || v.Name.Contains(request.Search)))
                .Select(v => new ProductVariantResponse
                {
                    ProductName = v.Product.Name,
@@ -62,7 +62,7 @@ namespace RepositoryLayer.Repositories.ProductVariants
         public async Task<ProductVariantResponse?> GetByBarcodeAsync(SearchProductVariantRequest request)
         {
             return await Context.ProductVariants
-                  .Where(v => v.Barcode == request.Search)
+                  .Where(v => v.Barcode == request.Search && v.Status == enRecordStatus.Active)
                   .Select(v => new ProductVariantResponse
                   {
                       ProductName = v.Product.Name,
@@ -70,7 +70,7 @@ namespace RepositoryLayer.Repositories.ProductVariants
                       VariantName = v.Name,
                       Price = v.SellingPrice,
                       VariantQuantity = v.Quantity,
-                      IsUserQuickAccessVariant = v.QuickAccessVariants.Any(q=>q.UserId==request.UserId)
+                      IsUserQuickAccessVariant = v.QuickAccessVariants.Any(q => q.UserId == request.UserId)
                   }).SingleOrDefaultAsync();
         }
     }

@@ -12,7 +12,7 @@ namespace RepositoryLayer.Repositories.ProductVariants
     {
         Task<List<ProductVariantResponse>> GetProductVariantsByCategoryName(GetProductVariantByCategoryNameRequest request);
         Task<decimal> GetCostPriceByIdAsync(int variantId);
-        Task<List<ProductVariantResponse>> GetByVariantNameOrBarcodeAsync(SearchProductVariantRequest request);
+        Task<List<ProductVariantResponse>> SearchByNameAsync(SearchProductVariantRequest request);
         Task<ProductVariantResponse?> GetByBarcodeAsync(SearchProductVariantRequest request);
     }
 }

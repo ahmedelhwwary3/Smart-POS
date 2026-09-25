@@ -559,4 +559,7 @@
   <data name="POSDescription" xml:space="preserve">
     <value>دخول جلسة الكاشير</value>
   </data>
+  <data name="SuspendendInvoices" xml:space="preserve">
+    <value>الفواتير المعلقة</value>
+  </data>
 </root>
