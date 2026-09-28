@@ -1231,6 +1231,24 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Not Found .
+        /// </summary>
+        internal static string SuspendendInvoiceNotFoundCaption {
+            get {
+                return ResourceManager.GetString("SuspendendInvoiceNotFoundCaption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Suspendend Invoice Not Found .
+        /// </summary>
+        internal static string SuspendendInvoiceNotFoundText {
+            get {
+                return ResourceManager.GetString("SuspendendInvoiceNotFoundText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Suspendend Invoices.
         /// </summary>
         internal static string SuspendendInvoices {

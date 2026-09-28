@@ -81,6 +81,10 @@ namespace SmartPOS_UILayer.Global
         public const string TransferCashSessionCaption = nameof(TransferCashSessionCaption);
         public const string TransferCashSessionText = nameof(TransferCashSessionText);
 
+        public const string SuspendendInvoiceNotFoundText = nameof(SuspendendInvoiceNotFoundText);
+        public const string SuspendendInvoiceNotFoundCaption = nameof(SuspendendInvoiceNotFoundCaption); 
+
+
         #endregion
 
         #region Validation

@@ -9,6 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Microsoft.Extensions.DependencyInjection;
+using RepositoryLayer.Repositories.Invoices.DTOs;
 using RepositoryLayer.Repositories.SuspendedInvoices.DTOs;
 using ServiceLayer.SuspendedInvoices;
 using SmartPOS_UILayer.Global;
@@ -20,13 +21,14 @@ namespace SmartPOS_UILayer.POS
     {
         public class OnSuspendedInvoiceSelectedEventArgs : EventArgs
         {
-            public long SuspendedInvoiceId { get; set; }
-            public OnSuspendedInvoiceSelectedEventArgs(long suspendedInvoiceId)
+            public GetSessionInvoiceResponse SelectedInvoice { get; set; }
+            public OnSuspendedInvoiceSelectedEventArgs(GetSessionInvoiceResponse selectedInvoice)
             {
-                this.SuspendedInvoiceId = suspendedInvoiceId;
+                this.SelectedInvoice = selectedInvoice;
             }
         }
 
+        private long _suspendedInvoiceId; 
         public event EventHandler<OnSuspendedInvoiceSelectedEventArgs> OnSuspendedInvoiceSelected;
         private readonly ISuspendedInvoiceService _suspendedInvoiceService;
         public dlgSuspendedInvoices()
@@ -69,12 +71,19 @@ namespace SmartPOS_UILayer.POS
             cmsCompleteInvoiceItem1.Click += CompleteInvoice;
         }
 
-        private void CompleteInvoice(object sender,EventArgs e)
+        private async void CompleteInvoice(object sender, EventArgs e)
         {
-            OnSuspendedInvoiceSelected?.Invoke(this, new OnSuspendedInvoiceSelectedEventArgs(
-                     (long)dgvSuspendedInvoices.CurrentRow.Cells[
-                     nameof(GetAllCashSessionSuspendedInvoicesResponse.SuspendedInvoiceId)].Value));
-
+            var invoice = await _suspendedInvoiceService.GetInvoiceBySuspendedInvoiceIdAsync(_suspendedInvoiceId);
+            if(invoice==null)
+            {
+                MessageBox.Show(
+                    LanguageApplier.Get(LanguageKeys.SuspendendInvoiceNotFoundText), 
+                    LanguageApplier.Get(LanguageKeys.SuspendendInvoiceNotFoundCaption),
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                return;
+            }
+            OnSuspendedInvoiceSelected?.Invoke(this, new OnSuspendedInvoiceSelectedEventArgs(invoice));
             this.Close();
         }
 
@@ -103,18 +112,7 @@ namespace SmartPOS_UILayer.POS
                 nameof(GetAllCashSessionSuspendedInvoicesResponse.TotalPrice)].FillWeight = 30;
 
         }
-
-        private async void dgvSuspendedInvoices_CellClick(object sender, DataGridViewCellEventArgs e)
-        {
-            if (e.RowIndex < 0)
-                return;
-
-            var row = dgvSuspendedInvoices.Rows[e.RowIndex];
-            long suspendedInvoiceId = (long)row.Cells[nameof(GetAllCashSessionSuspendedInvoicesResponse.SuspendedInvoiceId)].Value;
-            var suspendedInvoice = await _suspendedInvoiceService.GetCashSessionSuspendedInvoiceAsync(suspendedInvoiceId);
-            DisplaySuspendedInvoiceDetails(suspendedInvoice);
-        }
-
+         
         private void DisplaySuspendedInvoiceDetails(GetCashSessionSuspendedInvoiceResponse suspendedInvoice)
         {
             flwItems.Controls.Clear();
@@ -137,6 +135,18 @@ namespace SmartPOS_UILayer.POS
                 flwItems.Controls.Add(item);
             }
         }
-         
+
+        private async void dgvSuspendedInvoices_SelectionChanged(object sender, EventArgs e)
+        {
+            if (dgvSuspendedInvoices.CurrentRow == null)
+                return;
+
+            var row = dgvSuspendedInvoices.CurrentRow;
+            _suspendedInvoiceId = (long)row.Cells[nameof
+                (GetAllCashSessionSuspendedInvoicesResponse.SuspendedInvoiceId)].Value;
+            var suspendedInvoice = await _suspendedInvoiceService
+                .GetCashSessionSuspendedInvoiceAsync(_suspendedInvoiceId);
+            DisplaySuspendedInvoiceDetails(suspendedInvoice);
+        }
     }
 }

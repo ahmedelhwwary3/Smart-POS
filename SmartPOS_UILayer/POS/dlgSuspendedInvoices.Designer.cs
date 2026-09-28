@@ -123,9 +123,9 @@
             dgvSuspendedInvoices.ThemeStyle.HeaderStyle.Font = new Font("Segoe UI", 9F);
             dgvSuspendedInvoices.ThemeStyle.HeaderStyle.Height = 4;
             dgvSuspendedInvoices.ThemeStyle.RowsStyle.Font = new Font("Segoe UI", 9F);
-            dgvSuspendedInvoices.ThemeStyle.RowsStyle.Height = 25;
-            dgvSuspendedInvoices.CellClick += dgvSuspendedInvoices_CellClick;
+            dgvSuspendedInvoices.ThemeStyle.RowsStyle.Height = 25; 
             dgvSuspendedInvoices.DataBindingComplete += dgvSuspendedInvoices_DataBindingComplete;
+            dgvSuspendedInvoices.SelectionChanged += dgvSuspendedInvoices_SelectionChanged;
             // 
             // cmsCompleteInvoice
             // 
@@ -140,12 +140,12 @@
             cmsCompleteInvoice.RenderStyle.SelectionForeColor = Color.White;
             cmsCompleteInvoice.RenderStyle.SeparatorColor = Color.Gainsboro;
             cmsCompleteInvoice.RenderStyle.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault;
-            cmsCompleteInvoice.Size = new Size(181, 48);
+            cmsCompleteInvoice.Size = new Size(68, 26);
             // 
             // toolStripMenuItem1
             // 
             toolStripMenuItem1.Name = "toolStripMenuItem1";
-            toolStripMenuItem1.Size = new Size(180, 22);
+            toolStripMenuItem1.Size = new Size(67, 22);
             // 
             // lblSuspendedInvoices
             // 

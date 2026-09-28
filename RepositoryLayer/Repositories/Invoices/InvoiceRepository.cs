@@ -197,7 +197,7 @@ namespace RepositoryLayer.Repositories.Invoices
 
                 enSessionInvoiceStatus.Next => request.InvoiceId + 1,
 
-                _ => null
+                _ => request.InvoiceId
             };
 
             var query = Context.Invoices
@@ -234,7 +234,7 @@ namespace RepositoryLayer.Repositories.Invoices
                     SessionId = i.SessionId,
                 });
 
-            if (invoiceId == null)
+            if (invoiceId==null)
             {
                 return await query
                     .OrderByDescending(i => i.InvoiceId)

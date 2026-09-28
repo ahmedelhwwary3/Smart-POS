@@ -1,4 +1,5 @@
-﻿using RepositoryLayer.Repositories.SuspendedInvoices.DTOs;
+﻿using RepositoryLayer.Repositories.Invoices.DTOs;
+using RepositoryLayer.Repositories.SuspendedInvoices.DTOs;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,5 +14,6 @@ namespace ServiceLayer.SuspendedInvoices
         Task<int> GetCountByCashSessionIdAsync(int sessionId);
         Task<List<GetAllCashSessionSuspendedInvoicesResponse>> GetAllCashSessionSuspendedInvoicesAsync(int sessionId);
         Task<GetCashSessionSuspendedInvoiceResponse?> GetCashSessionSuspendedInvoiceAsync(long suspendedInvoiceId);
+        Task<GetSessionInvoiceResponse?> GetInvoiceBySuspendedInvoiceIdAsync(long suspendedInvoiceId);
     }
 }

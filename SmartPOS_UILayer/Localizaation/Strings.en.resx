@@ -580,4 +580,10 @@ Press Cancel to return to the Login screen.</value>
   <data name="CompleteInvoice" xml:space="preserve">
     <value>CompleteInvoice</value>
   </data>
+  <data name="SuspendendInvoiceNotFoundText" xml:space="preserve">
+    <value>Suspendend Invoice Not Found </value>
+  </data>
+  <data name="SuspendendInvoiceNotFoundCaption" xml:space="preserve">
+    <value>Not Found </value>
+  </data>
 </root>

@@ -577,4 +577,10 @@
   <data name="CompleteInvoice" xml:space="preserve">
     <value>إكمال الفاتورة</value>
   </data>
+  <data name="SuspendendInvoiceNotFoundText" xml:space="preserve">
+    <value>الفاتورة المعلقة غير موجودة</value>
+  </data>
+  <data name="SuspendendInvoiceNotFoundCaption" xml:space="preserve">
+    <value>غير موجودة</value>
+  </data>
 </root>

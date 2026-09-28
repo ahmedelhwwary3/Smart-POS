@@ -12,6 +12,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using RepositoryLayer.Repositories.Invoices.DTOs;
 
 namespace ServiceLayer.SuspendedInvoices
 {
@@ -93,6 +94,11 @@ namespace ServiceLayer.SuspendedInvoices
         public async Task<int> GetCountByCashSessionIdAsync(int sessionId)
         {
             return await _repo.GetCountByCashSessionIdAsync(sessionId);
+        }
+
+        public async Task<GetSessionInvoiceResponse?> GetInvoiceBySuspendedInvoiceIdAsync(long suspendedInvoiceId)
+        {
+            return await _repo.GetInvoiceBySuspendedInvoiceIdAsync(suspendedInvoiceId);
         }
     }
 }

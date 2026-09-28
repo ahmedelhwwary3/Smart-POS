@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using RepositoryLayer.Repositories.Invoices.DTOs;
 
 namespace RepositoryLayer.Repositories.SuspendedInvoices
 {
@@ -61,6 +62,35 @@ namespace RepositoryLayer.Repositories.SuspendedInvoices
             return await Context.SuspendedInvoices
                 .Where(i => i.SessionId == sessionId)
                 .CountAsync();
+        }
+
+        public async Task<GetSessionInvoiceResponse?> GetInvoiceBySuspendedInvoiceIdAsync(long suspendedInvoiceId)
+        {
+            return await Context.SuspendedInvoices
+                .Where(i => i.SuspendedInvoiceId == suspendedInvoiceId)
+                .Select(i => new GetSessionInvoiceResponse
+                {
+                    DiscountAmount=i.DiscountAmount,
+                    DeliveryFee= i.DeliveryFee,  
+                    SessionId=i.SessionId,
+                    SubTotal=i.SubTotal,
+                    Total=i.Total,
+                    UserId=i.UserId,
+                    InvoiceItems=i.SuspendedInvoiceItems.Select(m=>new AddInvoiceItemRequest
+                    {
+                        ProductNameSnapshot=m.ProductNameSnapshot,
+                        Quantity=m.Quantity,
+                        UnitPrice=m.UnitPriceSnapshot,
+                        VariantId=m.VariantId,
+                        VariantNameSnapshot=m.VariantNameSnapshot
+                    }).ToList(),
+                    Customer =new AddOrUpdateCustomerRequest
+                    {
+                        AddressSnapshot=i.CustomerAddressSnapshot,
+                        FullNameSnapshot= i.CustomerNameSnapshot,
+                        PhoneSnapshot= i.CustomerPhoneSnapshot
+                    }  
+                }).SingleOrDefaultAsync();
         }
     }
 }

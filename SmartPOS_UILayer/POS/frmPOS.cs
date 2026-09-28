@@ -162,15 +162,17 @@ namespace SmartPOS_UILayer.POS
 
             var invoiceRequest = new GetSessionInvoiceRequest
             {
-                InvoiceId = null,
+                InvoiceId = Id,
                 SessionId = Session.Cash.SessionId,
                 Status = enSessionInvoiceStatus.Last
             };
-            var currentInvoice = await _invoiceService.GetSessionInvoiceAsync(invoiceRequest);
-            if (currentInvoice.InvoiceId != null)
+            var currentInvoice = await _invoiceService.GetSessionInvoiceAsync(invoiceRequest); 
+            if (currentInvoice == null)
             {
                 ArchiveInvoice();
+                return;
             }
+
             _currentInvoiceId = currentInvoice.InvoiceId;
             FillInvoiceDataInPanels(currentInvoice);
             await RefreshInvoiceCounts(currentInvoice.InvoiceId);
@@ -602,7 +604,7 @@ namespace SmartPOS_UILayer.POS
             txtCustomerName.Text = invoice.Customer?.FullNameSnapshot;
             txtCustomerPhone.Text = invoice.Customer?.PhoneSnapshot;
 
-            cbPaymentMethod.SelectedIndex = (byte)invoice.PaymentMethod - 1;
+            cbPaymentMethod.SelectedIndex = ((byte?)invoice?.PaymentMethod - 1) ?? 0;
 
             lblTotalPriceValue.Text = invoice.Total.ToString("F2");
             lblSubTotalValue.Text = invoice.SubTotal.ToString("F2");
@@ -698,9 +700,9 @@ namespace SmartPOS_UILayer.POS
 
         private async void CompleteSuspendedInvoice(object sender, OnSuspendedInvoiceSelectedEventArgs e)
         {
-            btnReset.PerformClick();
-            _currentInvoiceId = e.SuspendedInvoiceId;
-            await DisplayCurrentInvoice();
+            btnReset.PerformClick(); 
+            FillInvoiceDataInPanels(e.SelectedInvoice);
+            await RefreshInvoiceCounts(_currentInvoiceId);
         }
     }
 }
