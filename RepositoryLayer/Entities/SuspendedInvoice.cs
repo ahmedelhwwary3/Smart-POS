@@ -1,12 +1,14 @@
 ﻿using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace RepositoryLayer.Entities;
 
 public partial class SuspendedInvoice
 {
-    public long SuspendedInvoiceId { get; set; }
+    public int SuspendedInvoiceId { get; set; }
 
-    public int SessionId { get; set; }
+    [ForeignKey(nameof(SessionId))]
+    public int SessionId { get; set; } 
     public virtual CashSession CashSession { get; set; } 
     public int? CustomerId { get; set; } = null; 
     public virtual Customer Customer { get; set; } = null;

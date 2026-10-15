@@ -578,7 +578,7 @@ Press Cancel to return to the Login screen.</value>
     <value>InvoiceDetails</value>
   </data>
   <data name="CompleteInvoice" xml:space="preserve">
-    <value>CompleteInvoice</value>
+    <value>Complete Invoice</value>
   </data>
   <data name="SuspendendInvoiceNotFoundText" xml:space="preserve">
     <value>Suspendend Invoice Not Found </value>

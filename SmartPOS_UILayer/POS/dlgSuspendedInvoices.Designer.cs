@@ -123,7 +123,7 @@
             dgvSuspendedInvoices.ThemeStyle.HeaderStyle.Font = new Font("Segoe UI", 9F);
             dgvSuspendedInvoices.ThemeStyle.HeaderStyle.Height = 4;
             dgvSuspendedInvoices.ThemeStyle.RowsStyle.Font = new Font("Segoe UI", 9F);
-            dgvSuspendedInvoices.ThemeStyle.RowsStyle.Height = 25; 
+            dgvSuspendedInvoices.ThemeStyle.RowsStyle.Height = 25;
             dgvSuspendedInvoices.DataBindingComplete += dgvSuspendedInvoices_DataBindingComplete;
             dgvSuspendedInvoices.SelectionChanged += dgvSuspendedInvoices_SelectionChanged;
             // 

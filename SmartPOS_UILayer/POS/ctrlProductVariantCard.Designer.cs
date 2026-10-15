@@ -83,7 +83,7 @@
             pnlCard.Location = new Point(0, 0);
             pnlCard.Name = "pnlCard";
             pnlCard.ShadowDecoration.CustomizableEdges = customizableEdges3;
-            pnlCard.Size = new Size(249, 135);
+            pnlCard.Size = new Size(225, 135);
             pnlCard.TabIndex = 31;
             // 
             // btnQuickAccess
@@ -99,7 +99,7 @@
             btnQuickAccess.Font = new Font("Segoe UI", 9F);
             btnQuickAccess.ForeColor = Color.White;
             btnQuickAccess.ImageSize = new Size(32, 32);
-            btnQuickAccess.Location = new Point(218, 3);
+            btnQuickAccess.Location = new Point(194, 3);
             btnQuickAccess.Name = "btnQuickAccess";
             btnQuickAccess.ShadowDecoration.CustomizableEdges = customizableEdges1;
             btnQuickAccess.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
@@ -127,7 +127,7 @@
             Controls.Add(lblPrice);
             Controls.Add(pnlCard);
             Name = "ctrlProductVariantCard";
-            Size = new Size(249, 135);
+            Size = new Size(225, 135);
             pnlCard.ResumeLayout(false);
             pnlCard.PerformLayout();
             ResumeLayout(false);

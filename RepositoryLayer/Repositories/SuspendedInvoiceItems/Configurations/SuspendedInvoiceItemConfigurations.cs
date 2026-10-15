@@ -19,7 +19,7 @@ namespace RepositoryLayer.Repositories.SuspendedInvoiceItems.Configurations
 
             builder.HasIndex(e => e.VariantId, "IX_SuspendedInvoiceItems_VariantId");
 
-            builder.HasOne(e => e.SuspendedInvoice ).WithMany(e=>e.SuspendedInvoiceItems);
+            builder.HasOne(e => e.SuspendedInvoice ).WithMany(e=>e.SuspendedInvoiceItems).HasForeignKey(e=>e.SuspendedInvoiceId);
 
             builder.Property(e => e.ProductNameSnapshot).HasMaxLength(150);
             builder.Property(e => e.Quantity).HasColumnType("decimal(18, 2)");

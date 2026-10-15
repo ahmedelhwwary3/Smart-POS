@@ -5,9 +5,9 @@ namespace RepositoryLayer.Entities;
 
 public partial class SuspendedInvoiceItem
 {
-    public long ItemId { get; set; }
+    public int ItemId { get; set; }
 
-    public long SuspendedInvoiceId { get; set; }
+    public int SuspendedInvoiceId { get; set; }
     public virtual SuspendedInvoice SuspendedInvoice { get; set; }
 
     public int VariantId { get; set; } 

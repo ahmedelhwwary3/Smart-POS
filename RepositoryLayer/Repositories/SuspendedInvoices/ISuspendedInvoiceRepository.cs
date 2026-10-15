@@ -13,7 +13,7 @@ namespace RepositoryLayer.Repositories.SuspendedInvoices
     {
         Task<int> GetCountByCashSessionIdAsync(int sessionId);
         Task<List<GetAllCashSessionSuspendedInvoicesResponse>> GetAllCashSessionSuspendedInvoicesAsync(int sessionId);
-        Task<GetCashSessionSuspendedInvoiceResponse?> GetCashSessionSuspendedInvoiceAsync(long suspendedInvoiceId);
-        Task<GetSessionInvoiceResponse?> GetInvoiceBySuspendedInvoiceIdAsync(long suspendedInvoiceId);
+        Task<GetCashSessionSuspendedInvoiceResponse?> GetCashSessionSuspendedInvoiceAsync(int suspendedInvoiceId);
+        Task<GetSessionInvoiceResponse?> GetInvoiceBySuspendedInvoiceIdAsync(int suspendedInvoiceId);
     }
 }

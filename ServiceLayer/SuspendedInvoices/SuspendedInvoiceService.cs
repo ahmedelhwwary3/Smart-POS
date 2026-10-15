@@ -13,25 +13,27 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using RepositoryLayer.Repositories.Invoices.DTOs;
+using RepositoryLayer.Repositories.SuspendedInvoiceItems;
 
 namespace ServiceLayer.SuspendedInvoices
 {
     public class SuspendedInvoiceService:ISuspendedInvoiceService
     {
         private readonly ISuspendedInvoiceRepository _repo;
-        private readonly ICustomerService _customerService;
-        private readonly IProductVariantRepository _variantRepo;
+        private readonly ICustomerService _customerService; 
         private readonly ICashSessionService _cashSessionService;
+        private readonly ISuspendedInvoiceItemRepository _suspendedInvoiceItemRepo; 
         public SuspendedInvoiceService(
             ISuspendedInvoiceRepository repo,
             ICustomerService customerService,
             ICashSessionService cashSessionService,
-            IProductVariantRepository variantRepo)
+            IProductVariantRepository variantRepo,
+            ISuspendedInvoiceItemRepository suspendedInvoiceItemRepo)
         {
             _repo= repo;
             _customerService= customerService;
             _cashSessionService = cashSessionService;
-            _variantRepo = variantRepo;
+            _suspendedInvoiceItemRepo = suspendedInvoiceItemRepo;
         }
         public async Task AddAsync(AddSuspendedInvoiceRequest request)
         { 
@@ -86,7 +88,7 @@ namespace ServiceLayer.SuspendedInvoices
             return await _repo.GetAllCashSessionSuspendedInvoicesAsync(sessionId);
         }
 
-        public async Task<GetCashSessionSuspendedInvoiceResponse?> GetCashSessionSuspendedInvoiceAsync(long suspendedInvoiceId)
+        public async Task<GetCashSessionSuspendedInvoiceResponse?> GetCashSessionSuspendedInvoiceAsync(int suspendedInvoiceId)
         {
             return await _repo.GetCashSessionSuspendedInvoiceAsync(suspendedInvoiceId);
         }
@@ -96,9 +98,22 @@ namespace ServiceLayer.SuspendedInvoices
             return await _repo.GetCountByCashSessionIdAsync(sessionId);
         }
 
-        public async Task<GetSessionInvoiceResponse?> GetInvoiceBySuspendedInvoiceIdAsync(long suspendedInvoiceId)
-        {
-            return await _repo.GetInvoiceBySuspendedInvoiceIdAsync(suspendedInvoiceId);
+        public async Task<GetSessionInvoiceResponse?> CompleteSuspendedInvoiceBySuspendedIdAsync(int suspendedInvoiceId)
+        { 
+            // store invoice data
+            var invoice= await _repo.GetInvoiceBySuspendedInvoiceIdAsync(suspendedInvoiceId);
+            // avoid n+1
+            _repo.ChangeAutoDetectChangesStatus(false);
+            var itemIDs = await _suspendedInvoiceItemRepo.GetSuspendedInvoiceItemIDsAsync(suspendedInvoiceId);
+            foreach (int Id in itemIDs)
+            {
+                await _suspendedInvoiceItemRepo.DeleteAsync(Id);
+            }
+            await _repo.DeleteAsync(suspendedInvoiceId);
+            // enable detecting to save changes
+            _repo.ChangeAutoDetectChangesStatus(true);
+            int affectedRows = await _repo.SaveChangesAsync();
+            return invoice;
         }
     }
 }

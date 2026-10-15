@@ -801,9 +801,9 @@ GO
 
 CREATE TABLE SuspendedInvoiceItems
 (
-    ItemId BIGINT IDENTITY(1,1),
+    ItemId INT IDENTITY(1,1),
 
-    SuspendedInvoiceId BIGINT NOT NULL,
+    SuspendedInvoiceId INT NOT NULL,
 
     VariantId INT NOT NULL,
 

@@ -1,4 +1,5 @@
-﻿using RepositoryLayer.Entities;
+﻿using Microsoft.EntityFrameworkCore;
+using RepositoryLayer.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,6 +14,14 @@ namespace RepositoryLayer.Repositories.SuspendedInvoiceItems
         public SuspendedInvoiceItemRepository(SmartPOSDbContext context):base(context)
         {
             
+        }
+
+        public async Task<List<int>> GetSuspendedInvoiceItemIDsAsync(int suspendedInvoiceId)
+        {
+            return await Context.SuspendedInvoiceItems
+                .Where(i => i.SuspendedInvoiceId == suspendedInvoiceId)
+                .Select(i => i.ItemId)
+                .ToListAsync();
         }
     }
 }

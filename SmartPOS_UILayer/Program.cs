@@ -118,10 +118,11 @@ namespace SmartPOS_UILayer
             services.AddSingleton<IThemeApplier, ThemeApplier>();
 
             services.AddSingleton<IPreferencesManager,PreferencesManager>();
-            services.AddSingleton<ILanguageManager, LanguageManager>();
+            services.AddSingleton<ILanguageManager, LanguageManager>(); 
             services.AddSingleton<IThemeManager, ThemeManager>();
              
             services.AddSingleton<IGenericControlThemeHandler, SmartLabelThemeHandler>();
+            services.AddSingleton<IGenericControlThemeHandler, Guna2ContextMenueStripThemeHandler>();
             services.AddSingleton<IGenericControlThemeHandler, SmartSidebarFlowLayoutPanelThemeHandler>();
             services.AddSingleton<IGenericControlThemeHandler, BaseFormThemeHandler>();
             services.AddSingleton<IGenericControlThemeHandler, TableLayoutPanelHandler>();

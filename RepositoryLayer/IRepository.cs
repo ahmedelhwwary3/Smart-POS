@@ -11,7 +11,9 @@ namespace RepositoryLayer
     public interface IRepository<T> where T : class
     {
         Task<T?> FindAsync(int Id);
+        Task<T?> FindAsync(long Id);
         Task DeleteAsync(int Id);
+        Task DeleteAsync(long Id);
         Task AddAsync(T entity);
         Task<Boolean> ExistsAsync(int Id);
         Task<int> SaveChangesAsync(); 

@@ -28,9 +28,11 @@ namespace SmartPOS_UILayer.POS
             }
         }
 
-        private long _suspendedInvoiceId; 
-        public event EventHandler<OnSuspendedInvoiceSelectedEventArgs> OnSuspendedInvoiceSelected;
+        private int _suspendedInvoiceId; 
+        public event EventHandler<OnSuspendedInvoiceSelectedEventArgs> OnSuspendedInvoiceSelectedForComplete;
         private readonly ISuspendedInvoiceService _suspendedInvoiceService;
+        private bool _IsLoading = true;
+        protected ToolStripMenuItem cmsCompleteInvoiceItem1;
         public dlgSuspendedInvoices()
         {
             InitializeComponent();
@@ -39,6 +41,12 @@ namespace SmartPOS_UILayer.POS
 
         protected override async void OnLoad(EventArgs e)
         {
+            cmsCompleteInvoiceItem1 = new ToolStripMenuItem()
+            {
+                Name = "cmsCompleteInvoiceItem1",
+            };
+            cmsCompleteInvoice.Items.Clear();
+            cmsCompleteInvoice.Items.Add(cmsCompleteInvoiceItem1);
             SetLanguageKeys();
             base.OnLoad(e);
             lblTotalPriceValue.ForeColor = Preferences.Theme.Current.SuccessColor;
@@ -47,7 +55,9 @@ namespace SmartPOS_UILayer.POS
                 .GetAllCashSessionSuspendedInvoicesAsync(Session.Cash.SessionId);
             dgvSuspendedInvoices.DataSource = suspendedInvoices;
             dgvSuspendedInvoices.Columns[nameof(GetAllCashSessionSuspendedInvoicesResponse.SuspendedInvoiceId)].Visible = false;
-            dgvSuspendedInvoices.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvSuspendedInvoices.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;  
+            cmsCompleteInvoiceItem1.Click += CompleteInvoice;
+            _IsLoading = false;
         }
 
         protected override void SetLanguageKeys()
@@ -60,20 +70,12 @@ namespace SmartPOS_UILayer.POS
             lblDiscountText.Tag = LanguageKeys.DiscountAmount;
             lblInvoiceDetails.Tag = LanguageKeys.InvoiceDetails;
             lblSubTotalText.Tag = LanguageKeys.SubTotal;
-            var cmsCompleteInvoiceItem1 = new ToolStripMenuItem
-            {
-                Name = "cmsCompleteInvoiceItem1",
-                Text = LanguageApplier.Get(LanguageKeys.CompleteInvoice)
-            };
-            cmsCompleteInvoice.Text = LanguageApplier.Get(LanguageKeys.CompleteInvoice);
-            cmsCompleteInvoice.Items.Clear();
-            cmsCompleteInvoice.Items.Add(cmsCompleteInvoiceItem1);
-            cmsCompleteInvoiceItem1.Click += CompleteInvoice;
+            cmsCompleteInvoiceItem1.Text = LanguageApplier.Get(LanguageKeys.CompleteInvoice);
         }
 
         private async void CompleteInvoice(object sender, EventArgs e)
-        {
-            var invoice = await _suspendedInvoiceService.GetInvoiceBySuspendedInvoiceIdAsync(_suspendedInvoiceId);
+        { 
+            var invoice = await _suspendedInvoiceService.CompleteSuspendedInvoiceBySuspendedIdAsync(_suspendedInvoiceId);
             if(invoice==null)
             {
                 MessageBox.Show(
@@ -83,7 +85,7 @@ namespace SmartPOS_UILayer.POS
                     MessageBoxIcon.Error);
                 return;
             }
-            OnSuspendedInvoiceSelected?.Invoke(this, new OnSuspendedInvoiceSelectedEventArgs(invoice));
+            OnSuspendedInvoiceSelectedForComplete?.Invoke(this, new OnSuspendedInvoiceSelectedEventArgs(invoice));
             this.Close();
         }
 
@@ -138,11 +140,11 @@ namespace SmartPOS_UILayer.POS
 
         private async void dgvSuspendedInvoices_SelectionChanged(object sender, EventArgs e)
         {
-            if (dgvSuspendedInvoices.CurrentRow == null)
+            if (dgvSuspendedInvoices.CurrentRow == null || _IsLoading)
                 return;
 
             var row = dgvSuspendedInvoices.CurrentRow;
-            _suspendedInvoiceId = (long)row.Cells[nameof
+            _suspendedInvoiceId = (int)row.Cells[nameof
                 (GetAllCashSessionSuspendedInvoicesResponse.SuspendedInvoiceId)].Value;
             var suspendedInvoice = await _suspendedInvoiceService
                 .GetCashSessionSuspendedInvoiceAsync(_suspendedInvoiceId);

@@ -32,7 +32,7 @@ namespace RepositoryLayer.Repositories.SuspendedInvoices
                 }).ToListAsync();
         }
 
-        public async Task<GetCashSessionSuspendedInvoiceResponse?> GetCashSessionSuspendedInvoiceAsync(long suspendedInvoiceId)
+        public async Task<GetCashSessionSuspendedInvoiceResponse?> GetCashSessionSuspendedInvoiceAsync(int suspendedInvoiceId)
         {
             return await Context.SuspendedInvoices
                 .Where(i => i.SuspendedInvoiceId == suspendedInvoiceId)
@@ -64,7 +64,7 @@ namespace RepositoryLayer.Repositories.SuspendedInvoices
                 .CountAsync();
         }
 
-        public async Task<GetSessionInvoiceResponse?> GetInvoiceBySuspendedInvoiceIdAsync(long suspendedInvoiceId)
+        public async Task<GetSessionInvoiceResponse?> GetInvoiceBySuspendedInvoiceIdAsync(int suspendedInvoiceId)
         {
             return await Context.SuspendedInvoices
                 .Where(i => i.SuspendedInvoiceId == suspendedInvoiceId)

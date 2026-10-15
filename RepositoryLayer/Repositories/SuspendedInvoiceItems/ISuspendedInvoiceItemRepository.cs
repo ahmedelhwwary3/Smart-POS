@@ -9,5 +9,6 @@ namespace RepositoryLayer.Repositories.SuspendedInvoiceItems
 {
     public interface ISuspendedInvoiceItemRepository:IRepository<SuspendedInvoiceItem>
     {
+        Task<List<int>> GetSuspendedInvoiceItemIDsAsync(int suspendedInvoiceId);
     }
 }

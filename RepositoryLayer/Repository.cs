@@ -33,6 +33,13 @@ namespace RepositoryLayer
                 Context.Remove(entity);
         }
 
+        public async Task DeleteAsync(long Id)
+        {
+            var entity = await FindAsync(Id);
+            if (entity != null)
+                Context.Remove(entity);
+        }
+
         public async Task<bool> ExistsAsync(int Id)
         {
             return await Context.Set<T>()
@@ -43,7 +50,12 @@ namespace RepositoryLayer
         {
             return await Context.FindAsync<T>(Id);
         }
-          
+
+        public async Task<T?> FindAsync(long Id)
+        {
+            return await Context.FindAsync<T>(Id);
+        }
+
         public EntityState GetEntityState(T entity)
         {
             return Context.Entry(entity).State;

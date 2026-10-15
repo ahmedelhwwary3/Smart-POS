@@ -13,15 +13,21 @@ namespace RepositoryLayer.Repositories.SuspendedInvoices.Configurations
     {
         public void Configure(EntityTypeBuilder<SuspendedInvoice> builder)
         {
-            builder.HasOne(e => e.Customer ).WithMany(e=>e.SuspendedInvoices);
+            builder.HasKey(e => e.SuspendedInvoiceId);
 
-            builder.HasOne(e => e.CashSession).WithMany(e => e.SuspendedInvoices);
+            builder.HasOne(e => e.Customer ).WithMany(e=>e.SuspendedInvoices).HasForeignKey(i=>i.CustomerId).HasConstraintName("FK_SuspendedInvoices_Customers");
+
+            builder.HasOne(e => e.CashSession).WithMany(e => e.SuspendedInvoices).HasForeignKey(e => e.SessionId).OnDelete(DeleteBehavior.NoAction);
+
+            builder.HasOne(e => e.User).WithMany(e => e.SuspendedInvoices).HasConstraintName("FK_SuspendedInvoices_Users");
 
             builder.HasIndex(e => e.SessionId, "IX_SuspendedInvoices_SessionId");
 
             builder.HasIndex(e => e.SuspendedAt, "IX_SuspendedInvoices_SuspendedAt").IsDescending();
 
-            builder.HasIndex(e => e.UserId, "IX_SuspendedInvoices_UserId");
+            builder.HasIndex(e => e.UserId, "IX_SuspendedInvoices_UserId"); 
+
+         
 
             builder.Property(e => e.CustomerAddressSnapshot).HasMaxLength(300);
             builder.Property(e => e.CustomerNameSnapshot).HasMaxLength(100);

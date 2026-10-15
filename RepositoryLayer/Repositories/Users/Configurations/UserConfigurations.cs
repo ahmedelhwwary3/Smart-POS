@@ -17,7 +17,9 @@ namespace RepositoryLayer.Repositories.Users.Configurations
 
             builder.HasIndex(e => e.UserName, "UQ_Users_UserName")
                 .IsUnique()
-                .HasFilter("([Status]<>(3))"); 
+                .HasFilter("([Status]<>(3))");
+
+            builder.HasMany(e => e.Invoices).WithOne(e=>e.User);
         }
     }
 }
