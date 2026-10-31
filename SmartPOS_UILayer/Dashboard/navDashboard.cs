@@ -99,6 +99,10 @@ namespace SmartPOS_UILayer.Dashboard
             lblLicenseRemainingDaysTitle.Tag = LanguageKeys.LicenseRemainingDays;
             lblInventoryDifferenceTitle.Tag = LanguageKeys.InventoryDifference;
 
+            lblSystemWarningsHeader.Tag = LanguageKeys.SystemWarnings;  
+            lblFailedLoginAttemptsTitle.Tag = LanguageKeys.FailedLoginAttempts; 
+            lblInventoryDifferenceTitle.Tag = LanguageKeys.InventoryDifference;
+
             ctrlCustomers.TitleTag = LanguageKeys.Customers;
             ctrlProfits.TitleTag = LanguageKeys.Profits;
             ctrlReturns.TitleTag = LanguageKeys.Returns;

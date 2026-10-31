@@ -55,6 +55,8 @@ namespace SmartPOS_UILayer.Dashboard
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges23 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges24 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges25 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges26 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges27 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             btnCashier = new Guna.UI2.WinForms.Guna2CircleButton();
             pbDurationIcon = new Guna.UI2.WinForms.Guna2PictureBox();
             pbStartIcon = new Guna.UI2.WinForms.Guna2PictureBox();
@@ -93,6 +95,8 @@ namespace SmartPOS_UILayer.Dashboard
             ctrlReturns = new ctrlDashboardKPICard();
             ctrlCustomers = new ctrlDashboardKPICard();
             ctrlInvoices = new ctrlDashboardKPICard();
+            guna2Panel1 = new Guna.UI2.WinForms.Guna2Panel();
+            lblSystemWarningsHeader = new ctrlSmartLabel();
             ((System.ComponentModel.ISupportInitialize)pbDurationIcon).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pbStartIcon).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pbOpeningCashIcon).BeginInit();
@@ -103,6 +107,7 @@ namespace SmartPOS_UILayer.Dashboard
             ((System.ComponentModel.ISupportInitialize)guna2PictureBox1).BeginInit();
             pnlCashSessionCard.SuspendLayout();
             pnlSystemAlertsCard.SuspendLayout();
+            guna2Panel1.SuspendLayout();
             SuspendLayout();
             // 
             // btnCashier
@@ -274,7 +279,7 @@ namespace SmartPOS_UILayer.Dashboard
             guna2PictureBox3.CustomizableEdges = customizableEdges12;
             guna2PictureBox3.Image = Resources.Icons.login_fail64;
             guna2PictureBox3.ImageRotate = 0F;
-            guna2PictureBox3.Location = new Point(36, 189);
+            guna2PictureBox3.Location = new Point(36, 117);
             guna2PictureBox3.Name = "guna2PictureBox3";
             guna2PictureBox3.ShadowDecoration.CustomizableEdges = customizableEdges13;
             guna2PictureBox3.Size = new Size(32, 32);
@@ -302,7 +307,7 @@ namespace SmartPOS_UILayer.Dashboard
             guna2PictureBox1.CustomizableEdges = customizableEdges16;
             guna2PictureBox1.Image = Resources.Icons.inventory_diff64;
             guna2PictureBox1.ImageRotate = 0F;
-            guna2PictureBox1.Location = new Point(36, 328);
+            guna2PictureBox1.Location = new Point(36, 256);
             guna2PictureBox1.Name = "guna2PictureBox1";
             guna2PictureBox1.ShadowDecoration.CustomizableEdges = customizableEdges17;
             guna2PictureBox1.Size = new Size(32, 32);
@@ -344,7 +349,7 @@ namespace SmartPOS_UILayer.Dashboard
             btnFailedLoginAttempts.ForeColor = Color.White;
             btnFailedLoginAttempts.Image = Resources.Icons.arrow32;
             btnFailedLoginAttempts.ImageSize = new Size(32, 32);
-            btnFailedLoginAttempts.Location = new Point(333, 189);
+            btnFailedLoginAttempts.Location = new Point(333, 117);
             btnFailedLoginAttempts.Name = "btnFailedLoginAttempts";
             btnFailedLoginAttempts.ShadowDecoration.CustomizableEdges = customizableEdges19;
             btnFailedLoginAttempts.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
@@ -386,7 +391,7 @@ namespace SmartPOS_UILayer.Dashboard
             btnInventoryDifference.ForeColor = Color.White;
             btnInventoryDifference.Image = Resources.Icons.arrow32;
             btnInventoryDifference.ImageSize = new Size(32, 32);
-            btnInventoryDifference.Location = new Point(333, 328);
+            btnInventoryDifference.Location = new Point(333, 256);
             btnInventoryDifference.Name = "btnInventoryDifference";
             btnInventoryDifference.ShadowDecoration.CustomizableEdges = customizableEdges21;
             btnInventoryDifference.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
@@ -406,7 +411,7 @@ namespace SmartPOS_UILayer.Dashboard
             // lblFailedLoginAttemptsTitle
             // 
             lblFailedLoginAttemptsTitle.AutoSize = true;
-            lblFailedLoginAttemptsTitle.Location = new Point(74, 202);
+            lblFailedLoginAttemptsTitle.Location = new Point(74, 130);
             lblFailedLoginAttemptsTitle.Name = "lblFailedLoginAttemptsTitle";
             lblFailedLoginAttemptsTitle.Size = new Size(123, 15);
             lblFailedLoginAttemptsTitle.TabIndex = 56;
@@ -424,7 +429,7 @@ namespace SmartPOS_UILayer.Dashboard
             // lblInventoryDifferenceTitle
             // 
             lblInventoryDifferenceTitle.AutoSize = true;
-            lblInventoryDifferenceTitle.Location = new Point(74, 345);
+            lblInventoryDifferenceTitle.Location = new Point(74, 273);
             lblInventoryDifferenceTitle.Name = "lblInventoryDifferenceTitle";
             lblInventoryDifferenceTitle.Size = new Size(117, 15);
             lblInventoryDifferenceTitle.TabIndex = 60;
@@ -433,7 +438,7 @@ namespace SmartPOS_UILayer.Dashboard
             // lblInventoryDifferencesValue
             // 
             lblInventoryDifferencesValue.AutoSize = true;
-            lblInventoryDifferencesValue.Location = new Point(74, 368);
+            lblInventoryDifferencesValue.Location = new Point(74, 296);
             lblInventoryDifferencesValue.Name = "lblInventoryDifferencesValue";
             lblInventoryDifferencesValue.Size = new Size(35, 15);
             lblInventoryDifferencesValue.TabIndex = 61;
@@ -451,7 +456,7 @@ namespace SmartPOS_UILayer.Dashboard
             // lblFailedLoginAttemptsValue
             // 
             lblFailedLoginAttemptsValue.AutoSize = true;
-            lblFailedLoginAttemptsValue.Location = new Point(74, 225);
+            lblFailedLoginAttemptsValue.Location = new Point(74, 153);
             lblFailedLoginAttemptsValue.Name = "lblFailedLoginAttemptsValue";
             lblFailedLoginAttemptsValue.Size = new Size(35, 15);
             lblFailedLoginAttemptsValue.TabIndex = 57;
@@ -502,24 +507,16 @@ namespace SmartPOS_UILayer.Dashboard
             // pnlSystemAlertsCard
             // 
             pnlSystemAlertsCard.Controls.Add(lblLowStockProductsTitle);
-            pnlSystemAlertsCard.Controls.Add(lblFailedLoginAttemptsTitle);
             pnlSystemAlertsCard.Controls.Add(lblLicenseRemainingDaysValue);
             pnlSystemAlertsCard.Controls.Add(lblLicenseRemainingDaysTitle);
-            pnlSystemAlertsCard.Controls.Add(lblFailedLoginAttemptsValue);
-            pnlSystemAlertsCard.Controls.Add(lblInventoryDifferenceTitle);
             pnlSystemAlertsCard.Controls.Add(lblLowStockProductsValue);
-            pnlSystemAlertsCard.Controls.Add(lblInventoryDifferencesValue);
             pnlSystemAlertsCard.Controls.Add(guna2PictureBox4);
-            pnlSystemAlertsCard.Controls.Add(btnInventoryDifference);
-            pnlSystemAlertsCard.Controls.Add(guna2PictureBox3);
             pnlSystemAlertsCard.Controls.Add(btnLicenseRemainingDays);
             pnlSystemAlertsCard.Controls.Add(guna2PictureBox2);
-            pnlSystemAlertsCard.Controls.Add(btnFailedLoginAttempts);
-            pnlSystemAlertsCard.Controls.Add(guna2PictureBox1);
             pnlSystemAlertsCard.Controls.Add(btnLowStockProducts);
             pnlSystemAlertsCard.Controls.Add(lblSystemAlertsHeader);
             pnlSystemAlertsCard.CustomizableEdges = customizableEdges24;
-            pnlSystemAlertsCard.Location = new Point(1100, 438);
+            pnlSystemAlertsCard.Location = new Point(636, 439);
             pnlSystemAlertsCard.Name = "pnlSystemAlertsCard";
             pnlSystemAlertsCard.ShadowDecoration.CustomizableEdges = customizableEdges25;
             pnlSystemAlertsCard.Size = new Size(398, 441);
@@ -595,11 +592,40 @@ namespace SmartPOS_UILayer.Dashboard
             ctrlInvoices.ValueTag = "Value";
             ctrlInvoices.ValueText = "Value";
             // 
+            // guna2Panel1
+            // 
+            guna2Panel1.Controls.Add(lblSystemWarningsHeader);
+            guna2Panel1.Controls.Add(lblFailedLoginAttemptsTitle);
+            guna2Panel1.Controls.Add(guna2PictureBox3);
+            guna2Panel1.Controls.Add(lblInventoryDifferencesValue);
+            guna2Panel1.Controls.Add(btnInventoryDifference);
+            guna2Panel1.Controls.Add(guna2PictureBox1);
+            guna2Panel1.Controls.Add(btnFailedLoginAttempts);
+            guna2Panel1.Controls.Add(lblInventoryDifferenceTitle);
+            guna2Panel1.Controls.Add(lblFailedLoginAttemptsValue);
+            guna2Panel1.CustomizableEdges = customizableEdges26;
+            guna2Panel1.Location = new Point(1100, 439);
+            guna2Panel1.Name = "guna2Panel1";
+            guna2Panel1.ShadowDecoration.CustomizableEdges = customizableEdges27;
+            guna2Panel1.Size = new Size(398, 441);
+            guna2Panel1.TabIndex = 40;
+            // 
+            // lblSystemWarnings
+            // 
+            lblSystemWarningsHeader.AutoSize = true;
+            lblSystemWarningsHeader.Location = new Point(31, 44);
+            lblSystemWarningsHeader.Name = "lblSystemWarningsHeader";
+            lblSystemWarningsHeader.Size = new Size(98, 15);
+            lblSystemWarningsHeader.SmartFont = Global.Controls.Enums.enSmartLabelFont.SectionTitle;
+            lblSystemWarningsHeader.TabIndex = 62;
+            lblSystemWarningsHeader.Text = "System Warnings";
+            // 
             // navDashboard
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Gray;
+            Controls.Add(guna2Panel1);
             Controls.Add(ctrlInvoices);
             Controls.Add(ctrlCustomers);
             Controls.Add(ctrlReturns);
@@ -616,6 +642,7 @@ namespace SmartPOS_UILayer.Dashboard
             Controls.SetChildIndex(ctrlReturns, 0);
             Controls.SetChildIndex(ctrlCustomers, 0);
             Controls.SetChildIndex(ctrlInvoices, 0);
+            Controls.SetChildIndex(guna2Panel1, 0);
             ((System.ComponentModel.ISupportInitialize)pbDurationIcon).EndInit();
             ((System.ComponentModel.ISupportInitialize)pbStartIcon).EndInit();
             ((System.ComponentModel.ISupportInitialize)pbOpeningCashIcon).EndInit();
@@ -628,6 +655,8 @@ namespace SmartPOS_UILayer.Dashboard
             pnlCashSessionCard.PerformLayout();
             pnlSystemAlertsCard.ResumeLayout(false);
             pnlSystemAlertsCard.PerformLayout();
+            guna2Panel1.ResumeLayout(false);
+            guna2Panel1.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -671,5 +700,7 @@ namespace SmartPOS_UILayer.Dashboard
         private ctrlDashboardKPICard ctrlReturns;
         private ctrlDashboardKPICard ctrlCustomers;
         private ctrlDashboardKPICard ctrlInvoices;
+        private Guna.UI2.WinForms.Guna2Panel guna2Panel1;
+        private ctrlSmartLabel lblSystemWarningsHeader;
     }
 }

@@ -586,4 +586,7 @@ Press Cancel to return to the Login screen.</value>
   <data name="SuspendendInvoiceNotFoundCaption" xml:space="preserve">
     <value>Not Found </value>
   </data>
+  <data name="SystemWarnings" xml:space="preserve">
+    <value>System Warnings</value>
+  </data>
 </root>

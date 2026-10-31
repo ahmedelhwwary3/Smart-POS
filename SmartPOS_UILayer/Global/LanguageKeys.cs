@@ -169,6 +169,8 @@ namespace SmartPOS_UILayer.Global
         public const string SessionStartedAt = nameof(SessionStartedAt);
         public const string Duration = nameof(Duration); 
         public const string SystemAlerts = nameof(SystemAlerts);
+
+        public const string SystemWarnings = nameof(SystemWarnings);
         public const string LowStockProducts = nameof(LowStockProducts);
         public const string FailedLoginAttempts = nameof(FailedLoginAttempts);
         public const string LicenseRemainingDays = nameof(LicenseRemainingDays);

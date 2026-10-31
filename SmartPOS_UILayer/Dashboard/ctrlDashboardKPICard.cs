@@ -81,7 +81,7 @@ namespace SmartPOS_UILayer.Dashboard
             get => StringHelper.GetChangePercentage(lblChangePercentage.Text.Trim());
             set
             {
-                lblChangePercentage.Text = $"{(int)value*100} %";
+                lblChangePercentage.Text = $"{value*100,5:F2} %";
             }
         }
 

@@ -1276,6 +1276,15 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to System Warnings.
+        /// </summary>
+        internal static string SystemWarnings {
+            get {
+                return ResourceManager.GetString("SystemWarnings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Takeaway invoices.
         /// </summary>
         internal static string TakeawayInvoices {
