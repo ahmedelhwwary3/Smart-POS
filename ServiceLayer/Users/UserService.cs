@@ -9,6 +9,7 @@ using RepositoryLayer.Repositories.Users.DTOs;
 using RepositoryLayer.Repositories.Users.Enums;
 using System.Text.RegularExpressions;
 using RepositoryLayer.Helpers;
+using RepositoryLayer.Entities;
 
 namespace ServiceLayer.Users;
 
@@ -92,9 +93,9 @@ public class UserService : IUserService
         if (!isCorrect)
             return enChangePasswordStatus.IncorrectCurrent;
 
-        bool isNotChanged = request.NewPassword
+        bool isChanged = !request.NewPassword
             .Equals(request.CurrentPassword);
-        if (isNotChanged)
+        if (!isChanged)
             return enChangePasswordStatus.PasswordNotChanged;
 
         user.PasswordChangedAt = DateTime.UtcNow;

@@ -51,7 +51,7 @@
             lblQuantity.SmartFont = Global.Controls.Enums.enSmartLabelFont.SectionTitle;
             lblQuantity.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
             lblQuantity.TabIndex = 29;
-            lblQuantity.Text = "Quantity";
+            lblQuantity.Text = "SelectedQuantity";
             // 
             // lblPrice
             // 

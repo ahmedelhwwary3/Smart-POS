@@ -79,7 +79,7 @@ namespace RepositoryLayer.Repositories.SuspendedInvoices
                     InvoiceItems=i.SuspendedInvoiceItems.Select(m=>new AddInvoiceItemRequest
                     {
                         ProductNameSnapshot=m.ProductNameSnapshot,
-                        Quantity=m.Quantity,
+                        SelectedQuantity=m.Quantity,
                         UnitPrice=m.UnitPriceSnapshot,
                         VariantId=m.VariantId,
                         VariantNameSnapshot=m.VariantNameSnapshot

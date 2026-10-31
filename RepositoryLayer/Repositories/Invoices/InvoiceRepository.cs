@@ -216,7 +216,7 @@ namespace RepositoryLayer.Repositories.Invoices
                     .Select(item => new AddInvoiceItemRequest
                     {
                         ProductNameSnapshot = item.ProductNameSnapshot,
-                        Quantity = item.Quantity,
+                        SelectedQuantity = item.Quantity,
                         UnitPrice = item.UnitPriceSnapshot,
                         VariantId = item.VariantId,
                         VariantNameSnapshot = item.VariantNameSnapshot

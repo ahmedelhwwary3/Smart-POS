@@ -84,13 +84,13 @@ namespace SmartPOS_UILayer.POS
             get => decimal.Parse(lblTotalPrice.Text);
         }
 
-        public decimal ProductVariantQuantity
+        public decimal VariantSelectedQuantity
         {
             get => nudQuantity.Value;
             set => nudQuantity.Value = value;
         }
 
-        public decimal ProductVariantMaxQuantity
+        public decimal VariantStockQuantity
         {
             get => nudQuantity.Maximum;
             set => nudQuantity.Maximum = value;

@@ -13,7 +13,7 @@ namespace RepositoryLayer.Repositories.InvoiceItems.DTOs
         public int VariantId { get; set; } 
         public string ProductNameSnapshot { get; set; } = null!; 
         public string VariantNameSnapshot { get; set; } = null!;   
-        public decimal Quantity { get; set; } 
+        public decimal SelectedQuantity { get; set; } 
         public decimal UnitPrice { get; set; }
         //public decimal LineTotal { get; set; } 
     }

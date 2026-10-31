@@ -960,7 +960,7 @@ namespace SmartPOS_UILayer.POS
             ClientSize = new Size(1770, 896);
             Controls.Add(tblMain);
             Name = "frmPOS";
-            Text = "frmPOS";
+            Text = "u";
             tblMain.ResumeLayout(false);
             pnlFooter.ResumeLayout(false);
             pnlFooter.PerformLayout();

@@ -76,23 +76,23 @@ public class InvoiceService : IInvoiceService
         invoice.InvoiceNumber = invoiceNumberCounter.LastNumber;
 
         //4. invoice items 
-        foreach (var item in request.InvoiceItems)
+        foreach (var addedItem in request.InvoiceItems)
         {
             var invoiceItem = new InvoiceItem
             {
-                ProductNameSnapshot = item.ProductNameSnapshot,
-                Quantity = item.Quantity, 
-                VariantId=item.VariantId,
-                VariantNameSnapshot=item.VariantNameSnapshot,
-                UnitPriceSnapshot= item.UnitPrice,
-                UnitCostSnapshot = await _variantRepo.GetCostPriceByIdAsync(item.VariantId),  
+                ProductNameSnapshot = addedItem.ProductNameSnapshot,
+                Quantity = addedItem.SelectedQuantity, 
+                VariantId= addedItem.VariantId,
+                VariantNameSnapshot= addedItem.VariantNameSnapshot,
+                UnitPriceSnapshot= addedItem.UnitPrice,
+                UnitCostSnapshot = await _variantRepo.GetCostPriceByIdAsync(addedItem.VariantId),  
             };
             //5. update stock
-            var variant = await _variantRepo.FindAsync(item.VariantId);
-            if (variant.Quantity < item.Quantity)
+            var stockVariant = await _variantRepo.FindAsync(invoiceItem.VariantId);
+            if (stockVariant.Quantity < invoiceItem.Quantity)
                 throw new Exception();
 
-            variant.Quantity -= item.Quantity;
+            stockVariant.Quantity -= invoiceItem.Quantity;
             invoice.InvoiceItems.Add(invoiceItem);
         }
 

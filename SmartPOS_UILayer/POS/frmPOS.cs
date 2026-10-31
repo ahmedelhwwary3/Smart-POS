@@ -89,7 +89,7 @@ namespace SmartPOS_UILayer.POS
             SetFormValues(); 
             await RefreshSuspendedInvoiceCount(); 
             await DisplayCurrentInvoice(true);
-            _quickAccessNav.PerformClick();
+            _quickAccessNav.PerformClick(); 
 
         }
 
@@ -320,7 +320,7 @@ namespace SmartPOS_UILayer.POS
                     VariantId = variant.VariantId,
                     ProductName = variant.ProductName,
                     ProductVariantName = variant.VariantName,
-                    VariantQuantity = variant.VariantQuantity,
+                    VariantStockQuantity = variant.VariantStockQuantity,
                     VariantPrice = variant.Price, 
                 };
                 SubscribeToVariantCardEvents(card);
@@ -341,7 +341,7 @@ namespace SmartPOS_UILayer.POS
                     ProductName = v.ProductNameSnapshot,
                     ProductVariantName = v.VariantNameSnapshot, 
                     UnitPrice = v.UnitPrice ,
-                    ProductVariantQuantity = v.Quantity,
+                    VariantSelectedQuantity = v.SelectedQuantity,
                 };
                 line.Enabled = !archived;
                 flwInvoiceVariantLines.Enabled = !archived;
@@ -374,7 +374,7 @@ namespace SmartPOS_UILayer.POS
                     VariantId = variant.VariantId,
                     ProductName = variant.ProductName,
                     ProductVariantName = variant.VariantName,
-                    VariantQuantity = variant.VariantQuantity,
+                    VariantStockQuantity = variant.VariantQuantity,
                     VariantPrice = variant.Price,
                     IsQuickAccessVariant = true
                 };
@@ -410,8 +410,8 @@ namespace SmartPOS_UILayer.POS
             var line = new ctrlInvoiceVariantLine()
             {
                 ProductVariantName = response.VariantName,
-                ProductName = response.ProductName,
-                ProductVariantMaxQuantity = response.VariantQuantity,
+                ProductName = response.ProductName, 
+                VariantStockQuantity= response.VariantStockQuantity,
                 UnitPrice = response.Price,
                 Margin = new Padding(15, 0, 15, 0),
                 ProductVariantId = response.VariantId
@@ -472,9 +472,9 @@ namespace SmartPOS_UILayer.POS
             {
                 ProductVariantName = card.ProductVariantName,
                 ProductName = card.ProductName,
-                ProductVariantMaxQuantity = card.VariantQuantity,
+                VariantStockQuantity = card.VariantStockQuantity,
                 UnitPrice = card.VariantPrice,
-                ProductVariantQuantity = card.VariantQuantity, 
+                VariantSelectedQuantity = card.VariantStockQuantity > 1 ? 1 : card.VariantStockQuantity,
                 Margin = new Padding(15, 0, 15, 0),
                 ProductVariantId = card.VariantId
             };
@@ -489,7 +489,7 @@ namespace SmartPOS_UILayer.POS
                 if (line is not ctrlInvoiceVariantLine variant)
                     throw new InvalidCastException();
 
-                subTotal += variant.UnitPrice * variant.ProductVariantQuantity;
+                subTotal += variant.UnitPrice * variant.VariantSelectedQuantity;
             }
             total = subTotal + nudDeliveryFee.Value - nudDiscount.Value;
             lblSubTotalValue.Text = subTotal.ToString("F2");
@@ -540,7 +540,7 @@ namespace SmartPOS_UILayer.POS
                 items.Add(new AddInvoiceItemRequest
                 {
                     VariantId = line.ProductVariantId,
-                    Quantity = line.ProductVariantQuantity,
+                    SelectedQuantity = line.VariantSelectedQuantity,
                     ProductNameSnapshot = line.ProductName,
                     VariantNameSnapshot = line.ProductVariantName,
                     UnitPrice = line.UnitPrice,

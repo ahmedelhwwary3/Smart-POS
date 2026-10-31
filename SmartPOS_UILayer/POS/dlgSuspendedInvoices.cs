@@ -30,8 +30,7 @@ namespace SmartPOS_UILayer.POS
 
         private int _suspendedInvoiceId; 
         public event EventHandler<OnSuspendedInvoiceSelectedEventArgs> OnSuspendedInvoiceSelectedForComplete;
-        private readonly ISuspendedInvoiceService _suspendedInvoiceService;
-        private bool _IsLoading = true;
+        private readonly ISuspendedInvoiceService _suspendedInvoiceService; 
         protected ToolStripMenuItem cmsCompleteInvoiceItem1;
         public dlgSuspendedInvoices()
         {
@@ -56,8 +55,7 @@ namespace SmartPOS_UILayer.POS
             dgvSuspendedInvoices.DataSource = suspendedInvoices;
             dgvSuspendedInvoices.Columns[nameof(GetAllCashSessionSuspendedInvoicesResponse.SuspendedInvoiceId)].Visible = false;
             dgvSuspendedInvoices.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;  
-            cmsCompleteInvoiceItem1.Click += CompleteInvoice;
-            _IsLoading = false;
+            cmsCompleteInvoiceItem1.Click += CompleteInvoice; 
         }
 
         protected override void SetLanguageKeys()
@@ -140,7 +138,7 @@ namespace SmartPOS_UILayer.POS
 
         private async void dgvSuspendedInvoices_SelectionChanged(object sender, EventArgs e)
         {
-            if (dgvSuspendedInvoices.CurrentRow == null || _IsLoading)
+            if (dgvSuspendedInvoices.CurrentRow == null)
                 return;
 
             var row = dgvSuspendedInvoices.CurrentRow;

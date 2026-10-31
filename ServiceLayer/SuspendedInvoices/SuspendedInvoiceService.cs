@@ -65,7 +65,7 @@ namespace ServiceLayer.SuspendedInvoices
                 var suspendedInvoiceItem = new SuspendedInvoiceItem
                 {
                     ProductNameSnapshot = item.ProductNameSnapshot,
-                    Quantity = item.Quantity,
+                    Quantity = item.SelectedQuantity,
                     VariantId = item.VariantId,
                     VariantNameSnapshot = item.VariantNameSnapshot,
                     UnitPriceSnapshot = item.UnitPrice, 

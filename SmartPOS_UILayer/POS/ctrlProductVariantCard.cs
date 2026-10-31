@@ -141,7 +141,7 @@ namespace SmartPOS_UILayer.POS
             get => Convert.ToDecimal(lblPrice.Text);
         }
 
-        public decimal VariantQuantity
+        public decimal VariantStockQuantity
         {
             set
             {

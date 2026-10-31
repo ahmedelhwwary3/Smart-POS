@@ -26,9 +26,9 @@ namespace RepositoryLayer.Repositories.ProductVariants
                 {
                     ProductName = v.Product.Name,
                     VariantId = v.VariantId,
-                    VariantName = v.Name,
+                    VariantName = v.Name, 
                     Price = v.SellingPrice,
-                    VariantQuantity = v.Quantity,
+                    VariantStockQuantity = v.Quantity,
                     IsUserQuickAccessVariant = v.QuickAccessVariants.Any(v => v.UserId == request.UserId)
                 }).ToListAsync();
         }
@@ -53,7 +53,7 @@ namespace RepositoryLayer.Repositories.ProductVariants
                    VariantId = v.VariantId,
                    VariantName = v.Name,
                    Price = v.SellingPrice,
-                   VariantQuantity = v.Quantity,
+                   VariantStockQuantity = v.Quantity,
                    IsUserQuickAccessVariant = v.QuickAccessVariants.Any(v => v.UserId == request.UserId)
                })
                 .ToListAsync();
@@ -69,7 +69,7 @@ namespace RepositoryLayer.Repositories.ProductVariants
                       VariantId = v.VariantId,
                       VariantName = v.Name,
                       Price = v.SellingPrice,
-                      VariantQuantity = v.Quantity,
+                      VariantStockQuantity = v.Quantity,
                       IsUserQuickAccessVariant = v.QuickAccessVariants.Any(q => q.UserId == request.UserId)
                   }).SingleOrDefaultAsync();
         }

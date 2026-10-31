@@ -171,11 +171,8 @@ namespace SmartPOS_UILayer.Login
                 return;
             }
 
-            if (hasDashboardPermission) // Dashboard only
-            {
-                ShowDashboardScreen();
-                return;
-            }
+            ShowDashboardScreen();
+            return;
         } 
 
         private void HandleUserPreferences()
