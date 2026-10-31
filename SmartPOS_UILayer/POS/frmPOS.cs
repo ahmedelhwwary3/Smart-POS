@@ -24,6 +24,7 @@ using SmartPOS_UILayer.Global.Controls;
 using SmartPOS_UILayer.Global.Forms;
 using SmartPOS_UILayer.Global.Helpers;
 using SmartPOS_UILayer.Login;
+using SmartPOS_UILayer.POS.Extensions;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -325,6 +326,7 @@ namespace SmartPOS_UILayer.POS
                 };
                 SubscribeToVariantCardEvents(card);
                 card.IsQuickAccessVariant = variant.IsUserQuickAccessVariant;
+                card.CheckStockAvailability();
                 flwProductCards.Controls.Add(card);
             }
         }
@@ -377,11 +379,11 @@ namespace SmartPOS_UILayer.POS
                     VariantStockQuantity = variant.VariantQuantity,
                     VariantPrice = variant.Price,
                     IsQuickAccessVariant = true
-                };
-                card.IsQuickAccessVariant = true;
+                }; 
                 card.QuickAccessChanged += RefreshProductVariants;
                 card.OnCardSelected += AddProductVariantToInvoice;
                 card.OnCardSelected += EnableInvoiceActionButtons;
+                card.CheckStockAvailability();
                 flwProductCards.Controls.Add(card);
             }
         }

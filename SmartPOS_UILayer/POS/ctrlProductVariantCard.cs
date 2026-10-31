@@ -19,6 +19,7 @@ namespace SmartPOS_UILayer.POS
     public partial class ctrlProductVariantCard : UserControl
     {
         public event EventHandler QuickAccessChanged;
+        private bool _cardEnabled;
         private int _variantId;
         private readonly IUserQuickAccesVariantService _userQuickAccesVariantService;
         private bool _isQuickAccessVariant=false;
@@ -51,7 +52,7 @@ namespace SmartPOS_UILayer.POS
                 _languageApplier.Get(LanguageKeys.AddQuickAccessVariantToolTip);
             toolTip1.SetToolTip(btnQuickAccess, buttonText);
 
-            this.Cursor = Cursors.Hand;
+            pnlCard.Cursor =_cardEnabled? Cursors.Hand : Cursors.Default;
             lblPrice.BackColor = pnlCard.FillColor;
             lblProductName.BackColor = pnlCard.FillColor;
             lblQuantity.BackColor = pnlCard.FillColor;
@@ -66,6 +67,25 @@ namespace SmartPOS_UILayer.POS
         protected override void OnClick(EventArgs e)
         {
             OnCardSelected?.Invoke(this, EventArgs.Empty);
+        }
+
+        public bool CardEnabled
+        {
+            set
+            {
+                if (!value)
+                {
+                    this.OnCardSelected = null;
+                }
+                _cardEnabled= value;
+                pnlCard.Cursor = _cardEnabled ? Cursors.Hand : Cursors.Default; 
+                lblProductName.Enabled = _cardEnabled;
+                lblVariantName.Enabled = _cardEnabled;
+                lblPrice.Enabled = _cardEnabled;
+                lblQuantity.Enabled = _cardEnabled;
+                //btnQuickAccess.Enabled = value;
+            }
+            get => _cardEnabled;
         }
 
         private async void btnQuickAccess_Click(object sender, EventArgs e)
