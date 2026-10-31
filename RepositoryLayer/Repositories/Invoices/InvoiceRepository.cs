@@ -190,16 +190,7 @@ namespace RepositoryLayer.Repositories.Invoices
         }
 
         public async Task<GetSessionInvoiceResponse?> GetSessionInvoiceAsync(GetSessionInvoiceRequest request)
-        {
-            Nullable<long> invoiceId = request.Status switch
-            {
-                enSessionInvoiceStatus.Previous => request.InvoiceId - 1,
-
-                enSessionInvoiceStatus.Next => request.InvoiceId + 1,
-
-                _ => request.InvoiceId
-            };
-
+        {  
             var query = Context.Invoices
                 .AsNoTracking()
                 .Where(i => i.SessionId == request.SessionId)
@@ -234,16 +225,22 @@ namespace RepositoryLayer.Repositories.Invoices
                     SessionId = i.SessionId,
                 });
 
-            if (invoiceId==null)
+            return request.Status switch
             {
-                return await query
+                enSessionInvoiceStatus.Previous => await query
+                    .Where(i => i.InvoiceId < request.InvoiceId)
                     .OrderByDescending(i => i.InvoiceId)
-                    .FirstOrDefaultAsync();
-            }
+                    .FirstOrDefaultAsync(),
 
-            return await query
-                .Where(i => i.InvoiceId == invoiceId)
-                .SingleOrDefaultAsync();
+                enSessionInvoiceStatus.Next => await query
+                    .Where(i => i.InvoiceId > request.InvoiceId)
+                    .OrderBy(i => i.InvoiceId)
+                    .FirstOrDefaultAsync(),
+
+                _ => await query // Last
+                    .OrderByDescending(i => i.InvoiceId)
+                    .FirstOrDefaultAsync()
+            };
         }
 
     }

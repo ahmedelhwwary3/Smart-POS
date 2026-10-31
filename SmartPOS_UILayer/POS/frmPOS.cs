@@ -383,7 +383,7 @@ namespace SmartPOS_UILayer.POS
                 card.QuickAccessChanged += RefreshProductVariants;
                 card.OnCardSelected += AddProductVariantToInvoice;
                 card.OnCardSelected += EnableInvoiceActionButtons;
-                card.CheckStockAvailability();
+                card.CheckStockAvailability();// must be after cardSelected event subscription 
                 flwProductCards.Controls.Add(card);
             }
         }
