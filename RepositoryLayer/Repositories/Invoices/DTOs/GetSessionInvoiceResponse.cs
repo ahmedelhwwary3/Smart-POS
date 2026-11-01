@@ -18,6 +18,8 @@ namespace RepositoryLayer.Repositories.Invoices.DTOs
         public int SessionId { get; set; }
         public int UserId { get; set; }
 
+        public int InvoiceNumber { get; set; }
+
         public AddOrUpdateCustomerRequest? Customer { get; set; }
 
         /// <summary>

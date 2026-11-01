@@ -114,9 +114,9 @@ namespace SmartPOS_UILayer.POS
             tblInvoice = new TableLayoutPanel();
             tblInvoiceLines = new TableLayoutPanel();
             pnlInvoicePaging = new Guna.UI2.WinForms.Guna2Panel();
+            ctrlMemberOfGrouplCounter = new ctrlMemberOfGroupCounter();
             btnPrevInvoice = new Guna.UI2.WinForms.Guna2CircleButton();
             btnNextInvoice = new Guna.UI2.WinForms.Guna2CircleButton();
-            lblInvoiceNumber = new ctrlSmartLabel();
             flwInvoiceVariantLines = new FlowLayoutPanel();
             pnlInvoicePrices = new Guna.UI2.WinForms.Guna2Panel();
             nudDeliveryFee = new Guna.UI2.WinForms.Guna2NumericUpDown();
@@ -516,9 +516,9 @@ namespace SmartPOS_UILayer.POS
             // 
             // pnlInvoicePaging
             // 
+            pnlInvoicePaging.Controls.Add(ctrlMemberOfGrouplCounter);
             pnlInvoicePaging.Controls.Add(btnPrevInvoice);
             pnlInvoicePaging.Controls.Add(btnNextInvoice);
-            pnlInvoicePaging.Controls.Add(lblInvoiceNumber);
             pnlInvoicePaging.CustomizableEdges = customizableEdges25;
             pnlInvoicePaging.Dock = DockStyle.Fill;
             pnlInvoicePaging.Location = new Point(3, 3);
@@ -526,6 +526,16 @@ namespace SmartPOS_UILayer.POS
             pnlInvoicePaging.ShadowDecoration.CustomizableEdges = customizableEdges26;
             pnlInvoicePaging.Size = new Size(452, 54);
             pnlInvoicePaging.TabIndex = 0;
+            // 
+            // ctrlMemberOfGrouplTextBox1
+            // 
+            ctrlMemberOfGrouplCounter.BackColor = Color.Transparent;
+            ctrlMemberOfGrouplCounter.Location = new Point(158, 8);
+            ctrlMemberOfGrouplCounter.MemberNumber = 0;
+            ctrlMemberOfGrouplCounter.Name = "ctrlMemberOfGrouplCounter";
+            ctrlMemberOfGrouplCounter.Size = new Size(197, 38);
+            ctrlMemberOfGrouplCounter.TabIndex = 0;
+            ctrlMemberOfGrouplCounter.OnMemberNumberChanged += ctrlMemberOfGroupCounter_OnMemberNumberChanged;
             // 
             // btnPrevInvoice
             // 
@@ -539,7 +549,7 @@ namespace SmartPOS_UILayer.POS
             btnPrevInvoice.FillColor = Color.Transparent;
             btnPrevInvoice.Font = new Font("Segoe UI", 9F);
             btnPrevInvoice.ForeColor = Color.White;
-            btnPrevInvoice.Location = new Point(120, 6);
+            btnPrevInvoice.Location = new Point(118, 6);
             btnPrevInvoice.Name = "btnPrevInvoice";
             btnPrevInvoice.ShadowDecoration.CustomizableEdges = customizableEdges23;
             btnPrevInvoice.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
@@ -559,22 +569,13 @@ namespace SmartPOS_UILayer.POS
             btnNextInvoice.FillColor = Color.Transparent;
             btnNextInvoice.Font = new Font("Segoe UI", 9F);
             btnNextInvoice.ForeColor = Color.White;
-            btnNextInvoice.Location = new Point(349, 6);
+            btnNextInvoice.Location = new Point(351, 6);
             btnNextInvoice.Name = "btnNextInvoice";
             btnNextInvoice.ShadowDecoration.CustomizableEdges = customizableEdges24;
             btnNextInvoice.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
             btnNextInvoice.Size = new Size(42, 42);
             btnNextInvoice.TabIndex = 1;
             btnNextInvoice.Click += btnNextInvoice_Click;
-            // 
-            // lblInvoiceNumber
-            // 
-            lblInvoiceNumber.AutoSize = true;
-            lblInvoiceNumber.Location = new Point(241, 20);
-            lblInvoiceNumber.Name = "lblInvoiceNumber";
-            lblInvoiceNumber.Size = new Size(49, 15);
-            lblInvoiceNumber.TabIndex = 0;
-            lblInvoiceNumber.Text = "INV_001";
             // 
             // flwInvoiceVariantLines
             // 
@@ -980,7 +981,6 @@ namespace SmartPOS_UILayer.POS
             tblInvoice.ResumeLayout(false);
             tblInvoiceLines.ResumeLayout(false);
             pnlInvoicePaging.ResumeLayout(false);
-            pnlInvoicePaging.PerformLayout();
             pnlInvoicePrices.ResumeLayout(false);
             pnlInvoicePrices.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)nudDeliveryFee).EndInit();
@@ -1025,7 +1025,6 @@ namespace SmartPOS_UILayer.POS
         private TableLayoutPanel tblInvoiceLines;
         private Guna.UI2.WinForms.Guna2Panel pnlInvoicePaging;
         private Guna.UI2.WinForms.Guna2CircleButton btnPrevInvoice;
-        private ctrlSmartLabel lblInvoiceNumber;
         private Guna.UI2.WinForms.Guna2CircleButton btnNextInvoice;
         private FlowLayoutPanel flwInvoiceVariantLines;
         private Guna.UI2.WinForms.Guna2Panel pnlInvoicePrices;
@@ -1057,5 +1056,6 @@ namespace SmartPOS_UILayer.POS
         private Guna.UI2.WinForms.Guna2NumericUpDown nudDiscount;
         private ctrlSearchTextBox txtSearch;
         private Guna.UI2.WinForms.Guna2Button btnSuspendedInvoices;
+        private ctrlMemberOfGroupCounter ctrlMemberOfGrouplCounter;
     }
 }

@@ -1321,6 +1321,15 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Total :.
+        /// </summary>
+        internal static string TotalNumber {
+            get {
+                return ResourceManager.GetString("TotalNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Total Price.
         /// </summary>
         internal static string TotalPrice {

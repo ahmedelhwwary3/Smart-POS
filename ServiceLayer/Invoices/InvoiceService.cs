@@ -14,23 +14,20 @@ namespace ServiceLayer.Invoices;
 
 public class InvoiceService : IInvoiceService
 {
-    private readonly IInvoiceRepository _repo;
-    private readonly ICustomerRepository _customerRepo;
+    private readonly IInvoiceRepository _repo; 
     private readonly ICashSessionService _cashSessionService;
     private readonly IInvoiceNumberCounterRepository _invoiceNumberCounterRepo;
     private readonly IProductVariantRepository _variantRepo;
     private readonly ICustomerService _customerService;
 
     public InvoiceService(
-        IInvoiceRepository repo,
-        ICustomerRepository customerRepo,
+        IInvoiceRepository repo, 
         ICashSessionService cashSessionService,
         IInvoiceNumberCounterRepository invoiceNumberCounterRepo,
         IProductVariantRepository variantRepo,
         ICustomerService customerService)
     {
-        _repo = repo;
-        _customerRepo = customerRepo;
+        _repo = repo; 
         _cashSessionService=cashSessionService;
         _invoiceNumberCounterRepo = invoiceNumberCounterRepo;
         _variantRepo = variantRepo;
@@ -118,5 +115,10 @@ public class InvoiceService : IInvoiceService
     public async Task<GetSessionInvoiceResponse?> GetSessionInvoiceAsync(GetSessionInvoiceRequest request)
     {
         return await _repo.GetSessionInvoiceAsync(request);
-    } 
+    }
+
+    public async Task<GetSessionInvoiceResponse?> GetSessionInvoiceByNumberAsync(GetSessionInvoiceByNumberRequest request)
+    {
+        return await _repo.GetSessionInvoiceByNumberAsync(request);
+    }
 }

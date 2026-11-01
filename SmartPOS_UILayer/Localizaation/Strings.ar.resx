@@ -586,4 +586,7 @@
   <data name="SystemWarnings" xml:space="preserve">
     <value>تحذيرات النظام</value>
   </data>
+  <data name="TotalNumber" xml:space="preserve">
+    <value>الإجمالي:</value>
+  </data>
 </root>

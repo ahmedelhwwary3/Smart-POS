@@ -159,7 +159,7 @@ namespace SmartPOS_UILayer.Login
             bool hasPOSPermission =
                 Session.User.HasPermission(enPermissions.UsePOS);
 
-            if (hasDashboardPermission && hasPOSPermission)
+            if (hasDashboardPermission && hasPOSPermission) // Both Dashboard and POS
             {
                 ShowLauncherScreen();
                 return;
@@ -171,8 +171,7 @@ namespace SmartPOS_UILayer.Login
                 return;
             }
 
-            ShowDashboardScreen();
-            return;
+            ShowDashboardScreen(); // Dashboard only
         } 
 
         private void HandleUserPreferences()

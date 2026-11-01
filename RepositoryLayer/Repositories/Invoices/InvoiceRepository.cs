@@ -223,6 +223,7 @@ namespace RepositoryLayer.Repositories.Invoices
 
                     UserId = i.UserId,
                     SessionId = i.SessionId,
+                    InvoiceNumber=i.InvoiceNumber
                 });
 
             return request.Status switch
@@ -241,6 +242,46 @@ namespace RepositoryLayer.Repositories.Invoices
                     .OrderByDescending(i => i.InvoiceId)
                     .FirstOrDefaultAsync()
             };
+        }
+
+        public async Task<GetSessionInvoiceResponse?> GetSessionInvoiceByNumberAsync(GetSessionInvoiceByNumberRequest request)
+        {
+            var query = Context.Invoices
+                .AsNoTracking()
+                .Where(i => i.SessionId == request.SessionId && i.InvoiceNumber == request.InvoiceNumber)
+                .Select(i => new GetSessionInvoiceResponse
+                {
+                    Customer = new AddOrUpdateCustomerRequest
+                    {
+                        AddressSnapshot = i.CustomerAddressSnapshot,
+                        FullNameSnapshot = i.CustomerNameSnapshot,
+                        PhoneSnapshot = i.CustomerPhoneSnapshot
+                    },
+
+                    InvoiceItems = i.InvoiceItems
+                    .Select(item => new AddInvoiceItemRequest
+                    {
+                        ProductNameSnapshot = item.ProductNameSnapshot,
+                        SelectedQuantity = item.Quantity,
+                        UnitPrice = item.UnitPriceSnapshot,
+                        VariantId = item.VariantId,
+                        VariantNameSnapshot = item.VariantNameSnapshot
+                    }).ToList(),
+
+                    DiscountAmount = i.DiscountAmount,
+                    PaymentMethod = i.PaymentMethod,
+                    DeliveryFee = i.DeliveryFee,
+                    InvoiceId = i.InvoiceId,
+
+                    SubTotal = i.SubTotal,
+                    Total = i.Total,
+
+                    UserId = i.UserId,
+                    SessionId = i.SessionId,
+                    InvoiceNumber= i.InvoiceNumber
+                });
+
+            return await query.SingleOrDefaultAsync();
         }
 
     }

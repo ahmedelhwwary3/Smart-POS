@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SmartPOS_UILayer.Global.Forms;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -10,7 +11,7 @@ using System.Windows.Forms;
 
 namespace SmartPOS_UILayer.SecurityAlerts
 {
-    public partial class frmFailedLoginAlerts : Form
+    public partial class frmFailedLoginAlerts : dlgBase
     {
         public frmFailedLoginAlerts()
         {

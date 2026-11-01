@@ -14,4 +14,5 @@ public interface IInvoiceService
     /// <param name="request"></param>
     /// <returns></returns>
     Task<GetInvoiceCountsResponse?> GetCountAsync(GetInvoiceNumberCountRequest request);
+    Task<GetSessionInvoiceResponse?> GetSessionInvoiceByNumberAsync(GetSessionInvoiceByNumberRequest request);
 }

@@ -589,4 +589,7 @@ Press Cancel to return to the Login screen.</value>
   <data name="SystemWarnings" xml:space="preserve">
     <value>System Warnings</value>
   </data>
+  <data name="TotalNumber" xml:space="preserve">
+    <value>Total :</value>
+  </data>
 </root>
