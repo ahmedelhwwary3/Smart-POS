@@ -82,8 +82,15 @@ namespace SmartPOS_UILayer.Global
         public const string TransferCashSessionText = nameof(TransferCashSessionText);
 
         public const string SuspendendInvoiceNotFoundText = nameof(SuspendendInvoiceNotFoundText);
-        public const string SuspendendInvoiceNotFoundCaption = nameof(SuspendendInvoiceNotFoundCaption); 
+        public const string SuspendendInvoiceNotFoundCaption = nameof(SuspendendInvoiceNotFoundCaption);
 
+         
+        public const string CategoryActivationStatusChangedText = nameof(CategoryActivationStatusChangedText); 
+        public const string CategoryActivationStatusChangeFailedText = nameof(CategoryActivationStatusChangeFailedText); 
+        public const string Error = nameof(Error); 
+        public const string Success = nameof(Success); 
+        public const string CategoryDeleteSuccessText = nameof(CategoryDeleteSuccessText);
+        public const string CategoryDeleteFailedText = nameof(CategoryDeleteFailedText);
 
         #endregion
 
@@ -125,7 +132,14 @@ namespace SmartPOS_UILayer.Global
         public const string Reports = nameof(Reports);
         public const string Users = nameof(Users);
         public const string Settings = nameof(Settings);
-        public const string AuditLogs = nameof(AuditLogs);
+        public const string AuditLogs = nameof(AuditLogs); 
+        public const string CategoriesSubTitle = nameof(CategoriesSubTitle);  
+        public const string SearchByName = nameof(SearchByName);  
+        public const string Activate = nameof(Activate);
+        public const string Deactivate = nameof(Deactivate);
+        public const string Add = nameof(Add);
+        public const string Delete = nameof(Delete);
+        public const string Edit = nameof(Edit);
 
         #endregion
 
@@ -228,6 +242,8 @@ namespace SmartPOS_UILayer.Global
         public const string Address = nameof(Address);
 
         public const string TotalNumber = nameof(TotalNumber);
+
+        public const string Count = nameof(Count);
 
         #region dlgSuspendedInvoices
 

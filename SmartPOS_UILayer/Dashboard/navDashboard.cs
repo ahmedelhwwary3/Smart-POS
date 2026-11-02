@@ -45,6 +45,9 @@ namespace SmartPOS_UILayer.Dashboard
 
         protected override async void OnLoad(EventArgs e)
         {
+            if (ServiceProvider == null)
+                return;
+
             SetLanguageKeys(); 
             if (Session.Cash == null)
             {

@@ -11,5 +11,7 @@ namespace RepositoryLayer.Repositories.Categories
     public interface ICategoryRepository:IRepository<Category>
     {
         Task<List<CategoryLookUpResponse>> GetAllCategoryLookUpItemsAsync();
+        Task<SearchCategoriesResponse> SearchCategoriesAsync(SearchCategoriesRequest request);
+        Task<GetCategoryTopProductsResponse?> GetTopProductsByIdAsync(GetTopProductsRequest request);
     }
 }

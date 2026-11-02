@@ -1,6 +1,6 @@
 ﻿namespace SmartPOS_UILayer.Categories
 {
-    partial class frmCategories
+    partial class dlgAddEditCategory
     {
         /// <summary>
         /// Required designer variable.
@@ -31,7 +31,7 @@
             this.components = new System.ComponentModel.Container();
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Text = "frmCategories";
+            this.Text = "dlgEditCategory";
         }
 
         #endregion

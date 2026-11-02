@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 namespace RepositoryLayer.Repositories.Categories
 {
     public class CategoryRepository : Repository<Category>, ICategoryRepository
-    { 
+    {
         public CategoryRepository(SmartPOSDbContext context) : base(context)
         {
 
@@ -21,12 +21,83 @@ namespace RepositoryLayer.Repositories.Categories
         {
             return await Context.Categories
                 .AsNoTracking()
-                .Where(c=>c.Status==enRecordStatus.Active)  
-                .OrderBy(c=>c.Name)
+                .Where(c => c.Status == enRecordStatus.Active)
+                .OrderBy(c => c.Name)
                 .Select(c => new CategoryLookUpResponse
                 {
                     Name = c.Name
                 }).ToListAsync();
+        }
+
+        public async Task<GetCategoryTopProductsResponse?> GetTopProductsByIdAsync(GetTopProductsRequest request)
+        {
+            var result = Context.Categories
+                .AsNoTracking()
+                .Where(c => c.CategoryId == request.CategoryId)
+                .Select(c => new GetCategoryTopProductsResponse
+                {
+                    CategoryName = c.Name,
+                    Status = c.Status,
+
+                    TopProducts = c.Products
+                        .SelectMany(p => p.ProductVariants)
+                        .OrderByDescending(v => v.SellingPrice - v.CostPrice)
+                        .ThenByDescending(v => v.SellingPrice)
+                        .Take(request.TopCount)
+                        .Select(v => new CategoryTopProductResponse
+                        {
+                            VariantId = v.VariantId,
+                            ProductId = v.ProductId,
+                            Name = v.Name,
+                            SellingPrice = v.SellingPrice,
+                            Profit = v.Profit,
+                            Quantity = v.Quantity,
+                            Status = v.Status
+                        })
+                        .ToList()
+                });
+
+            return await result.FirstOrDefaultAsync();
+        }
+
+        public async Task<SearchCategoriesResponse> SearchCategoriesAsync(SearchCategoriesRequest request)
+        {
+            enRecordStatus? status = request.Status switch
+            {
+                enRecordStatusFilter.Active => enRecordStatus.Active,
+                enRecordStatusFilter.Inactive => enRecordStatus.Inactive,
+                enRecordStatusFilter.Deleted => enRecordStatus.Deleted,
+                _ => null
+            };
+
+            var query = Context.Categories
+                .AsNoTracking()
+                .IgnoreQueryFilters()
+                .Where(c =>
+                (status == null || c.Status == status)
+                &&
+                (string.IsNullOrEmpty(request.Name) || c.Name.Contains(request.Name)
+                ));
+
+            var result = await query.Select(c => new SearchCategoriesResponse
+            {
+                Count = query.Count(),
+                Categories =
+                 query.Select(c => new CategoryResponse
+                 {
+                     Name = c.Name,
+                     Status = c.Status,
+                     Id = c.CategoryId,
+                     Products = c.Products.Count()
+                 }).ToList()
+            }
+            ).FirstOrDefaultAsync();
+
+            return result ?? new SearchCategoriesResponse()
+            {
+                Categories = new List<CategoryResponse>(),
+                Count = 0
+            };
         }
     }
 }

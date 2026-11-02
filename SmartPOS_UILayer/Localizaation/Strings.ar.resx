@@ -589,4 +589,28 @@
   <data name="TotalNumber" xml:space="preserve">
     <value>الإجمالي:</value>
   </data>
+  <data name="CategoriesSubTitle" xml:space="preserve">
+    <value>إدارة أقسام المنتجات وتنظيم منتجاتك بسهولة.</value>
+  </data>
+  <data name="SearchByName" xml:space="preserve">
+    <value>ابحث بالاسم...</value>
+  </data>
+  <data name="CategoryActivationStatusChangedText" xml:space="preserve">
+    <value>تم تغيير حالة القسم بنجاح.</value>
+  </data>
+  <data name="Success" xml:space="preserve">
+    <value>نجاح</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>خطأ</value>
+  </data>
+  <data name="CategoryActivationStatusChangeFailedText" xml:space="preserve">
+    <value>فشل تغيير حالة القسم.</value>
+  </data>
+  <data name="CategoryDeleteSuccessText" xml:space="preserve">
+    <value>تم حذف القسم بنجاح.</value>
+  </data>
+  <data name="CategoryDeleteFailedText" xml:space="preserve">
+    <value>فشل حذف القسم، قد يكون مرتبطاً بمنتجات.</value>
+  </data>
 </root>

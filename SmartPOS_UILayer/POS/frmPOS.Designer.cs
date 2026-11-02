@@ -332,7 +332,7 @@ namespace SmartPOS_UILayer.POS
             txtSearch.BackColor = Color.Transparent;
             txtSearch.Location = new Point(324, 11);
             txtSearch.Name = "txtSearch";
-            txtSearch.PlaceHolder = "";
+            txtSearch.PlaceHolderTag = "";
             txtSearch.Size = new Size(368, 38);
             txtSearch.TabIndex = 28;
             // 
@@ -527,7 +527,7 @@ namespace SmartPOS_UILayer.POS
             pnlInvoicePaging.Size = new Size(452, 54);
             pnlInvoicePaging.TabIndex = 0;
             // 
-            // ctrlMemberOfGrouplTextBox1
+            // ctrlMemberOfGrouplCounter
             // 
             ctrlMemberOfGrouplCounter.BackColor = Color.Transparent;
             ctrlMemberOfGrouplCounter.Location = new Point(158, 8);

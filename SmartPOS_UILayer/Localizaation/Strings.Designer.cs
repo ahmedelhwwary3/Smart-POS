@@ -151,6 +151,51 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Manage product categories and organize your products..
+        /// </summary>
+        internal static string CategoriesSubTitle {
+            get {
+                return ResourceManager.GetString("CategoriesSubTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Category status changed successfully..
+        /// </summary>
+        internal static string CategoryActivationStatusChangedText {
+            get {
+                return ResourceManager.GetString("CategoryActivationStatusChangedText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to change category status..
+        /// </summary>
+        internal static string CategoryActivationStatusChangeFailedText {
+            get {
+                return ResourceManager.GetString("CategoryActivationStatusChangeFailedText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to delete category. It may contain products..
+        /// </summary>
+        internal static string CategoryDeleteFailedText {
+            get {
+                return ResourceManager.GetString("CategoryDeleteFailedText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Category deleted successfully..
+        /// </summary>
+        internal static string CategoryDeleteSuccessText {
+            get {
+                return ResourceManager.GetString("CategoryDeleteSuccessText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Change password.
         /// </summary>
         internal static string ChangePasswordForm {
@@ -372,6 +417,15 @@ namespace SmartPOS_UILayer.Localizaation {
         internal static string Duration {
             get {
                 return ResourceManager.GetString("Duration", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Error.
+        /// </summary>
+        internal static string Error {
+            get {
+                return ResourceManager.GetString("Error", resourceCulture);
             }
         }
         
@@ -1141,6 +1195,15 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Search by name....
+        /// </summary>
+        internal static string SearchByName {
+            get {
+                return ResourceManager.GetString("SearchByName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Security alerts.
         /// </summary>
         internal static string SecurityAlerts {
@@ -1200,6 +1263,15 @@ namespace SmartPOS_UILayer.Localizaation {
         internal static string SubTotal {
             get {
                 return ResourceManager.GetString("SubTotal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Success.
+        /// </summary>
+        internal static string Success {
+            get {
+                return ResourceManager.GetString("Success", resourceCulture);
             }
         }
         

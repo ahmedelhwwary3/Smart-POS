@@ -202,8 +202,7 @@ namespace SmartPOS_UILayer
             services.AddSingleton<IInvoiceNumberCounterRepository, InvoiceNumberCounterRepository>();
             services.AddSingleton<ICustomerRepository, CustomerRepository>();
             services.AddSingleton<IUserRepository, UserRepository>(); 
-
-            services.AddTransient<frmCategories>(); 
+             
             services.AddTransient<frmOpenCashSession>(); 
             services.AddTransient<frmInventoryCount>();
             services.AddTransient<frmInventorySummary>();

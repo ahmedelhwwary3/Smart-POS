@@ -11,11 +11,12 @@ using System.Windows.Forms;
 
 namespace SmartPOS_UILayer.Categories
 {
-    public partial class frmCategories : frmBase
+    public partial class dlgAddEditCategory : dlgBase
     {
-        public frmCategories()
+        public dlgAddEditCategory()
         {
             InitializeComponent();
         }
+
     }
 }

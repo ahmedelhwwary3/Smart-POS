@@ -589,4 +589,28 @@
   <data name="TotalNumber" xml:space="preserve">
     <value>Total :</value>
   </data>
+  <data name="CategoriesSubTitle" xml:space="preserve">
+    <value>Manage product categories and organize your products.</value>
+  </data>
+  <data name="SearchByName" xml:space="preserve">
+    <value>Search by name...</value>
+  </data>
+  <data name="CategoryActivationStatusChangedText" xml:space="preserve">
+    <value>Category status changed successfully.</value>
+  </data>
+  <data name="Success" xml:space="preserve">
+    <value>Success</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="CategoryActivationStatusChangeFailedText" xml:space="preserve">
+    <value>Failed to change category status.</value>
+  </data>
+  <data name="CategoryDeleteSuccessText" xml:space="preserve">
+    <value>Category deleted successfully.</value>
+  </data>
+  <data name="CategoryDeleteFailedText" xml:space="preserve">
+    <value>Failed to delete category. It may contain products.</value>
+  </data>
 </root>

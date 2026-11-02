@@ -26,12 +26,16 @@ namespace SmartPOS_UILayer.Global.Controls
             Provider = Program.ServiceProvider;
             if (Provider == null)
                 return;
+
             LanguageApplier = Provider.GetRequiredService<ILanguageApplier>();
             Preferences = Provider.GetRequiredService<IPreferencesManager>();
         }
 
         protected override void OnLoad(EventArgs e)
         {
+            if (Provider == null)
+                return;
+
             base.OnLoad(e);
             Preferences.ApplyThemeFromCurrent(this);
             pbClear.Visible = false;
@@ -54,11 +58,11 @@ namespace SmartPOS_UILayer.Global.Controls
             get=>txtSearch.Text.Length == 0;
         }
 
-        public string PlaceHolder
+        public string PlaceHolderTag
         { 
             set
             {
-                txtSearch.Text = LanguageApplier.Get(value);
+                txtSearch.PlaceholderText = LanguageApplier.Get(value);
             }
             get => txtSearch.PlaceholderText;
         }
