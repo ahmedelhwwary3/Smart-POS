@@ -28,16 +28,17 @@
         /// </summary>
         private void InitializeComponent()
         {
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges5 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges6 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle9 = new DataGridViewCellStyle();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges7 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges8 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            components = new System.ComponentModel.Container();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges1 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges2 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges3 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges4 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
             txtSearch = new SmartPOS_UILayer.Global.Controls.ctrlSearchTextBox();
             lblStatus = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
             cbStatus = new Guna.UI2.WinForms.Guna2ComboBox();
@@ -46,19 +47,24 @@
             lblCategoriesCount = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
             btnAdd = new Guna.UI2.WinForms.Guna2Button();
             splSections = new SplitContainer();
-            lblCategoryNameTitle = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
-            lblCategoryNameText = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
-            lblCategoryStatusText = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
-            lblCategoryStatusTitle = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
+            lbCategoryDetailsHeader = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
+            dgvCategoryTopProducts = new Guna.UI2.WinForms.Guna2DataGridView();
+            cmsCategoryDetails = new ContextMenuStrip(components);
+            variantToolStripMenuItem = new ToolStripMenuItem();
+            productToolStripMenuItem = new ToolStripMenuItem();
             lblCategoryProductCountText = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
             lblCategoryProductCountTitle = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
-            dgvCategoryTopProducts = new Guna.UI2.WinForms.Guna2DataGridView();
+            lblCategoryStatusText = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
+            lblCategoryStatusTitle = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
+            lblCategoryNameText = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
+            lblCategoryNameTitle = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
             ((System.ComponentModel.ISupportInitialize)dgvCategories).BeginInit();
             ((System.ComponentModel.ISupportInitialize)splSections).BeginInit();
             splSections.Panel1.SuspendLayout();
             splSections.Panel2.SuspendLayout();
             splSections.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvCategoryTopProducts).BeginInit();
+            cmsCategoryDetails.SuspendLayout();
             SuspendLayout();
             // 
             // txtSearch
@@ -84,7 +90,7 @@
             // cbStatus
             // 
             cbStatus.BackColor = Color.Transparent;
-            cbStatus.CustomizableEdges = customizableEdges5;
+            cbStatus.CustomizableEdges = customizableEdges1;
             cbStatus.DrawMode = DrawMode.OwnerDrawFixed;
             cbStatus.DropDownStyle = ComboBoxStyle.DropDownList;
             cbStatus.FocusedColor = Color.FromArgb(94, 148, 255);
@@ -94,34 +100,34 @@
             cbStatus.ItemHeight = 30;
             cbStatus.Location = new Point(30, 92);
             cbStatus.Name = "cbStatus";
-            cbStatus.ShadowDecoration.CustomizableEdges = customizableEdges6;
+            cbStatus.ShadowDecoration.CustomizableEdges = customizableEdges2;
             cbStatus.Size = new Size(334, 36);
             cbStatus.TabIndex = 30;
             cbStatus.SelectedIndexChanged += cbStatus_SelectedIndexChanged;
             // 
             // dgvCategories
             // 
-            dataGridViewCellStyle7.BackColor = Color.White;
-            dgvCategories.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle7;
-            dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle8.BackColor = Color.FromArgb(100, 88, 255);
-            dataGridViewCellStyle8.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle8.ForeColor = Color.White;
-            dataGridViewCellStyle8.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle8.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle8.WrapMode = DataGridViewTriState.True;
-            dgvCategories.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle8;
+            dataGridViewCellStyle1.BackColor = Color.White;
+            dgvCategories.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(100, 88, 255);
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle2.ForeColor = Color.White;
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            dgvCategories.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvCategories.ColumnHeadersHeight = 4;
             dgvCategories.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
             dgvCategories.ContextMenuStrip = cmsModifyCategory;
-            dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle9.BackColor = Color.White;
-            dataGridViewCellStyle9.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle9.ForeColor = Color.FromArgb(71, 69, 94);
-            dataGridViewCellStyle9.SelectionBackColor = Color.FromArgb(231, 229, 255);
-            dataGridViewCellStyle9.SelectionForeColor = Color.FromArgb(71, 69, 94);
-            dataGridViewCellStyle9.WrapMode = DataGridViewTriState.False;
-            dgvCategories.DefaultCellStyle = dataGridViewCellStyle9;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = Color.White;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle3.ForeColor = Color.FromArgb(71, 69, 94);
+            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(231, 229, 255);
+            dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(71, 69, 94);
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+            dgvCategories.DefaultCellStyle = dataGridViewCellStyle3;
             dgvCategories.GridColor = Color.FromArgb(231, 229, 255);
             dgvCategories.Location = new Point(30, 155);
             dgvCategories.Name = "dgvCategories";
@@ -163,7 +169,7 @@
             // 
             // btnAdd
             // 
-            btnAdd.CustomizableEdges = customizableEdges7;
+            btnAdd.CustomizableEdges = customizableEdges3;
             btnAdd.DisabledState.BorderColor = Color.DarkGray;
             btnAdd.DisabledState.CustomBorderColor = Color.DarkGray;
             btnAdd.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -175,7 +181,7 @@
             btnAdd.ImageSize = new Size(64, 64);
             btnAdd.Location = new Point(667, 74);
             btnAdd.Name = "btnAdd";
-            btnAdd.ShadowDecoration.CustomizableEdges = customizableEdges8;
+            btnAdd.ShadowDecoration.CustomizableEdges = customizableEdges4;
             btnAdd.Size = new Size(75, 75);
             btnAdd.TabIndex = 34;
             btnAdd.Tag = "";
@@ -198,6 +204,7 @@
             // 
             // splSections.Panel2
             // 
+            splSections.Panel2.Controls.Add(lbCategoryDetailsHeader);
             splSections.Panel2.Controls.Add(dgvCategoryTopProducts);
             splSections.Panel2.Controls.Add(lblCategoryProductCountText);
             splSections.Panel2.Controls.Add(lblCategoryProductCountTitle);
@@ -205,98 +212,133 @@
             splSections.Panel2.Controls.Add(lblCategoryStatusTitle);
             splSections.Panel2.Controls.Add(lblCategoryNameText);
             splSections.Panel2.Controls.Add(lblCategoryNameTitle);
-            splSections.Size = new Size(1398, 838);
-            splSections.SplitterDistance = 776;
+            splSections.Size = new Size(1720, 842);
+            splSections.SplitterDistance = 843;
             splSections.TabIndex = 35;
             // 
-            // lblCategoryNameTitle
+            // lbCategoryDetailsHeader
             // 
-            lblCategoryNameTitle.AutoSize = true;
-            lblCategoryNameTitle.Location = new Point(38, 23);
-            lblCategoryNameTitle.Name = "lblCategoryNameTitle";
-            lblCategoryNameTitle.Size = new Size(89, 15);
-            lblCategoryNameTitle.TabIndex = 0;
-            lblCategoryNameTitle.Text = "ctrlSmartLabel1";
-            // 
-            // lblCategoryNameText
-            // 
-            lblCategoryNameText.AutoSize = true;
-            lblCategoryNameText.Location = new Point(492, 23);
-            lblCategoryNameText.Name = "lblCategoryNameText";
-            lblCategoryNameText.Size = new Size(89, 15);
-            lblCategoryNameText.TabIndex = 1;
-            lblCategoryNameText.Text = "ctrlSmartLabel2";
-            // 
-            // lblCategoryStatusText
-            // 
-            lblCategoryStatusText.AutoSize = true;
-            lblCategoryStatusText.Location = new Point(492, 61);
-            lblCategoryStatusText.Name = "lblCategoryStatusText";
-            lblCategoryStatusText.Size = new Size(89, 15);
-            lblCategoryStatusText.TabIndex = 3;
-            lblCategoryStatusText.Text = "ctrlSmartLabel3";
-            // 
-            // lblCategoryStatusTitle
-            // 
-            lblCategoryStatusTitle.AutoSize = true;
-            lblCategoryStatusTitle.Location = new Point(38, 61);
-            lblCategoryStatusTitle.Name = "lblCategoryStatusTitle";
-            lblCategoryStatusTitle.Size = new Size(89, 15);
-            lblCategoryStatusTitle.TabIndex = 2;
-            lblCategoryStatusTitle.Text = "ctrlSmartLabel4";
-            // 
-            // lblCategoryProductCountText
-            // 
-            lblCategoryProductCountText.AutoSize = true;
-            lblCategoryProductCountText.Location = new Point(492, 99);
-            lblCategoryProductCountText.Name = "lblCategoryProductCountText";
-            lblCategoryProductCountText.Size = new Size(89, 15);
-            lblCategoryProductCountText.TabIndex = 5;
-            lblCategoryProductCountText.Text = "ctrlSmartLabel5";
-            // 
-            // lblCategoryProductCountTitle
-            // 
-            lblCategoryProductCountTitle.AutoSize = true;
-            lblCategoryProductCountTitle.Location = new Point(38, 99);
-            lblCategoryProductCountTitle.Name = "lblCategoryProductCountTitle";
-            lblCategoryProductCountTitle.Size = new Size(89, 15);
-            lblCategoryProductCountTitle.TabIndex = 4;
-            lblCategoryProductCountTitle.Text = "ctrlSmartLabel6";
+            lbCategoryDetailsHeader.AutoSize = true;
+            lbCategoryDetailsHeader.Location = new Point(59, 23);
+            lbCategoryDetailsHeader.Name = "lbCategoryDetailsHeader";
+            lbCategoryDetailsHeader.Size = new Size(89, 15);
+            lbCategoryDetailsHeader.SmartFont = Global.Controls.Enums.enSmartLabelFont.SectionTitle;
+            lbCategoryDetailsHeader.TabIndex = 34;
+            lbCategoryDetailsHeader.Text = "ctrlSmartLabel1";
             // 
             // dgvCategoryTopProducts
             // 
-            dataGridViewCellStyle1.BackColor = Color.White;
-            dgvCategoryTopProducts.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = Color.FromArgb(100, 88, 255);
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle2.ForeColor = Color.White;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
-            dgvCategoryTopProducts.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle4.BackColor = Color.White;
+            dgvCategoryTopProducts.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = Color.FromArgb(100, 88, 255);
+            dataGridViewCellStyle5.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle5.ForeColor = Color.White;
+            dataGridViewCellStyle5.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle5.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.True;
+            dgvCategoryTopProducts.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
             dgvCategoryTopProducts.ColumnHeadersHeight = 4;
             dgvCategoryTopProducts.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
-            dgvCategoryTopProducts.ContextMenuStrip = cmsModifyCategory;
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = Color.White;
-            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle3.ForeColor = Color.FromArgb(71, 69, 94);
-            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(231, 229, 255);
-            dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(71, 69, 94);
-            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
-            dgvCategoryTopProducts.DefaultCellStyle = dataGridViewCellStyle3;
+            dgvCategoryTopProducts.ContextMenuStrip = cmsCategoryDetails;
+            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = Color.White;
+            dataGridViewCellStyle6.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle6.ForeColor = Color.FromArgb(71, 69, 94);
+            dataGridViewCellStyle6.SelectionBackColor = Color.FromArgb(231, 229, 255);
+            dataGridViewCellStyle6.SelectionForeColor = Color.FromArgb(71, 69, 94);
+            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
+            dgvCategoryTopProducts.DefaultCellStyle = dataGridViewCellStyle6;
             dgvCategoryTopProducts.GridColor = Color.FromArgb(231, 229, 255);
-            dgvCategoryTopProducts.Location = new Point(38, 155);
+            dgvCategoryTopProducts.Location = new Point(59, 155);
             dgvCategoryTopProducts.Name = "dgvCategoryTopProducts";
             dgvCategoryTopProducts.RowHeadersVisible = false;
-            dgvCategoryTopProducts.Size = new Size(543, 641);
+            dgvCategoryTopProducts.Size = new Size(733, 641);
             dgvCategoryTopProducts.TabIndex = 33;
             dgvCategoryTopProducts.ThemeStyle.AlternatingRowsStyle.BackColor = Color.White;
             dgvCategoryTopProducts.ThemeStyle.HeaderStyle.Font = new Font("Segoe UI", 9F);
             dgvCategoryTopProducts.ThemeStyle.HeaderStyle.Height = 4;
             dgvCategoryTopProducts.ThemeStyle.RowsStyle.Font = new Font("Segoe UI", 9F);
             dgvCategoryTopProducts.ThemeStyle.RowsStyle.Height = 25;
+            dgvCategoryTopProducts.DataBindingComplete += dgvCategoryTopProducts_DataBindingComplete;
+            // 
+            // cmsCategoryDetails
+            // 
+            cmsCategoryDetails.Items.AddRange(new ToolStripItem[] { variantToolStripMenuItem, productToolStripMenuItem });
+            cmsCategoryDetails.Name = "cmsCategoryDetails";
+            cmsCategoryDetails.Size = new Size(117, 48);
+            // 
+            // variantToolStripMenuItem
+            // 
+            variantToolStripMenuItem.Name = "variantToolStripMenuItem";
+            variantToolStripMenuItem.Size = new Size(116, 22);
+            variantToolStripMenuItem.Text = "Variant";
+            // 
+            // productToolStripMenuItem
+            // 
+            productToolStripMenuItem.Name = "productToolStripMenuItem";
+            productToolStripMenuItem.Size = new Size(116, 22);
+            productToolStripMenuItem.Text = "Product";
+            // 
+            // lblCategoryProductCountText
+            // 
+            lblCategoryProductCountText.AutoSize = true;
+            lblCategoryProductCountText.Location = new Point(703, 126);
+            lblCategoryProductCountText.Name = "lblCategoryProductCountText";
+            lblCategoryProductCountText.Size = new Size(89, 15);
+            lblCategoryProductCountText.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
+            lblCategoryProductCountText.TabIndex = 5;
+            lblCategoryProductCountText.Text = "ctrlSmartLabel5";
+            // 
+            // lblCategoryProductCountTitle
+            // 
+            lblCategoryProductCountTitle.AutoSize = true;
+            lblCategoryProductCountTitle.Location = new Point(59, 126);
+            lblCategoryProductCountTitle.Name = "lblCategoryProductCountTitle";
+            lblCategoryProductCountTitle.Size = new Size(89, 15);
+            lblCategoryProductCountTitle.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
+            lblCategoryProductCountTitle.TabIndex = 4;
+            lblCategoryProductCountTitle.Text = "ctrlSmartLabel6";
+            // 
+            // lblCategoryStatusText
+            // 
+            lblCategoryStatusText.AutoSize = true;
+            lblCategoryStatusText.Location = new Point(703, 97);
+            lblCategoryStatusText.Name = "lblCategoryStatusText";
+            lblCategoryStatusText.Size = new Size(89, 15);
+            lblCategoryStatusText.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
+            lblCategoryStatusText.TabIndex = 3;
+            lblCategoryStatusText.Text = "ctrlSmartLabel3";
+            // 
+            // lblCategoryStatusTitle
+            // 
+            lblCategoryStatusTitle.AutoSize = true;
+            lblCategoryStatusTitle.Location = new Point(59, 97);
+            lblCategoryStatusTitle.Name = "lblCategoryStatusTitle";
+            lblCategoryStatusTitle.Size = new Size(89, 15);
+            lblCategoryStatusTitle.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
+            lblCategoryStatusTitle.TabIndex = 2;
+            lblCategoryStatusTitle.Text = "ctrlSmartLabel4";
+            // 
+            // lblCategoryNameText
+            // 
+            lblCategoryNameText.AutoSize = true;
+            lblCategoryNameText.Location = new Point(703, 68);
+            lblCategoryNameText.Name = "lblCategoryNameText";
+            lblCategoryNameText.Size = new Size(89, 15);
+            lblCategoryNameText.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
+            lblCategoryNameText.TabIndex = 1;
+            lblCategoryNameText.Text = "ctrlSmartLabel2";
+            // 
+            // lblCategoryNameTitle
+            // 
+            lblCategoryNameTitle.AutoSize = true;
+            lblCategoryNameTitle.Location = new Point(59, 68);
+            lblCategoryNameTitle.Name = "lblCategoryNameTitle";
+            lblCategoryNameTitle.Size = new Size(89, 15);
+            lblCategoryNameTitle.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
+            lblCategoryNameTitle.TabIndex = 0;
+            lblCategoryNameTitle.Text = "ctrlSmartLabel1";
             // 
             // navCategories
             // 
@@ -304,7 +346,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             Controls.Add(splSections);
             Name = "navCategories";
-            Size = new Size(1398, 948);
+            Size = new Size(1720, 952);
             Controls.SetChildIndex(splSections, 0);
             ((System.ComponentModel.ISupportInitialize)dgvCategories).EndInit();
             splSections.Panel1.ResumeLayout(false);
@@ -314,6 +356,7 @@
             ((System.ComponentModel.ISupportInitialize)splSections).EndInit();
             splSections.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvCategoryTopProducts).EndInit();
+            cmsCategoryDetails.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -330,9 +373,13 @@
         private Global.Controls.ctrlSmartLabel lblCategoryNameText;
         private Global.Controls.ctrlSmartLabel lblCategoryNameTitle;
         private Guna.UI2.WinForms.Guna2DataGridView dgvCategoryTopProducts;
-        private Global.Controls.ctrlSmartLabel lblCategoryProductCountText;
-        private Global.Controls.ctrlSmartLabel lblCategoryProductCountTitle;
         private Global.Controls.ctrlSmartLabel lblCategoryStatusText;
         private Global.Controls.ctrlSmartLabel lblCategoryStatusTitle;
+        private Global.Controls.ctrlSmartLabel lbCategoryDetailsHeader;
+        private ContextMenuStrip cmsCategoryDetails;
+        private ToolStripMenuItem variantToolStripMenuItem;
+        private ToolStripMenuItem productToolStripMenuItem;
+        private Global.Controls.ctrlSmartLabel lblCategoryProductCountText;
+        private Global.Controls.ctrlSmartLabel lblCategoryProductCountTitle;
     }
 }

@@ -196,6 +196,15 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Category Details.
+        /// </summary>
+        internal static string CategoryDetails {
+            get {
+                return ResourceManager.GetString("CategoryDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Change password.
         /// </summary>
         internal static string ChangePasswordForm {
@@ -1096,11 +1105,29 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Profit.
+        /// </summary>
+        internal static string Profit {
+            get {
+                return ResourceManager.GetString("Profit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Profits.
         /// </summary>
         internal static string Profits {
             get {
                 return ResourceManager.GetString("Profits", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Quantity.
+        /// </summary>
+        internal static string Quantity {
+            get {
+                return ResourceManager.GetString("Quantity", resourceCulture);
             }
         }
         
@@ -1218,6 +1245,15 @@ namespace SmartPOS_UILayer.Localizaation {
         internal static string SelectCashier {
             get {
                 return ResourceManager.GetString("SelectCashier", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Selling Price.
+        /// </summary>
+        internal static string SellingPrice {
+            get {
+                return ResourceManager.GetString("SellingPrice", resourceCulture);
             }
         }
         

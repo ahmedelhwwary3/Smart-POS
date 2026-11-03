@@ -613,4 +613,16 @@
   <data name="CategoryDeleteFailedText" xml:space="preserve">
     <value>Failed to delete category. It may contain products.</value>
   </data>
+  <data name="CategoryDetails" xml:space="preserve">
+    <value>Category Details</value>
+  </data>
+  <data name="Quantity" xml:space="preserve">
+    <value>Quantity</value>
+  </data>
+  <data name="SellingPrice" xml:space="preserve">
+    <value>Selling Price</value>
+  </data>
+  <data name="Profit" xml:space="preserve">
+    <value>Profit</value>
+  </data>
 </root>

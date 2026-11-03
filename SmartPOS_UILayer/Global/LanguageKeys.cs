@@ -1,4 +1,5 @@
-﻿using RepositoryLayer.Entities;
+﻿using Microsoft.Identity.Client;
+using RepositoryLayer.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -140,6 +141,10 @@ namespace SmartPOS_UILayer.Global
         public const string Add = nameof(Add);
         public const string Delete = nameof(Delete);
         public const string Edit = nameof(Edit);
+        public const string CategoryDetails = nameof(CategoryDetails);  
+        public const string Quantity = nameof(Quantity);
+        public const string SellingPrice = nameof(SellingPrice);
+        public const string Profit = nameof(Profit);
 
         #endregion
 

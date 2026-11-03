@@ -613,4 +613,16 @@
   <data name="CategoryDeleteFailedText" xml:space="preserve">
     <value>فشل حذف القسم، قد يكون مرتبطاً بمنتجات.</value>
   </data>
+  <data name="CategoryDetails" xml:space="preserve">
+    <value>بيانات الصنف</value>
+  </data>
+  <data name="Quantity" xml:space="preserve">
+    <value>الكمية</value>
+  </data>
+  <data name="SellingPrice" xml:space="preserve">
+    <value>سعر البيع</value>
+  </data>
+  <data name="Profit" xml:space="preserve">
+    <value>الربح</value>
+  </data>
 </root>

@@ -38,6 +38,9 @@ namespace RepositoryLayer.Repositories.Categories
                 {
                     CategoryName = c.Name,
                     Status = c.Status,
+                    TotalCount=Context.ProductVariants
+                    .Where(ct=>ct.Product.CategoryId==request.CategoryId)
+                    .Count(),
 
                     TopProducts = c.Products
                         .SelectMany(p => p.ProductVariants)
@@ -48,7 +51,7 @@ namespace RepositoryLayer.Repositories.Categories
                         {
                             VariantId = v.VariantId,
                             ProductId = v.ProductId,
-                            Name = v.Name,
+                            Name =$"{v.Product.Name} ({v.Name})" ,
                             SellingPrice = v.SellingPrice,
                             Profit = v.Profit,
                             Quantity = v.Quantity,
@@ -79,7 +82,8 @@ namespace RepositoryLayer.Repositories.Categories
                 (string.IsNullOrEmpty(request.Name) || c.Name.Contains(request.Name)
                 ));
 
-            var result = await query.Select(c => new SearchCategoriesResponse
+            var result = await query
+                .Select(c => new SearchCategoriesResponse
             {
                 Count = query.Count(),
                 Categories =
@@ -88,7 +92,9 @@ namespace RepositoryLayer.Repositories.Categories
                      Name = c.Name,
                      Status = c.Status,
                      Id = c.CategoryId,
-                     Products = c.Products.Count()
+                     Products = c.Products
+                     .SelectMany(p=>p.ProductVariants)
+                     .Count()
                  }).ToList()
             }
             ).FirstOrDefaultAsync();

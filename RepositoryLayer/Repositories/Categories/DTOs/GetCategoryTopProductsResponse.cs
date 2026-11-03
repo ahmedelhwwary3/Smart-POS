@@ -10,6 +10,7 @@ namespace RepositoryLayer.Repositories.Categories.DTOs
     public class GetCategoryTopProductsResponse
     {
         public string CategoryName { get; set; }
+        public int TotalCount { get; set; }
         public enRecordStatus Status { get; set; } 
         public List<CategoryTopProductResponse> TopProducts { get; set; }
     }

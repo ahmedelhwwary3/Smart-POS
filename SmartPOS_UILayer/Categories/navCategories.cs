@@ -24,7 +24,8 @@ namespace SmartPOS_UILayer.Categories
 {
     public partial class navCategories : navBaseDashboard
     {
-        private ICategoryService _cagegoryService;
+        private ICategoryService _cagegoryService; 
+        private bool _isLoadingCategories = true;
         public navCategories()
         {
             if (ServiceProvider == null)
@@ -38,13 +39,23 @@ namespace SmartPOS_UILayer.Categories
         {
             if (ServiceProvider == null)
                 return;
-
+            _isLoadingCategories = true; 
             base.OnLoad(e);
             SetLanguageKeys();
+            SetDefaultFormValues();
             Preferences.ApplyAllFromCurrent(this);
             FillStatusesInComboBox();
             FillModifyChooicesInContextMenueStripe();
-            //RefreshCategoriesAsync Already called by event handlers for txtSearch and cbStatus
+            await RefreshCategoriesAsync();
+        }
+
+        private void SetDefaultFormValues()
+        {
+            string emptyText = LanguageApplier.Get(LanguageKeys.NotAvailable);
+            lblCategoryNameText.Text = emptyText;
+            lblCategoryProductCountText.Text = emptyText;
+            lblCategoryStatusText.Text = emptyText;
+            dgvCategoryTopProducts.DataSource = null;
         }
 
         private void FillModifyChooicesInContextMenueStripe()
@@ -76,12 +87,18 @@ namespace SmartPOS_UILayer.Categories
         {
             var currentStatus = (enRecordStatus)dgvCategories.CurrentRow.Cells[nameof(CategoryResponse.Status)].Value;
             var items = cmsModifyCategory.Items;
-            items[LanguageApplier.Get(LanguageKeys.Activate)].Visible
-                = currentStatus == enRecordStatus.Inactive;
-            items[LanguageApplier.Get(LanguageKeys.Deactivate)].Visible
-                = currentStatus == enRecordStatus.Active;
-            items[LanguageApplier.Get(LanguageKeys.Delete)].Visible
-                = currentStatus != enRecordStatus.Deleted;
+
+            items.Cast<ToolStripMenuItem>()
+                .FirstOrDefault(x => x.Text == LanguageApplier.Get(LanguageKeys.Activate))!
+                .Visible = currentStatus == enRecordStatus.Inactive;
+
+            items.Cast<ToolStripMenuItem>()
+                .FirstOrDefault(x => x.Text == LanguageApplier.Get(LanguageKeys.Deactivate))!
+                .Visible = currentStatus == enRecordStatus.Active;
+
+            items.Cast<ToolStripMenuItem>()
+                .FirstOrDefault(x => x.Text == LanguageApplier.Get(LanguageKeys.Delete))!
+                .Visible = currentStatus != enRecordStatus.Deleted;
         }
 
         private void EditCategory_Click(object sender, EventArgs e)
@@ -112,23 +129,28 @@ namespace SmartPOS_UILayer.Categories
                 .ChangeActivationStatusByIdAsync(Id);
             if (success)
             {
-                MessageBox.Show(
+               var mbox=  MessageBox.Show(
                     LanguageApplier.Get(LanguageKeys.CategoryActivationStatusChangedText),
                     LanguageApplier.Get(LanguageKeys.Success),
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
-                SystemSounds.Beep.Play();
+                    MessageBoxButtons.OKCancel,
+                    MessageBoxIcon.Information); 
+
+                if (mbox == DialogResult.OK)
+                    SystemSounds.Beep.Play();
             }
             else
             {
-                MessageBox.Show(
+                var mbox= MessageBox.Show(
                     LanguageApplier.Get(LanguageKeys.CategoryActivationStatusChangeFailedText),
                     LanguageApplier.Get(LanguageKeys.Error),
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
-                SystemSounds.Exclamation.Play();
+
+                if (mbox == DialogResult.OK)
+                    SystemSounds.Exclamation.Play();
             }
 
+            _isLoadingCategories = true;
             await RefreshCategoriesAsync();
 
         }
@@ -139,23 +161,28 @@ namespace SmartPOS_UILayer.Categories
             bool success = await _cagegoryService.DeleteByIdAsync(Id);
             if (success)
             {
-                MessageBox.Show(
-                    LanguageApplier.Get(LanguageKeys.CategoryDeleteSuccessText),
-                    LanguageApplier.Get(LanguageKeys.Success),
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
-                SystemSounds.Beep.Play();
+                var mbox = MessageBox.Show(
+                     LanguageApplier.Get(LanguageKeys.CategoryDeleteSuccessText),
+                     LanguageApplier.Get(LanguageKeys.Success),
+                     MessageBoxButtons.OKCancel,
+                     MessageBoxIcon.Information);
+
+                if (mbox == DialogResult.OK)
+                    SystemSounds.Beep.Play();
             }
             else
             {
-                MessageBox.Show(
-                    LanguageApplier.Get(LanguageKeys.CategoryDeleteFailedText),
-                    LanguageApplier.Get(LanguageKeys.Error),
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
-                SystemSounds.Exclamation.Play();
+                var mbox = MessageBox.Show(
+                     LanguageApplier.Get(LanguageKeys.CategoryDeleteFailedText),
+                     LanguageApplier.Get(LanguageKeys.Error),
+                     MessageBoxButtons.OKCancel,
+                     MessageBoxIcon.Error);
+
+                if (mbox == DialogResult.OK)
+                    SystemSounds.Exclamation.Play();
             }
 
+            _isLoadingCategories = true;
             await RefreshCategoriesAsync();
         }
 
@@ -168,11 +195,13 @@ namespace SmartPOS_UILayer.Categories
             };
 
             var response = await _cagegoryService.SearchCategoriesAsync(request);
-            RefreshCountAsync(response.Count);
+            RefreshCount(response.Count); 
             dgvCategories.DataSource = response.Categories;
+            _isLoadingCategories = false;
+
         }
 
-        private void RefreshCountAsync(int count)
+        private void RefreshCount(int count)
         {
             lblCategoriesCount.Text = $"{LanguageKeys.Count}: {count}";
         }
@@ -193,6 +222,12 @@ namespace SmartPOS_UILayer.Categories
             SubitleTag = LanguageKeys.CategoriesSubTitle;
             lblStatus.Tag = LanguageKeys.Status;
             txtSearch.PlaceHolderTag = LanguageKeys.SearchByName;
+
+            lblCategoryNameTitle.Tag = LanguageKeys.Name;
+            lblCategoryProductCountTitle.Tag = LanguageKeys.Products;
+            lblCategoryStatusTitle.Tag = LanguageKeys.Status;
+
+            lbCategoryDetailsHeader.Tag = LanguageKeys.CategoryDetails;
         }
 
         private void dgvCategories_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
@@ -213,16 +248,22 @@ namespace SmartPOS_UILayer.Categories
 
             dgvCategories.Columns[nameof(CategoryResponse.Name)].FillWeight = 50;
             dgvCategories.Columns[nameof(CategoryResponse.Products)].FillWeight = 20;
-            dgvCategories.Columns[nameof(CategoryResponse.Status)].FillWeight = 30; 
+            dgvCategories.Columns[nameof(CategoryResponse.Status)].FillWeight = 30;
         }
 
         private async void txtSearch_OnTextChanged(object sender, EventArgs e)
         {
+            if (_isLoadingCategories)
+                return;
+
             await RefreshCategoriesAsync();
         }
 
         private async void cbStatus_SelectedIndexChanged(object sender, EventArgs e)
         {
+            if (_isLoadingCategories)
+                return;
+
             await RefreshCategoriesAsync();
         }
 
@@ -234,39 +275,60 @@ namespace SmartPOS_UILayer.Categories
 
         private async void dgvCategories_SelectionChanged(object sender, EventArgs e)
         {
+            if (_isLoadingCategories)
+                return;
+
             await ShowCurrentCategoryDetails();
         }
 
         private async Task ShowCurrentCategoryDetails()
         {
             var current = dgvCategories.CurrentRow;
-            if(current==null)
-            {
-                DisplayDetails();
+            if (current == null )
                 return;
-            }
 
             int Id = (int)dgvCategories.CurrentRow.Cells[nameof(CategoryResponse.Id)].Value;
             var request = new GetTopProductsRequest { CategoryId = Id };
             var details = await _cagegoryService.GetTopProductsByIdAsync(request);
-            DisplayDetails(details);
+            DisplaySelectedCategoryDetails(details);
         }
 
-        private void DisplayDetails(GetCategoryTopProductsResponse details=null)
+        private void DisplaySelectedCategoryDetails(GetCategoryTopProductsResponse details = null)
         {
-            if (details == null)
-            {
-                lblCategoryNameText.Text = string.Empty;
-                lblCategoryProductCountText.Text = string.Empty;
-                lblCategoryStatusText.Text = string.Empty;
-                dgvCategoryTopProducts.DataSource = null;
-                return;
-            }
+            dgvCategoryTopProducts.DataSource = details.TopProducts;  
+            lblCategoryStatusText.Text = details.Status.ToString(); 
+            lblCategoryNameText.Text = details.CategoryName;
+            lblCategoryProductCountText.Text = details.TotalCount.ToString(); 
+        }
 
-            dgvCategoryTopProducts.DataSource = details.TopProducts;
-            //lblCategoryStatusText.Text =;
-            //lblCategoryNameText.Text;
+        private void dgvCategoryTopProducts_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
+        { 
+            if (dgvCategoryTopProducts.Columns.Count != 7)
+                throw new Exception();
 
+            dgvCategoryTopProducts.Columns[nameof(CategoryTopProductResponse.VariantId)].Visible = false;
+            dgvCategoryTopProducts.Columns[nameof(CategoryTopProductResponse.ProductId)].Visible = false;    
+
+            dgvCategoryTopProducts.Columns[nameof(CategoryTopProductResponse.Name)].HeaderText =
+                LanguageApplier.Get(LanguageKeys.Name);
+
+            dgvCategoryTopProducts.Columns[nameof(CategoryTopProductResponse.SellingPrice)].HeaderText =
+                LanguageApplier.Get(LanguageKeys.SellingPrice); 
+
+            dgvCategoryTopProducts.Columns[nameof(CategoryTopProductResponse.Profit)].HeaderText =
+                LanguageApplier.Get(LanguageKeys.Profit);
+
+            dgvCategoryTopProducts.Columns[nameof(CategoryTopProductResponse.Quantity)].HeaderText =
+                LanguageApplier.Get(LanguageKeys.Quantity);
+
+            dgvCategoryTopProducts.Columns[nameof(CategoryTopProductResponse.Status)].HeaderText =
+                LanguageApplier.Get(LanguageKeys.Status);
+
+            dgvCategoryTopProducts.Columns[nameof(CategoryTopProductResponse.Name)].FillWeight = 65;
+            dgvCategoryTopProducts.Columns[nameof(CategoryTopProductResponse.SellingPrice)].FillWeight = 30;
+            dgvCategoryTopProducts.Columns[nameof(CategoryTopProductResponse.Status)].FillWeight = 30;
+            dgvCategoryTopProducts.Columns[nameof(CategoryTopProductResponse.Quantity)].FillWeight = 20;
+            dgvCategoryTopProducts.Columns[nameof(CategoryTopProductResponse.Profit)].FillWeight = 30;
         }
     }
 }
