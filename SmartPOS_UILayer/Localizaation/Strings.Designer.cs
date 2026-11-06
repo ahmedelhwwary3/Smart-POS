@@ -88,6 +88,42 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Are you sure you want to change this category&apos;s status?.
+        /// </summary>
+        internal static string AreYouSureChangeCategoryStatusText {
+            get {
+                return ResourceManager.GetString("AreYouSureChangeCategoryStatusText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Confirm Category Status Change.
+        /// </summary>
+        internal static string AreYouSureChangeCategoryStatysTitle {
+            get {
+                return ResourceManager.GetString("AreYouSureChangeCategoryStatysTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Are you sure you want to delete this category?.
+        /// </summary>
+        internal static string AreYouSureDeleteCategoryText {
+            get {
+                return ResourceManager.GetString("AreYouSureDeleteCategoryText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Confirm Category Deletion.
+        /// </summary>
+        internal static string AreYouSureDeleteCategoryTitle {
+            get {
+                return ResourceManager.GetString("AreYouSureDeleteCategoryTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Audit Logs.
         /// </summary>
         internal static string AuditLogs {
@@ -268,7 +304,7 @@ namespace SmartPOS_UILayer.Localizaation {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Count :.
+        ///   Looks up a localized string similar to Count.
         /// </summary>
         internal static string Count {
             get {

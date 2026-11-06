@@ -91,7 +91,12 @@ namespace SmartPOS_UILayer.Global
         public const string Error = nameof(Error); 
         public const string Success = nameof(Success); 
         public const string CategoryDeleteSuccessText = nameof(CategoryDeleteSuccessText);
-        public const string CategoryDeleteFailedText = nameof(CategoryDeleteFailedText);
+        public const string CategoryDeleteFailedText = nameof(CategoryDeleteFailedText); 
+        public const string AreYouSureDeleteCategoryTitle = nameof(AreYouSureDeleteCategoryTitle);
+        public const string AreYouSureDeleteCategoryText = nameof(AreYouSureDeleteCategoryText); 
+        public const string AreYouSureChangeCategoryStatusText = nameof(AreYouSureChangeCategoryStatusText);
+        public const string AreYouSureChangeCategoryStatysTitle = nameof(AreYouSureChangeCategoryStatysTitle);
+
 
         #endregion
 

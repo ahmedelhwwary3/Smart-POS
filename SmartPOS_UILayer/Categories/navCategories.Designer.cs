@@ -47,13 +47,12 @@
             lblCategoriesCount = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
             btnAdd = new Guna.UI2.WinForms.Guna2Button();
             splSections = new SplitContainer();
+            lblTotalProductsCount = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
             lbCategoryDetailsHeader = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
             dgvCategoryTopProducts = new Guna.UI2.WinForms.Guna2DataGridView();
             cmsCategoryDetails = new ContextMenuStrip(components);
             variantToolStripMenuItem = new ToolStripMenuItem();
             productToolStripMenuItem = new ToolStripMenuItem();
-            lblCategoryProductCountText = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
-            lblCategoryProductCountTitle = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
             lblCategoryStatusText = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
             lblCategoryStatusTitle = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
             lblCategoryNameText = new SmartPOS_UILayer.Global.Controls.ctrlSmartLabel();
@@ -131,12 +130,14 @@
             dgvCategories.GridColor = Color.FromArgb(231, 229, 255);
             dgvCategories.Location = new Point(30, 155);
             dgvCategories.Name = "dgvCategories";
+            dgvCategories.ReadOnly = true;
             dgvCategories.RowHeadersVisible = false;
-            dgvCategories.Size = new Size(712, 641);
+            dgvCategories.Size = new Size(678, 641);
             dgvCategories.TabIndex = 32;
             dgvCategories.ThemeStyle.AlternatingRowsStyle.BackColor = Color.White;
             dgvCategories.ThemeStyle.HeaderStyle.Font = new Font("Segoe UI", 9F);
             dgvCategories.ThemeStyle.HeaderStyle.Height = 4;
+            dgvCategories.ThemeStyle.ReadOnly = true;
             dgvCategories.ThemeStyle.RowsStyle.Font = new Font("Segoe UI", 9F);
             dgvCategories.ThemeStyle.RowsStyle.Height = 25;
             dgvCategories.DataBindingComplete += dgvCategories_DataBindingComplete;
@@ -163,7 +164,7 @@
             lblCategoriesCount.Location = new Point(30, 810);
             lblCategoriesCount.Name = "lblCategoriesCount";
             lblCategoriesCount.Size = new Size(61, 15);
-            lblCategoriesCount.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
+            lblCategoriesCount.SmartFont = Global.Controls.Enums.enSmartLabelFont.SectionTitle;
             lblCategoriesCount.TabIndex = 33;
             lblCategoriesCount.Text = "Count : 10";
             // 
@@ -179,7 +180,7 @@
             btnAdd.ForeColor = Color.White;
             btnAdd.Image = Resources.Icons.add64;
             btnAdd.ImageSize = new Size(64, 64);
-            btnAdd.Location = new Point(667, 74);
+            btnAdd.Location = new Point(633, 74);
             btnAdd.Name = "btnAdd";
             btnAdd.ShadowDecoration.CustomizableEdges = customizableEdges4;
             btnAdd.Size = new Size(75, 75);
@@ -204,22 +205,31 @@
             // 
             // splSections.Panel2
             // 
+            splSections.Panel2.Controls.Add(lblTotalProductsCount);
             splSections.Panel2.Controls.Add(lbCategoryDetailsHeader);
             splSections.Panel2.Controls.Add(dgvCategoryTopProducts);
-            splSections.Panel2.Controls.Add(lblCategoryProductCountText);
-            splSections.Panel2.Controls.Add(lblCategoryProductCountTitle);
             splSections.Panel2.Controls.Add(lblCategoryStatusText);
             splSections.Panel2.Controls.Add(lblCategoryStatusTitle);
             splSections.Panel2.Controls.Add(lblCategoryNameText);
             splSections.Panel2.Controls.Add(lblCategoryNameTitle);
             splSections.Size = new Size(1720, 842);
-            splSections.SplitterDistance = 843;
+            splSections.SplitterDistance = 744;
             splSections.TabIndex = 35;
+            // 
+            // lblTotalProductsCount
+            // 
+            lblTotalProductsCount.AutoSize = true;
+            lblTotalProductsCount.Location = new Point(36, 810);
+            lblTotalProductsCount.Name = "lblTotalProductsCount";
+            lblTotalProductsCount.Size = new Size(61, 15);
+            lblTotalProductsCount.SmartFont = Global.Controls.Enums.enSmartLabelFont.SectionTitle;
+            lblTotalProductsCount.TabIndex = 35;
+            lblTotalProductsCount.Text = "Count : 10";
             // 
             // lbCategoryDetailsHeader
             // 
             lbCategoryDetailsHeader.AutoSize = true;
-            lbCategoryDetailsHeader.Location = new Point(59, 23);
+            lbCategoryDetailsHeader.Location = new Point(36, 56);
             lbCategoryDetailsHeader.Name = "lbCategoryDetailsHeader";
             lbCategoryDetailsHeader.Size = new Size(89, 15);
             lbCategoryDetailsHeader.SmartFont = Global.Controls.Enums.enSmartLabelFont.SectionTitle;
@@ -250,14 +260,16 @@
             dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
             dgvCategoryTopProducts.DefaultCellStyle = dataGridViewCellStyle6;
             dgvCategoryTopProducts.GridColor = Color.FromArgb(231, 229, 255);
-            dgvCategoryTopProducts.Location = new Point(59, 155);
+            dgvCategoryTopProducts.Location = new Point(36, 155);
             dgvCategoryTopProducts.Name = "dgvCategoryTopProducts";
+            dgvCategoryTopProducts.ReadOnly = true;
             dgvCategoryTopProducts.RowHeadersVisible = false;
-            dgvCategoryTopProducts.Size = new Size(733, 641);
+            dgvCategoryTopProducts.Size = new Size(878, 641);
             dgvCategoryTopProducts.TabIndex = 33;
             dgvCategoryTopProducts.ThemeStyle.AlternatingRowsStyle.BackColor = Color.White;
             dgvCategoryTopProducts.ThemeStyle.HeaderStyle.Font = new Font("Segoe UI", 9F);
             dgvCategoryTopProducts.ThemeStyle.HeaderStyle.Height = 4;
+            dgvCategoryTopProducts.ThemeStyle.ReadOnly = true;
             dgvCategoryTopProducts.ThemeStyle.RowsStyle.Font = new Font("Segoe UI", 9F);
             dgvCategoryTopProducts.ThemeStyle.RowsStyle.Height = 25;
             dgvCategoryTopProducts.DataBindingComplete += dgvCategoryTopProducts_DataBindingComplete;
@@ -280,30 +292,10 @@
             productToolStripMenuItem.Size = new Size(116, 22);
             productToolStripMenuItem.Text = "Product";
             // 
-            // lblCategoryProductCountText
-            // 
-            lblCategoryProductCountText.AutoSize = true;
-            lblCategoryProductCountText.Location = new Point(703, 126);
-            lblCategoryProductCountText.Name = "lblCategoryProductCountText";
-            lblCategoryProductCountText.Size = new Size(89, 15);
-            lblCategoryProductCountText.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
-            lblCategoryProductCountText.TabIndex = 5;
-            lblCategoryProductCountText.Text = "ctrlSmartLabel5";
-            // 
-            // lblCategoryProductCountTitle
-            // 
-            lblCategoryProductCountTitle.AutoSize = true;
-            lblCategoryProductCountTitle.Location = new Point(59, 126);
-            lblCategoryProductCountTitle.Name = "lblCategoryProductCountTitle";
-            lblCategoryProductCountTitle.Size = new Size(89, 15);
-            lblCategoryProductCountTitle.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
-            lblCategoryProductCountTitle.TabIndex = 4;
-            lblCategoryProductCountTitle.Text = "ctrlSmartLabel6";
-            // 
             // lblCategoryStatusText
             // 
             lblCategoryStatusText.AutoSize = true;
-            lblCategoryStatusText.Location = new Point(703, 97);
+            lblCategoryStatusText.Location = new Point(177, 131);
             lblCategoryStatusText.Name = "lblCategoryStatusText";
             lblCategoryStatusText.Size = new Size(89, 15);
             lblCategoryStatusText.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
@@ -313,9 +305,10 @@
             // lblCategoryStatusTitle
             // 
             lblCategoryStatusTitle.AutoSize = true;
-            lblCategoryStatusTitle.Location = new Point(59, 97);
+            lblCategoryStatusTitle.Location = new Point(36, 130);
             lblCategoryStatusTitle.Name = "lblCategoryStatusTitle";
             lblCategoryStatusTitle.Size = new Size(89, 15);
+            lblCategoryStatusTitle.SmartFont = Global.Controls.Enums.enSmartLabelFont.SectionTitle;
             lblCategoryStatusTitle.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
             lblCategoryStatusTitle.TabIndex = 2;
             lblCategoryStatusTitle.Text = "ctrlSmartLabel4";
@@ -323,7 +316,7 @@
             // lblCategoryNameText
             // 
             lblCategoryNameText.AutoSize = true;
-            lblCategoryNameText.Location = new Point(703, 68);
+            lblCategoryNameText.Location = new Point(177, 102);
             lblCategoryNameText.Name = "lblCategoryNameText";
             lblCategoryNameText.Size = new Size(89, 15);
             lblCategoryNameText.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
@@ -333,9 +326,10 @@
             // lblCategoryNameTitle
             // 
             lblCategoryNameTitle.AutoSize = true;
-            lblCategoryNameTitle.Location = new Point(59, 68);
+            lblCategoryNameTitle.Location = new Point(36, 101);
             lblCategoryNameTitle.Name = "lblCategoryNameTitle";
             lblCategoryNameTitle.Size = new Size(89, 15);
+            lblCategoryNameTitle.SmartFont = Global.Controls.Enums.enSmartLabelFont.SectionTitle;
             lblCategoryNameTitle.SmartStyle = Global.Controls.Enums.enSmartLabelStyle.Secondary;
             lblCategoryNameTitle.TabIndex = 0;
             lblCategoryNameTitle.Text = "ctrlSmartLabel1";
@@ -379,7 +373,6 @@
         private ContextMenuStrip cmsCategoryDetails;
         private ToolStripMenuItem variantToolStripMenuItem;
         private ToolStripMenuItem productToolStripMenuItem;
-        private Global.Controls.ctrlSmartLabel lblCategoryProductCountText;
-        private Global.Controls.ctrlSmartLabel lblCategoryProductCountTitle;
+        private Global.Controls.ctrlSmartLabel lblTotalProductsCount;
     }
 }

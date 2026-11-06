@@ -53,7 +53,7 @@ namespace SmartPOS_UILayer.Categories
         {
             string emptyText = LanguageApplier.Get(LanguageKeys.NotAvailable);
             lblCategoryNameText.Text = emptyText;
-            lblCategoryProductCountText.Text = emptyText;
+            lblTotalProductsCount.Text = emptyText;
             lblCategoryStatusText.Text = emptyText;
             dgvCategoryTopProducts.DataSource = null;
         }
@@ -124,31 +124,36 @@ namespace SmartPOS_UILayer.Categories
 
         private async Task ChangeActivationStatusAsync()
         {
+            var mboxResult = MessageBox.Show(
+                     LanguageApplier.Get(LanguageKeys.AreYouSureChangeCategoryStatusText), 
+                     LanguageApplier.Get(LanguageKeys.AreYouSureChangeCategoryStatysTitle),
+                     MessageBoxButtons.OKCancel,
+                     MessageBoxIcon.Question);
+
+            if (mboxResult == DialogResult.Cancel)
+                return;
+             
             int Id = (int)dgvCategories.CurrentRow.Cells[nameof(CategoryResponse.Id)].Value;
             bool success = await _cagegoryService
                 .ChangeActivationStatusByIdAsync(Id);
-            if (success)
+            if (!success)
             {
-               var mbox=  MessageBox.Show(
-                    LanguageApplier.Get(LanguageKeys.CategoryActivationStatusChangedText),
-                    LanguageApplier.Get(LanguageKeys.Success),
-                    MessageBoxButtons.OKCancel,
-                    MessageBoxIcon.Information); 
-
-                if (mbox == DialogResult.OK)
-                    SystemSounds.Beep.Play();
+                MessageBox.Show(
+                   LanguageApplier.Get(LanguageKeys.CategoryActivationStatusChangeFailedText),
+                   LanguageApplier.Get(LanguageKeys.Error),
+                   MessageBoxButtons.OK,
+                   MessageBoxIcon.Error); 
+                SystemSounds.Exclamation.Play();
+                return;
             }
-            else
-            {
-                var mbox= MessageBox.Show(
-                    LanguageApplier.Get(LanguageKeys.CategoryActivationStatusChangeFailedText),
-                    LanguageApplier.Get(LanguageKeys.Error),
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
 
-                if (mbox == DialogResult.OK)
-                    SystemSounds.Exclamation.Play();
-            }
+
+            MessageBox.Show(
+                   LanguageApplier.Get(LanguageKeys.CategoryActivationStatusChangedText),
+                   LanguageApplier.Get(LanguageKeys.Success),
+                   MessageBoxButtons.OK,
+                   MessageBoxIcon.Information);
+            SystemSounds.Beep.Play();
 
             _isLoadingCategories = true;
             await RefreshCategoriesAsync();
@@ -157,30 +162,35 @@ namespace SmartPOS_UILayer.Categories
 
         private async void DeleteCategory_Click(object sender, EventArgs e)
         {
+            var mboxResult = MessageBox.Show(
+                     LanguageApplier.Get(LanguageKeys.AreYouSureDeleteCategoryText),
+                     LanguageApplier.Get(LanguageKeys.AreYouSureDeleteCategoryTitle),
+                     MessageBoxButtons.OKCancel,
+                     MessageBoxIcon.Question);
+
+            if (mboxResult == DialogResult.Cancel)
+                return;
+             
             int Id = (int)dgvCategories.CurrentRow.Cells[nameof(CategoryResponse.Id)].Value;
             bool success = await _cagegoryService.DeleteByIdAsync(Id);
-            if (success)
+            if (!success)
             {
-                var mbox = MessageBox.Show(
-                     LanguageApplier.Get(LanguageKeys.CategoryDeleteSuccessText),
-                     LanguageApplier.Get(LanguageKeys.Success),
-                     MessageBoxButtons.OKCancel,
-                     MessageBoxIcon.Information);
-
-                if (mbox == DialogResult.OK)
-                    SystemSounds.Beep.Play();
-            }
-            else
-            {
-                var mbox = MessageBox.Show(
+                MessageBox.Show(
                      LanguageApplier.Get(LanguageKeys.CategoryDeleteFailedText),
                      LanguageApplier.Get(LanguageKeys.Error),
-                     MessageBoxButtons.OKCancel,
+                     MessageBoxButtons.OK,
                      MessageBoxIcon.Error);
 
-                if (mbox == DialogResult.OK)
-                    SystemSounds.Exclamation.Play();
+                SystemSounds.Exclamation.Play();
+                return;
             }
+
+            MessageBox.Show(
+                  LanguageApplier.Get(LanguageKeys.CategoryDeleteSuccessText),
+                  LanguageApplier.Get(LanguageKeys.Success),
+                  MessageBoxButtons.OK,
+                  MessageBoxIcon.Information); 
+            SystemSounds.Beep.Play(); 
 
             _isLoadingCategories = true;
             await RefreshCategoriesAsync();
@@ -195,15 +205,16 @@ namespace SmartPOS_UILayer.Categories
             };
 
             var response = await _cagegoryService.SearchCategoriesAsync(request);
-            RefreshCount(response.Count); 
+            RefreshCategoryCount(response.Count); 
             dgvCategories.DataSource = response.Categories;
             _isLoadingCategories = false;
+            await ShowCurrentCategoryDetails();
 
         }
 
-        private void RefreshCount(int count)
+        private void RefreshCategoryCount(int count)
         {
-            lblCategoriesCount.Text = $"{LanguageKeys.Count}: {count}";
+            lblCategoriesCount.Text = $"{LanguageApplier.Get(LanguageKeys.Count)}: {count}";
         }
 
         private void FillStatusesInComboBox()
@@ -224,7 +235,7 @@ namespace SmartPOS_UILayer.Categories
             txtSearch.PlaceHolderTag = LanguageKeys.SearchByName;
 
             lblCategoryNameTitle.Tag = LanguageKeys.Name;
-            lblCategoryProductCountTitle.Tag = LanguageKeys.Products;
+            lblTotalProductsCount.Tag = LanguageKeys.Products;
             lblCategoryStatusTitle.Tag = LanguageKeys.Status;
 
             lbCategoryDetailsHeader.Tag = LanguageKeys.CategoryDetails;
@@ -291,6 +302,12 @@ namespace SmartPOS_UILayer.Categories
             var request = new GetTopProductsRequest { CategoryId = Id };
             var details = await _cagegoryService.GetTopProductsByIdAsync(request);
             DisplaySelectedCategoryDetails(details);
+            RefreshCategoryProductsCount(details.TotalCount);
+        }
+
+        private void RefreshCategoryProductsCount(int count)
+        {
+            lblTotalProductsCount.Text = $"{LanguageApplier.Get(LanguageKeys.Count)}: {count}";
         }
 
         private void DisplaySelectedCategoryDetails(GetCategoryTopProductsResponse details = null)
@@ -298,7 +315,7 @@ namespace SmartPOS_UILayer.Categories
             dgvCategoryTopProducts.DataSource = details.TopProducts;  
             lblCategoryStatusText.Text = details.Status.ToString(); 
             lblCategoryNameText.Text = details.CategoryName;
-            lblCategoryProductCountText.Text = details.TotalCount.ToString(); 
+            lblTotalProductsCount.Text = details.TotalCount.ToString(); 
         }
 
         private void dgvCategoryTopProducts_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)

@@ -13,25 +13,49 @@ public class CategoryService : ICategoryService
         _repo = repo;
     }
 
+    protected enRecordStatus GetInversedStatus(enRecordStatus oldStatus) 
+        => oldStatus == enRecordStatus.Active ? enRecordStatus.Inactive : enRecordStatus.Active;
+
     public async Task<bool> ChangeActivationStatusByIdAsync(int Id)
     {
-        var category = await _repo.FindAsync(Id);
+        var category = await _repo.GetAllVariantsAsync(Id);
         if (category == null)
             return false;
 
-        category.Status = category.Status == enRecordStatus.Active ?
-            enRecordStatus.Inactive : enRecordStatus.Active;
+        enRecordStatus newStatus = GetInversedStatus(category.Status);
+        _repo.ChangeAutoDetectChangesStatus(false);
+        category.Status = newStatus;
+
+        foreach (var prd in category.Products)
+        {
+            prd.Status = newStatus;
+            foreach (var variant in prd.ProductVariants)
+            {
+                variant.Status = newStatus;
+            }
+        }
+        _repo.ChangeAutoDetectChangesStatus(true);
         int affectedRows = await _repo.SaveChangesAsync();
         return true;
     }
 
     public async Task<bool> DeleteByIdAsync(int Id)
     {
-        var category = await _repo.FindAsync(Id);
+        var category = await _repo.GetAllVariantsAsync(Id);
         if (category == null)
             return false;
 
+        _repo.ChangeAutoDetectChangesStatus(false);
         category.Status = enRecordStatus.Deleted;
+        foreach(var prd in category.Products)
+        {
+            prd.Status = enRecordStatus.Deleted;
+            foreach (var variant in prd.ProductVariants)
+            {
+                variant.Status = enRecordStatus.Deleted;
+            }
+        }
+        _repo.ChangeAutoDetectChangesStatus(true);
         int affectedRows = await _repo.SaveChangesAsync();
         return true;
     }

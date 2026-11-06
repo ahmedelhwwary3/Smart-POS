@@ -238,7 +238,7 @@
     <value>Dashboard</value>
   </data>
   <data name="Count" xml:space="preserve">
-    <value>Count :</value>
+    <value>Count</value>
   </data>
   <data name="LicenseStatus" xml:space="preserve">
     <value>License status :</value>
@@ -627,5 +627,17 @@ Press Cancel to return to the Login screen.</value>
   </data>
   <data name="Profit" xml:space="preserve">
     <value>Profit</value>
+  </data>
+  <data name="AreYouSureDeleteCategoryText" xml:space="preserve">
+    <value>Are you sure you want to delete this category?</value>
+  </data>
+  <data name="AreYouSureDeleteCategoryTitle" xml:space="preserve">
+    <value>Confirm Category Deletion</value>
+  </data>
+  <data name="AreYouSureChangeCategoryStatusText" xml:space="preserve">
+    <value>Are you sure you want to change this category's status?</value>
+  </data>
+  <data name="AreYouSureChangeCategoryStatysTitle" xml:space="preserve">
+    <value>Confirm Category Status Change</value>
   </data>
 </root>

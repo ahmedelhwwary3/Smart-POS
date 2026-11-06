@@ -13,5 +13,6 @@ namespace RepositoryLayer.Repositories.Categories
         Task<List<CategoryLookUpResponse>> GetAllCategoryLookUpItemsAsync();
         Task<SearchCategoriesResponse> SearchCategoriesAsync(SearchCategoriesRequest request);
         Task<GetCategoryTopProductsResponse?> GetTopProductsByIdAsync(GetTopProductsRequest request);
+        Task<Category?> GetAllVariantsAsync(int Id);
     }
 }

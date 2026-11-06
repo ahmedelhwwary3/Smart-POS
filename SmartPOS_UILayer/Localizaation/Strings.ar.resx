@@ -238,7 +238,7 @@
     <value>لوحة التحكم</value>
   </data>
   <data name="Count" xml:space="preserve">
-    <value>العدد :</value>
+    <value>العدد</value>
   </data>
   <data name="LicenseStatus" xml:space="preserve">
     <value>حالة الرخصة :</value>
@@ -624,5 +624,17 @@
   </data>
   <data name="Profit" xml:space="preserve">
     <value>الربح</value>
+  </data>
+  <data name="AreYouSureDeleteCategoryText" xml:space="preserve">
+    <value>هل أنت متأكد أنك تريد حذف هذا القسم؟</value>
+  </data>
+  <data name="AreYouSureDeleteCategoryTitle" xml:space="preserve">
+    <value>تأكيد حذف القسم</value>
+  </data>
+  <data name="AreYouSureChangeCategoryStatusText" xml:space="preserve">
+    <value>هل أنت متأكد أنك تريد تغيير حالة هذا القسم؟</value>
+  </data>
+  <data name="AreYouSureChangeCategoryStatysTitle" xml:space="preserve">
+    <value>تأكيد تغيير حالة القسم</value>
   </data>
 </root>

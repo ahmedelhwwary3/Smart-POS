@@ -17,6 +17,8 @@ namespace RepositoryLayer.Repositories.Categories
 
         }
 
+
+
         public async Task<List<CategoryLookUpResponse>> GetAllCategoryLookUpItemsAsync()
         {
             return await Context.Categories
@@ -29,10 +31,19 @@ namespace RepositoryLayer.Repositories.Categories
                 }).ToListAsync();
         }
 
+        public async Task<Category?> GetAllVariantsAsync(int Id)
+        {
+            return await Context.Categories
+                .Include(c => c.Products)
+                .ThenInclude(p => p.ProductVariants)
+                .SingleOrDefaultAsync(c => c.CategoryId == Id);
+        }
+
         public async Task<GetCategoryTopProductsResponse?> GetTopProductsByIdAsync(GetTopProductsRequest request)
         {
             var result = Context.Categories
                 .AsNoTracking()
+                .IgnoreQueryFilters()
                 .Where(c => c.CategoryId == request.CategoryId)
                 .Select(c => new GetCategoryTopProductsResponse
                 {
